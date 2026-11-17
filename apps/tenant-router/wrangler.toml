@@ -72,6 +72,8 @@ APEX_REDIRECT_TARGET = "https://classroom.io.vn"
 EMBED_HOST = "embed.classroom.io.vn,embed.classroomhub.io.vn"
 ASSET_HOST = "assets.classroom.io.vn,assets.classroomhub.io.vn"
 API_URL = "https://api.classroom.io.vn"
+ADMIN_HOST = "hub.classroom.io.vn,hub.classroomhub.io.vn"
+MCP_HOST = "mcp.classroom.io.vn,mcp.classroomhub.io.vn"
 # Service hosts the wildcard route catches but that must reach their origin
 # untouched: the public API tunnel, and the operator console, which is a separate
 # origin behind Cloudflare Access rather than a tenant site. The internal origins

@@ -29,7 +29,17 @@
 
   setUploadLimitsContext(data.uploadLimits);
 
-  const metaTags = $derived(resolveMetaTags(data.baseMetaTags, page.data.pageMetaTags));
+  const canonicalUrl = $derived(new URL(page.url.pathname, page.url.origin).href);
+  const metaTags = $derived(
+    resolveMetaTags(
+      {
+        ...data.baseMetaTags,
+        canonical: canonicalUrl,
+        openGraph: { ...data.baseMetaTags?.openGraph, url: canonicalUrl }
+      },
+      page.data.pageMetaTags
+    )
+  );
 
   onNavigate((navigation) => {
     if (

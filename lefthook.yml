@@ -25,12 +25,7 @@ pre-commit:
     # packages/ui script, which prefixes every Tailwind class.
     dashboard-token-prefix:
       glob: 'apps/dashboard/src/**/*.{svelte,ts}'
-      run: |
-        TOKENS='bg-background|bg-card|bg-muted|bg-primary|bg-secondary|bg-accent|bg-popover|bg-destructive|text-foreground|text-muted-foreground|text-primary|text-card-foreground|text-popover-foreground|text-accent-foreground|text-secondary-foreground|text-primary-foreground|border-border|border-input|ring-ring'
-        if grep -nE "(^|[\"' ])((hover|focus|focus-visible|group-hover|dark|active|disabled):)?($TOKENS)([\"' ]|$)" {staged_files} | grep -v 'ui:'; then
-          exit 1
-        fi
-        exit 0
+      run: node scripts/check-dashboard-token-prefix.mjs {staged_files}
       fail_text: |
         ❌ Token utilities in apps/dashboard must carry the ui: prefix, or they emit no CSS.
         Write ui:text-muted-foreground, and for variants put the prefix outermost:

@@ -1,47 +1,19 @@
 {
-  "scorm": {
-    "title": "SCORM",
-    "subtitle": "Import SCORM packages, attach learning content, and review learner results.",
-    "packages": {
-      "heading": "Packages",
-      "description": "Upload a SCORM 1.2 or SCORM 2004 ZIP package.",
-      "drop_label": "Drop a SCORM ZIP here",
-      "drop_help": "One ZIP package",
-      "drop_size": "Up to {size}",
-      "title_label": "Package title",
-      "upload": "Import package",
-      "empty": "No SCORM packages yet.",
-      "delete": "Delete package"
-    },
-    "reports": {
-      "heading": "Learner reports",
-      "description": "Completion, success, scores, and time reported by SCORM content.",
-      "learner": "Learner",
-      "content": "Course / lesson",
-      "status": "Status",
-      "score": "Score",
-      "time": "Time",
-      "empty": "No learner reports yet.",
-      "page": "Page {page} of {totalPages}",
-      "previous": "Previous page",
-      "next": "Next page"
-    }
-  },
   "common": {
     "refresh": "Opdater",
     "unsaved_changes": {
       "message": "Du har ikke-gemte ændringer. Er du sikker på, at du vil tage afsted?",
       "label": "Ikke-gemte ændringer"
     },
-    "discard": "Kassér",
-    "save_changes": "Gem ændringer",
-    "cancel": "Annuller",
-    "scroll_to_top": "Rul til toppen",
     "app_update": {
       "title": "En ny version er tilgængelig.",
       "description": "Genindlæs for at få de nyeste funktioner og rettelser.",
       "reload": "Genindlæs"
     },
+    "discard": "Kassér",
+    "save_changes": "Gem ændringer",
+    "cancel": "Annuller",
+    "scroll_to_top": "Rul til toppen",
     "delete": "Slet",
     "restricted_page": {
       "title": "Begrænset side",
@@ -65,7 +37,15 @@
         "caption": "Vi gør dine kurser, elever og indstillinger klar."
       }
     },
-    "back": "Tilbage"
+    "back": "Tilbage",
+    "range": {
+      "7d": "Sidste 7 dage",
+      "30d": "Sidste 30 dage",
+      "90d": "Sidste 90 dage",
+      "all": "Alle tider",
+      "label": "Tidsinterval",
+      "locked": "Opgrader for at låse denne periode op"
+    }
   },
   "validations": {
     "generic": {
@@ -276,8 +256,6 @@
       "section_update_failed": "Kunne ikke opdatere kursusafsnittet",
       "sections_reordered": "Kursusafsnit blev omorganiseret",
       "sections_reorder_failed": "Kunne ikke omarrangere kursusafsnit",
-      "lessons_reordered": "Lektioner blev omorganiseret",
-      "lessons_reorder_failed": "Kunne ikke omarrangere undervisningen",
       "comment_fetch_failed": "Kunne ikke hente lektionskommentarer",
       "load_more_comments_failed": "Kunne ikke indlæse flere kommentarer",
       "comment_add_failed": "Kunne ikke tilføje kommentar",
@@ -292,11 +270,13 @@
       },
       "success": {
         "complete_marked": "Markeret som komplet",
+        "complete_unmarked": "Markeret som ufuldstændig",
         "complete_download": "Download fuldført",
-        "version_restored": "Version blev gendannet",
-        "complete_unmarked": "Markeret som ufuldstændig"
+        "version_restored": "Version blev gendannet"
       },
-      "section_deleted": "Kursusafsnittet blev slettet"
+      "section_deleted": "Kursusafsnittet blev slettet",
+      "lessons_reordered": "Lektioner blev omorganiseret",
+      "lessons_reorder_failed": "Kunne ikke omarrangere undervisningen"
     },
     "attendance": {
       "error": {
@@ -458,6 +438,8 @@
       "delete_in_use": "Denne video er stadig knyttet til en lektion. Fjern det der først.",
       "delete_failed": "Videoen kunne ikke slettes",
       "added_to_lesson": "Video tilføjet til lektion",
+      "document_added_to_lesson": "Dokument føjet til lektionen",
+      "documents_added_to_lesson": "Dokumenter føjet til lektionen",
       "transcript_unavailable": "Transskription utilgængelig"
     },
     "tags": {
@@ -542,24 +524,43 @@
         "post_updated": "Opslaget blev opdateret"
       }
     },
+    "report": {
+      "success": "Tak. Vi gennemgår denne anmeldelse.",
+      "error": "Anmeldelsen kunne ikke sendes. Prøv venligst igen.",
+      "already_submitted": "Du har allerede anmeldt dette."
+    },
     "webhooks": {
       "created": "Webhook oprettet. Kopiér signeringshemmeligheden nu, fordi den kun vises én gang.",
       "updated": "Webhook opdateret.",
       "enabled": "Webhook aktiveret.",
       "disabled": "Webhook deaktiveret.",
-      "saved": "Webhook saved.",
       "deleted": "Webhook deleted.",
       "secret_regenerated": "Signeringshemmelighed genereret igen. Kopiér den nu, fordi den kun vises én gang.",
       "test_success": "Testhændelsen blev leveret.",
       "test_failed": "Testhændelsen mislykkedes. Åbn leveringsloggen for at se hvorfor.",
       "redelivered": "Hændelsen er sat i kø til ny levering.",
+      "saved": "Webhook saved.",
       "test_queued": "Test delivery queued.",
       "redelivery_queued": "Webhook redelivery queued."
     },
-    "report": {
-      "success": "Tak. Vi gennemgår denne anmeldelse.",
-      "error": "Anmeldelsen kunne ikke sendes. Prøv venligst igen.",
-      "already_submitted": "Du har allerede anmeldt dette."
+    "analytics": {
+      "reminder_sent": "Påmindelse sendt",
+      "reminder_not_sent": "Påmindelse ikke sendt: allerede sendt i dag, eller den studerende har slået disse e-mails fra",
+      "reminder_failed": "Påmindelsen kunne ikke sendes",
+      "reminders_sending": "Sender påmindelser…",
+      "reminders_sent": "{count, plural, one {# påmindelse sendt} other {# påmindelser sendt}}",
+      "target_saved": "Mål for antal studerende gemt",
+      "target_failed": "Kunne ikke gemme målet for antal studerende",
+      "target_invalid": "Indtast et helt tal fra 1 til 1.000.000",
+      "reminders_truncated": "{count, plural, one {# påmindelse sendt} other {# påmindelser sendt}}. For mange forsinkede studerende til én udsendelse — afgræns kurset for at nå resten.",
+      "students_refresh_failed": "Kunne ikke opdatere elevlisten",
+      "refresh_failed": "Kunne ikke opdatere analyser"
+    },
+    "oauth": {
+      "revoked": "Appens adgang er fjernet"
+    },
+    "org_switcher": {
+      "open_academy_failed": "Akademiet kunne ikke åbnes. Prøv igen."
     }
   },
   "explore": {
@@ -623,8 +624,7 @@
     "unlock_field": "Opgrader for at låse denne indstilling op",
     "webhooks_required": "Opgrader til Early Adopter eller Enterprise for at bruge webhooks."
   },
-  "analytics": {
-    "title": "Analyse",
+  "student_progress": {
     "courses": "Kurser",
     "progress": "Fremskridt",
     "progress_description": "{value, number} af {total, number} fuldført",
@@ -646,118 +646,15 @@
     "assignment_completion": "Afslutning af opgave",
     "assignment_completion_description": "Procentdel af udførte opgaver",
     "average_grade_description": "Gennemsnitskarakter for alle udførte opgaver",
-    "students": "studerende",
     "lessons": "Lektioner",
     "tutors": "undervisere",
     "avg_grade": "Gns. karakter",
-    "completion_rate": "Gennemførelsesgrad",
-    "student_progress_overview": "Oversigt over studerendes fremskridt",
-    "student_name": "Elevens navn",
     "lessons_completed": "Lektioner gennemført",
-    "exercises_submitted": "Indsendte øvelser",
     "average_grade": "Gennemsnitlig karakter",
-    "actions": "Handlinger",
-    "view_details": "Se detaljer",
-    "no_students_found": "Ingen studerende fundet",
-    "no_students_description": "Der er endnu ingen studerende tilmeldt dette kursus. Studerende vises her, når de tilmelder sig kurset.",
-    "showing_students": "Viser {start} til {end} af {total} elever",
-    "no_analytics_data": "Ingen analysedata",
-    "no_analytics_description": "Kan ikke indlæse analysedata for dette kursus. Prøv igen senere, eller kontakt support, hvis problemet fortsætter.",
     "student": "Studerende",
-    "student_progress_distribution": "Fordeling af studerendes fremskridt",
-    "grade_distribution": "Karakterfordeling",
-    "progress_80_plus": "80 %+ fremskridt",
-    "progress_60_79": "60-79 % fremgang",
-    "progress_below_60": "Under 60 % fremskridt",
-    "grade_90_plus": "90%+ karakter",
-    "grade_80_89": "80-89 % karakter",
-    "grade_70_79": "70-79 % karakter",
-    "grade_below_70": "Under 70 % karakter",
-    "number_of_students": "Antal studerende",
-    "progress_range": "Fremskridtsområde",
-    "grade_range": "Karakterinterval",
-    "no_progress_data": "Ingen statusdata tilgængelige",
-    "no_grade_data": "Ingen karakterdata tilgængelige",
     "loading_chart": "Indlæser diagram...",
     "no_data_default": "Ingen tilgængelige data",
     "no_data_default_description": "Der er ingen data at vise på nuværende tidspunkt.",
-    "subtitle": "Forstå, hvordan besøgende opdager dine kurser og konverterer til studerende.",
-    "refresh": "Opdater",
-    "popularTypes": {
-      "heading": "Populære kursustyper",
-      "description": "Tilmeldinger grupperet efter kursustype",
-      "subtitle": "{total} tilmeldinger på tværs af alle typer",
-      "empty": "Ingen tilmeldingsdata endnu",
-      "course_count": "{count, plural, one {# kursus} other {# kurser}}",
-      "views_short": "visninger",
-      "types": {
-        "SELF_PACED": "Selv-tempo",
-        "LIVE_CLASS": "Live klasse",
-        "COMPLIANCE": "Overholdelse",
-        "PUBLIC": "Offentlig"
-      }
-    },
-    "topCourses": {
-      "heading": "Topkurser efter visninger",
-      "description": "Kurser rangeret efter sidevisninger",
-      "subtitle": "Rangeret efter sidevisninger i dette interval",
-      "empty": "Ingen kursussidevisninger endnu",
-      "course": "Kursus",
-      "views": "Visninger"
-    },
-    "countries": {
-      "heading": "Toplande",
-      "subtitle": "{total} besøgende i alt",
-      "empty": "Ingen placeringsdata endnu",
-      "country": "Land",
-      "visitors": "Besøgende",
-      "enrollments_short": "tilmeldt"
-    },
-    "funnel": {
-      "heading": "Konverteringstragt",
-      "description": "Fra første besøg til kursusafslutning",
-      "empty": "Ingen tragtdata endnu",
-      "step": {
-        "landing_view": "Landingsudsigt",
-        "course_page_view": "Kursussidevisninger",
-        "enrollment_completed": "Tilmeldinger",
-        "course_completed": "Færdiggørelser"
-      }
-    },
-    "trend": {
-      "heading": "Trafik over tid",
-      "description": "Sidevisninger og tilmeldinger efter dag",
-      "empty": "Ingen trafik i det valgte område",
-      "views": "Visninger",
-      "enrollments": "Tilmeldinger"
-    },
-    "kpi": {
-      "landing_views": "Landingsudsigt",
-      "unique_visitors": "Unikke besøgende",
-      "course_page_views": "Kursussidevisninger",
-      "enrollments": "Tilmeldinger",
-      "range_description": "I det valgte område"
-    },
-    "range": {
-      "7d": "Sidste 7 dage",
-      "30d": "Sidste 30 dage",
-      "90d": "Sidste 90 dage"
-    },
-    "tabs": {
-      "overview": "Oversigt",
-      "funnel": "Tragt",
-      "geography": "Geografi",
-      "course_types": "Kursustyper"
-    },
-    "course_metrics": {
-      "page_subtitle": "Tilmelding, afslutning af lektioner, karakterer og fremskridt pr. elev for dette kursus.",
-      "progress_distribution_card_description": "Hvor mange elever falder der ind i hvert afslutningsbånd.",
-      "grade_distribution_card_description": "Hvor mange elever falder der ind i hvert klassetrin.",
-      "students_table_description": "Sorterbar oversigt med links til elevprofiler.",
-      "kpi_team_tutors": "{count, plural, one {# underviser på kursusholdet} other {# undervisere på kursusholdet}}",
-      "kpi_lessons_exercises": "{count, plural, one {# øvelse} other {# øvelser}} knyttet til lektioner",
-      "kpi_progress_grade": "{grade} % gennemsnitlig øvelseskarakter på tværs af tilmeldte elever"
-    },
     "exercises_completed": "Øvelser fuldført",
     "course_progress": "Kursusstatus",
     "just_now": "lige nu",
@@ -817,7 +714,6 @@
       "select_courses": "Vælg specifikke kurser",
       "select_courses_placeholder": "Vælg kurser...",
       "send_email": "Send invitationsmail til importerede brugere",
-      "submit": "Importer brugere",
       "back": "Tilbage til Publikum",
       "snackbar_success": "{imported} nye invitationer, {assigned} eksisterende studerende med kursusadgang, {pendingInvitesRenewed} afventende invitationer fornyet ({emailsSent} e-mails sendt)",
       "snackbar_no_emails": "Indtast venligst mindst én e-mailadresse",
@@ -832,6 +728,10 @@
       "csv_hint": "UTF-8 CSV med en e-mail-kolonne. Op til {rows} rækker, 5 MB.",
       "download_template": "Download skabelonen",
       "paste_hint": "Én adresse pr. linje eller kommasepareret.",
+      "edit_email": "Rediger e-mail",
+      "edit_name": "Rediger navn",
+      "search_placeholder": "Navn eller e-mail",
+      "search_no_results": "Ingen rækker matcher din søgning.",
       "review": "Gennemgå",
       "done": "Udført",
       "count_ready": "{count} klar",
@@ -852,7 +752,8 @@
       },
       "submit_count": "Importer {count} studerende",
       "result_heading": "{count} studerende importeret",
-      "start_over": "Vælg en anden fil"
+      "start_over": "Vælg en anden fil",
+      "submit": "Importer brugere"
     },
     "page_subtitle": "Se hvem der hører til din organisation, hvem der lærer, hvem der er inviteret, og hvordan du kan kontakte dem.",
     "user_analytics": {
@@ -916,29 +817,21 @@
       "undo_success": "Tilbageført",
       "confirm_action": {
         "archive": "Arkivér",
-        "deactivate": "Deaktiver",
-        "reactivate": "Genaktiver",
         "unarchive": "Fjern arkivering",
         "delete": "Slet permanent"
       },
       "confirm_body": {
         "archive": "De mister adgang og frigør en plads på din plan. Du kan til enhver tid fjerne arkivering fra dem.",
-        "deactivate": "De mister adgang, men beholder deres plads på din plan. Du kan til enhver tid genaktivere dem.",
-        "reactivate": "De får adgang til din organisation og dens kurser tilbage.",
         "unarchive": "De får adgang igen og tager plads på din plan.",
         "delete": "Dette fjerner dem fra denne organisation og kan ikke fortrydes. Deres konto, afleveringer og resultater gemmes."
       },
       "confirm_title": {
         "archive": "Arkivere {count} elever?",
-        "deactivate": "Deaktivere {count} elever?",
-        "reactivate": "Genaktivere {count} elever?",
         "unarchive": "Afarkivere {count} elever?",
         "delete": "Fjerne {count} elever permanent?"
       },
       "action": {
         "archive": "Arkivere {count} elever",
-        "deactivate": "Deaktivere {count} elever",
-        "reactivate": "Genaktivere {count} elever",
         "unarchive": "Afarkivere {count} elever",
         "delete": "Slet {count} elever"
       },
@@ -954,7 +847,6 @@
     "filter": {
       "status": "Medlemsstatus",
       "status_active": "Aktiv",
-      "status_deactivated": "Deaktiveret",
       "status_archived": "Arkiveret",
       "last_login": "Seneste login",
       "last_activity": "Seneste aktivitet",
@@ -1044,6 +936,7 @@
         "cover_image": "Forsidebillede",
         "optional_image": "Dette valgfrie billede vises på din velkomstside. Hvis du inkluderer en, skal den være mindst 280 x 200",
         "replace": "Udskift",
+        "remove": "Fjern",
         "del": "Slet",
         "course_details": "Kursusdetaljer",
         "course_title": "Kursus titel",
@@ -1051,20 +944,24 @@
         "placeholder": "Skriv din kursusbeskrivelse her",
         "course_title_placeholder": "Skriv kursets titel her",
         "setup_landing_for_link": "Opsæt landingsside for at få kursuslink",
+        "setup_landing_page": "Opsæt landingsside",
         "coming_soon": "Kommer snart",
         "link": "Kursus link",
         "grading": "Bedømmelse",
         "reports": "Gør karakterrapporter tilgængelige for lektioner",
         "disabled": "Deaktiveret",
         "enabled": "Aktiveret",
-        "order": "Fanen Bestil lektioner",
-        "drag": "Træk og slip etiketterne for at omarrangere dine materialefaner",
         "content_grouping_title": "Indholdsgruppering",
         "content_grouping_description": "Gruppelektioner og øvelser efter afsnit i indholdslisten.",
         "progression_mode_title": "Elevprogression",
-        "progression_mode_description": "Kontroller, om eleverne kan få adgang til alt ulåst indhold eller skal fuldføre elementer i rækkefølge. Afslutning af videoafspilning sporer kun uploadede videoer.",
         "progression_mode_free": "Fri — ulåst indhold er tilgængeligt",
         "progression_mode_sequential": "Sekventiel — fuldfør tidligere elementer for at låse næste op",
+        "comments": {
+          "title": "Lektionskommentarer",
+          "description": "Tillad elever at se og tilføje kommentarer i lektionerne på dette kursus. Kommentarer kan stadig deaktiveres for enkelte lektioner.",
+          "enabled": "Kommentarer aktiveret for dette kursus",
+          "disabled": "Kommentarer deaktiveret for dette kursus"
+        },
         "lesson_download": "Hent lektioner",
         "available": "Gør lektionen tilgængelig til download i pdf for tilmeldte studerende",
         "course_download": "Kursus download",
@@ -1098,7 +995,6 @@
         },
         "compliance": "Overholdelse",
         "public": "Offentlig",
-        "convert_to_public_blocked": "Offentlige kurser kræver udelukkende spørgsmål, der bedømmes automatisk.",
         "fix_blocking_questions": "Ret blokerende spørgsmål",
         "slug": {
           "label": "URL-slug",
@@ -1134,6 +1030,9 @@
           "description": "Tilpas den e-mail, som eleverne modtager efter tilmelding. Tilføj en personlig note, instruktioner eller et link til en livesession.",
           "placeholder": "Skriv den velkomstbesked, eleverne får, når de tilmelder sig..."
         },
+        "general_card_title": "Generelt",
+        "content_card_title": "Indhold",
+        "access_card_title": "Adgang",
         "locked_content": {
           "title": "{count} kursuselement(er) er låst",
           "description": "Tilmeldte elever vil ikke kunne tage låste lektioner eller øvelser, før du låser dem op.",
@@ -1141,27 +1040,16 @@
           "unlock_all": "Lås alle op"
         },
         "certificate_deadline_required": "Angiv først certifikatfristen",
-        "certificate_deadline_required_description": "Compliance-kurser kræver en certifikatfrist, før deltagere kan tilmeldes. Angiv en frist i certifikatindstillingerne, før du udgiver.",
         "go_to_certificate_settings": "Gå til certifikatindstillinger",
+        "completion_deadline_label": "Deadline for kursusafslutning",
+        "completion_deadline_helper": "Elever skal gennemføre kurset før denne dato og tid (lokal tid). Lad feltet være tomt for ingen frist.",
+        "go_to_completion_deadline": "Gå til fuldførelsesfristen",
         "generate_link": "Generer nyt link",
         "open_link": "Åbn link i ny fane",
         "copy_link": "Kopiér link",
-        "go_to_completion_deadline": "Gå til fuldførelsesfristen",
-        "completion_deadline_label": "Deadline for kursusafslutning",
-        "completion_deadline_helper": "Elever skal gennemføre kurset før denne dato og tid (lokal tid). Lad feltet være tomt for ingen frist.",
-        "comments": {
-          "title": "Lektionskommentarer",
-          "description": "Tillad elever at se og tilføje kommentarer i lektionerne på dette kursus. Kommentarer kan stadig deaktiveres for enkelte lektioner.",
-          "enabled": "Kommentarer aktiveret for dette kursus",
-          "disabled": "Kommentarer deaktiveret for dette kursus"
-        },
-        "remove": "Fjern",
-        "setup_landing_page": "Opsæt landingsside",
-        "general_card_title": "Generelt",
-        "content_card_title": "Indhold",
-        "access_card_title": "Adgang",
         "question_in_exercise": "I \"{exercise}\"",
         "fix_question": "Rediger",
+        "convert_to_public_blocked": "Offentlige kurser kræver udelukkende spørgsmål, der bedømmes automatisk.",
         "convert_to_public_blocked_desc": "Øvelser i et offentligt kursus bedømmes automatisk i browseren, hvorfor vi kun understøtter spørgsmål med automatisk bedømmelse. Fjern eller erstat følgende spørgsmål, før du konverterer dette kursus til offentligt:",
         "fix_in_exercise": "Ret i øvelse",
         "cancel_conversion": "Annuller konvertering",
@@ -1194,6 +1082,8 @@
         },
         "fix": "Ret",
         "save_changes_to_fix_questions": "Gem dine ikke-gemte ændringer, før du navigerer for at rette spørgsmål.",
+        "certificate_deadline_required_description": "Compliance-kurser kræver en certifikatfrist, før deltagere kan tilmeldes. Angiv en frist i certifikatindstillingerne, før du udgiver.",
+        "progression_mode_description": "Kontroller, om eleverne kan få adgang til alt ulåst indhold eller skal fuldføre elementer i rækkefølge. Afslutning af videoafspilning sporer kun uploadede videoer.",
         "allow_markdown_export": "Tillad elever at kopiere lektionssider som Markdown",
         "allow_markdown_export_description": "Når funktionen er slået til, viser offentlige lektionssider en knap til Kopiér side, der eksporterer lektionsindholdet (uden videoer) som Markdown. Det udgiver også en offentlig Markdown-URL for hver ulåst lektion.",
         "live_session_reminders": {
@@ -1309,7 +1199,10 @@
           "enrolled_success": "Du er tilmeldt dette kursus.",
           "enrolled_verify_email": "Du er tilmeldt! Bekræft din e-mail for at få adgang til dette kursus.",
           "student_limit_reached": "{orgName} har nået sin elevkapacitet. Kontakt venligst din organisations administrator.",
-          "members_only": "Kun medlemmer af denne organisation kan tilmelde sig. Bed en administrator om en invitation."
+          "members_only": "Kun medlemmer af denne organisation kan tilmelde sig. Bed en administrator om en invitation.",
+          "invite_restricted_email": "Denne invitation blev sendt til {inviteEmail}, men du er logget ind som {currentEmail}. Log ud, og fortsæt med den inviterede e-mailadresse.",
+          "invite_restricted": "Denne invitation er begrænset til en anden konto. Log ud, og fortsæt med den inviterede konto.",
+          "switch_account": "Log ud og skift konto"
         },
         "pricing_section": {
           "free": "Gratis",
@@ -1510,6 +1403,12 @@
         "you": "Dig",
         "pending": "Afventer",
         "name": "Navn",
+        "progress": "Fremskridt",
+        "stage": "Fase",
+        "last_login_at": "Sidste login",
+        "enrolled_at": "Tilmeldt",
+        "certificate_earned": "Certifikat opnået",
+        "not_started": "Ikke startet",
         "role": "Rolle",
         "action": "Handling",
         "feedback": "Kopieret e-mail til udklipsholder",
@@ -1616,6 +1515,12 @@
           "no_matching_existing_students": "Ingen organisationsstuderende matcher din søgning.",
           "notify_existing_students": "Send e-mail om kursusadgang",
           "grant_access": "Giv adgang",
+          "grant_access_modal": {
+            "title": "Giv studerende adgang",
+            "description": "Giv {email} adgang til dette kursus. Vi sender en invitationsmail, så vedkommende kan tilslutte sig din organisation og tilmelde sig kurset.",
+            "cancel": "Annuller",
+            "send_invite": "Send invitationen"
+          },
           "invite_new_students_title": "Inviter nye studerende",
           "invite_new_students_description": "Inviter nye personer til din organisation og forudtildel dem til dette kursus. De opretter en konto, accepterer invitationen og får adgang.",
           "invite_new_students": "Inviter studerende",
@@ -1641,7 +1546,7 @@
           "audit_actor": "Aktør",
           "audit_ip": "IP",
           "scan_qr": "Scan QR",
-          "classroomhub_brand": "ClassroomHub",
+          "classroomio_brand": "ClassroomHub.com",
           "snackbar_invite_link_copied": "Invitationslinket er kopieret",
           "snackbar_invite_link_regenerated": "Et nyt invitationslink er blevet genereret",
           "snackbar_failed_generate_link": "Kunne ikke generere invitationslink",
@@ -1660,13 +1565,7 @@
             "custom": "Brugerdefineret"
           },
           "student_limit_reached": "Du har nået din plans elevgrænse. Opgrader for at invitere flere elever.",
-          "grant_access_modal": {
-            "title": "Giv studerende adgang",
-            "description": "Giv {email} adgang til dette kursus. Vi sender en invitationsmail, så vedkommende kan tilslutte sig din organisation og tilmelde sig kurset.",
-            "cancel": "Annuller",
-            "send_invite": "Send invitationen"
-          },
-          "classroomio_brand": "ClassroomHub.com"
+          "classroomhub_brand": "ClassroomHub"
         },
         "learner": "Deltager",
         "views": {
@@ -1700,13 +1599,7 @@
           "not_earned": "Ikke tjent",
           "no_login_since": "Intet login siden",
           "joined_within": "Tiltrådte indenfor"
-        },
-        "progress": "Fremskridt",
-        "stage": "Fase",
-        "last_login_at": "Sidste login",
-        "enrolled_at": "Tilmeldt",
-        "certificate_earned": "Certifikat opnået",
-        "not_started": "Ikke startet"
+        }
       },
       "marks": {
         "title": "Mærker",
@@ -1792,6 +1685,9 @@
         "drag": "træk et kort for at omarrangere",
         "no_lesson": "Ingen lektioner endnu",
         "share_your_knowledge": "Del din viden med verden ved at skabe engagerende lektioner. Start med at klikke på knappen Tilføj.",
+        "empty_title": "Dette kursus er tomt",
+        "empty_description": "Tilføj en lektion, en øvelse eller et certifikat for at begynde at opbygge det.",
+        "empty_drawer_certificates": "Certifikater",
         "add_content": "Tilføj indhold",
         "add_content_description": "Vælg den type indhold, du vil tilføje.",
         "add_content_details": "Udfyld detaljerne for dette indhold.",
@@ -1834,7 +1730,6 @@
           "title": "Versionshistorik",
           "fetch_more_versions": "Hent flere versioner",
           "current_version": "Nuværende version",
-          "restore_version": "Gendan denne version",
           "edit_count": "{count, plural, one {# redigering} other {# redigeringer}}",
           "today": "I dag",
           "yesterday": "I går",
@@ -1844,7 +1739,40 @@
             "auto": "Automatisk gemning",
             "manual": "Gemt version",
             "publish": "Udgivet"
-          }
+          },
+          "block_label": "Tekstblok {number} af {count}",
+          "restore_failed": "Kunne ikke gendanne denne version",
+          "shared_restore_hint": "Denne tekstblok deles med andre lektioner. Gendannelse giver denne lektion sin egen kopi, og de andre lektioner beholder deres nuværende tekst.",
+          "structure_change": "Struktur",
+          "restore_lesson_failed": "Kunne ikke gendanne lektionen",
+          "undo_change": "Fortryd",
+          "by_assistant": "Assistent",
+          "by_restore": "Gendan",
+          "by_ai_client": "AI-klient",
+          "by_api": "API",
+          "change_added": "Tilføjet {name}",
+          "change_removed": "Fjernede {name}",
+          "change_moved": "Flyttede {name}",
+          "change_edited": "Ændrede {name}",
+          "block_type": {
+            "note": "tekstblok",
+            "video": "video",
+            "slides": "dias",
+            "document": "dokument",
+            "image": "billede"
+          },
+          "change_kind": {
+            "added": "Tilføjet",
+            "removed": "Fjernet",
+            "moved": "Flyttet",
+            "edited": "Ændret"
+          },
+          "restore_version": "Gendan denne blok",
+          "restore_lesson": "Gendan hele lektionen",
+          "undo_failed": "Denne ændring kunne ikke fortrydes. Hvis noget, det ændrede, blev redigeret bagefter, skal du gendanne den ønskede version i stedet for.",
+          "removed_block_label": "Fjernet tekstblok",
+          "restore_lesson_confirm": "Vil du erstatte hele lektionen med denne version?",
+          "structure_state": "Udgangspunkt: hvordan lektionens blokke blev lagt før den første registrerede ændring."
         },
         "comments": {
           "title": "Kommentarer",
@@ -1853,10 +1781,16 @@
           "placeholder": "Hvad synes du om denne lektion?",
           "comment_btn": "Kommentar",
           "cancel_btn": "Annuller",
-          "load_more_btn": "Indlæs mere",
           "comment_error": "Kunne ikke skrive kommentar. Prøv venligst igen.",
           "edit": "Rediger",
-          "delete": "Slet"
+          "delete": "Slet",
+          "save_btn": "Gem",
+          "unknown_user": "Ukendt",
+          "actions": "Kommentarhandlinger",
+          "read_more": "Læs mere",
+          "show_less": "Vis mindre",
+          "see_all": "Se alle kommentarer ({count})",
+          "show_more": "Vis flere kommentarer"
         },
         "exercises": {
           "heading": "Alle øvelser",
@@ -1916,7 +1850,8 @@
                 "passed": "Bestået",
                 "not_passed": "Ikke bestået",
                 "no_submission_title": "Denne bruger har ingen afleveringer til denne øvelse",
-                "no_submission_description": "Afleveringer vises her, når denne elev har gennemført øvelsen."
+                "no_submission_description": "Afleveringer vises her, når denne elev har gennemført øvelsen.",
+                "optional": "Valgfri"
               },
               "summary": {
                 "heading": "Resumé",
@@ -2370,21 +2305,11 @@
               "collapse_section": "Skjul afsnit",
               "expand_section": "Udvid afsnit"
             },
-            "learner_display": {
-              "label": "Spørgsmålsvisning",
-              "one_question": "Vis ét spørgsmål",
-              "all_questions": "Vis alle spørgsmål"
-            },
             "more": "Handlinger",
             "settings_completion_policy": "Fuldførelsesregel",
             "settings_completion_submitted": "Indsendt - enhver indsendelse tæller",
             "settings_completion_passed": "Bestået - minimumsscore kræves",
             "settings_pass_threshold": "Beståelsesgrænse (%)",
-            "settings_section_display": "Spørgsmålsvisning i afsnit",
-            "settings_section_display_helper": "Vælg, om elever arbejder med ét spørgsmål eller hele afsnittet ad gangen.",
-            "settings_section_display_one_question": "Ét spørgsmål ad gangen",
-            "settings_section_display_all_questions": "Alle spørgsmål i afsnittet",
-            "settings_section_display_learner_choice": "Lad elever vælge",
             "notify": {
               "action": "Giv eleverne besked",
               "sending": "Underretter elever...",
@@ -2396,21 +2321,6 @@
             "settings_manual_grading_warning": "Manuelt bedømte afleveringer skal bedømmes, før de kan tælle som bestået.",
             "settings_single_attempt_warning": "Med ét forsøg skal studerende, der ikke består, have handling fra underviseren, før de kan fortsætte.",
             "settings_existing_submissions_warning": "Ændring af beståelseskriterier kan påvirke eksisterende gennemførelse og progression.",
-            "settings_assignment": "Tildel øvelse",
-            "settings_assignment_helper": "Vælg, om alle eller kun udvalgte elever kan få adgang til denne øvelse.",
-            "settings_assignment_all": "Alle elever",
-            "settings_assignment_selected": "Udvalgte elever",
-            "settings_assignment_empty": "Der er ingen elever tilmeldt dette kursus.",
-            "settings_assignment_required": "Vælg mindst én elev.",
-            "settings_assignment_load_failed": "Tildelingsindstillingerne kunne ikke indlæses. Gem er deaktiveret for at beskytte den eksisterende tildeling.",
-            "settings_assignment_retry": "Prøv igen",
-            "settings_save_failed": "Øvelsesindstillingerne kunne ikke gemmes. Dine ændringer er stadig tilgængelige, så du kan prøve igen.",
-            "settings_assignment_save_failed": "Tildelingsindstillingerne kunne ikke gemmes. Dine ændringer er stadig tilgængelige, så du kan prøve igen.",
-            "settings_partial_save_failed": "Øvelsesindstillingerne blev gemt, men tildelingsindstillingerne blev ikke. Prøv igen for at gemme de resterende ændringer.",
-            "settings_assignment_removal_title": "Fjern tildelte elever?",
-            "settings_assignment_removal_description": "Dette fjerner {students} elever med {submissions} eksisterende afleveringer fra øvelsen. Deres afleveringer bevares.",
-            "settings_assignment_removal_cancel": "Annuller",
-            "settings_assignment_removal_confirm": "Gem og fjern",
             "question_auto_graded_badge": "Automatisk bedømt",
             "question_manual_grading_badge": "Manuel bedømmelse",
             "guard": {
@@ -2430,6 +2340,33 @@
               "question_fallback": "Spørgsmål {number}",
               "zero_points_field": "Bestået afslutning kræver mindst et tilgængeligt point."
             },
+            "settings_completion_none": "Ingen – valgfrit",
+            "settings_completion_none_helper": "Denne øvelse blokerer ikke for kursusforløb og er ikke påkrævet for at gennemføre kursus eller certifikater.",
+            "learner_display": {
+              "label": "Spørgsmålsvisning",
+              "one_question": "Vis ét spørgsmål",
+              "all_questions": "Vis alle spørgsmål"
+            },
+            "settings_section_display": "Spørgsmålsvisning i afsnit",
+            "settings_section_display_helper": "Vælg, om elever arbejder med ét spørgsmål eller hele afsnittet ad gangen.",
+            "settings_section_display_one_question": "Ét spørgsmål ad gangen",
+            "settings_section_display_all_questions": "Alle spørgsmål i afsnittet",
+            "settings_section_display_learner_choice": "Lad elever vælge",
+            "settings_assignment": "Tildel øvelse",
+            "settings_assignment_helper": "Vælg, om alle eller kun udvalgte elever kan få adgang til denne øvelse.",
+            "settings_assignment_all": "Alle elever",
+            "settings_assignment_selected": "Udvalgte elever",
+            "settings_assignment_empty": "Der er ingen elever tilmeldt dette kursus.",
+            "settings_assignment_required": "Vælg mindst én elev.",
+            "settings_assignment_load_failed": "Tildelingsindstillingerne kunne ikke indlæses. Gem er deaktiveret for at beskytte den eksisterende tildeling.",
+            "settings_assignment_retry": "Prøv igen",
+            "settings_save_failed": "Øvelsesindstillingerne kunne ikke gemmes. Dine ændringer er stadig tilgængelige, så du kan prøve igen.",
+            "settings_assignment_save_failed": "Tildelingsindstillingerne kunne ikke gemmes. Dine ændringer er stadig tilgængelige, så du kan prøve igen.",
+            "settings_partial_save_failed": "Øvelsesindstillingerne blev gemt, men tildelingsindstillingerne blev ikke. Prøv igen for at gemme de resterende ændringer.",
+            "settings_assignment_removal_title": "Fjern tildelte elever?",
+            "settings_assignment_removal_description": "Dette fjerner {students} elever med {submissions} eksisterende afleveringer fra øvelsen. Deres afleveringer bevares.",
+            "settings_assignment_removal_cancel": "Annuller",
+            "settings_assignment_removal_confirm": "Gem og fjern",
             "assessment_item": {
               "add": "Add advanced question",
               "add_statement": "Tilføj udsagn",
@@ -2542,12 +2479,6 @@
           }
         },
         "materials": {
-          "body_heading": "Ingen note, video eller dias tilføjet til denne lektion endnu",
-          "body_content": "Del din viden med dine elever ved at skabe engagerende indhold. Start med at klikke på",
-          "get_started": "Kom i gang",
-          "no_content": "Intet indhold",
-          "no_translation": "Ingen oversættelse for det valgte sprog",
-          "button": "knappen",
           "show_transcript": "Vis transskript",
           "summarize_lesson": "Opsummer lektion",
           "summarize_lesson_prompt": {
@@ -2557,60 +2488,33 @@
           },
           "button_done": "Færdig",
           "tabs": {
-            "settings": {
-              "title": "Indstillinger"
-            },
             "document": {
-              "title": "Dokumenter",
-              "add_document": "Tilføj dokument",
-              "no_document": "Ingen dokumenter uploadet endnu",
-              "view_document": "Se dokument",
-              "download": "Download",
-              "upload_document": "Upload dokument",
               "upload_title": "Upload dokument",
-              "upload_description": "Upload PDF-, DOCX- eller DOC-filer. Maksimal størrelse: 5MB",
+              "upload_description": "Upload PDF-, DOCX-, DOC-, CSV-, XLSX-, XLS-, IPYNB- eller PY-filer",
+              "up_to_size_each": "(op til {size} hver)",
+              "uploading_progress": "Uploader {percent}%",
+              "queued": "Venter",
+              "completed": "Fuldført",
+              "failed": "Mislykkedes",
+              "finish": "Afslut",
+              "max_files_error": "Du kan uploade op til {count} filer ad gangen.",
+              "size_progress": "{uploaded} af {total}",
               "drag_drop": "Træk og slip dit dokument her",
-              "or": "eller",
-              "choose_file": "Vælg Fil",
-              "cancel": "Annuller",
-              "uploading": "Uploader...",
-              "upload_success": "Dokumentet blev uploadet!",
               "upload_error": "Kunne ikke uploade dokument",
-              "file_type_error": "Filtype understøttes ikke. Upload venligst PDF-, DOCX- eller DOC-filer.",
+              "file_type_error": "Filtype understøttes ikke. Upload venligst PDF-, DOCX-, DOC-, CSV-, XLSX-, XLS-, IPYNB- eller PY-filer.",
               "file_size_error": "Filstørrelsen er for stor. Maksimal størrelse er {size}.",
-              "type": "Type",
-              "size": "Størrelse",
-              "upload_error_title": "Upload fejl",
-              "upload_error_message": "Ikke-understøttet filformat eller upload mislykkedes",
-              "upload_error_try_again": "Prøv venligst igen med en gyldig dokumentfil",
-              "try_again": "Prøv igen",
               "upgrade": "Opgrader din plan for at uploade dokumenter",
-              "cancel_upload": "Annuller upload",
-              "upload_cancelled": "Upload annulleret af brugeren",
-              "downloading": "Downloader...",
-              "download_success": "Dokument downloadet",
-              "download_error": "Kunne ikke downloade dokumentet",
-              "view_pdf": "Se PDF",
-              "remove_document": "Fjern dokumentet",
-              "delete": "Slet",
-              "page_of": "Side {page} af {total}",
-              "loading_pdf": "Indlæser PDF...",
-              "failed_to_load_pdf": "Kunne ikke indlæse PDF-dokument",
-              "failed_to_render_pdf": "Kunne ikke gengive PDF-siden",
-              "use_arrow_keys": "Brug piletasterne til at navigere, +/- for at zoome, eller klik på kontrollerne ovenfor. Højreklik er deaktiveret.",
-              "empty_title": "Ingen dokumenter endnu",
-              "empty_description": "Upload dokumenter for at dele med dine elever",
-              "attachments_heading": "Vedhæftede filer",
-              "file_count": "{count, plural, one {# fil} other {# filer}}",
-              "view_file": "Vis fil",
-              "reorder_file": "Omarranger fil"
+              "no_library_documents": "Ingen dokumenter tilgængelige i dit mediebibliotek",
+              "selected_count": "{count} valgt",
+              "clear_selection": "Ryd",
+              "add_one_file": "Tilføj 1 fil",
+              "add_files": "Tilføj {count} filer",
+              "remove_document": "Fjern dokumentet"
             },
             "video": {
-              "title": "Video",
               "embed_link": "Integrer link",
               "upload": "Upload",
               "library": "Bibliotek",
-              "button": "Tilføj/rediger video(er)",
               "remove_video": "Fjern video",
               "add_video": {
                 "title": "Tilføj en video",
@@ -2636,7 +2540,8 @@
                 "search_library_action": "Søg",
                 "loading_library": "Indlæser mediebibliotek...",
                 "no_library_videos": "Der er ingen tilgængelige videoer i dit mediebibliotek",
-                "add_from_library": "Tilføj fra biblioteket",
+                "add_from_library": "Tilføj",
+                "upload_not_finished": "Upload ikke fuldført. Denne video har ingen fil endnu, så den kan ikke tilføjes.",
                 "cancel_upload": "Annuller upload",
                 "upload_cancelled": "Upload annulleret af brugeren",
                 "max_files": "{count, plural, one {You can upload # file} other {You can upload # files}}",
@@ -2677,8 +2582,6 @@
                 "vimeo_privacy_error_domain_suffix": "er tilladt i videoindstillingerne)",
                 "vimeo_privacy_error_other_hint": "Andre Vimeo-privatlivsindstillinger"
               },
-              "empty_title": "Ingen videoer endnu",
-              "empty_description": "Tilføj videoer fra YouTube, upload eller dit mediebibliotek",
               "google_drive": "Google Drive",
               "generate_transcript": "Generer transskription",
               "transcript_in_progress": "Henter transskription…",
@@ -2732,11 +2635,6 @@
               "title": "Dias",
               "slide_link": "Diaslink",
               "helper_message": "Du kan integrere Google Slides eller Canva Presentation",
-              "button": "Tilføj dias",
-              "remove_slide": "Fjern dias",
-              "menu_aria": "Dias-handlinger",
-              "empty_title": "Ingen dias endnu",
-              "empty_description": "Integrer Google Slides, Canva, PowerPoint, Keynote, Figma, Prezi, Pitch, Gamma, SlideShare eller Beautiful.ai",
               "add_slide": {
                 "title": "Tilføj en dias",
                 "search": "Søg platforme",
@@ -2747,7 +2645,9 @@
                 "preview": "Forhåndsvisning",
                 "embed_ready": "Embed klar",
                 "invalid_embed": "Indsæt den fulde iframe embed-kode fra denne platform.",
-                "unsupported": "Den embed kommer fra en platform, vi endnu ikke understøtter."
+                "unsupported": "Den embed kommer fra en platform, vi endnu ikke understøtter.",
+                "platform_mismatch": "Dette er en {detected}-indlejring, ikke {selected}.",
+                "preview_in_platform": "Vis forhåndsvisning i {platform}"
               },
               "platforms": {
                 "google-slides": {
@@ -2810,17 +2710,77 @@
                   "step_2": "Klik Hent embed-kode.",
                   "step_3": "Indsæt iframe embed-koden her."
                 }
-              },
-              "frame_title": "{platform} ({index} af {total})"
+              }
             },
             "note": {
-              "title": "Bemærk",
-              "placeholder": "Skriv dit lektionsnotat her",
-              "ai": {
-                "outline": "Generer lektionsoversigt",
-                "note": "Generer lektionsnotat",
-                "activities": "Generer lektionsaktiviteter"
-              }
+              "placeholder": "Skriv dit lektionsnotat her"
+            }
+          },
+          "blocks": {
+            "add_content": "Tilføj indhold",
+            "example": "Eksempel",
+            "change_type": "Ændring {type}",
+            "edit_type": "Rediger {type}",
+            "remove": "Fjern blokering",
+            "move_up": "Flyt op",
+            "move_down": "Flyt ned",
+            "actions": "Blokeringshandlinger",
+            "drag": "Træk for at ændre rækkefølgen",
+            "drag_hint": "Træk i håndtaget på en blok for at ændre dens rækkefølge. Du kan også bruge Flyt op og Flyt ned fra dens menu.",
+            "dismiss_hint": "Afvis tip til ændring af rækkefølge",
+            "empty_title": "Begynd at opbygge denne lektion",
+            "empty_description": "Tilføj en note, video, slides, dokument eller billede. Du kan tilføje så mange blokke, som du har brug for, i en hvilken som helst rækkefølge.",
+            "empty_note": "Denne note er tom.",
+            "scroll_rail": "Lektionsblokke",
+            "save_failed": "Ændringen kunne ikke gemmes, så blokken er blevet gendannet. {reason}",
+            "go_to_block": "Gå til blok {index}",
+            "image": {
+              "upload": "Upload billede",
+              "upload_error": "Billedet kunne ikke uploades. Prøv igen.",
+              "change": "Skift billede",
+              "settings": "Billedindstillinger",
+              "alt": "Alt-tekst",
+              "alt_placeholder": "Beskriv billedet for elever, der bruger hjælpemidler",
+              "fit": "Passe",
+              "fit_cover": "Fylde",
+              "fit_contain": "Passe"
+            },
+            "settings": {
+              "title": "Lektionsindstillinger",
+              "description": "Administrer denne lektion uden at forlade indholdslærredet."
+            },
+            "reading_density": {
+              "title": "Læsetæthed",
+              "description": "Styrer afstanden mellem blokke for elever. Det ændrer ikke redigeringslærredet.",
+              "compact": "Kompakt",
+              "comfortable": "Komfortabel",
+              "spacious": "Rummelig"
+            },
+            "ai": {
+              "title": "Udarbejd en note med AI",
+              "prompt_label": "Hurtig",
+              "prompt_placeholder": "f.eks. En kort introduktion til vandets kredsløb for begyndere"
+            },
+            "types": {
+              "note": "Note",
+              "video": "Video",
+              "slides": "Slides",
+              "document": "Dokument",
+              "image": "Billede"
+            },
+            "empty_preview_title": "Intet at forhåndsvise endnu",
+            "empty_preview_description": "Denne lektion har intet indhold, som eleverne kan se. Skift til {editLabel} for at tilføje en note, video, dias, dokument eller billede.",
+            "empty_learner_title": "Denne lektion er ikke klar endnu",
+            "empty_learner_description": "Din instruktør har ikke tilføjet noget indhold til denne lektion. Kom snart tilbage.",
+            "document": {
+              "view_file": "Vis fil",
+              "download": "Download",
+              "download_success": "Dokument downloadet",
+              "download_error": "Kunne ikke downloade dokumentet",
+              "try_again": "Prøv igen"
+            },
+            "slides": {
+              "add_slide": "Tilføj dias"
             }
           }
         },
@@ -2874,24 +2834,12 @@
           "manual_label": "Manuel",
           "manual_description": "Elever markerer selv lektionen som fuldført.",
           "video_watch_label": "Videoafspilning",
-          "video_watch_description": "Lektionen afsluttes automatisk, når eleverne har set de valgte uploadede videoer. YouTube og eksterne indlejringer kan ikke spores.",
           "none_label": "Ingen",
           "none_description": "Denne lektion blokerer ikke kursusprogression.",
-          "watch_threshold": "Segrænse (%)"
+          "watch_threshold": "Segrænse (%)",
+          "video_watch_description": "Lektionen afsluttes automatisk, når eleverne har set de valgte uploadede videoer. YouTube og eksterne indlejringer kan ikke spores."
         },
         "settings": {
-          "progression": {
-            "heading": "Progression",
-            "intro": "Vælg hvordan elever fuldfører denne lektion og bevæger sig gennem kurset.",
-            "option_guide_heading": "Hvad hver mulighed betyder",
-            "watch_videos_heading": "Videoer der håndhæves",
-            "watch_videos_helper": "Kun uploadede videoer kan håndhæves. YouTube og eksterne indlejringer kan ikke spores.",
-            "watch_videos_empty": "Videoafspilning sporer kun uploadede videoer. YouTube og eksterne indlejringer kan ikke spores, så denne lektion kan ikke fuldføres automatisk, og eleverne kan ikke markere den som fuldført. Upload videoen på fanen Video, eller indstil fuldførelsesreglen til Manuel.",
-            "watch_videos_required": "Vælg mindst én video ved videoafspilning.",
-            "students_only_note": "Disse regler gælder kun for elever. Du kan forhåndsvise og navigere frit som underviser.",
-            "watch_videos_no_uploads_title": "Ingen uploadede videoer i denne lektion",
-            "watch_videos_learn_more": "Få flere oplysninger"
-          },
           "comments": {
             "title": "Lektionskommentarer",
             "description": "Vælg, om elever kan se og tilføje kommentarer til denne lektion.",
@@ -2899,6 +2847,22 @@
             "disabled": "Kommentarer deaktiveret",
             "disabled_by_course": "Kommentarer er deaktiveret for hele kurset, så denne lektionsindstilling kan ikke ændres.",
             "change_course_setting": "Skift dette i kursusindstillingerne"
+          },
+          "progression": {
+            "heading": "Progression",
+            "intro": "Vælg hvordan elever fuldfører denne lektion og bevæger sig gennem kurset.",
+            "option_guide_heading": "Hvad hver mulighed betyder",
+            "watch_videos_heading": "Videoer der håndhæves",
+            "watch_videos_helper": "Kun uploadede videoer kan håndhæves. YouTube og eksterne indlejringer kan ikke spores.",
+            "watch_videos_required": "Vælg mindst én video ved videoafspilning.",
+            "students_only_note": "Disse regler gælder kun for elever. Du kan forhåndsvise og navigere frit som underviser.",
+            "watch_videos_empty": "Videoafspilning sporer kun uploadede videoer. YouTube og eksterne indlejringer kan ikke spores, så denne lektion kan ikke fuldføres automatisk, og eleverne kan ikke markere den som fuldført. Upload videoen på fanen Video, eller indstil fuldførelsesreglen til Manuel.",
+            "watch_videos_no_uploads_title": "Ingen uploadede videoer i denne lektion",
+            "watch_videos_learn_more": "Få flere oplysninger"
+          },
+          "access": {
+            "title": "Adgang",
+            "description": "Elever kan ikke åbne en låst lektion, før du låser den op."
           }
         },
         "watch_progress": {
@@ -2909,7 +2873,6 @@
         },
         "saving": "Gemmer...",
         "saved": "Gemt",
-        "draft_recovery": "Der blev fundet et ikke-gemt udkast til denne lektion. Vil du gendanne den?",
         "stats": {
           "sections": "Sektioner",
           "lessons": "Lektioner",
@@ -2971,13 +2934,18 @@
         "add_content_add_to_section": "Tilføj indhold",
         "expand_content": "Udvid indhold",
         "collapse_content": "Skjul indholdet",
-        "no_section": "Ingen sektion"
+        "no_section": "Ingen sektion",
+        "header": {
+          "mode_label": "Lektionstilstand",
+          "mode_edit": "Redigere",
+          "mode_preview": "Forhåndsvisning",
+          "mode_shortcut": "Skift tilstand"
+        }
       },
       "news_feed": {
         "heading": "Nyhedsfeed",
         "body_header": "Intet indlæg endnu",
         "body_content": "Lav et opslag til din klasse. Start med at klikke på knappen Tilføj.",
-        "anonymous": "Anonym",
         "pinned": "Fastgjort",
         "snackbar": {
           "comment_deleted": "Kommentar slettet",
@@ -2989,8 +2957,8 @@
           "successfully": "Med succes",
           "feed_delete_success": "Feedet blev slettet",
           "fetch_feed_fail": "Kunne ikke hente nyhedsfeeds",
-          "fetch_replies_fail": "Kunne ikke hente svar",
-          "fetching_error": "Der opstod en fejl under hentning af feed"
+          "fetching_error": "Der opstod en fejl under hentning af feed",
+          "fetch_replies_fail": "Kunne ikke hente svar"
         },
         "heading_button": {
           "title": "Tilføj",
@@ -3040,7 +3008,8 @@
           "no": "Nej",
           "yes": "Ja"
         },
-        "student_body_content": "Der er endnu ikke oprettet nogen opslag til dette kursus."
+        "student_body_content": "Der er endnu ikke oprettet nogen opslag til dette kursus.",
+        "anonymous": "Anonym"
       },
       "compliance": {
         "title": "Overholdelse",
@@ -3131,7 +3100,11 @@
       "preview": "Forhåndsvis kursus",
       "preview_missing_slug": "Generer og gem et kursus-slug, før du forhåndsviser.",
       "view_as_student": "Se som studerende",
-      "view_course_site": "Se kursusside"
+      "view_course_site": "Se kursusside",
+      "assistant_pop_out": "Pop ud chat",
+      "assistant_close_floating": "Luk flydende chat",
+      "assistant_tip": "Tip: Brug pop-out-ikonet til at flyde assistenten, mens du arbejder.",
+      "assistant_tip_dismiss": "Afvis tip"
     },
     "view_course_site": {
       "unpublished_title": "Udgiv dit kursus",
@@ -3208,8 +3181,8 @@
       "email_message_label": "E-mail besked",
       "email_message_placeholder": "f.eks. Vi er stolte af dine fremskridt - fortsæt med at lære!",
       "deadline_required": "En certifikatfrist er påkrævet, når certifikater kan downloades.",
-      "deadline_required_enroll": "Compliance-kurser kræver en certifikatfrist, før deltagere kan tilmeldes.",
-      "deadline_invalid": "Kursusets fuldførelsesfrist er ugyldig."
+      "deadline_invalid": "Kursusets fuldførelsesfrist er ugyldig.",
+      "deadline_required_enroll": "Compliance-kurser kræver en certifikatfrist, før deltagere kan tilmeldes."
     },
     "creator": {
       "heading": "Hvilket kursus vil du lave?",
@@ -3357,7 +3330,9 @@
       "date_created": "Dato oprettet",
       "last_updated_at": "Sidst opdateret",
       "published": "Udgivet",
-      "lessons": "Lektioner"
+      "lessons": "Lektioner",
+      "name": "Navn",
+      "price": "Pris"
     },
     "tag_filters": {
       "filter": "Filter",
@@ -3494,7 +3469,29 @@
           "paid_plan_note": "Opgrader din plan for at tilpasse login-baggrunden.",
           "preview_alt": "Forhåndsvisning af login-baggrund"
         },
-        "page_subtitle": "Vælg, hvilke faner, bannere, kursusværktøjer og ekstramateriale eleverne ser."
+        "page_subtitle": "Vælg, hvilke faner, bannere, kursusværktøjer og ekstramateriale eleverne ser.",
+        "student_home": {
+          "heading": "Studerendes startside",
+          "description": "Vælg, hvor loggede studerende skal hen, når de åbner dit akademis hjemmeside. Besøgende, der ikke er logget ind, og dit team, kan stadig se din landingsside.",
+          "label": "Startside for indloggede studerende",
+          "placeholder": "Søg på sider og kurser",
+          "option_default": "Landingsside (standard)",
+          "group_pages": "Læringsportal",
+          "group_courses": "Kurser",
+          "reason_disabled_toggle": "Slå den til i Dashboard-sektionen nedenfor",
+          "reason_paid_plan": "Tilgængelig på betalte planer",
+          "courses_empty": "Ingen offentliggjorte kurser endnu",
+          "load_more": "Indlæs mere",
+          "search_empty": "Ingen sider eller kurser matcher \"{query}\"",
+          "warning_unavailable": "{destination} er ikke tilgængelig for elever lige nu, så de sendes til betjeningspanelet i stedet. Vælg en anden destination, eller gør den tilgængelig igen.",
+          "warning_course_missing": "Det kursus, du valgte, blev slettet eller ikke offentliggjort, så eleverne sendes til Dashboard i stedet.",
+          "course_hint_open": "Tilmeldte elever går direkte til deres næste lektion. Studerende, der ikke er tilmeldt, kan deltage med et enkelt klik.",
+          "course_hint_restricted": "Tilmeldte elever går direkte til deres næste lektion. Dette kursus er betalt eller kun for invitationer, så studerende, der ikke er tilmeldt, går til Dashboard.",
+          "unavailable_badge": "Ikke tilgængelig",
+          "course_type_live": "Live klasse",
+          "course_type_compliance": "Overholdelse",
+          "learn_more": "Få flere oplysninger"
+        }
       },
       "domains": {
         "title": "Brugerdefineret domæne",
@@ -3506,7 +3503,7 @@
         "save": "Gem",
         "your_domain": "Dit domæne",
         "custom_domain_error": "Du kan ikke tilføje et topniveaudomæne som brugerdefineret domæne. Brug i stedet et underdomæne som 'kurser.[dit websted].com' eller 'www.[dit websted].com'.",
-        "custom_domain_not_classroomhub": "Domæne må ikke indeholde \"classroomhub\"",
+        "custom_domain_not_classroomio": "Domæne må ikke indeholde \"classroomhub\"",
         "custom_domain_success": "Tilpasset domæne blev tilføjet",
         "dns_description": "Indstil følgende registrering på din DNS-udbyder for at fortsætte:",
         "dns_type": "Type",
@@ -3541,7 +3538,13 @@
         "ssl_pending_body": "Dit domæne peger på os. Vi venter nu på, at SSL-certifikatet bliver udstedt og implementeret. Dette tager normalt et par minutter, når alle nedenstående DNS-poster er på plads.",
         "validation_errors_heading": "Certifikatudstedelse er blokeret",
         "verified_snackbar": "Tilpasset domæne bekræftet",
-        "custom_domain_not_classroomio": "Domæne må ikke indeholde \"classroomhub\""
+        "custom_domain_not_classroomhub": "Domæne må ikke indeholde \"classroomhub\""
+      },
+      "landing_page": {
+        "student_home_notice": {
+          "notice": "Studerende, der er logget ind, springer denne side over og går til {destination}.",
+          "change": "Skift"
+        }
       }
     },
     "quiz": {
@@ -3578,22 +3581,16 @@
     "write": "Skriv",
     "preview": "Forhåndsvisning"
   },
-  "rich_editor": {
-    "expand": "Udvid",
-    "collapse": "Skjul",
-    "paste_kept_formatting": "Formatering bevaret",
-    "paste_as_plain_text": "Indsæt som almindelig tekst",
-    "dismiss": "Afvis"
-  },
   "navigation": {
     "goto": "Gå til",
     "courses": "Kurser",
     "home": "Hjem",
-    "classroomhub_home": "ClassroomHub Home",
+    "classroomio_home": "ClassroomHub Home",
     "dashboard": "Dashboard",
     "discussion": "Diskussion",
     "people": "Mennesker",
     "goto_lms": "Gå til LMS",
+    "join_academy": "Tilmeld dig akademiet",
     "goto_home": "Gå til ClassroomHub Home",
     "login": "Log ind",
     "signup": "Tilmeld dig",
@@ -3602,8 +3599,7 @@
     "org_loading_state": "Tager dig til din organisation...",
     "add_organization": "+ Tilføj organisation",
     "goto_dashboard": "Dashboard",
-    "classroomio_home": "ClassroomHub Home",
-    "join_academy": "Tilmeld dig akademiet"
+    "classroomhub_home": "ClassroomHub Home"
   },
   "add_org": {
     "create_org": "Opret organisation",
@@ -3612,6 +3608,26 @@
     "create": "Opret",
     "sitename": "Academy-underdomænet findes allerede",
     "error_organization": "Noget gik galt under oprettelsen af denne organisation. Genindlæs og prøv igen"
+  },
+  "org_chooser": {
+    "page_title": "Dine organisationer",
+    "title": "Vælg et akademi for at fortsætte",
+    "subtitle": "Du har adgang til {count, plural, one {# akademi} other {# akademier}}. Vælg, hvor du vil lande.",
+    "managed_heading": "Organisationer, du administrerer",
+    "learning_heading": "Lærer i",
+    "invites_heading": "Ventende invitationer",
+    "open_dashboard": "Åbn {name}-dashboardet",
+    "open_academy": "Åbn {name} på {host}",
+    "invited_as": "Inviteret som {role}",
+    "accept_invite": "Acceptér",
+    "invites_error": "Dine invitationer kunne ikke indlæses. Tjek din forbindelse, og prøv igen.",
+    "invites_retry": "Prøv igen",
+    "create_heading": "Driv dit eget akademi",
+    "create_description": "Opret en organisation, udgiv kurser og inviter dine egne elever.",
+    "create_cta": "Opret organisation",
+    "for_teams": "For teams",
+    "different_account": "Kan du ikke finde dit akademi?",
+    "different_account_cta": "Prøv en anden e-mailadresse"
   },
   "setup": {
     "your_checklist": "Din tjekliste",
@@ -3700,7 +3716,6 @@
     "tags": "Tags",
     "automation": "Automatisering",
     "widgets": "Widgets",
-    "stats": "Statistik",
     "analytics": "Analyse",
     "compliance": "Overholdelse",
     "cohorts": "Kohorter",
@@ -3714,7 +3729,9 @@
     "back_to_app": "Tilbage til app",
     "create": "Opret",
     "distribute": "Fordel",
-    "tools": "Værktøjer"
+    "tools": "Værktøjer",
+    "marketing": "Markedsføring",
+    "org_analytics": "Akademi"
   },
   "media_manager": {
     "page_title": "Medieadministrator - ClassroomHub",
@@ -3790,7 +3807,8 @@
     "status": {
       "active": "Aktiv",
       "archived": "Arkiveret",
-      "processing": "Behandler"
+      "processing": "Behandler",
+      "upload_not_finished": "Upload ikke fuldført"
     },
     "provider": {
       "upload": "Upload",
@@ -3825,9 +3843,43 @@
       "refresh": "Opfriske"
     },
     "upload": {
-      "videos": "Upload videoer",
-      "documents": "Upload dokumenter",
-      "more_options": "Flere uploadmuligheder"
+      "files": "Upload filer",
+      "add_video_link": "Tilføj et videolink",
+      "more_options": "Flere uploadmuligheder",
+      "dialog_title": "Upload filer",
+      "drag_drop": "Træk og slip filer her, eller klik for at gennemse",
+      "limits": "Videoer og dokumenter. Op til {count} filer ad gangen, {size} hver.",
+      "limits_by_kind": "Op til {count} filer ad gangen. Videoer op til {videoSize}, dokumenter op til {documentSize}.",
+      "add_more": "Tilføj flere filer",
+      "minimize": "Minimer",
+      "maximize": "Åbn uploadvinduet",
+      "expand": "Vis filer",
+      "collapse": "Skjul filer",
+      "close": "Luk",
+      "done": "Færdig",
+      "keep_in_background": "Fortsæt i baggrunden",
+      "upgrade": "Opgrader for at uploade filer til dit mediebibliotek",
+      "status": {
+        "queued": "Venter",
+        "completed": "Fuldført",
+        "failed": "Mislykkedes",
+        "retry": "Prøv igen",
+        "remove": "Fjern fil",
+        "uploading_progress": "Uploader {percent}%",
+        "size_progress": "{uploaded} af {total}"
+      },
+      "summary": {
+        "uploading": "{done} af {total} filer uploadet",
+        "completed": "{count} uploads fuldført",
+        "failed": "{count} af {total} uploads mislykkedes"
+      },
+      "errors": {
+        "unsupported_type": "{name} er ikke en understøttet video eller et understøttet dokument.",
+        "too_large": "{name} er større end {size}.",
+        "too_many": "Du kan uploade op til {count} filer ad gangen.",
+        "generic": "Upload mislykkedes"
+      },
+      "switch_organization_confirm": "Skift af organisation annullerer igangværende uploads. Skift alligevel?"
     },
     "storage": {
       "total_bytes": "Samlet opbevaring",
@@ -3887,7 +3939,13 @@
       "active": "Du har ingen aktiv fakturering",
       "provider": "Vi bruger Polar til at hjælpe med at administrere din fakturering",
       "open_billing": "Åben fakturering",
+      "admin_only": "Kun organisationsadministratorer kan administrere fakturering.",
       "error": "Der opstod en fejl under åbning af fakturering",
+      "payment_failed": {
+        "warning": "Din seneste betaling mislykkedes. Opdater din betalingsmetode inden {date} for fortsat at kunne tilmelde nye elever.",
+        "blocked": "Din seneste betaling mislykkedes, så nye elever kan ikke tilmelde sig. Opdater din betalingsmetode for at genoptage tilmeldingen.",
+        "action": "Opdater betalingsmetode"
+      },
       "page_subtitle": "Din plan, faktureringsportal og hvordan du betaler for ClassroomHub.",
       "ai_credits": "AI credits",
       "ai_tokens_used": "AI credits brugt denne måned",
@@ -4175,7 +4233,9 @@
           "popover_title": "Vælg kurser",
           "popover_empty": "Ingen offentliggjorte kurser tilgængelige.",
           "search_no_results": "Ingen kurser matcher din søgning.",
-          "search_placeholder": "Søg efter kurser..."
+          "search_placeholder": "Søg efter kurser...",
+          "featured_toggle": "Vis fremhævet kursus",
+          "featured_toggle_desc": "Fremhæver dit første kursus i en stor blok. Slå fra for i stedet at vise det sammen med dine andre kurser."
         }
       },
       "content": {
@@ -4236,13 +4296,13 @@
       "gallery": {
         "heading": "Populære temaer",
         "description": "Lavet med kernefunktioner, du nemt kan tilpasse - ingen kodning nødvendig.",
-        "by_classroomhub": "af ClassroomHub",
+        "by_classroomio": "af ClassroomHub",
         "add": "Tilføj",
         "upgrade": "Opgrader",
         "apply_theme": "Anvend tema",
         "preview": "Forhåndsvisning",
         "card_menu_label": "Temamuligheder",
-        "by_classroomio": "af ClassroomHub"
+        "by_classroomhub": "af ClassroomHub"
       },
       "current": {
         "title": "Aktuelt tema",
@@ -4262,13 +4322,6 @@
       }
     },
     "organization": {
-      "exam_import_ai": {
-        "heading": "AI-assisteret eksamensimport",
-        "description": "Tillad, at uløste dokumentområder sendes gennem den konfigurerede AI-gateway. Deterministisk udtræk kører altid først, og alle AI-afledte svar kræver gennemgang.",
-        "toggle": "Brug AI til uløst eksamensindhold",
-        "scan_toggle": "Tillad transskribering af scannede PDF-filer",
-        "scan_description": "Send komplette billeder af scannede sider gennem den konfigurerede AI-gateway. Alle udtrukne spørgsmål skal gennemgås før udgivelse."
-      },
       "organization_profile": {
         "heading": "Organisation",
         "organization_name": "Organisationens navn",
@@ -4299,7 +4352,14 @@
           "add_theme": "Tilføj tema"
         }
       },
-      "page_subtitle": "Indstil navn, logo og tema, som eleverne ser for denne organisation."
+      "page_subtitle": "Indstil navn, logo og tema, som eleverne ser for denne organisation.",
+      "exam_import_ai": {
+        "heading": "AI-assisteret eksamensimport",
+        "description": "Tillad, at uløste dokumentområder sendes gennem den konfigurerede AI-gateway. Deterministisk udtræk kører altid først, og alle AI-afledte svar kræver gennemgang.",
+        "toggle": "Brug AI til uløst eksamensindhold",
+        "scan_toggle": "Tillad transskribering af scannede PDF-filer",
+        "scan_description": "Send komplette billeder af scannede sider gennem den konfigurerede AI-gateway. Alle udtrukne spørgsmål skal gennemgås før udgivelse."
+      }
     },
     "profile": {
       "heading": "Profil",
@@ -4744,10 +4804,14 @@
       "invite_only_message": "Tilmelding er kun for invitationer. Brug venligst et invitationslink til at oprette en konto.",
       "go_to_login": "Gå til Login"
     },
-    "continue_with": "Eller fortsæt med",
     "reset_password": {
       "heading": "Ny adgangskode",
       "description": "Indtast dine nye adgangskodeoplysninger"
+    },
+    "continue_with": "Eller fortsæt med",
+    "existing_account": {
+      "message": "Der findes allerede en konto med denne e-mailadresse.",
+      "cta": "Log ind i stedet"
     }
   },
   "app": {
@@ -4790,8 +4854,6 @@
     "deeply_appreciate": "vi sætter stor pris på det og står til din tjeneste."
   },
   "onboarding": {
-    "sell": "Sælg kurser online",
-    "teach": "Undervis mine nuværende elever online",
     "expanding": "På en anden platform, udvides her",
     "employees": "Træn mine medarbejdere",
     "customers": "Opret kurser for mine kunder",
@@ -4910,7 +4972,9 @@
       "headline": "Stop med at træne hver kunde {highlight}.",
       "headline_highlight": "manuelt",
       "subtitle": "Konfigurer det én gang, massetilmeld dine kunder gennem API'en. Følg derefter deres fremskridt med analyser."
-    }
+    },
+    "sell": "Sælg kurser online",
+    "teach": "Undervis mine nuværende elever online"
   },
   "new_course_modal": {
     "live_class_label": "Live klasse",
@@ -5077,14 +5141,14 @@
       "go_to_dashboard": "Gå til dashboard",
       "messages": {
         "email_mismatch": "Du er logget ind med en anden e-mail end denne invitation.",
-        "switch_account": "Log ud og fortsæt",
         "expired": "Dette invitationslink er udløbet.",
         "revoked": "Dette invitationslink er blevet tilbagekaldt.",
         "accepted": "Denne invitation er allerede blevet brugt.",
         "invalid": "Dette invitationslink er ikke gyldigt.",
         "joined": "Tilsluttet organisation",
         "join_failed": "Kunne ikke deltage i organisationen",
-        "try_again": "Prøv igen"
+        "try_again": "Prøv igen",
+        "switch_account": "Log ud og fortsæt"
       },
       "limit_reached": {
         "title": "Dette akademi er fyldt lige nu",
@@ -5114,18 +5178,11 @@
     "coming_soon": "Kommer snart",
     "read_docs": "Læs dokumentation",
     "mcp": {
-      "setup": {
-        "title": "Klient opsætning",
-        "description": "Brug én nøgle med organisationsomfang pr. integration. Hvis en nøgle roteres eller tilbagekaldes, holder klienten op med at arbejde, indtil den nye hemmelighed er konfigureret.",
-        "claude_code_description": "Registrerer `@tedydev/classroom-mcp` med Claude Code ved hjælp af den genererede org-omfangede nøgle.",
-        "codex_description": "Tilføjer ClassroomHub MCP-serveren til Codex med den samme org-omfattede nøgle.",
-        "cursor_description": "Indsæt dette i `~/.cursor/mcp.json` eller dit arbejdsområde MCP-konfiguration.",
-        "opencode_description": "Tilføj dette til `opencode.json` i projektroden eller `~/.config/opencode/opencode.json`."
-      },
       "keys": {
         "title": "MCP nøgler",
         "description": "Disse nøgler autentificerer den aktuelle organisation, når en MCP-klient ringer til ClassroomHub gennem `@tedydev/classroom-mcp`.",
-        "generate": "Generer MCP-nøgle",
+        "reveal_title": "Din nye MCP-nøgle",
+        "deprecated_badge": "Udfaset",
         "modal": {
           "title": "Opret MCP-nøgle",
           "description": "Vælg et navn til denne MCP-nøgle, før den genereres.",
@@ -5133,8 +5190,17 @@
           "name_placeholder": "ClassroomHub OpenCode",
           "cancel": "Annuller",
           "save": "Opret nøgle"
-        },
-        "reveal_title": "Din nye MCP-nøgle"
+        }
+      },
+      "page_subtitle": "Forbind AI-værktøjer til ClassroomHub med organisationsnøgler, du kan rotere når som helst.",
+      "connections_tab": "Forbindelser",
+      "setup": {
+        "title": "Klient opsætning",
+        "description": "Brug én nøgle med organisationsomfang pr. integration. Hvis en nøgle roteres eller tilbagekaldes, holder klienten op med at arbejde, indtil den nye hemmelighed er konfigureret.",
+        "claude_code_description": "Registrerer `@tedydev/classroom-mcp` med Claude Code ved hjælp af den genererede org-omfangede nøgle.",
+        "codex_description": "Tilføjer ClassroomHub MCP-serveren til Codex med den samme org-omfattede nøgle.",
+        "cursor_description": "Indsæt dette i `~/.cursor/mcp.json` eller dit arbejdsområde MCP-konfiguration.",
+        "opencode_description": "Tilføj dette til `opencode.json` i projektroden eller `~/.config/opencode/opencode.json`."
       },
       "usage": {
         "title": "Anvendelse og grænser",
@@ -5146,8 +5212,7 @@
         "rate_limits_title": "Satsgrænser",
         "rate_limits_description": "Læs/skriv/publicér anmodninger tilladt pr. minut.",
         "used_label": "Brugt:"
-      },
-      "page_subtitle": "Forbind AI-værktøjer til ClassroomHub med organisationsnøgler, du kan rotere når som helst."
+      }
     },
     "api": {
       "subtitle": "Administrer API-nøgler til integration med Classrooms offentlige API.",
@@ -5177,8 +5242,6 @@
       "revoked": "Tilbagekaldt",
       "rotate": "Roter",
       "revoke": "Tilbagekald",
-      "empty_title": "Ingen MCP-nøgler endnu",
-      "empty_description": "Opret den første org-omfattede MCP-nøgle til at forbinde Claude Code, Codex, Cursor eller OpenCode.",
       "created_at_label": "Oprettet:",
       "last_used_label": "Sidst brugt:",
       "never_used": "Aldrig",
@@ -5216,7 +5279,7 @@
     },
     "permissions": {
       "disabled_title": "Skrivebeskyttet adgang",
-      "disabled_description": "Kun organisationsadministratorer kan oprette, rotere eller tilbagekalde automatiseringsnøgler. Lærere kan gennemgå opsætningsinstruktionerne her."
+      "disabled_description": "Kun organisationsadministratorer kan administrere automatisering, herunder tilsluttede apps og nøgler."
     },
     "zapier": {
       "page_subtitle": "Automatiser ClassroomHub med tusindvis af apps via Zapier. Kommer snart."
@@ -5429,7 +5492,22 @@
         "fetch_documentation_url_with_url": "Læser {url}",
         "list_youtube_playlist_videos": "Viser afspilningslistens videoer",
         "get_lesson_transcript": "Læser videotransskription",
-        "add_youtube_video_to_lesson": "Indlejret YouTube-video"
+        "add_youtube_video_to_lesson": "Indlejret YouTube-video",
+        "add_lesson_note_block": "Tilføjelse af en tekstblok",
+        "remove_lesson_block": "Fjernelse af en tekstblok",
+        "move_lesson_block": "Flytning af en blok",
+        "add_lesson_slides_block": "Tilføjelse af dias",
+        "add_lesson_image_block": "Tilføjelse af et billede",
+        "update_lesson_block_settings": "Opdatering af blokindstillinger",
+        "update_lesson_block_requirements": "Opdatering af færdiggørelsesregler",
+        "detach_lesson_block": "Afmontering af en delt blok",
+        "list_block_library": "Søger i blokbiblioteket",
+        "attach_library_block": "Tilføjelse af en biblioteksblok",
+        "move_lesson_block_to_lesson": "Flytter en blok til en anden lektion",
+        "attach_document_to_lesson": "Tilføjelse af et dokument",
+        "get_lesson_history": "Læse lektionshistorie",
+        "restore_lesson_version": "Gendannelse af en tidligere version",
+        "undo_lesson_change": "Fortryder en ændring"
       },
       "meta": {
         "lesson_char_count": "({count, plural, one {# tegn} other {# tegn}})",
@@ -5469,7 +5547,21 @@
         "get_lesson_transcript_plan_gated": "Transskriptioner kræver et betalt abonnement",
         "get_lesson_transcript_no_credits": "Ingen AI-kreditter tilbage til transskriptioner",
         "get_lesson_transcript_unavailable": "Ingen transskription tilgængelig for {title}",
-        "add_youtube_video_to_lesson": "Indlejret video: {title}"
+        "add_youtube_video_to_lesson": "Indlejret video: {title}",
+        "remove_lesson_block": "Fjernede en tekstblok fra {title}",
+        "move_lesson_block": "Flyttede en blok i {title}",
+        "add_lesson_slides_block": "Tilføjede dias til {title}",
+        "add_lesson_image_block": "Føjede et billede til {title}",
+        "update_lesson_block_settings": "Opdaterede en blok i {title}",
+        "update_lesson_block_requirements": "Opdaterede fuldførelsesregler i {title}",
+        "detach_lesson_block": "Gav {title} sin egen kopi af en delt blok",
+        "list_block_library": "Søgte i blokbiblioteket",
+        "attach_library_block": "Tilføjede en biblioteksblok til {title}",
+        "move_lesson_block_to_lesson": "Flyttede en blok til {title}",
+        "attach_document_to_lesson": "Tilføjet dokument: {title}",
+        "get_lesson_history": "Lektionshistorik er indlæst",
+        "restore_lesson_version": "Gendannet en tidligere version af lektionen",
+        "undo_lesson_change": "Fortrydde en ændring"
       }
     },
     "student_empty_state": "Spørg mig om noget om dette kursus - få forklaringer, quiz dig selv, eller opsummer det, du læser.",
@@ -5821,6 +5913,11 @@
     "titles": {
       "ai_assistant": "AI-assistent",
       "transcript": "Transskription"
+    },
+    "floating": {
+      "resize_aria": "Ændr størrelse på assistentvindue",
+      "expand_aria": "Udvid til sidepanelet",
+      "dock_hint": "Slip for at docke til siden"
     }
   },
   "compliance": {
@@ -5946,7 +6043,10 @@
     },
     "switcher": {
       "your_account": "Din konto",
-      "other_organizations": "Andre organisationer"
+      "other_organizations": "Andre organisationer",
+      "learning": "Læring",
+      "add_organization": "Tilføj organisation",
+      "current": "Nuværende organisation"
     }
   },
   "aiTutor": {
@@ -6195,7 +6295,8 @@
       "newsfeed": "Nyhedsfeed",
       "courses": "Kurser",
       "people": "Mennesker",
-      "settings": "Indstillinger"
+      "settings": "Indstillinger",
+      "analytics": "Analyse"
     },
     "status": {
       "active": "Aktiv",
@@ -6301,6 +6402,1147 @@
         "cancel": "Annuller"
       }
     }
+  },
+  "invite_link": {
+    "tab_label": "Invitationslink",
+    "title": "Invitationslink",
+    "description": "Alle med dette link kan deltage. Del det i stedet for at indtaste e-mails én efter én.",
+    "course_description": "Alle med dette link kan deltage i dette kursus som studerende. Del det i stedet for at indtaste e-mails én efter én.",
+    "cohort_description": "Alle med dette link kan deltage i denne kohorte og alle kurser i den. Del det i stedet for at indtaste e-mails én efter én.",
+    "generate": "Opret invitationslink",
+    "copy": "Kopier invitationslink",
+    "copied": "Invitationslink kopieret",
+    "copy_failed": "Kunne ikke kopiere invitationslinket",
+    "toggle_label": "Linket er aktivt",
+    "disabled_notice": "Dette link er deaktiveret. Ingen kan deltage med det, før du aktiverer det igen.",
+    "join_count": "{count} personer har tilmeldt sig via dette link",
+    "snackbar": {
+      "enabled": "Invitationslink aktiveret",
+      "disabled": "Invitationslink deaktiveret"
+    },
+    "join": {
+      "page_title": "Tilmeld dig {resourceName} på ClassroomHub",
+      "invitation": "Du er blevet inviteret til at deltage i {resourceName} på {orgName}.",
+      "course_button": "Tilmeld dig kurset",
+      "cohort_button": "Tilmeld dig kohorte",
+      "disabled": "Dette invitationslink er blevet deaktiveret.",
+      "closed": "Dette accepterer ikke længere nye medlemmer.",
+      "succeeded": "Du er tilmeldt",
+      "failed": "Kunne ikke deltage. Prøv igen."
+    },
+    "load_failed": "Kunne ikke indlæse invitationslinket",
+    "generate_failed": "Kunne ikke oprette invitationslinket",
+    "toggle_failed": "Kunne ikke opdatere invitationslinket"
+  },
+  "lms": {
+    "view_landing_page": "Hjem"
+  },
+  "notifications": {
+    "title": "Notifikationer",
+    "empty_title": "Ingen notifikationer",
+    "empty_description": "Du er helt opdateret. Nye notifikationer vises her.",
+    "refresh": "Opdater",
+    "pending_invite": {
+      "heading": "Organisationsinvitation",
+      "body": "{orgName} inviterede dig til at deltage som {role}.",
+      "action": "Se invitation"
+    },
+    "latest": "Seneste",
+    "only_show_unread": "Vis kun ulæste",
+    "unread": "Ulæste",
+    "more_options": "Flere muligheder",
+    "give_feedback": "Giv feedback",
+    "watching_empty_title": "Intet at se endnu",
+    "watching_empty_description": "Opdateringer om elementer, du følger, vises her.",
+    "tabs": {
+      "direct": "Direkte",
+      "watching": "Ser"
+    }
+  },
+  "export": {
+    "as_csv": "Eksporter som CSV",
+    "as_excel": "Eksporter som Excel",
+    "as_pdf": "Eksporter som PDF",
+    "as_html": "Eksporter som HTML",
+    "more_formats": "Flere eksportformater",
+    "pdf_too_many_rows": "For mange rækker — brug CSV eller Excel over {limit}",
+    "nothing_to_export": "Der er intet at eksportere",
+    "failed": "Eksport mislykkedes",
+    "label": "Eksporter",
+    "copy": "Kopiér",
+    "format_csv": "CSV",
+    "format_excel": "Excel",
+    "format_pdf": "PDF",
+    "format_html": "HTML",
+    "format_json": "JSON",
+    "copied": "Kopieret til udklipsholder",
+    "copy_failed": "Kunne ikke kopiere til udklipsholder"
+  },
+  "report": {
+    "menu": "Anmeld",
+    "title": "Anmeld indhold",
+    "description": "Fortæl os, hvad der er galt. Vores team vil gennemgå denne anmeldelse.",
+    "reason_label": "Årsag",
+    "reason_placeholder": "Vælg en årsag",
+    "reason_required": "Vælg venligst en årsag",
+    "details_label": "Yderligere oplysninger",
+    "details_placeholder": "Tilføj kontekst, der kan hjælpe os med at gennemgå dette (valgfrit)",
+    "submit": "Send anmeldelse",
+    "cancel": "Annuller",
+    "reasons": {
+      "spam": "Spam",
+      "harassment": "Chikane eller mobning",
+      "hate_speech": "Hadefuld tale",
+      "sexual_content": "Seksuelt indhold",
+      "violence": "Vold eller trusler",
+      "misinformation": "Misinformation",
+      "privacy": "Brud på privatlivet",
+      "other": "Andet"
+    }
+  },
+  "landing": {
+    "learner_menu": {
+      "trigger_label": "Kontomenu, logget ind som {email}",
+      "trigger_label_anonymous": "Kontomenu",
+      "my_courses": "Mine kurser",
+      "my_certificates": "Mine certifikater",
+      "account_settings": "Kontoindstillinger",
+      "theme": "Tema",
+      "continue_learning": "Fortsæt læring",
+      "not_enrolled_note": "Ikke tilmeldt dette akademi endnu — læringsdestinationer vises efter tilmelding.",
+      "theme_light": "Lys",
+      "theme_dark": "Mørk",
+      "theme_system": "System"
+    }
+  },
+  "course_templates": {
+    "row": {
+      "heading": "Opret et nyt kursus",
+      "gallery": "Skabelongalleri",
+      "yours": "Dine kurser",
+      "blank": "Blank bane",
+      "blank_subtitle": "Start fra bunden"
+    },
+    "card": {
+      "yours": "Din skabelon",
+      "used": "Din skabelon · Brugt {date}",
+      "curated": "Kurateret skabelon"
+    },
+    "gallery": {
+      "title": "Skabelongalleri",
+      "subtitle": "Start et kursus fra en af dine skabeloner eller en, der er bygget af ClassroomHub.",
+      "search": "Find skabelon",
+      "scope_all": "Alle skabeloner",
+      "scope_org": "Mine skabeloner",
+      "scope_global": "KlasseværelseIO",
+      "empty_org": "Du har ikke lavet nogen skabeloner endnu. Gem ethvert kursus som en skabelon fra dets ⋯-menu.",
+      "no_match": "Ingen skabeloner matcher \"{query}\".",
+      "empty_global": "Ingen ClassroomHub-skabeloner endnu.",
+      "back": "Alle kurser"
+    },
+    "preview": {
+      "course_name": "Kursusnavn",
+      "use": "Brug skabelon",
+      "open": "Åbn skabelon",
+      "cancel": "Annuller",
+      "copying": "Kopierer {sections, plural, one {# sektion} other {# sektioner}}, {lessons, plural, one {# lektion} other {# lektioner}}…",
+      "created": "Kursus oprettet fra {title}",
+      "shows_off": "Viser sig",
+      "counts": "{sections} sektioner · {lessons} lektioner · {exercises} øvelser",
+      "questions": "{count, plural, one {# spørgsmål} other {# spørgsmål}}",
+      "loading": "Indlæser skabelon…",
+      "settings": "Indstillinger",
+      "certificate": "Certifikat aktiveret",
+      "deadline": "Frist {date}",
+      "sequential": "Lektionerne låses op i rækkefølge",
+      "grading": "En vejleder bedømmer afleveringer",
+      "comments_off": "Lektionens kommentarer er slået fra",
+      "lesson_download": "Elever kan downloade lektioner",
+      "self_enrollment": "Eleverne kan selv være med",
+      "ai_tutor": "AI-vejleder er tændt",
+      "compliance_retake": "Gentag hver {months, plural, one {# måned} other {# måneder}}",
+      "compliance_mandatory": "Obligatorisk"
+    },
+    "menu": {
+      "open": "Åbn",
+      "duplicate": "Duplikat",
+      "delete": "Slet",
+      "save": "Gem som skabelon...",
+      "create_course": "Opret kursus fra skabelon",
+      "duplicated": "Skabelon duplikeret",
+      "deleted": "Skabelonen er slettet"
+    },
+    "save": {
+      "title": "Gem som skabelon",
+      "copy": "Gem en kopi som skabelon",
+      "copy_description": "Kurset bliver som det er.",
+      "convert": "Konverter dette kursus",
+      "convert_description": "Kurset bliver en skabelon. Det kan ikke udgives eller have elever.",
+      "has_students": "Har {count, plural, one {# elev} other {# elever}} – gem en kopi i stedet.",
+      "unpublish": "Konvertering fjerner udgivelsen af dette kursus.",
+      "name": "Skabelonnavn",
+      "save_button": "Gem skabelon",
+      "convert_button": "Konverter til skabelon",
+      "saved": "Skabelonen er gemt",
+      "converted": "Kursus konverteret til skabelon",
+      "limit_title": "Din plan inkluderer {count, plural, one {# skabelon} other {# skabeloner}}",
+      "limit_body": "Du har allerede {used, plural, one {{title}} other {# skabeloner}}. Opgrader for at få flere skabeloner, eller slet en du har.",
+      "upgrade": "Opgrader",
+      "manage": "Administrer skabeloner",
+      "view_templates": "Se skabeloner"
+    },
+    "empty": {
+      "title": "Ingen kurser endnu",
+      "description": "Vælg en skabelon for at se, hvordan et godt ClassroomHub-kursus ser ud, eller start fra et tomt kursus.",
+      "enrolled": "Tilmeldt"
+    },
+    "editor": {
+      "badge": "Skabelon"
+    },
+    "sync": {
+      "alert_title": "Skabelonen har {count, plural, one {# opdatering} other {# opdateringer}}",
+      "alert_body": "{title} ændret siden du sidst trak den {date}.",
+      "review_in_settings": "Gennemgå i indstillinger",
+      "section_title": "Skabelon",
+      "last_pulled": "Sidst trukket {date}",
+      "review": "Gennemgå opdateringer",
+      "up_to_date": "Opdateret med skabelonen.",
+      "deleted": "{title} blev slettet. Dette kursus beholder alt sit indhold; der er intet tilbage at trække.",
+      "deleted_unknown": "Denne skabelon blev slettet. Dette kursus beholder alt sit indhold; der er intet tilbage at trække.",
+      "available_detail": "{count, plural, one {# tilgængelig opdatering} other {# tilgængelige opdateringer}} — {list}.",
+      "join": "{rest} og {last}",
+      "sections_count": "{count, plural, one {# sektion} other {# sektioner}}",
+      "settings_count": "{count, plural, one {# indstilling} other {# indstillinger}}",
+      "content": "Indhold",
+      "settings": "Indstillinger",
+      "select_all": "Vælg alle",
+      "new": "Ny",
+      "updated": "Opdateret",
+      "locked": "{count, plural, one {# indsendelse — kan ikke opdateres} other {# indsendelser — kan ikke opdateres}}",
+      "edited_locally": "Du redigerede dette den {date} — træk erstatter dine ændringer.",
+      "removed_locally": "Du har slettet dette fra dit kursus.",
+      "also_adds": "Tilføjer også {kind}: {title}",
+      "template_value": "Skabelon: {value}",
+      "yours_value": "Dine: {value}",
+      "yes": "Ja",
+      "no": "Nej",
+      "empty_value": "Ingen",
+      "custom_value": "Brugerdefineret",
+      "selected": "{count, plural, one {# valgt} other {# valgte}}",
+      "pull": "Hent {count, plural, one {# ændring} other {# ændringer}}",
+      "pulled": "Hentede {count, plural, one {# ændring} other {# ændringer}} fra {title}",
+      "kind": {
+        "section": "Sektion",
+        "lesson": "Lektion",
+        "exercise": "Motion"
+      },
+      "detail": {
+        "title": "Titel",
+        "content": "Indhold",
+        "locales": "{locales} tilføjet"
+      },
+      "setting": {
+        "description": "Beskrivelse",
+        "bannerImage": "Forsidebillede",
+        "welcomeEmail": "Velkomstmail",
+        "completionDeadline": "Afslutningsfrist",
+        "contentGrouping": "Indholdsgruppering",
+        "progression": "Progression",
+        "comments": "Lektionens kommentarer",
+        "selfEnrollment": "Selvtilmelding",
+        "markdownExport": "Markdown eksport",
+        "lessonDownload": "Hent lektion",
+        "landingRequirements": "Landingskrav",
+        "landingDescription": "Landingsbeskrivelse",
+        "landingGoals": "Landingsmål",
+        "landingSkills": "Færdigheder",
+        "landingTools": "Værktøjer",
+        "landingInstructor": "Instruktør",
+        "pricing": "Prissætning",
+        "certificateDesign": "Certifikat design",
+        "certificateRules": "Certifikatregler",
+        "aiTutor": "AI underviser"
+      },
+      "section_description": "Dette kursus er oprettet fra en skabelon. Hent ændringerne, når du vil have dem — intet ændrer sig af sig selv.",
+      "updates_title": "{count, plural, one {# opdatering tilgængelig} other {# opdateringer tilgængelige}}",
+      "deleted_title": "Skabelon slettet",
+      "sheet_title": "Skabelonopdateringer",
+      "sheet_description": "Fra {title}, siden {date}. Vælg, hvad der skal hentes — intet fjernes fra dit kursus.",
+      "nothing_selected": "Intet valgt",
+      "loading": "Indlæser opdateringer…",
+      "value": {
+        "free": "Fri",
+        "sequential": "Sekventiel",
+        "no_price": "Gratis"
+      },
+      "template_label": "Skabelon",
+      "yours_label": "Dine"
+    },
+    "home": {
+      "heading": "Eller start fra en skabelon",
+      "description": "Et komplet kursus med lektioner, øvelser og indstillinger. Kopier det, og gør det derefter til dit.",
+      "browse": "Gennemse alle skabeloner"
+    }
+  },
+  "early_adopter_claim": {
+    "page": {
+      "title": "Betaling modtaget. Ét trin tilbage.",
+      "body": "Opret din konto eller log ind, så forbinder vi automatisk din Early Adopter-plan med dit akademi.",
+      "sign_up": "Opret min konto",
+      "log_in": "Log ind",
+      "continue": "Fortsæt til mit akademi"
+    },
+    "success": {
+      "title": "Din Early Adopter-plan er aktiv",
+      "body": "Din pris er låst, og alle Early Adopter-funktioner er nu låst op for dit akademi.",
+      "continue": "Kom i gang"
+    },
+    "errors": {
+      "invalid": "Dette link er ikke gyldigt. Tjek den e-mail, vi sendte dig, eller kontakt support.",
+      "expired": "Dette link er udløbet. Kontakt support, så hjælper vi dig med at forbinde din plan.",
+      "unavailable": "Dette planlink er allerede brugt eller er ikke længere aktivt. Kontakt support, hvis det er en fejl.",
+      "conflict": "Dette akademi har allerede en betalt plan, så vi kunne ikke forbinde denne. Kontakt support, så hjælper vi dig."
+    }
+  },
+  "whats_new": {
+    "new_badge": "Ny",
+    "read_full": "Læs hele ændringsloggen",
+    "close": "Luk"
+  },
+  "marketing": {
+    "title": "Markedsføring",
+    "subtitle": "Forstå, hvordan besøgende opdager dine kurser og konverterer til studerende.",
+    "popularTypes": {
+      "heading": "Populære kursustyper",
+      "description": "Tilmeldinger grupperet efter kursustype",
+      "subtitle": "{total} tilmeldinger på tværs af alle typer",
+      "empty": "Ingen tilmeldingsdata endnu",
+      "course_count": "{count, plural, one {# kursus} other {# kurser}}",
+      "views_short": "visninger",
+      "types": {
+        "SELF_PACED": "Selv-tempo",
+        "LIVE_CLASS": "Live klasse",
+        "COMPLIANCE": "Overholdelse",
+        "PUBLIC": "Offentlig"
+      }
+    },
+    "topCourses": {
+      "heading": "Topkurser efter visninger",
+      "description": "Kurser rangeret efter sidevisninger",
+      "subtitle": "Rangeret efter sidevisninger i dette interval",
+      "empty": "Ingen kursussidevisninger endnu",
+      "course": "Kursus",
+      "views": "Visninger"
+    },
+    "countries": {
+      "heading": "Toplande",
+      "subtitle": "{total} besøgende i alt",
+      "empty": "Ingen placeringsdata endnu",
+      "country": "Land",
+      "visitors": "Besøgende",
+      "enrollments_short": "tilmeldt"
+    },
+    "funnel": {
+      "heading": "Konverteringstragt",
+      "description": "Fra første besøg til kursusafslutning",
+      "empty": "Ingen tragtdata endnu",
+      "step": {
+        "landing_view": "Landingsudsigt",
+        "course_page_view": "Kursussidevisninger",
+        "enrollment_completed": "Tilmeldinger",
+        "course_completed": "Færdiggørelser"
+      }
+    },
+    "trend": {
+      "heading": "Trafik over tid",
+      "description": "Sidevisninger og tilmeldinger efter dag",
+      "empty": "Ingen trafik i det valgte område",
+      "views": "Visninger",
+      "enrollments": "Tilmeldinger"
+    },
+    "kpi": {
+      "landing_views": "Landingsudsigt",
+      "unique_visitors": "Unikke besøgende",
+      "course_page_views": "Kursussidevisninger",
+      "enrollments": "Tilmeldinger",
+      "range_description": "I det valgte område"
+    },
+    "tabs": {
+      "overview": "Oversigt",
+      "funnel": "Tragt",
+      "geography": "Geografi",
+      "course_types": "Kursustyper"
+    }
+  },
+  "analytics": {
+    "title": "Analyse",
+    "updated_seconds_ago": "opdateret for {count}s siden",
+    "updated_minutes_ago": "{count, plural, one {opdateret for # minut siden} other {opdateret for # minutter siden}}",
+    "retry": "Prøv igen",
+    "all_courses": "Alle kurser",
+    "course_picker": "Kursus",
+    "exercise_picker": "Øvelse",
+    "not_in_section": "Ikke i en sektion",
+    "section_number": "Afsnit {number}",
+    "section_with_title": "Sektion {number} · {title}",
+    "finished": "Færdig",
+    "awaiting_grade": "Venter på karakter",
+    "awaiting_grade_short": "Afventer",
+    "pass_mark_tag": "Beståelsesmærke {mark}%",
+    "of_total": "{count} af {total}",
+    "never": "Aldrig",
+    "invited": "{count} inviteret",
+    "no_students": "Ingen elever",
+    "no_students_yet": "Ingen elever endnu",
+    "no_graded_attempts": "Ingen vurderede forsøg",
+    "names_and_more": "{names} og {count} mere",
+    "certificate_issued": "{count, plural, one {Udstedt} other {# udstedt}}",
+    "question_hint": {
+      "context_and_answer": "{context} · mest almindelige forkerte svar: {answer}",
+      "answer": "Mest almindelige forkerte svar: {answer}"
+    },
+    "chips": {
+      "label": "Om dette dashboard",
+      "live": "Live · {updated}",
+      "live_every": "Live · {updated} · opdateres hvert {seconds}s",
+      "students": "{count, plural, one {# studerende} other {# elever}}",
+      "courses": "Kurser: {count}",
+      "cohorts": "Kohorter: {count}",
+      "active_cohorts": "{count, plural, one {# aktiv kohorte} other {# aktive kohorter}}",
+      "seats": "Pladser: {used} af {limit}",
+      "seats_not_joined": "{count} har ikke tilmeldt sig endnu"
+    },
+    "now_tag": {
+      "label": "Nu",
+      "hint": "Viser, hvor eleverne står nu. Intervallet ændrer ikke dette kort."
+    },
+    "student_chips": {
+      "latest": "Seneste",
+      "progress": "Fremskridt",
+      "now_at": "nu på {place}"
+    },
+    "donut": {
+      "students": "{count, plural, one {studerende} other {studerende}}"
+    },
+    "status": {
+      "at_risk": "I fare",
+      "lagging": "Bagud",
+      "on_track": "På rette spor",
+      "completed": "Færdiggjort"
+    },
+    "flags": {
+      "overdue": "Forsinket"
+    },
+    "legend": {
+      "middle_half": "Midterste 50% af eleverne",
+      "cohort_average": "Kohortegennemsnit",
+      "student": "Studerende",
+      "all_students": "Alle elever",
+      "in_progress": "{name} (i gang)",
+      "enrolled_students": "Tilmeldte elever",
+      "target": "Mål",
+      "logins": "Logins",
+      "direct_students": "Direkte elever"
+    },
+    "notes": {
+      "score_distribution": "Elever per scorebånd.",
+      "course_details": "Vælg et kursus ovenfor for at se scorer efter øvelse, scorekortet sektion for sektion og de sværeste spørgsmål.",
+      "section_scorecard": "Én række pr. kursusafsnit. Videodeltagelse er andelen af ​​sete lektionsvideoer. Klasseundervisningsdeltagelsen markeres af underviseren.",
+      "needs_attention": "En studerende kan optræde af mere end én årsag.",
+      "overdue": "Eleverne modtager allerede planlagte påmindelsesmails før en deadline. \"Send påmindelse\" sender en lige nu.",
+      "hardest_questions": "De spørgsmål, eleverne overser mest, med det mest almindelige forkerte svar.",
+      "logins_per_day": "Elever, der tilmeldte sig hver dag.",
+      "students": {
+        "all_courses": "Klik på en elev for at se deres kurser.",
+        "one_course": "Klik på en elev for at se deres score i et diagram. Søgning, filtre og sortering gælder også for eksporten.",
+        "course_scope": "Vælg en elev for at åbne deres status i dette kursus. Søgning, filtre og sortering gælder også for eksporten."
+      },
+      "showing_first": "Viser de første {shown} af {total}.",
+      "cohorts_select": "Vælg en kohorte for at åbne dens betjeningspanel.",
+      "cohorts_in_table": "{count, plural, one {Kohorten} other {De # kohorter}} i tabellen ovenfor.",
+      "courses_in_table": "{count, plural, one {Kurset} other {De # kurser}} i tabellen ovenfor.",
+      "not_counted_empty": "Ikke medregnet: {names} (ingen elever endnu).",
+      "not_charted_empty": "Ikke vist i diagram: {names} (ingen elever endnu).",
+      "lesson_dropoff": "Det stejleste fald er mellem {from} og {to}.",
+      "no_pass_mark": "Ingen øvelser her har endnu en beståelsesgrænse, så der er ingen beståelsesrate. Sæt en beståelsesgrænse for en øvelse for at se den.",
+      "bucketed_total": "Hver søjle opsummerer logins over {days} dage. En elev tæller én gang pr. dag.",
+      "student_sheet_pick_course": "Klik på et kursus for at kortlægge deres resultater efter øvelse.",
+      "direct_students_charted": "Direkte elever er ikke i en kohorte; de vises som deres egen linje.",
+      "courses_select": "Vælg et kursus for at åbne dets betjeningspanel."
+    },
+    "buckets": {
+      "progress": {
+        "0": "0–25",
+        "1": "25–50",
+        "2": "50–75",
+        "3": "75–99",
+        "4": "Færdig"
+      },
+      "score": {
+        "4": "<50",
+        "5": "50–59",
+        "6": "60–69",
+        "7": "70–79",
+        "8": "80–89",
+        "9": "90+",
+        "null": "Ingen score"
+      }
+    },
+    "kpi": {
+      "share_of_cohort": "{percent} af kohorten",
+      "share_of_enrolled": "{percent} af tilmeldte",
+      "share_of_completions": "{percent} af fuldførelser",
+      "avg_progress_hint": "obligatoriske lektioner og øvelser gennemført / i alt",
+      "avg_score_hint": "på tværs af øvelser",
+      "overdue_hint": "forbi deres deadline, ikke gjort",
+      "completed_certified": "{percent} af kohorten · {count} certificeret",
+      "enrolled_this_week": "{count, plural, =0 {Ingen nye elever i denne uge} other {+# i denne uge}}",
+      "enrolled_in_days": "{count, plural, =0 {Ingen nye elever inden for de sidste {days} dage} other {+# inden for de sidste {days} dage}}",
+      "added_in_days": "{count, plural, =0 {Ingen inden for de sidste {days} dage} other {+# inden for de sidste {days} dage}}",
+      "completed_in_days": "{percent} af kohorten{count, plural, =0 {} other { · +# i de sidste {days} dage}}",
+      "logged_in_days": "Logget ind, sidste {days} dage",
+      "avg_score_in_days": "forsøg inden for de sidste {days} dage",
+      "first_try_in_days": "af {took} bedømt inden for de sidste {days} dage{still, plural, =0 {} other { · # stadig at bestå}}",
+      "median_days_in_days": "for fuldførelser inden for de sidste {days} dage",
+      "first_try_context": "af {took}, der tog en beståelsesmærkeøvelse{still, plural, =0 {} other { · # stadig at bestå}}",
+      "median_days_hint": "tilmelding til afslutning",
+      "needs_attention_hint": "inaktiv, lav score eller forsinket",
+      "delta": {
+        "this_week": {
+          "up": "+{count} point i denne uge",
+          "down": "−{count} point i denne uge",
+          "flat": "Ingen ændring i denne uge"
+        },
+        "vs_last_week": {
+          "up": "+{count} point i forhold til sidste uge",
+          "down": "−{count} point i forhold til sidste uge",
+          "flat": "Ingen ændring i forhold til sidste uge"
+        },
+        "in_days": {
+          "up": "+{count} point i de sidste {days} dage",
+          "down": "−{count} point i de sidste {days} dage",
+          "flat": "Ingen ændring i de sidste {days} dage"
+        },
+        "vs_days_ago": {
+          "up": "+{count} point vs. {days} dage siden",
+          "down": "−{count} point vs. {days} dage siden",
+          "flat": "Ingen ændring i forhold til {days} dage siden"
+        }
+      },
+      "no_data": {
+        "students": "endnu ingen elever",
+        "graded": "endnu ingen bedømte forsøg",
+        "first_try": "endnu ingen bedømte forsøg på en øvelse med beståelsesgrænse",
+        "completions": "endnu ingen gennemførsler",
+        "enrolments": "endnu ingen tilmeldinger",
+        "in_days": "ingen i de sidste {days} dage"
+      }
+    },
+    "widgets": {
+      "kpi_logged_in_today": {
+        "title": "Logget ind i dag"
+      },
+      "kpi_logged_in_week": {
+        "title": "Logget ind, de seneste 7 dage"
+      },
+      "kpi_avg_progress": {
+        "title": "Gennemsnitlig fremgang"
+      },
+      "kpi_avg_score": {
+        "title": "Gennemsnitlig score"
+      },
+      "kpi_avg_grade": {
+        "title": "Gennemsnitlig karakter"
+      },
+      "kpi_overdue": {
+        "title": "Forsinket"
+      },
+      "kpi_completed": {
+        "title": "Færdiggjort"
+      },
+      "kpi_enrolled": {
+        "title": "Tilmeldt"
+      },
+      "kpi_completion_rate": {
+        "title": "Færdiggørelsesprocent"
+      },
+      "kpi_first_try_pass": {
+        "title": "Beståelsesrate"
+      },
+      "kpi_median_days": {
+        "title": "Median antal dage til afslutning"
+      },
+      "kpi_completions": {
+        "title": "Færdiggørelser"
+      },
+      "kpi_certificates": {
+        "title": "Udstedte certifikater"
+      },
+      "kpi_needs_attention": {
+        "title": "Kræver opmærksomhed"
+      },
+      "courses_summary": {
+        "title": "Kurser i denne kohorte"
+      },
+      "students_by_status": {
+        "title": "Elever efter status"
+      },
+      "course_details": {
+        "title": "Kursusdetaljer"
+      },
+      "scores_by_exercise": {
+        "title": "Scorer efter øvelse, {course}"
+      },
+      "progress_distribution": {
+        "title": "Fordeling af fremskridt"
+      },
+      "section_scores": {
+        "title": "Scorer og fremmøde efter sektion"
+      },
+      "score_distribution": {
+        "title": "Gennemsnitlig scorefordeling"
+      },
+      "section_scorecard": {
+        "title": "Scorekort for sektion"
+      },
+      "needs_attention": {
+        "title": "Kræver opmærksomhed, af grund"
+      },
+      "overdue": {
+        "title": "Forsinket, med påmindelser"
+      },
+      "hardest_questions": {
+        "title": "De sværeste spørgsmål"
+      },
+      "students": {
+        "title": "Studerende"
+      },
+      "logins_per_day": {
+        "title": "Elever logget ind pr. dag"
+      },
+      "scores_by_exercise_by_cohort": {
+        "title": "Resultater efter øvelse, pr. kohorte"
+      },
+      "exercise_score_distribution": {
+        "title": "Scorefordeling, {exercise}"
+      },
+      "lesson_dropoff": {
+        "title": "Aflevering af færdiggjorte lektioner"
+      },
+      "hardest_exercises": {
+        "title": "De sværeste øvelser"
+      },
+      "cohorts_in_course": {
+        "title": "Kohorter, der tager dette kursus"
+      },
+      "cohort_details": {
+        "title": "Kohortedetaljer"
+      },
+      "cohorts_at_a_glance": {
+        "title": "Kohorter i korte træk"
+      },
+      "cohort_health": {
+        "title": "Elever efter kohortesundhed"
+      },
+      "hiring_ramp": {
+        "title": "Tilmeldte elever vs. målgruppe"
+      },
+      "avg_score_by_cohort": {
+        "title": "Gennemsnitlig score, efter kohorte"
+      },
+      "courses_by_completion": {
+        "title": "Kurser efter færdiggørelse"
+      },
+      "courses_at_a_glance": {
+        "title": "Kurser i overblik"
+      },
+      "scores_by_exercise_course": {
+        "title": "Resultater efter øvelse"
+      },
+      "avg_score_by_course": {
+        "title": "Gennemsnitlig score, pr. kursus"
+      },
+      "cohort_empty": {
+        "title": "Kohorter uden elever"
+      }
+    },
+    "measures": {
+      "rows__count": "Studerende",
+      "progress_pct__avg": "Gennemsnitlig fremgang",
+      "avg_score_pct__avg": "Gennemsnitlig score",
+      "avg_progress_pct__value": "Gennemsnitlig fremgang",
+      "avg_score_pct__value": "Gennemsnitlig score",
+      "first_try_pass__pooled": "Beståelsesrate",
+      "is_completed__count_if": "Færdiggjort",
+      "is_completed__rate": "Færdiggørelsesprocent",
+      "is_inactive__count_if": "Ingen login, 2+ dage",
+      "is_low_score__count_if": "Gennemsnitlig score under 50%",
+      "is_overdue__count_if": "Forfaldne",
+      "is_low_video__count_if": "Videodeltagelse under 60 %",
+      "logged_in__count_if": "Eleverne er logget ind",
+      "section_score_pct__avg": "Gennemsnitlig score",
+      "video_pct__avg": "Video fremmøde",
+      "attendance__pooled": "Klassedeltagelse",
+      "best_score_pct__avg": "Gennemsnitlig score",
+      "is_complete__rate": "Afsluttet",
+      "members_total__value": "Tilmeldte elever"
+    },
+    "columns": {
+      "student": "Studerende",
+      "email": "E-mail",
+      "course": "Kursus",
+      "students": "Elever",
+      "progress": "Fremskridt",
+      "avg_progress": "Gns. fremskridt",
+      "avg_score": "Gennemsnitlig score",
+      "average_score": "Gennemsnitlig score",
+      "completed": "Afsluttet",
+      "took_pass_mark": "Tog en beståelsesøvelse",
+      "passed_first_try": "Beståelsesrate",
+      "exercises_passed": "Øvelser bestået",
+      "now_at": "Nu kl",
+      "courses_completed": "Kurser gennemført",
+      "video": "Video",
+      "classroom": "Klasseværelse",
+      "video_attendance": "Video fremmøde",
+      "classroom_attendance": "Klassedeltagelse",
+      "certificate": "Certifikat",
+      "certificates": "Certifikater",
+      "last_login": "Sidste login",
+      "status": "Status",
+      "trend": "Udvikling",
+      "cohort": "Kohorte",
+      "created": "Oprettet",
+      "overdue": "Forfaldne",
+      "health": "Sundhed",
+      "section": "Kursusafsnit",
+      "exercises_taken": "Øvelser taget",
+      "actions": "Handlinger"
+    },
+    "column_hints": {
+      "passed_first_try": "Elever, der har opnået bestået karakter på deres første bedømte forsøg, på øvelser, der har en bestået karakter.",
+      "section_passed_first_try": "Elever, der opnåede beståelseskravet i deres første bedømte forsøg i hver øvelse, med et beståelseskrav i denne sektion.",
+      "took_pass_mark": "Eleverne bedømmes på mindst én øvelse, der har beståelseskarakteren.",
+      "exercises_passed": "Øvelser med en beståelseskarakter, som denne elev har opnået karakteren på, ud af alle øvelser med en beståelseskarakter i kurset."
+    },
+    "actions": {
+      "send_reminder": "Send påmindelse",
+      "queued": "I kø",
+      "remind_all_overdue": "Mind alle {count, plural, one {# forsinket elev} other {# forsinkede elever}}",
+      "reminders_queued": "Påmindelser i kø"
+    },
+    "target": {
+      "set": "Sæt mål",
+      "edit": "Rediger mål",
+      "label": "Mål for antal studerende",
+      "helper": "Hvor mange tilmeldte elever du sigter mod. Det vises som en stiplet linje.",
+      "clear": "Fjern mål",
+      "save": "Gem mål"
+    },
+    "hints": {
+      "exercise_score_distribution": "Vælg en øvelse for at se dens resultater"
+    },
+    "students": {
+      "search": "Søg efter navn eller e-mail",
+      "empty": "Ingen elever matcher disse filtre",
+      "showing": {
+        "cohort": "Viser {from}–{to} af {total} matchende · {count, plural, one {# studerende} other {# elever}} i kohorte",
+        "course": "Viser {from}–{to} af {total} matchende · {count, plural, one {# studerende} other {# elever}} i kursus",
+        "org": "Viser {from}–{to} af {total} matchende · {count, plural, one {# studerende} other {# elever}} i organisation"
+      },
+      "clear_filters": "{count, plural, one {Ryd # filter} other {Ryd # filtre}}",
+      "sort": {
+        "status": "Sortér: haltende først",
+        "progress": "Sortér: mindst fremskridt",
+        "name": "Sortér: navn fra A til Å",
+        "low_score": "Sortér: laveste gennemsnitsscore"
+      },
+      "filters": {
+        "status": {
+          "label": "Status",
+          "any": "Alle statusser",
+          "at_risk": "I fare",
+          "lagging": "Bagud",
+          "on_track": "På rette spor",
+          "completed": "Færdiggjort"
+        },
+        "activity": {
+          "label": "Sidste login",
+          "any": "Ethvert login",
+          "today": "Logget ind i dag",
+          "idle": "Ingen login i 2+ dage"
+        },
+        "score": {
+          "label": "Gennemsnitlig score",
+          "any": "Enhver gennemsnitlig score",
+          "lt50": "Under 50 %",
+          "mid": "50 % til 69 %",
+          "gte70": "70 % og derover"
+        },
+        "flag": {
+          "label": "Flag",
+          "any": "Ethvert flag",
+          "overdue": "Forsinket",
+          "certified": "Certifikat udstedt",
+          "not_certified": "Intet certifikat"
+        },
+        "completion": {
+          "label": "Gennemførelse",
+          "any": "Enhver gennemførelse",
+          "incomplete": "Ikke gennemført"
+        },
+        "video": {
+          "label": "Video",
+          "any": "Enhver video",
+          "low": "Video under 60 %"
+        },
+        "cohort_chip": "{count, plural, one {# kohorte} other {# kohorter}}"
+      },
+      "showing_paged": {
+        "cohort": "Viser {from}–{to} af {count, plural, one {# studerende} other {# elever}} i kohorte",
+        "course": "Viser {from}–{to} af {count, plural, one {# studerende} other {# elever}} i kursus",
+        "org": "Viser {from}–{to} af {count, plural, one {# studerende} other {# elever}} i organisation"
+      },
+      "showing_filtered": {
+        "cohort": "{total, plural, one {# studerende} other {# elever}} matchende · {count, plural, one {# studerende} other {# elever}} i kohorte",
+        "course": "{total, plural, one {# studerende} other {# elever}} matchende · {count, plural, one {# studerende} other {# elever}} i kursus",
+        "org": "{total, plural, one {# studerende} other {# elever}} matchende · {count, plural, one {# studerende} other {# elever}} i organisation"
+      },
+      "showing_all": {
+        "cohort": "{count, plural, one {# studerende} other {# elever}} i kohorte",
+        "course": "{count, plural, one {# studerende} other {# elever}} i kursus",
+        "org": "{count, plural, one {# studerende} other {# elever}} i organisation"
+      },
+      "failed": "Kunne ikke indlæse elever",
+      "cells_failed": "Kunne ikke indlæse øvelsesresultater",
+      "attempts_unavailable": "Kunne ikke kontrollere, hvilke øvelser der har forsøg, så nogle låste øvelser kan være skjult."
+    },
+    "empty": {
+      "failed": "Dette diagram kunne ikke indlæses",
+      "dashboard_failed": "Analytics kunne ikke indlæses",
+      "not_permitted": "Du har ikke adgang til disse analyser",
+      "no_exercises": "Ingen øvelser i dette kursus",
+      "no_exercises_description": "Resultater vises, når der tilføjes øvelser, og eleverne afleverer forsøg."
+    },
+    "scope_empty": {
+      "title": {
+        "cohort": "Der er endnu ingen elever i denne kohorte",
+        "course": "Der er endnu ingen elever på dette kursus",
+        "org": "Der er endnu ingen elever i din organisation"
+      },
+      "description": {
+        "cohort": "Analyserne udfyldes, når eleverne åbner lektioner og indsender øvelser.",
+        "cohort_no_courses": "Tilføj kurser, og invitér derefter elever. Analyserne udfyldes, når de åbner lektioner og indsender øvelser.",
+        "course": "Analyserne udfyldes, når eleverne åbner lektioner og indsender øvelser.",
+        "org": "Tilføj elever til din academy, og tilmeld dem derefter til kurser eller kohorter."
+      },
+      "pending": "{count, plural, one {# invitation venter} other {# invitationer venter}} på at blive accepteret. Analyserne udfyldes, når eleverne tilmelder sig.",
+      "invite_students": "Invitér elever",
+      "add_courses": "Tilføj kurser",
+      "add_students": "Tilføj elever"
+    },
+    "student_sheet": {
+      "last_login": "Sidste login: {when}",
+      "courses_heading": "Kurser",
+      "scores_heading": "Scorer efter øvelse, {course}",
+      "open_profile": "Åbn kursusprofil",
+      "all_courses": "Alle kurser"
+    },
+    "pagination": {
+      "showing": "Viser {from}–{to} af {total}",
+      "cohorts_org": "Viser {from}–{to} af {total, plural, one {# hold} other {# hold}} i organisationen",
+      "cohorts_course": "Viser {from}–{to} af {total, plural, one {# hold} other {# hold}} som tager dette kursus",
+      "courses_cohort": "Viser {from}–{to} af {total, plural, one {# kursus} other {# kurser}} i holdet",
+      "courses_org": "Viser {from}–{to} af {total, plural, one {# kursus} other {# kurser}} i organisationen",
+      "sections_course": "Viser {from}–{to} af {total, plural, one {# sektion} other {# sektioner}} i kurset",
+      "overdue_cohort": "Viser {from}–{to} af {total, plural, one {# forsinket elev} other {# forsinkede elever}} i holdet"
+    },
+    "breakdown": {
+      "label": "Opdeling",
+      "courses": "Kurser ({count})",
+      "cohorts": "Kohorter ({count})",
+      "all_students": "Alle elever",
+      "by_cohort": "Efter kohorte ({count})"
+    },
+    "cohorts": {
+      "picker": "Kohorter: {selected} af {total}",
+      "search": "Søg kohorter",
+      "empty": "Ingen kohorter matcher",
+      "newest": "Nyeste {count}",
+      "none": "Ryd",
+      "students": "{count, plural, one {# studerende} other {# studerende}}",
+      "no_students": "Ingen studerende endnu",
+      "direct_included": "Direkte studerende er altid inkluderet.",
+      "select_all": "Vælg alle",
+      "select_shown": "Vælg viste",
+      "load_more": "Indlæs flere",
+      "showing_matches": "Viser {shown} af {total}",
+      "loading": "Indlæser kohorter…",
+      "load_failed": "Kohorter kunne ikke indlæses."
+    },
+    "course_search": "Søg efter kurser",
+    "course_search_empty": "Ingen kurser matcher",
+    "empty_states": {
+      "show_all_time": "Vis al tid",
+      "create_cohort": "Opret en kohorte",
+      "range": {
+        "title": "Ingen aktivitet i de sidste {days} dage",
+        "description": "Dette kort tæller kun det, der skete i den valgte periode."
+      },
+      "needs_attention": {
+        "title": "Ingen har brug for opmærksomhed",
+        "description": "Ingen elev er inaktiv, scorer under 50 %, er forsinket eller bagud med videoer."
+      },
+      "overdue": {
+        "title": "Ingen er forsinket",
+        "description": "Alle elever er inden for deres deadlines."
+      },
+      "scores": {
+        "title": "Endnu ingen bedømte forsøg",
+        "description": "Resultater vises, når eleverne afleverer øvelser, og forsøgene er bedømt."
+      },
+      "student_scores": {
+        "title": "Endnu ingen bedømte forsøg",
+        "description": "Denne elevs resultater vises, når deres forsøg er bedømt."
+      },
+      "hardest_exercises": {
+        "title": "Ikke nok bedømte forsøg endnu",
+        "description": "En øvelse vises, når mindst 3 elever har et bedømt forsøg."
+      },
+      "questions": {
+        "title": "Ikke nok svar endnu",
+        "description": "Et spørgsmål vises, når mindst 5 elever har svaret på det i et bedømt forsøg."
+      },
+      "logins": {
+        "title": "Ingen logins endnu",
+        "description": "Elever vises her på de dage, de logger ind."
+      },
+      "lessons": {
+        "title": "Ingen gennemførte lektioner endnu",
+        "description": "Hver lektions bjælke udfyldes, når eleverne gennemfører den."
+      },
+      "growth": {
+        "title": "Ingen elever tilføjet endnu",
+        "description": "Linjen starter med den første elev, der føjes til din organisation."
+      },
+      "courses_org": {
+        "title": "Ingen kursusgennemførsler endnu",
+        "description": "Kurser vises her, når eleverne tilmelder sig og gennemfører dem."
+      },
+      "courses_cohort": {
+        "title": "Ingen kursusaktivitet endnu",
+        "description": "Bjælker og rækker udfyldes, når eleverne starter lektioner eller øvelser."
+      },
+      "cohorts_org": {
+        "title": "Ingen kohorter endnu",
+        "description": "Opret en kohorte for at gruppere elever og sammenligne deres fremgang."
+      },
+      "cohorts_org_no_students": {
+        "title": "Ingen elever i disse kohorter endnu",
+        "description": "Føj elever til din organisation for at begynde at sammenligne fremgang på tværs af kohorter."
+      },
+      "cohorts_course": {
+        "title": "Ingen kohorte indeholder dette kursus",
+        "description": "Føj dette kursus til en kohorte for at sammenligne kohorter her."
+      },
+      "cohorts_course_no_students": {
+        "title": "Ingen elever i disse kohorter endnu",
+        "description": "Inviter elever til dette kursus for at begynde at sammenligne fremgang på tværs af kohorter."
+      },
+      "default": {
+        "title": "Ingen data endnu",
+        "description": "Dette kort udfyldes, når eleverne bruger kurset."
+      }
+    },
+    "export": {
+      "students_capped": "Elevlisten er begrænset til de første {limit} rækker.",
+      "exercises_capped": "Øvelsesresultater er begrænset til de første {limit} resultater.",
+      "yes": "Ja",
+      "no": "Nej",
+      "columns": {
+        "segment": "Gruppe",
+        "metric": "Måling",
+        "value": "Værdi",
+        "details": "Detaljer"
+      },
+      "dimensions": {
+        "student": "Studerende",
+        "course": "Kursus",
+        "cohort": "Kohorte",
+        "exercise": "Øvelse",
+        "section": "Sektion",
+        "lesson": "Lektion",
+        "question": "Spørgsmål",
+        "item": "Element",
+        "day": "Dag",
+        "period": "Periode",
+        "status": "Status",
+        "overdue_kind": "Type af forsinkelse",
+        "progress_bucket_25": "Fremskridt",
+        "score_bucket_10": "Gennemsnitlig score"
+      }
+    },
+    "org_page_title": "Akademi",
+    "widget_menu": {
+      "label": "Handlinger for {title}",
+      "view_students": "Se studerende",
+      "open_in_students": "Åbn i fanen Studerende",
+      "click_to_view": "Vælg en søjle eller et udsnit for at se de tilhørende studerende"
+    },
+    "drilldown": {
+      "count": "{count, plural, one {# studerende} other {# studerende}}",
+      "description": "De studerende bag dette tal.",
+      "cohort_health": {
+        "any": "I kohorter med studerende",
+        "at_risk": "I kohorter i fare",
+        "lagging": "I kohorter der er bagud",
+        "on_track": "I kohorter på rette spor",
+        "completed": "I færdiggjorte kohorter"
+      },
+      "cohort_health_note": "Diagrammet tæller studerende i kohorter med denne vurdering, ikke studerende med denne status.",
+      "count_differs": "Diagrammet tæller {expected}, fordi en studerende tælles én gang for hver kohorte vedkommende er i. Denne liste viser {total}.",
+      "lesson_incomplete": "Ikke gennemført: {lesson}",
+      "lesson_fallback": "denne lektion",
+      "score_bucket": "Gennemsnitlig score {range}",
+      "scored": "Med en gennemsnitlig score"
+    }
+  },
+  "oauth": {
+    "consent": {
+      "page_title": "Forbind en app til ClassroomHub",
+      "title": "Forbind {client} til ClassroomHub",
+      "subtitle": "Vælg det arbejdsområde, {client} må have adgang til.",
+      "workspace_label": "Arbejdsområde",
+      "no_workspaces_title": "Intet arbejdsområde tilgængeligt",
+      "no_workspaces_description": "Kun administratorer af arbejdsområdet kan forbinde apps. Spørg en administrator, eller log ind med en administratorkonto.",
+      "permissions_heading": "{client} vil kunne:",
+      "stay_connected": "Forbliv forbundet, indtil du fjerner adgangen",
+      "admin_note": "Kun administratorer af arbejdsområdet kan forbinde apps. Adgangen følger dine administratorrettigheder og ophører, hvis du mister dem.",
+      "redirect_note": "Når du godkender, bliver du sendt til {host}.",
+      "allow": "Tillad adgang",
+      "deny": "Afvis",
+      "unknown_client": "Denne app",
+      "error_title": "Denne forbindelsesanmodning er ugyldig",
+      "error_description": "Gå tilbage til den app, du forbandt, og start forfra."
+    },
+    "error": {
+      "generic": "Noget gik galt. Prøv igen.",
+      "retry": "Prøv igen"
+    },
+    "scope_group": {
+      "courses": {
+        "read": "Se kurser og deres indhold",
+        "write": "Oprette, redigere og udgive kurser og deres indhold"
+      },
+      "exercises": {
+        "read": "Se øvelser og spørgsmål",
+        "write": "Oprette og redigere øvelser og spørgsmål"
+      },
+      "course_members": {
+        "read": "Se kursusmedlemmer",
+        "write": "Tilføje og administrere kursusmedlemmer og deres fremskridt"
+      },
+      "certificates": {
+        "read": "Se kursuscertifikater",
+        "write": "Administrere kursuscertifikater"
+      },
+      "submissions": {
+        "read": "Se afleveringer og karakterer",
+        "write": "Bedømme afleveringer og administrere karakterer"
+      },
+      "cohorts": {
+        "read": "Se kohorter",
+        "write": "Oprette og administrere kohorter"
+      },
+      "audience": {
+        "read": "Se din målgruppe",
+        "write": "Tilføje og administrere din målgruppe"
+      },
+      "team": {
+        "read": "Se teammedlemmer",
+        "write": "Administrere teammedlemmer"
+      },
+      "organization": {
+        "read": "Se indstillinger for arbejdsområdet",
+        "write": "Redigere indstillinger, landingsside og e-mailskabeloner"
+      },
+      "analytics": {
+        "read": "Se analyser",
+        "write": "Se analyser"
+      },
+      "media": {
+        "read": "Uploade medier",
+        "write": "Uploade medier"
+      }
+    },
+    "connect": {
+      "title": "Forbind fra Claude eller ChatGPT",
+      "description": "Tilføj ClassroomHub som en brugerdefineret connector i din AI-app med denne URL, log derefter ind og godkend adgangen.",
+      "step_1": "Åbn indstillingerne for connectors eller integrationer i din AI-app, og tilføj en brugerdefineret connector.",
+      "step_2": "Indsæt URL'en ovenfor, og start forbindelsen.",
+      "step_3": "Log ind på ClassroomHub, vælg dette arbejdsområde, og godkend tilladelserne."
+    },
+    "connected_apps": {
+      "title": "Forbundne apps",
+      "description": "Apps, du har godkendt til at handle i dette arbejdsområde. Fjern en app for at afbryde dens adgang med det samme.",
+      "table_app": "App",
+      "table_authorized_by": "Godkendt af",
+      "table_permissions": "Tilladelser",
+      "permissions_count": "{count} områder",
+      "revoke": "Fjern adgang",
+      "revoke_confirm": "Fjern denne apps adgang? Den holder straks op med at virke."
+    }
+  },
+  "video_guide": {
+    "watch_video": "Se video",
+    "new_badge": "Ny",
+    "connect_claude": {
+      "title": "Forbind ClassroomHub til Claude",
+      "description": "Se, hvordan du forbinder ClassroomHub til Claude, og hvad du kan bede om det. 4 minutter."
+    },
+    "lesson_blocks": {
+      "title": "Introduktion til lektionsblokke",
+      "description": "Lektioner er nu bygget af blokke. Se hvordan det virker på 5 minutter.",
+      "coach_description": "Byg hver lektion ud fra noter, video, dias, dokument- og billedblokke i vilkårlig rækkefølge. Vælg Rediger for at prøve det.",
+      "coach_title": "🎉 Nyt! Lektionerne er nu fleksible."
+    },
+    "close": "Luk",
+    "dismiss": "Forstået"
+  },
+  "scorm": {
+    "title": "SCORM",
+    "subtitle": "Import SCORM packages, attach learning content, and review learner results.",
+    "packages": {
+      "heading": "Packages",
+      "description": "Upload a SCORM 1.2 or SCORM 2004 ZIP package.",
+      "drop_label": "Drop a SCORM ZIP here",
+      "drop_help": "One ZIP package",
+      "drop_size": "Up to {size}",
+      "title_label": "Package title",
+      "upload": "Import package",
+      "empty": "No SCORM packages yet.",
+      "delete": "Delete package"
+    },
+    "reports": {
+      "heading": "Learner reports",
+      "description": "Completion, success, scores, and time reported by SCORM content.",
+      "learner": "Learner",
+      "content": "Course / lesson",
+      "status": "Status",
+      "score": "Score",
+      "time": "Time",
+      "empty": "No learner reports yet.",
+      "page": "Page {page} of {totalPages}",
+      "previous": "Previous page",
+      "next": "Next page"
+    }
+  },
+  "rich_editor": {
+    "expand": "Udvid",
+    "collapse": "Skjul",
+    "paste_kept_formatting": "Formatering bevaret",
+    "paste_as_plain_text": "Indsæt som almindelig tekst",
+    "dismiss": "Afvis"
   },
   "exam_import": {
     "upload": {
@@ -6520,312 +7762,5 @@
       "option_ownership_ambiguous": "An option could belong to more than one question.",
       "option_continuation_attached": "A continuation line was attached to an option and should be verified."
     }
-  },
-  "invite_link": {
-    "tab_label": "Invitationslink",
-    "title": "Invitationslink",
-    "description": "Alle med dette link kan deltage. Del det i stedet for at indtaste e-mails én efter én.",
-    "course_description": "Alle med dette link kan deltage i dette kursus som studerende. Del det i stedet for at indtaste e-mails én efter én.",
-    "cohort_description": "Alle med dette link kan deltage i denne kohorte og alle kurser i den. Del det i stedet for at indtaste e-mails én efter én.",
-    "generate": "Opret invitationslink",
-    "copy": "Kopier invitationslink",
-    "copied": "Invitationslink kopieret",
-    "copy_failed": "Kunne ikke kopiere invitationslinket",
-    "toggle_label": "Linket er aktivt",
-    "disabled_notice": "Dette link er deaktiveret. Ingen kan deltage med det, før du aktiverer det igen.",
-    "join_count": "{count} personer har tilmeldt sig via dette link",
-    "snackbar": {
-      "enabled": "Invitationslink aktiveret",
-      "disabled": "Invitationslink deaktiveret"
-    },
-    "join": {
-      "page_title": "Tilmeld dig {resourceName} på ClassroomHub",
-      "invitation": "Du er blevet inviteret til at deltage i {resourceName} på {orgName}.",
-      "course_button": "Tilmeld dig kurset",
-      "cohort_button": "Tilmeld dig kohorte",
-      "disabled": "Dette invitationslink er blevet deaktiveret.",
-      "closed": "Dette accepterer ikke længere nye medlemmer.",
-      "succeeded": "Du er tilmeldt",
-      "failed": "Kunne ikke deltage. Prøv igen."
-    },
-    "load_failed": "Kunne ikke indlæse invitationslinket",
-    "generate_failed": "Kunne ikke oprette invitationslinket",
-    "toggle_failed": "Kunne ikke opdatere invitationslinket"
-  },
-  "lms": {
-    "view_landing_page": "Hjem"
-  },
-  "notifications": {
-    "title": "Notifikationer",
-    "empty_title": "Ingen notifikationer",
-    "empty_description": "Du er helt opdateret. Nye notifikationer vises her.",
-    "refresh": "Opdater",
-    "pending_invite": {
-      "heading": "Organisationsinvitation",
-      "body": "{orgName} inviterede dig til at deltage som {role}.",
-      "action": "Se invitation"
-    },
-    "latest": "Seneste",
-    "only_show_unread": "Vis kun ulæste",
-    "unread": "Ulæste",
-    "more_options": "Flere muligheder",
-    "give_feedback": "Giv feedback",
-    "watching_empty_title": "Intet at se endnu",
-    "watching_empty_description": "Opdateringer om elementer, du følger, vises her.",
-    "tabs": {
-      "direct": "Direkte",
-      "watching": "Ser"
-    }
-  },
-  "export": {
-    "as_csv": "Eksporter som CSV",
-    "as_excel": "Eksporter som Excel",
-    "as_pdf": "Eksporter som PDF",
-    "as_html": "Eksporter som HTML",
-    "more_formats": "Flere eksportformater",
-    "pdf_too_many_rows": "For mange rækker — brug CSV eller Excel over {limit}",
-    "nothing_to_export": "Der er intet at eksportere",
-    "failed": "Eksport mislykkedes",
-    "label": "Eksporter",
-    "copy": "Kopiér",
-    "format_csv": "CSV",
-    "format_excel": "Excel",
-    "format_pdf": "PDF",
-    "format_html": "HTML",
-    "format_json": "JSON",
-    "copied": "Kopieret til udklipsholder",
-    "copy_failed": "Kunne ikke kopiere til udklipsholder"
-  },
-  "report": {
-    "menu": "Anmeld",
-    "title": "Anmeld indhold",
-    "description": "Fortæl os, hvad der er galt. Vores team vil gennemgå denne anmeldelse.",
-    "reason_label": "Årsag",
-    "reason_placeholder": "Vælg en årsag",
-    "reason_required": "Vælg venligst en årsag",
-    "details_label": "Yderligere oplysninger",
-    "details_placeholder": "Tilføj kontekst, der kan hjælpe os med at gennemgå dette (valgfrit)",
-    "submit": "Send anmeldelse",
-    "cancel": "Annuller",
-    "reasons": {
-      "spam": "Spam",
-      "harassment": "Chikane eller mobning",
-      "hate_speech": "Hadefuld tale",
-      "sexual_content": "Seksuelt indhold",
-      "violence": "Vold eller trusler",
-      "misinformation": "Misinformation",
-      "privacy": "Brud på privatlivet",
-      "other": "Andet"
-    }
-  },
-  "landing": {
-    "learner_menu": {
-      "trigger_label": "Kontomenu, logget ind som {email}",
-      "trigger_label_anonymous": "Kontomenu",
-      "my_courses": "Mine kurser",
-      "my_certificates": "Mine certifikater",
-      "account_settings": "Kontoindstillinger",
-      "theme": "Tema",
-      "continue_learning": "Fortsæt læring",
-      "not_enrolled_note": "Ikke tilmeldt dette akademi endnu — læringsdestinationer vises efter tilmelding.",
-      "theme_light": "Lys",
-      "theme_dark": "Mørk",
-      "theme_system": "System"
-    }
-  },
-  "course_templates": {
-    "row": {
-      "heading": "Opret et nyt kursus",
-      "gallery": "Skabelongalleri",
-      "yours": "Dine kurser",
-      "blank": "Blank bane",
-      "blank_subtitle": "Start fra bunden"
-    },
-    "card": {
-      "yours": "Din skabelon",
-      "used": "Din skabelon · Brugt {date}",
-      "curated": "Kurateret skabelon"
-    },
-    "gallery": {
-      "title": "Skabelongalleri",
-      "subtitle": "Start et kursus fra en af dine skabeloner eller en, der er bygget af ClassroomHub.",
-      "search": "Find skabelon",
-      "scope_all": "Alle skabeloner",
-      "scope_org": "Mine skabeloner",
-      "scope_global": "KlasseværelseIO",
-      "empty_org": "Du har ikke lavet nogen skabeloner endnu. Gem ethvert kursus som en skabelon fra dets ⋯-menu.",
-      "no_match": "Ingen skabeloner matcher \"{query}\".",
-      "empty_global": "Ingen ClassroomHub-skabeloner endnu.",
-      "back": "Alle kurser"
-    },
-    "preview": {
-      "course_name": "Kursusnavn",
-      "use": "Brug skabelon",
-      "open": "Åbn skabelon",
-      "cancel": "Annuller",
-      "copying": "Kopierer {sections, plural, one {# sektion} other {# sektioner}}, {lessons, plural, one {# lektion} other {# lektioner}}…",
-      "created": "Kursus oprettet fra {title}",
-      "shows_off": "Viser sig",
-      "counts": "{sections} sektioner · {lessons} lektioner · {exercises} øvelser",
-      "questions": "{count, plural, one {# spørgsmål} other {# spørgsmål}}",
-      "loading": "Indlæser skabelon…",
-      "settings": "Indstillinger",
-      "certificate": "Certifikat aktiveret",
-      "deadline": "Frist {date}",
-      "sequential": "Lektionerne låses op i rækkefølge",
-      "grading": "En vejleder bedømmer afleveringer",
-      "comments_off": "Lektionens kommentarer er slået fra",
-      "lesson_download": "Elever kan downloade lektioner",
-      "self_enrollment": "Eleverne kan selv være med",
-      "ai_tutor": "AI-vejleder er tændt",
-      "compliance_retake": "Gentag hver {months, plural, one {# måned} other {# måneder}}",
-      "compliance_mandatory": "Obligatorisk"
-    },
-    "menu": {
-      "open": "Åbn",
-      "duplicate": "Duplikat",
-      "delete": "Slet",
-      "save": "Gem som skabelon...",
-      "create_course": "Opret kursus fra skabelon",
-      "duplicated": "Skabelon duplikeret",
-      "deleted": "Skabelonen er slettet"
-    },
-    "save": {
-      "title": "Gem som skabelon",
-      "copy": "Gem en kopi som skabelon",
-      "copy_description": "Kurset bliver som det er.",
-      "convert": "Konverter dette kursus",
-      "convert_description": "Kurset bliver en skabelon. Det kan ikke udgives eller have elever.",
-      "has_students": "Har {count, plural, one {# elev} other {# elever}} – gem en kopi i stedet.",
-      "unpublish": "Konvertering fjerner udgivelsen af dette kursus.",
-      "name": "Skabelonnavn",
-      "save_button": "Gem skabelon",
-      "convert_button": "Konverter til skabelon",
-      "saved": "Skabelonen er gemt",
-      "converted": "Kursus konverteret til skabelon",
-      "limit_title": "Din plan inkluderer {count, plural, one {# skabelon} other {# skabeloner}}",
-      "limit_body": "Du har allerede {used, plural, one {{title}} other {# skabeloner}}. Opgrader for at få flere skabeloner, eller slet en du har.",
-      "upgrade": "Opgrader",
-      "manage": "Administrer skabeloner",
-      "view_templates": "Se skabeloner"
-    },
-    "empty": {
-      "title": "Ingen kurser endnu",
-      "description": "Vælg en skabelon for at se, hvordan et godt ClassroomHub-kursus ser ud, eller start fra et tomt kursus.",
-      "browse": "Gennemse skabeloner"
-    },
-    "editor": {
-      "badge": "Skabelon"
-    },
-    "sync": {
-      "alert_title": "Skabelonen har {count, plural, one {# opdatering} other {# opdateringer}}",
-      "alert_body": "{title} ændret siden du sidst trak den {date}.",
-      "review_in_settings": "Gennemgå i indstillinger",
-      "section_title": "Skabelon",
-      "last_pulled": "Sidst trukket {date}",
-      "review": "Gennemgå opdateringer",
-      "up_to_date": "Opdateret med skabelonen.",
-      "deleted": "{title} blev slettet. Dette kursus beholder alt sit indhold; der er intet tilbage at trække.",
-      "deleted_unknown": "Denne skabelon blev slettet. Dette kursus beholder alt sit indhold; der er intet tilbage at trække.",
-      "available_detail": "{count, plural, one {# tilgængelig opdatering} other {# tilgængelige opdateringer}} — {list}.",
-      "join": "{rest} og {last}",
-      "sections_count": "{count, plural, one {# sektion} other {# sektioner}}",
-      "settings_count": "{count, plural, one {# indstilling} other {# indstillinger}}",
-      "content": "Indhold",
-      "settings": "Indstillinger",
-      "select_all": "Vælg alle",
-      "new": "Ny",
-      "updated": "Opdateret",
-      "locked": "{count, plural, one {# indsendelse — kan ikke opdateres} other {# indsendelser — kan ikke opdateres}}",
-      "edited_locally": "Du redigerede dette den {date} — træk erstatter dine ændringer.",
-      "removed_locally": "Du har slettet dette fra dit kursus.",
-      "also_adds": "Tilføjer også {kind}: {title}",
-      "template_value": "Skabelon: {value}",
-      "yours_value": "Dine: {value}",
-      "yes": "Ja",
-      "no": "Nej",
-      "empty_value": "Ingen",
-      "custom_value": "Brugerdefineret",
-      "selected": "{count, plural, one {# valgt} other {# valgte}}",
-      "pull": "Hent {count, plural, one {# ændring} other {# ændringer}}",
-      "pulled": "Hentede {count, plural, one {# ændring} other {# ændringer}} fra {title}",
-      "kind": {
-        "section": "Sektion",
-        "lesson": "Lektion",
-        "exercise": "Motion"
-      },
-      "detail": {
-        "title": "Titel",
-        "content": "Indhold",
-        "locales": "{locales} tilføjet"
-      },
-      "setting": {
-        "description": "Beskrivelse",
-        "bannerImage": "Forsidebillede",
-        "welcomeEmail": "Velkomstmail",
-        "completionDeadline": "Afslutningsfrist",
-        "lessonTabsOrder": "Lektionsfaner",
-        "contentGrouping": "Indholdsgruppering",
-        "progression": "Progression",
-        "comments": "Lektionens kommentarer",
-        "selfEnrollment": "Selvtilmelding",
-        "markdownExport": "Markdown eksport",
-        "lessonDownload": "Hent lektion",
-        "landingRequirements": "Landingskrav",
-        "landingDescription": "Landingsbeskrivelse",
-        "landingGoals": "Landingsmål",
-        "landingSkills": "Færdigheder",
-        "landingTools": "Værktøjer",
-        "landingInstructor": "Instruktør",
-        "pricing": "Prissætning",
-        "certificateDesign": "Certifikat design",
-        "certificateRules": "Certifikatregler",
-        "aiTutor": "AI underviser"
-      },
-      "section_description": "Dette kursus er oprettet fra en skabelon. Hent ændringerne, når du vil have dem — intet ændrer sig af sig selv.",
-      "updates_title": "{count, plural, one {# opdatering tilgængelig} other {# opdateringer tilgængelige}}",
-      "deleted_title": "Skabelon slettet",
-      "sheet_title": "Skabelonopdateringer",
-      "sheet_description": "Fra {title}, siden {date}. Vælg, hvad der skal hentes — intet fjernes fra dit kursus.",
-      "nothing_selected": "Intet valgt",
-      "loading": "Indlæser opdateringer…",
-      "value": {
-        "free": "Fri",
-        "sequential": "Sekventiel",
-        "no_price": "Gratis"
-      },
-      "template_label": "Skabelon",
-      "yours_label": "Dine"
-    },
-    "home": {
-      "heading": "Eller start fra en skabelon",
-      "description": "Et komplet kursus med lektioner, øvelser og indstillinger. Kopier det, og gør det derefter til dit.",
-      "browse": "Gennemse alle skabeloner"
-    }
-  },
-  "early_adopter_claim": {
-    "page": {
-      "title": "Betaling modtaget. Ét trin tilbage.",
-      "body": "Opret din konto eller log ind, så forbinder vi automatisk din Early Adopter-plan med dit akademi.",
-      "sign_up": "Opret min konto",
-      "log_in": "Log ind",
-      "continue": "Fortsæt til mit akademi"
-    },
-    "success": {
-      "title": "Din Early Adopter-plan er aktiv",
-      "body": "Din pris er låst, og alle Early Adopter-funktioner er nu låst op for dit akademi.",
-      "continue": "Kom i gang"
-    },
-    "errors": {
-      "invalid": "Dette link er ikke gyldigt. Tjek den e-mail, vi sendte dig, eller kontakt support.",
-      "expired": "Dette link er udløbet. Kontakt support, så hjælper vi dig med at forbinde din plan.",
-      "unavailable": "Dette planlink er allerede brugt eller er ikke længere aktivt. Kontakt support, hvis det er en fejl.",
-      "conflict": "Dette akademi har allerede en betalt plan, så vi kunne ikke forbinde denne. Kontakt support, så hjælper vi dig."
-    }
-  },
-  "whats_new": {
-    "new_badge": "Ny",
-    "read_full": "Læs hele ændringsloggen",
-    "close": "Luk"
   }
 }

@@ -1,5 +1,4 @@
 import { BaseApiWithErrors, classroomhub } from '$lib/utils/services/api';
-import { getErrMsg } from '$lib/utils/services/api/utils';
 import { snackbar } from '$features/ui/snackbar/store';
 import type {
   DeleteCourseContentRequest,
@@ -41,7 +40,7 @@ export class ContentApi extends BaseApiWithErrors {
         this.errors = {};
       },
       onError: (error) => {
-        snackbar.error(getErrMsg(error, 'Failed to update content'));
+        snackbar.error(error.message || 'Failed to update content');
       }
     });
 
@@ -64,7 +63,7 @@ export class ContentApi extends BaseApiWithErrors {
         this.errors = {};
       },
       onError: (error) => {
-        snackbar.error(getErrMsg(error, 'Failed to delete content'));
+        snackbar.error(error.message || 'Failed to delete content');
       }
     });
 

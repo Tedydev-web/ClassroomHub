@@ -6,6 +6,7 @@
   import { currentOrg } from '$lib/utils/store/org';
   import { onMount } from 'svelte';
   import { afterNavigate } from '$app/navigation';
+  import { tracking } from '@cio/tracking/client';
   import { getRequestBaseUrl } from '$lib/utils/services/api';
   import type { Snippet } from 'svelte';
   import type { PublicOrg } from '$features/app/types';
@@ -19,31 +20,23 @@
   }
 
   let { children, data }: Props = $props();
-  let trackPageView: ((fields: { kind: 'landing' | 'course'; path?: string }) => void) | null = null;
 
   onMount(() => {
     const apiBaseUrl = getRequestBaseUrl();
     if (!apiBaseUrl) return;
 
-    void import('@cio/analytics/client')
-      .then(({ analytics }) => {
-        analytics.init({
-          endpoint: `${apiBaseUrl.replace(/\/$/, '')}/dash/track`,
-          orgId: data.org?.id ?? undefined
-        });
-        trackPageView = analytics.pageView;
-        analytics.pageView({ kind: 'landing' });
-      })
-      .catch((error: unknown) => {
-        console.warn('Client analytics unavailable:', error);
-      });
+    tracking.init({
+      endpoint: `${apiBaseUrl.replace(/\/$/, '')}/dash/track`,
+      orgId: data.org?.id ?? undefined
+    });
+    tracking.pageView({ kind: 'landing' });
   });
 
   afterNavigate(({ to }) => {
     if (!to) return;
 
     const isCoursePage = /\/course\//.test(to.url.pathname);
-    trackPageView?.({
+    tracking.pageView({
       kind: isCoursePage ? 'course' : 'landing',
       path: to.url.pathname
     });

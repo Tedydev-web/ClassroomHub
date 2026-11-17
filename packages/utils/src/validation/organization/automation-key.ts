@@ -4,10 +4,6 @@ export const ZOrganizationApiKeyType = z.enum(['mcp', 'api', 'zapier']);
 export type TOrganizationApiKeyType = z.infer<typeof ZOrganizationApiKeyType>;
 
 export const ZOrganizationApiKeyScope = z.enum([
-  'course_import:draft:create',
-  'course_import:draft:read',
-  'course_import:draft:update',
-  'course_import:draft:publish',
   'course:read',
   'course:write',
   'course:tag:write',
@@ -30,6 +26,7 @@ export const ZOrganizationApiKeyScope = z.enum([
   'team:write',
   'organization:read',
   'organization:write',
+  'organization:domain:write',
   'public_api:*'
 ]);
 export type TOrganizationApiKeyScope = z.infer<typeof ZOrganizationApiKeyScope>;

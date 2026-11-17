@@ -8,6 +8,7 @@ export * from './content.svelte';
 export * from './exercise.svelte';
 export * from './exam-import.svelte';
 export * from './lesson.svelte';
+export * from './lesson-block.svelte';
 export * from './mark.svelte';
 export * from './newsfeed.svelte';
 export * from './people.svelte';

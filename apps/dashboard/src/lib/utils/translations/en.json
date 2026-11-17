@@ -144,7 +144,10 @@
   "account": {
     "switcher": {
       "your_account": "Your account",
-      "other_organizations": "Other organizations"
+      "other_organizations": "Other organizations",
+      "learning": "Learning",
+      "add_organization": "Add organization",
+      "current": "Current organization"
     },
     "workspaces": {
       "page_title": "Workspaces",
@@ -481,6 +484,14 @@
         "title": "Loading course…",
         "caption": "Please wait while we load your course data."
       }
+    },
+    "range": {
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "90d": "Last 90 days",
+      "all": "All time",
+      "label": "Time range",
+      "locked": "Upgrade to unlock this range"
     }
   },
   "compliance": {
@@ -572,6 +583,10 @@
     "reset_password": {
       "heading": "New Password",
       "description": "Enter your new password details"
+    },
+    "existing_account": {
+      "message": "An account with this email already exists.",
+      "cta": "Log in instead"
     }
   },
   "profileMenu": {
@@ -1255,7 +1270,9 @@
           "popover_title": "Select courses",
           "popover_empty": "No published courses available.",
           "search_no_results": "No courses match your search.",
-          "search_placeholder": "Search courses..."
+          "search_placeholder": "Search courses...",
+          "featured_toggle": "Show featured course",
+          "featured_toggle_desc": "Highlights your first course in a large block. Turn this off to list it with your other courses instead."
         }
       },
       "title": "Title",
@@ -1367,7 +1384,13 @@
       "active": "You don't have any active billing",
       "provider": "We use Polar to help manage your billing",
       "open_billing": "Open billing",
-      "error": "An error occurred while opening billing"
+      "admin_only": "Only organization admins can manage billing.",
+      "error": "An error occurred while opening billing",
+      "payment_failed": {
+        "warning": "Your last payment failed. Update your payment method before {date} to keep enrolling new students.",
+        "blocked": "Your last payment failed, so new students can't enrol. Update your payment method to resume enrollment.",
+        "action": "Update payment method"
+      }
     },
     "ai_credits": {
       "sub_title": "AI credits",
@@ -1445,9 +1468,43 @@
       "not_available": "N/A"
     },
     "upload": {
-      "videos": "Upload videos",
-      "documents": "Upload documents",
-      "more_options": "More upload options"
+      "files": "Upload files",
+      "add_video_link": "Add a video link",
+      "more_options": "More upload options",
+      "dialog_title": "Upload files",
+      "drag_drop": "Drag and drop files here, or click to browse",
+      "limits": "Videos and documents. Up to {count} files at a time, {size} each.",
+      "limits_by_kind": "Up to {count} files at a time. Videos up to {videoSize}, documents up to {documentSize}.",
+      "add_more": "Add more files",
+      "minimize": "Minimize",
+      "maximize": "Open the upload window",
+      "expand": "Show files",
+      "collapse": "Hide files",
+      "close": "Close",
+      "done": "Done",
+      "keep_in_background": "Continue in background",
+      "upgrade": "Upgrade to upload files to your media library",
+      "status": {
+        "queued": "Waiting",
+        "completed": "Completed",
+        "failed": "Failed",
+        "retry": "Try again",
+        "remove": "Remove file",
+        "uploading_progress": "Uploading {percent}%",
+        "size_progress": "{uploaded} of {total}"
+      },
+      "summary": {
+        "uploading": "{done} of {total} files uploaded",
+        "completed": "{count} uploads complete",
+        "failed": "{count} of {total} uploads failed"
+      },
+      "errors": {
+        "unsupported_type": "{name} is not a supported video or document.",
+        "too_large": "{name} is larger than {size}.",
+        "too_many": "You can upload up to {count} files at a time.",
+        "generic": "Upload failed"
+      },
+      "switch_organization_confirm": "Switching organizations cancels the uploads still in progress. Switch anyway?"
     },
     "storage": {
       "total_bytes": "Total Storage",
@@ -1490,7 +1547,8 @@
     "status": {
       "active": "Active",
       "archived": "Archived",
-      "processing": "Processing"
+      "processing": "Processing",
+      "upload_not_finished": "Upload not finished"
     },
     "table": {
       "title": "Title",
@@ -1674,8 +1732,8 @@
     "back_to_app": "Back to app",
     "create": "Create",
     "dashboard": "Dashboard",
-    "stats": "Stats",
     "analytics": "Analytics",
+    "marketing": "Marketing",
     "compliance": "Compliance",
     "courses": "Courses",
     "tags": "Tags",
@@ -1699,7 +1757,8 @@
     "upgrade_left": "{count} left",
     "cohorts": "Cohorts",
     "exit_course": "Exit this course",
-    "exit_cohort": "Exit this cohort"
+    "exit_cohort": "Exit this cohort",
+    "org_analytics": "Academy"
   },
   "pricing": {
     "plan_names": {
@@ -2026,6 +2085,26 @@
     "sitename": "Academy subdomain already exists",
     "error_organization": "Something went wrong while creating this organization. Please reload and try again"
   },
+  "org_chooser": {
+    "page_title": "Your organizations",
+    "title": "Pick an academy to continue",
+    "subtitle": "You have access to {count, plural, one {# academy} other {# academies}}. Choose where you want to land.",
+    "managed_heading": "Organizations you manage",
+    "learning_heading": "Learning in",
+    "invites_heading": "Pending invitations",
+    "open_dashboard": "Open the {name} dashboard",
+    "open_academy": "Open {name} on {host}",
+    "invited_as": "Invited as {role}",
+    "accept_invite": "Accept",
+    "invites_error": "Couldn't load your invitations. Check your connection and try again.",
+    "invites_retry": "Try again",
+    "create_heading": "Run your own academy",
+    "create_description": "Create an organization, publish courses and invite your own learners.",
+    "create_cta": "Create organization",
+    "for_teams": "For teams",
+    "different_account": "Not seeing your academy?",
+    "different_account_cta": "Try a different email"
+  },
   "navigation": {
     "goto": "Go to",
     "courses": "Courses",
@@ -2171,6 +2250,34 @@
           "description": "Optional background image behind login, signup, and other account pages on your organization's site.",
           "paid_plan_note": "Upgrade your plan to customize the sign-in background.",
           "preview_alt": "Sign-in background preview"
+        },
+        "student_home": {
+          "heading": "Student home",
+          "description": "Choose where signed-in students go when they open your academy’s homepage. Visitors who aren’t signed in, and your team, still see your landing page.",
+          "label": "Authenticated student home",
+          "learn_more": "Learn more",
+          "placeholder": "Search pages and courses",
+          "option_default": "Landing page (default)",
+          "group_pages": "Learning portal",
+          "group_courses": "Courses",
+          "reason_disabled_toggle": "Turn it on in the Dashboard section below",
+          "reason_paid_plan": "Available on paid plans",
+          "courses_empty": "No published courses yet",
+          "load_more": "Load more",
+          "search_empty": "No pages or courses match \"{query}\"",
+          "warning_unavailable": "{destination} isn’t available to students right now, so they’re sent to Dashboard instead. Choose another destination or make it available again.",
+          "warning_course_missing": "The course you chose was deleted or unpublished, so students are sent to Dashboard instead.",
+          "course_hint_open": "Enrolled students go straight to their next lesson. Students who aren’t enrolled can join in one click.",
+          "course_hint_restricted": "Enrolled students go straight to their next lesson. This course is paid or invite-only, so students who aren’t enrolled go to Dashboard.",
+          "unavailable_badge": "Unavailable",
+          "course_type_live": "Live",
+          "course_type_compliance": "Compliance"
+        }
+      },
+      "landing_page": {
+        "student_home_notice": {
+          "notice": "Signed-in students skip this page and go to {destination}.",
+          "change": "Change"
         }
       }
     }
@@ -2284,7 +2391,9 @@
       "date_created": "Date Created",
       "last_updated_at": "Last Updated At",
       "published": "Published",
-      "lessons": "Lessons"
+      "lessons": "Lessons",
+      "name": "Name",
+      "price": "Price"
     },
     "course_card": {
       "empty_title": "No Courses Created",
@@ -2496,7 +2605,11 @@
       "preview": "Preview course",
       "preview_missing_slug": "Generate and save a course slug before previewing.",
       "view_as_student": "View as student",
-      "view_course_site": "View Course Site"
+      "view_course_site": "View Course Site",
+      "assistant_pop_out": "Pop out chat",
+      "assistant_close_floating": "Close floating chat",
+      "assistant_tip": "Tip: use the pop-out icon to float the assistant while you work.",
+      "assistant_tip_dismiss": "Dismiss tip"
     },
     "view_course_site": {
       "unpublished_title": "Publish your course",
@@ -2607,6 +2720,18 @@
           "watch_threshold": "Watch threshold (%)"
         },
         "settings": {
+          "access": {
+            "title": "Access",
+            "description": "Students can't open a locked lesson until you unlock it."
+          },
+          "comments": {
+            "title": "Lesson comments",
+            "description": "Choose whether students can view and add comments on this lesson.",
+            "enabled": "Comments enabled",
+            "disabled": "Comments disabled",
+            "disabled_by_course": "Comments are disabled for the entire course, so this lesson setting cannot be changed.",
+            "change_course_setting": "Change this in course settings"
+          },
           "progression": {
             "heading": "Progression",
             "intro": "Choose how students complete this lesson and move through the course.",
@@ -2686,6 +2811,12 @@
           "activate": "Activate",
           "cancel": "Cancel"
         },
+        "header": {
+          "mode_label": "Lesson mode",
+          "mode_edit": "Edit",
+          "mode_preview": "Preview",
+          "mode_shortcut": "Toggle mode"
+        },
         "add_lesson": {
           "button_title": "Add",
           "start_reorder": "Reorder",
@@ -2705,6 +2836,9 @@
           "delete_tooltip": "Delete this lesson",
           "cancel": "Cancel"
         },
+        "empty_title": "This course is empty",
+        "empty_description": "Add a lesson, an exercise or a certificate to start building it.",
+        "empty_drawer_certificates": "Certificates",
         "add_content": "Add content",
         "expand_content": "Expand content",
         "collapse_content": "Collapse content",
@@ -2751,7 +2885,6 @@
         "autosaving": "Autosaving...",
         "saving": "Saving…",
         "saved": "Saved",
-        "draft_recovery": "An unsaved draft was found for this lesson. Would you like to restore it?",
         "done": "Done",
         "edit": "Edit",
         "mark_as": "Mark as",
@@ -2762,12 +2895,6 @@
         "prev_shortcut": "Previous (←)",
         "next_shortcut": "Next (→)",
         "materials": {
-          "body_heading": "No note, video or slide added for this lesson yet",
-          "body_content": "Share your knowledge with your students by creating engaging content. Start by clicking on",
-          "get_started": "Get Started",
-          "no_content": "No Content",
-          "no_translation": "No translation for the selected language",
-          "button": "button",
           "show_transcript": "Show transcript",
           "summarize_lesson": "Summarize lesson",
           "summarize_lesson_prompt": {
@@ -2777,13 +2904,7 @@
           },
           "tabs": {
             "note": {
-              "title": "Note",
-              "placeholder": "Write your lesson note here",
-              "ai": {
-                "outline": "Generate Lesson Outline",
-                "note": "Generate Lesson Note",
-                "activities": "Generate Lesson Activities"
-              }
+              "placeholder": "Write your lesson note here"
             },
             "slide": {
               "title": "Slide",
@@ -2805,7 +2926,9 @@
                 "preview": "Preview",
                 "embed_ready": "Embed ready",
                 "invalid_embed": "Paste the full iframe embed code from this platform.",
-                "unsupported": "That embed is from a platform we do not support yet."
+                "unsupported": "That embed is from a platform we do not support yet.",
+                "platform_mismatch": "This is a {detected} embed, not {selected}.",
+                "preview_in_platform": "Preview in {platform}"
               },
               "platforms": {
                 "google-slides": {
@@ -2870,20 +2993,13 @@
                 }
               }
             },
-            "settings": {
-              "title": "Settings"
-            },
             "video": {
-              "title": "Video",
               "vimeo_link": "Vimeo Link",
               "embed_link": "Embed Link",
               "google_drive": "Google Drive",
               "upload": "Upload",
               "library": "Library",
-              "button": "Add/Edit Video(s)",
               "remove_video": "Remove video",
-              "empty_title": "No videos yet",
-              "empty_description": "Add videos from YouTube, Vimeo, Google Drive, embed links, upload, or your media library",
               "add_video": {
                 "title": "Add a Video",
                 "add_by": "Add By",
@@ -2925,7 +3041,8 @@
                 "search_library_action": "Search",
                 "loading_library": "Loading media library...",
                 "no_library_videos": "No videos available in your media library",
-                "add_from_library": "Add from library",
+                "add_from_library": "Add",
+                "upload_not_finished": "Upload not finished. This video has no file yet, so it can't be added.",
                 "cancel_upload": "Cancel Upload",
                 "upload_cancelled": "Upload cancelled by user",
                 "max_files": "{count, plural, one {You can upload # file} other {You can upload # files}}",
@@ -2995,52 +3112,97 @@
               }
             },
             "document": {
-              "title": "Docs",
-              "add_document": "Add Document",
-              "no_document": "No documents uploaded yet",
-              "view_document": "View Document",
-              "download": "Download",
-              "upload_document": "Upload Document",
               "upload_title": "Upload Document",
-              "upload_description": "Upload PDF, DOCX, or DOC files. Maximum size: 5MB",
+              "upload_description": "Upload PDF, DOCX, DOC, CSV, XLSX, XLS, IPYNB, or PY files",
+              "up_to_size_each": "(up to {size} each)",
+              "uploading_progress": "Uploading {percent}%",
+              "queued": "Waiting",
+              "completed": "Completed",
+              "failed": "Failed",
+              "finish": "Finish",
+              "max_files_error": "You can upload up to {count} files at once.",
+              "size_progress": "{uploaded} of {total}",
               "drag_drop": "Drag and drop your document here",
-              "or": "or",
-              "choose_file": "Choose File",
-              "cancel": "Cancel",
-              "uploading": "Uploading...",
-              "upload_success": "Document uploaded successfully!",
               "upload_error": "Failed to upload document",
-              "file_type_error": "File type not supported. Please upload PDF, DOCX, or DOC files.",
+              "file_type_error": "File type not supported. Please upload PDF, DOCX, DOC, CSV, XLSX, XLS, IPYNB, or PY files.",
               "file_size_error": "File size too large. Maximum size is {size}.",
-              "type": "Type",
-              "size": "Size",
-              "upload_error_title": "Upload Error",
-              "upload_error_message": "Unsupported file format or upload failed",
-              "upload_error_try_again": "Please try again with a valid document file",
-              "try_again": "Try Again",
               "upgrade": "Upgrade your plan to upload documents",
-              "cancel_upload": "Cancel Upload",
-              "upload_cancelled": "Upload cancelled by user",
-              "downloading": "Downloading...",
-              "download_success": "Document downloaded successfully",
-              "download_error": "Failed to download document",
-              "view_pdf": "View PDF",
-              "remove_document": "Remove document",
-              "delete": "Delete",
-              "page_of": "Page {page} of {total}",
-              "loading_pdf": "Loading PDF...",
-              "failed_to_load_pdf": "Failed to load PDF document",
-              "failed_to_render_pdf": "Failed to render PDF page",
-              "use_arrow_keys": "Use arrow keys to navigate, +/- to zoom, or click the controls above. Right-click is disabled.",
-              "empty_title": "No documents yet",
-              "empty_description": "Upload documents to share with your students",
-              "attachments_heading": "Attachments",
-              "file_count": "{count, plural, one {# file} other {# files}}",
-              "view_file": "View file",
-              "reorder_file": "Reorder file"
+              "no_library_documents": "No documents available in your media library",
+              "selected_count": "{count} selected",
+              "clear_selection": "Clear",
+              "add_one_file": "Add 1 file",
+              "add_files": "Add {count} files",
+              "remove_document": "Remove document"
             }
           },
-          "button_done": "Done"
+          "button_done": "Done",
+          "blocks": {
+            "add_content": "Add content",
+            "types": {
+              "note": "Note",
+              "video": "Video",
+              "slides": "Slides",
+              "document": "Document",
+              "image": "Image"
+            },
+            "ai": {
+              "title": "Draft a note with AI",
+              "prompt_label": "Prompt",
+              "prompt_placeholder": "e.g. A short introduction to the water cycle for beginners"
+            },
+            "example": "Example",
+            "change_type": "Change {type}",
+            "edit_type": "Edit {type}",
+            "remove": "Remove block",
+            "move_up": "Move up",
+            "move_down": "Move down",
+            "actions": "Block actions",
+            "drag": "Drag to reorder",
+            "drag_hint": "Drag the handle on a block to reorder it. You can also use Move up and Move down from its menu.",
+            "dismiss_hint": "Dismiss reorder hint",
+            "empty_title": "Start building this lesson",
+            "empty_description": "Add a note, video, slides, document, or image. You can add as many blocks as you need, in any order.",
+            "empty_preview_title": "Nothing to preview yet",
+            "empty_preview_description": "This lesson has no content for students to see. Switch to {editLabel} to add a note, video, slides, document, or image.",
+            "empty_learner_title": "This lesson isn't ready yet",
+            "empty_learner_description": "Your instructor hasn't added any content to this lesson. Check back soon.",
+            "empty_note": "This note is empty.",
+            "scroll_rail": "Lesson blocks",
+            "save_failed": "This change couldn't be saved, so the block was restored. {reason}",
+            "go_to_block": "Go to block {index}",
+            "reading_density": {
+              "title": "Reading density",
+              "description": "Controls the spacing between blocks for learners. It does not change the editing canvas.",
+              "compact": "Compact",
+              "comfortable": "Comfortable",
+              "spacious": "Spacious"
+            },
+            "settings": {
+              "title": "Lesson settings",
+              "description": "Manage this lesson without leaving the content canvas."
+            },
+            "image": {
+              "upload": "Upload image",
+              "upload_error": "Failed to upload image. Please try again.",
+              "change": "Change image",
+              "settings": "Image settings",
+              "alt": "Alt text",
+              "alt_placeholder": "Describe the image for learners using assistive technology",
+              "fit": "Fit",
+              "fit_cover": "Fill",
+              "fit_contain": "Fit"
+            },
+            "document": {
+              "view_file": "View file",
+              "download": "Download",
+              "download_success": "Document downloaded successfully",
+              "download_error": "Failed to download document",
+              "try_again": "Try Again"
+            },
+            "slides": {
+              "add_slide": "Add slide"
+            }
+          }
         },
         "exercises": {
           "heading": "All Exercises",
@@ -3108,6 +3270,8 @@
             "settings_completion_policy": "Completion rule",
             "settings_completion_submitted": "Submitted — any submission counts",
             "settings_completion_passed": "Passed — minimum score required",
+            "settings_completion_none": "None — optional",
+            "settings_completion_none_helper": "This exercise does not block course progression and is not required for course completion or certificates.",
             "settings_pass_threshold": "Pass threshold (%)",
             "settings_section_display": "Section question display",
             "settings_section_display_helper": "Choose whether students work through one question or the whole section at a time.",
@@ -3390,6 +3554,7 @@
                 "status_completed": "Graded",
                 "status_pending": "Pending",
                 "counts_as_complete": "Counts as complete",
+                "optional": "Optional",
                 "passed": "Passed",
                 "not_passed": "Not passed",
                 "no_submission_title": "Nothing handed in yet",
@@ -3741,15 +3906,22 @@
           "comment_btn": "Comment",
           "cancel_btn": "Cancel",
           "load_more_btn": "Load more",
-          "comment_error": "Failed to post comment. Please try again.",
           "edit": "Edit",
-          "delete": "Delete"
+          "delete": "Delete",
+          "comment_error": "Failed to post comment. Please try again.",
+          "save_btn": "Save",
+          "unknown_user": "Unknown",
+          "actions": "Comment actions",
+          "read_more": "Read more",
+          "show_less": "Show less",
+          "see_all": "See all comments ({count})",
+          "show_more": "Show more comments"
         },
         "version_history": {
           "title": "Version history",
           "fetch_more_versions": "Fetch more versions",
           "current_version": "Current version",
-          "restore_version": "Restore this version",
+          "restore_version": "Restore this block",
           "edit_count": "{count, plural, one {# edit} other {# edits}}",
           "today": "Today",
           "yesterday": "Yesterday",
@@ -3759,7 +3931,39 @@
             "publish": "Published"
           },
           "by_author": "by {name}",
-          "empty": "No versions yet"
+          "empty": "No versions yet",
+          "block_label": "Text block {number} of {count}",
+          "restore_failed": "Could not restore this version",
+          "shared_restore_hint": "This text block is shared with other lessons. Restoring gives this lesson its own copy, and the other lessons keep their current text.",
+          "structure_change": "Structure",
+          "structure_state": "Starting point: how the lesson's blocks were laid out before the first recorded change.",
+          "restore_lesson": "Restore whole lesson",
+          "restore_lesson_failed": "Could not restore the lesson",
+          "undo_change": "Undo",
+          "undo_failed": "Could not undo this change. If something it changed was edited afterwards, restore the version you want instead.",
+          "removed_block_label": "Removed text block",
+          "restore_lesson_confirm": "Replace the whole lesson with this version?",
+          "by_assistant": "Assistant",
+          "by_restore": "Restore",
+          "by_ai_client": "AI client",
+          "by_api": "API",
+          "change_kind": {
+            "added": "Added",
+            "removed": "Removed",
+            "moved": "Moved",
+            "edited": "Changed"
+          },
+          "change_added": "Added {name}",
+          "change_removed": "Removed {name}",
+          "change_moved": "Moved {name}",
+          "change_edited": "Changed {name}",
+          "block_type": {
+            "note": "text block",
+            "video": "video",
+            "slides": "slides",
+            "document": "document",
+            "image": "image"
+          }
         },
         "no_section": "No section",
         "student_share_your_knowledge": "No lessons have been added to this course yet. Please check back later.",
@@ -4353,7 +4557,10 @@
           "enrolled_success": "You're enrolled in this course.",
           "enrolled_verify_email": "You're enrolled! Verify your email to access this course.",
           "student_limit_reached": "{orgName} has reached its student capacity. Please contact your organization administrator.",
-          "members_only": "Only members of this organization can enroll. Ask an administrator for an invitation."
+          "members_only": "Only members of this organization can enroll. Ask an administrator for an invitation.",
+          "invite_restricted_email": "This invitation was sent to {inviteEmail}, but you're signed in as {currentEmail}. Sign out and continue with the invited email.",
+          "invite_restricted": "This invitation is restricted to a different account. Sign out and continue with the invited account.",
+          "switch_account": "Sign out and switch account"
         },
         "course_content": "Course content",
         "modules": "modules",
@@ -4422,8 +4629,6 @@
         "reports": "Make grading reports available for lessons",
         "disabled": "Disabled",
         "enabled": "Enabled",
-        "order": "Order Lessons Tab",
-        "drag": "Drag and drop the labels to re-order your material tabs",
         "welcome_email": {
           "title": "Welcome email",
           "description": "Customize the email students receive after they enroll. Add a personal note, instructions, or a live session link.",
@@ -4759,6 +4964,10 @@
       "csv_hint": "UTF-8 CSV with an email column. Up to {rows} rows, 5 MB.",
       "download_template": "Download the template",
       "paste_hint": "One address per line, or comma separated.",
+      "edit_email": "Edit email",
+      "edit_name": "Edit name",
+      "search_placeholder": "Name or email",
+      "search_no_results": "No rows match your search.",
       "review": "Review",
       "done": "Done",
       "submit_count": "Import {count} students",
@@ -4816,7 +5025,6 @@
     "filter": {
       "status": "Member status",
       "status_active": "Active",
-      "status_deactivated": "Deactivated",
       "status_archived": "Archived",
       "last_login": "Last login",
       "last_activity": "Last activity",
@@ -4852,29 +5060,21 @@
       "clear": "Clear",
       "action": {
         "archive": "Archive {count} students",
-        "deactivate": "Deactivate {count} students",
-        "reactivate": "Reactivate {count} students",
         "unarchive": "Unarchive {count} students",
         "delete": "Delete {count} students"
       },
       "confirm_title": {
         "archive": "Archive {count} students?",
-        "deactivate": "Deactivate {count} students?",
-        "reactivate": "Reactivate {count} students?",
         "unarchive": "Unarchive {count} students?",
         "delete": "Permanently remove {count} students?"
       },
       "confirm_body": {
         "archive": "They lose access and free up a seat on your plan. You can unarchive them at any time.",
-        "deactivate": "They lose access but keep their seat on your plan. You can reactivate them at any time.",
-        "reactivate": "They regain access to your organization and its courses.",
         "unarchive": "They regain access and take a seat on your plan again.",
         "delete": "This removes them from this organization and cannot be undone. Their account, submissions and results are kept."
       },
       "confirm_action": {
         "archive": "Archive",
-        "deactivate": "Deactivate",
-        "reactivate": "Reactivate",
         "unarchive": "Unarchive",
         "delete": "Delete permanently"
       },
@@ -4897,92 +5097,15 @@
       "queued_lost": "We lost track of this run. Reload to see the current state."
     }
   },
-  "analytics": {
-    "title": "Analytics",
-    "courses": "Courses",
-    "progress": "Progress",
-    "progress_description": "{value, number} of {total, number} complete",
-    "incomplete": "Incomplete",
-    "completed": "Completed",
-    "complete": "complete",
-    "last_seen": "Last seen",
-    "a_while_ago": "a while ago",
-    "just_now": "just now",
-    "minutes_ago": "{count, plural, one {# minute ago} other {# minutes ago}}",
-    "hours_ago": "{count, plural, one {# hour ago} other {# hours ago}}",
-    "days_ago": "{count, plural, one {# day ago} other {# days ago}}",
-    "months_ago": "{count, plural, one {# month ago} other {# months ago}}",
-    "years_ago": "{count, plural, one {# year ago} other {# years ago}}",
-    "exercises": "Exercises",
-    "graded": "Graded",
-    "not_graded": "Not Graded",
-    "enrolled_courses": "Enrolled Courses",
-    "enrolled_courses_description": "All enrolled courses",
-    "overall_course_progress": "Overall Course Progress",
-    "overall_course_progress_description": "Percentage of completed lessons",
-    "total_average_grade": "Total Average Grade",
-    "total_average_grade_description": "Based on exercise grades across all course",
-    "overall_course_progress_user_description": "Based on lesson completion",
-    "assignment_completion": "Assignment Completion",
-    "assignment_completion_description": "Percentage of completed assignments",
-    "average_grade_description": "Average grade of all completed assignments",
-    "students": "Students",
-    "lessons": "Lessons",
-    "tutors": "tutors",
-    "avg_grade": "Avg grade",
-    "completion_rate": "Completion rate",
-    "student_progress_overview": "Student Progress Overview",
-    "student_name": "Student Name",
-    "lessons_completed": "Lessons Completed",
-    "exercises_submitted": "Exercises Submitted",
-    "average_grade": "Average Grade",
-    "actions": "Actions",
-    "view_details": "View Details",
-    "no_students_found": "No Students Found",
-    "no_students_description": "There are no students enrolled in this course yet. Students will appear here once they join the course.",
-    "showing_students": "Showing {start} to {end} of {total} students",
-    "no_analytics_data": "No Analytics Data",
-    "no_analytics_description": "Unable to load analytics data for this course. Please try again later or contact support if the issue persists.",
-    "student": "Student",
-    "student_progress_distribution": "Student Progress Distribution",
-    "grade_distribution": "Grade Distribution",
-    "progress_80_plus": "80%+ Progress",
-    "progress_60_79": "60-79% Progress",
-    "progress_below_60": "Below 60% Progress",
-    "grade_90_plus": "90%+ Grade",
-    "grade_80_89": "80-89% Grade",
-    "grade_70_79": "70-79% Grade",
-    "grade_below_70": "Below 70% Grade",
-    "number_of_students": "Number of Students",
-    "progress_range": "Progress Range",
-    "grade_range": "Grade Range",
-    "no_progress_data": "No progress data available",
-    "no_grade_data": "No grade data available",
-    "loading_chart": "Loading chart...",
-    "no_data_default": "No data available",
-    "no_data_default_description": "There is no data to display at this time.",
+  "marketing": {
+    "title": "Marketing",
     "subtitle": "Understand how visitors discover your courses and convert into students.",
-    "course_metrics": {
-      "page_subtitle": "Enrollment, lesson completion, grades, and per-student progress for this course.",
-      "progress_distribution_card_description": "How many students fall into each completion band.",
-      "grade_distribution_card_description": "How many students fall into each grade band.",
-      "students_table_description": "Sortable overview with links to student profiles.",
-      "kpi_team_tutors": "{count, plural, one {# tutor on the course team} other {# tutors on the course team}}",
-      "kpi_lessons_exercises": "{count, plural, one {# exercise} other {# exercises}} mapped to lessons",
-      "kpi_progress_grade": "{grade}% average exercise grade across enrolled students"
-    },
     "tabs": {
       "overview": "Overview",
       "funnel": "Funnel",
       "geography": "Geography",
       "course_types": "Course types"
     },
-    "range": {
-      "7d": "Last 7 days",
-      "30d": "Last 30 days",
-      "90d": "Last 90 days"
-    },
-    "refresh": "Refresh",
     "kpi": {
       "landing_views": "Landing views",
       "unique_visitors": "Unique visitors",
@@ -5040,7 +5163,45 @@
     },
     "load_failed_title": "Couldn't load analytics",
     "load_failed_description": "The request failed, so there is nothing to show yet. This course may well have data.",
-    "load_failed_retry": "Try again",
+    "load_failed_retry": "Try again"
+  },
+  "student_progress": {
+    "courses": "Courses",
+    "progress": "Progress",
+    "progress_description": "{value, number} of {total, number} complete",
+    "incomplete": "Incomplete",
+    "completed": "Completed",
+    "complete": "complete",
+    "last_seen": "Last seen",
+    "a_while_ago": "a while ago",
+    "just_now": "just now",
+    "minutes_ago": "{count, plural, one {# minute ago} other {# minutes ago}}",
+    "hours_ago": "{count, plural, one {# hour ago} other {# hours ago}}",
+    "days_ago": "{count, plural, one {# day ago} other {# days ago}}",
+    "months_ago": "{count, plural, one {# month ago} other {# months ago}}",
+    "years_ago": "{count, plural, one {# year ago} other {# years ago}}",
+    "exercises": "Exercises",
+    "graded": "Graded",
+    "not_graded": "Not Graded",
+    "enrolled_courses": "Enrolled Courses",
+    "enrolled_courses_description": "All enrolled courses",
+    "overall_course_progress": "Overall Course Progress",
+    "overall_course_progress_description": "Percentage of completed lessons",
+    "total_average_grade": "Total Average Grade",
+    "total_average_grade_description": "Based on exercise grades across all course",
+    "overall_course_progress_user_description": "Based on lesson completion",
+    "assignment_completion": "Assignment Completion",
+    "assignment_completion_description": "Percentage of completed assignments",
+    "average_grade_description": "Average grade of all completed assignments",
+    "lessons": "Lessons",
+    "tutors": "tutors",
+    "avg_grade": "Avg grade",
+    "lessons_completed": "Lessons Completed",
+    "average_grade": "Average Grade",
+    "student": "Student",
+    "loading_chart": "Loading chart...",
+    "no_data_default": "No data available",
+    "no_data_default_description": "There is no data to display at this time.",
     "course_progress": "Course progress",
     "exercises_completed": "Exercises submitted"
   },
@@ -5065,7 +5226,7 @@
     "read_docs": "Read docs",
     "permissions": {
       "disabled_title": "Read-only access",
-      "disabled_description": "Only organization admins can create, rotate, or revoke automation keys. Teachers can review the setup instructions here."
+      "disabled_description": "Only organization admins can manage automation, including connected apps and keys."
     },
     "tabs": {
       "mcp": "MCP",
@@ -5311,6 +5472,75 @@
           "no_response": "No response was received."
         }
       }
+    },
+    "clients": {
+      "claude_code": "Claude Code",
+      "codex": "Codex",
+      "cursor": "Cursor",
+      "opencode": "OpenCode",
+      "curl": "cURL",
+      "javascript": "JavaScript",
+      "python": "Python",
+      "go": "Go"
+    },
+    "keys": {
+      "active": "Active",
+      "revoked": "Revoked",
+      "rotate": "Rotate",
+      "revoke": "Revoke",
+      "created_at_label": "Created:",
+      "last_used_label": "Last used:",
+      "never_used": "Never",
+      "table_key": "Key",
+      "table_status": "Status",
+      "table_created": "Created",
+      "table_last_used": "Last used",
+      "scopes_label": "Scopes:",
+      "revoke_confirm": "Revoke this automation key?",
+      "rotate_confirm": "Rotate this automation key?",
+      "reveal": {
+        "description": "Copy this key now. It won't be shown again.",
+        "copy": "Copy",
+        "copied": "Copied",
+        "how_to_use": "How to use this key",
+        "close": "Close"
+      }
+    },
+    "mcp": {
+      "page_subtitle": "Connect AI tools to ClassroomHub by signing in. Remove an app anytime to cut off its access.",
+      "keys": {
+        "title": "MCP keys",
+        "description": "These older keys keep working, but new MCP keys can no longer be created. Rotate or revoke them here, and connect new clients by signing in.",
+        "reveal_title": "Your new MCP key",
+        "deprecated_badge": "Deprecated"
+      },
+      "connections_tab": "Connections"
+    },
+    "api": {
+      "subtitle": "Manage API keys to integrate with the ClassroomHub public API.",
+      "keys": {
+        "title": "API keys",
+        "description": "These keys authenticate the current organization when calling the ClassroomHub public API.",
+        "generate": "Generate API key",
+        "reveal_title": "Your new API key",
+        "empty_title": "No API keys yet",
+        "empty_description": "Create the first org-scoped API key to use the ClassroomHub public API.",
+        "modal": {
+          "title": "Create API key",
+          "description": "Choose a name for this API key before it is generated.",
+          "name_label": "Key name",
+          "name_placeholder": "My API integration",
+          "cancel": "Cancel",
+          "save": "Create key"
+        }
+      },
+      "setup": {
+        "title": "Quick start",
+        "description": "Use your API key as a Bearer token on every request. Replace the placeholder with a key from above, or paste the secret immediately after you generate one."
+      }
+    },
+    "zapier": {
+      "page_subtitle": "Automate ClassroomHub with thousands of apps through Zapier. Coming soon."
     }
   },
   "lms_navigation": {
@@ -5433,6 +5663,8 @@
       "delete_in_use": "This video is still attached to a lesson. Remove it there first.",
       "delete_failed": "Failed to delete video",
       "added_to_lesson": "Video added to lesson",
+      "document_added_to_lesson": "Document added to lesson",
+      "documents_added_to_lesson": "Documents added to lesson",
       "download_failed": "Failed to get asset download URL",
       "thumbnail_uploaded": "Thumbnail uploaded",
       "thumbnail_upload_failed": "Failed to upload thumbnail",
@@ -5706,6 +5938,25 @@
       "success": "Thanks. We’ll review this report.",
       "error": "Could not submit the report. Please try again.",
       "already_submitted": "You’ve already reported this."
+    },
+    "analytics": {
+      "reminder_sent": "Reminder sent",
+      "reminder_not_sent": "Reminder not sent: already sent today, or the student turned off these emails",
+      "reminder_failed": "Couldn't send the reminder",
+      "reminders_sending": "Sending reminders…",
+      "reminders_sent": "{count, plural, one {# reminder sent} other {# reminders sent}}",
+      "reminders_truncated": "{count, plural, one {# reminder sent} other {# reminders sent}}. Too many overdue students to send at once — narrow the course to reach the rest.",
+      "students_refresh_failed": "Couldn't refresh the student list",
+      "refresh_failed": "Couldn't refresh analytics",
+      "target_saved": "Student target saved",
+      "target_failed": "Couldn't save the student target",
+      "target_invalid": "Enter a whole number from 1 to 1,000,000"
+    },
+    "oauth": {
+      "revoked": "App access removed"
+    },
+    "org_switcher": {
+      "open_academy_failed": "Couldn't open that academy. Please try again."
     }
   },
   "specialization": {
@@ -6020,6 +6271,18 @@
         "create_lesson": "Creating lesson",
         "update_lesson": "Updating lesson",
         "update_lesson_content": "Writing lesson content",
+        "add_lesson_note_block": "Adding a text block",
+        "remove_lesson_block": "Removing a text block",
+        "move_lesson_block": "Moving a block",
+        "add_lesson_slides_block": "Adding slides",
+        "add_lesson_image_block": "Adding an image",
+        "update_lesson_block_settings": "Updating block settings",
+        "update_lesson_block_requirements": "Updating completion rules",
+        "detach_lesson_block": "Detaching a shared block",
+        "list_block_library": "Searching the block library",
+        "attach_library_block": "Adding a library block",
+        "move_lesson_block_to_lesson": "Moving a block to another lesson",
+        "attach_document_to_lesson": "Adding a document",
         "create_exercise": "Creating exercise",
         "create_exercise_section": "Creating exercise section",
         "update_exercise": "Updating exercise",
@@ -6036,7 +6299,10 @@
         "fetch_documentation_url_with_url": "Reading {url}",
         "list_youtube_playlist_videos": "Listing playlist videos",
         "get_lesson_transcript": "Reading video transcript",
-        "add_youtube_video_to_lesson": "Embedding YouTube video"
+        "add_youtube_video_to_lesson": "Embedding YouTube video",
+        "get_lesson_history": "Reading lesson history",
+        "restore_lesson_version": "Restoring an earlier version",
+        "undo_lesson_change": "Undoing a change"
       },
       "meta": {
         "lesson_char_count": "({count, plural, one {# character} other {# characters}})",
@@ -6051,6 +6317,17 @@
         "create_lesson": "Created lesson: {title}",
         "update_lesson": "Updated lesson: {title}",
         "update_lesson_content_fallback": "Wrote {count, plural, one {# character} other {# characters}}",
+        "remove_lesson_block": "Removed a text block from {title}",
+        "move_lesson_block": "Moved a block in {title}",
+        "add_lesson_slides_block": "Added slides to {title}",
+        "add_lesson_image_block": "Added an image to {title}",
+        "update_lesson_block_settings": "Updated a block in {title}",
+        "update_lesson_block_requirements": "Updated completion rules in {title}",
+        "detach_lesson_block": "Gave {title} its own copy of a shared block",
+        "list_block_library": "Searched the block library",
+        "attach_library_block": "Added a library block to {title}",
+        "move_lesson_block_to_lesson": "Moved a block to {title}",
+        "attach_document_to_lesson": "Added document: {title}",
         "create_exercise": "Created exercise «{title}» · {count, plural, one {# question} other {# questions}}",
         "update_exercise": "Updated exercise: {title}",
         "update_exercise_section": "Updated exercise section: {title}",
@@ -6076,7 +6353,10 @@
         "get_lesson_transcript_plan_gated": "Transcripts require a paid plan",
         "get_lesson_transcript_no_credits": "Out of AI credits to fetch transcripts",
         "get_lesson_transcript_unavailable": "No transcript available for {title}",
-        "add_youtube_video_to_lesson": "Embedded video: {title}"
+        "add_youtube_video_to_lesson": "Embedded video: {title}",
+        "get_lesson_history": "Lesson history loaded",
+        "restore_lesson_version": "Restored an earlier version of the lesson",
+        "undo_lesson_change": "Undid a change"
       }
     },
     "mention_lesson": "Lesson",
@@ -6107,6 +6387,11 @@
     "titles": {
       "ai_assistant": "AI Assistant",
       "transcript": "Transcript"
+    },
+    "floating": {
+      "resize_aria": "Resize assistant window",
+      "expand_aria": "Expand to side panel",
+      "dock_hint": "Release to dock to the side"
     }
   },
   "exam_import": {
@@ -6397,7 +6682,8 @@
       "newsfeed": "Newsfeed",
       "courses": "Courses",
       "people": "People",
-      "settings": "Settings"
+      "settings": "Settings",
+      "analytics": "Analytics"
     },
     "create_modal": {
       "title": "Create Cohort",
@@ -7266,8 +7552,9 @@
     },
     "empty": {
       "title": "No courses yet",
-      "description": "Pick a template to see what a great ClassroomHub course looks like, or start from a blank course.",
-      "browse": "Browse templates"
+      "description": "Build a course once, then enroll your customers in it. Create one yourself or let your agent draft it.",
+      "browse": "Browse templates",
+      "enrolled": "Enrolled"
     },
     "editor": {
       "badge": "Template"
@@ -7319,7 +7606,6 @@
         "bannerImage": "Cover image",
         "welcomeEmail": "Welcome email",
         "completionDeadline": "Completion deadline",
-        "lessonTabsOrder": "Lesson tabs",
         "contentGrouping": "Content grouping",
         "progression": "Progression",
         "comments": "Lesson comments",
@@ -7378,9 +7664,744 @@
       "conflict": "This academy already has a paid plan, so we could not connect this one. Contact support and we will help."
     }
   },
+  "video_guide": {
+    "watch_video": "Watch video",
+    "new_badge": "New",
+    "close": "Close",
+    "dismiss": "Got it",
+    "lesson_blocks": {
+      "coach_title": "🎉 New! Lessons are now flexible.",
+      "coach_description": "Build each lesson from note, video, slides, document and image blocks, in any order. Select Edit to try it.",
+      "title": "Introducing lesson blocks",
+      "description": "Lessons are now built from blocks. See how it works in 5 minutes."
+    },
+    "connect_claude": {
+      "description": "See how to connect ClassroomIO to Claude and what you can ask it. 4 minutes.",
+      "title": "Connect ClassroomIO to Claude"
+    }
+  },
   "whats_new": {
     "new_badge": "New",
     "read_full": "Read the full changelog",
     "close": "Close"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "updated_seconds_ago": "updated {count}s ago",
+    "updated_minutes_ago": "{count, plural, one {updated # minute ago} other {updated # minutes ago}}",
+    "retry": "Try again",
+    "scope_empty": {
+      "title": {
+        "cohort": "No students in this cohort yet",
+        "course": "No students in this course yet",
+        "org": "No students in your organization yet"
+      },
+      "description": {
+        "cohort": "Analytics fill in as students open lessons and submit exercises.",
+        "cohort_no_courses": "Add courses, then invite students. Analytics fill in as they open lessons and submit exercises.",
+        "course": "Analytics fill in as students open lessons and submit exercises.",
+        "org": "Add students to your academy, then enrol them in courses or cohorts."
+      },
+      "pending": "{count, plural, one {# invitation is} other {# invitations are}} waiting to be accepted. Analytics fill in once students join.",
+      "invite_students": "Invite students",
+      "add_courses": "Add courses",
+      "add_students": "Add students"
+    },
+    "all_courses": "All courses",
+    "breakdown": {
+      "label": "Breakdown",
+      "courses": "Courses ({count})",
+      "cohorts": "Cohorts ({count})",
+      "all_students": "All students",
+      "by_cohort": "By cohort ({count})"
+    },
+    "cohorts": {
+      "picker": "Cohorts: {selected} of {total}",
+      "search": "Search cohorts",
+      "empty": "No cohorts match",
+      "newest": "Newest {count}",
+      "none": "Clear",
+      "students": "{count, plural, one {# student} other {# students}}",
+      "no_students": "No students yet",
+      "direct_included": "Direct students are always included.",
+      "select_all": "Select all",
+      "select_shown": "Select shown",
+      "load_more": "Load more",
+      "showing_matches": "Showing {shown} of {total}",
+      "loading": "Loading cohorts…",
+      "load_failed": "Could not load cohorts."
+    },
+    "course_picker": "Course",
+    "exercise_picker": "Exercise",
+    "not_in_section": "Not in a section",
+    "section_number": "Section {number}",
+    "section_with_title": "Section {number} · {title}",
+    "finished": "Finished",
+    "awaiting_grade": "Awaiting grade",
+    "awaiting_grade_short": "Pending",
+    "pass_mark_tag": "Pass mark {mark}%",
+    "of_total": "{count} of {total}",
+    "never": "Never",
+    "invited": "{count} invited",
+    "no_students": "No students",
+    "no_students_yet": "No students yet",
+    "no_graded_attempts": "No graded attempts",
+    "names_and_more": "{names} and {count} more",
+    "course_search": "Search courses",
+    "course_search_empty": "No course matches",
+    "certificate_issued": "{count, plural, one {Issued} other {# issued}}",
+    "question_hint": {
+      "context_and_answer": "{context} · most common wrong answer: {answer}",
+      "answer": "Most common wrong answer: {answer}"
+    },
+    "chips": {
+      "label": "About this dashboard",
+      "live": "Live · {updated}",
+      "live_every": "Live · {updated} · refreshes every {seconds}s",
+      "students": "{count, plural, one {# student} other {# students}}",
+      "courses": "Courses: {count}",
+      "cohorts": "Cohorts: {count}",
+      "active_cohorts": "{count, plural, one {# active cohort} other {# active cohorts}}",
+      "seats": "Seats: {used} of {limit}",
+      "seats_not_joined": "{count} not joined yet"
+    },
+    "pagination": {
+      "showing": "Showing {from}–{to} of {total}",
+      "cohorts_org": "Showing {from}–{to} of {total, plural, one {# cohort} other {# cohorts}} in organization",
+      "cohorts_course": "Showing {from}–{to} of {total, plural, one {# cohort} other {# cohorts}} taking this course",
+      "courses_cohort": "Showing {from}–{to} of {total, plural, one {# course} other {# courses}} in cohort",
+      "courses_org": "Showing {from}–{to} of {total, plural, one {# course} other {# courses}} in organization",
+      "sections_course": "Showing {from}–{to} of {total, plural, one {# section} other {# sections}} in course",
+      "overdue_cohort": "Showing {from}–{to} of {total, plural, one {# overdue student} other {# overdue students}} in cohort"
+    },
+    "now_tag": {
+      "label": "Now",
+      "hint": "Shows where students stand now. The range doesn't change this card."
+    },
+    "student_chips": {
+      "latest": "Latest",
+      "progress": "Progress",
+      "now_at": "now at {place}"
+    },
+    "donut": {
+      "students": "{count, plural, one {student} other {students}}"
+    },
+    "status": {
+      "at_risk": "At risk",
+      "lagging": "Lagging",
+      "on_track": "On track",
+      "completed": "Completed"
+    },
+    "flags": {
+      "overdue": "Overdue"
+    },
+    "legend": {
+      "middle_half": "Middle 50% of students",
+      "cohort_average": "Cohort average",
+      "student": "Student",
+      "all_students": "All students",
+      "direct_students": "Direct students",
+      "in_progress": "{name} (in progress)",
+      "enrolled_students": "Enrolled students",
+      "target": "Target",
+      "logins": "Logins"
+    },
+    "notes": {
+      "score_distribution": "Students per score band.",
+      "course_details": "Pick a course above to see scores by exercise, the section-by-section scorecard and the hardest questions.",
+      "section_scorecard": "One row per course section. Video attendance is the share of lesson videos watched. Classroom attendance is marked by the tutor.",
+      "needs_attention": "A student can appear under more than one reason.",
+      "overdue": "Students already get scheduled reminder emails before a deadline. \"Send reminder\" sends one right now.",
+      "hardest_questions": "The questions students miss most, with the most common wrong answer.",
+      "logins_per_day": "Students who signed in each day.",
+      "students": {
+        "all_courses": "Click a student to see their courses.",
+        "one_course": "Click a student to chart their scores. Search, filters and sort also apply to the export.",
+        "course_scope": "Select a student to open their progress in this course. Search, filters and sort also apply to the export."
+      },
+      "showing_first": "Showing the first {shown} of {total}.",
+      "cohorts_select": "Select a cohort to open its dashboard.",
+      "courses_select": "Select a course to open its dashboard.",
+      "cohorts_in_table": "{count, plural, one {The cohort} other {The # cohorts}} in the table above.",
+      "courses_in_table": "{count, plural, one {The course} other {The # courses}} in the table above.",
+      "not_counted_empty": "Not counted: {names} (no students yet).",
+      "not_charted_empty": "Not charted: {names} (no students yet).",
+      "direct_students_charted": "Direct students are not in a cohort; they appear as their own line.",
+      "bucketed_total": "Each bar adds up the logins over {days} days. A student counts once per day.",
+      "student_sheet_pick_course": "Click a course to chart their scores by exercise.",
+      "lesson_dropoff": "The steepest fall is between {from} and {to}.",
+      "no_pass_mark": "No exercise here has a pass mark yet, so there is no pass rate. Set a pass mark on an exercise to see it."
+    },
+    "buckets": {
+      "progress": {
+        "0": "0–25",
+        "1": "25–50",
+        "2": "50–75",
+        "3": "75–99",
+        "4": "Done"
+      },
+      "score": {
+        "4": "<50",
+        "5": "50s",
+        "6": "60s",
+        "7": "70s",
+        "8": "80s",
+        "9": "90+",
+        "null": "No score"
+      }
+    },
+    "kpi": {
+      "share_of_cohort": "{percent} of the cohort",
+      "share_of_enrolled": "{percent} of enrolled",
+      "share_of_completions": "{percent} of completions",
+      "avg_progress_hint": "required lessons and exercises completed / total",
+      "avg_score_hint": "across exercises taken",
+      "overdue_hint": "past their deadline, not done",
+      "completed_certified": "{percent} of the cohort · {count} certified",
+      "enrolled_this_week": "{count, plural, =0 {No new students this week} other {+# this week}}",
+      "enrolled_in_days": "{count, plural, =0 {No new students in the last {days} days} other {+# in the last {days} days}}",
+      "added_in_days": "{count, plural, =0 {None in the last {days} days} other {+# in the last {days} days}}",
+      "completed_in_days": "{percent} of the cohort{count, plural, =0 {} other { · +# in the last {days} days}}",
+      "logged_in_days": "Logged in, last {days} days",
+      "avg_score_in_days": "attempts in the last {days} days",
+      "first_try_in_days": "of {took} graded in the last {days} days{still, plural, =0 {} other { · # still to pass}}",
+      "median_days_in_days": "for completions in the last {days} days",
+      "first_try_context": "of {took} who took a pass-mark exercise{still, plural, =0 {} other { · # still to pass}}",
+      "median_days_hint": "enrolment to completion",
+      "needs_attention_hint": "inactive, low score or overdue",
+      "delta": {
+        "this_week": {
+          "up": "+{count} pts this week",
+          "down": "−{count} pts this week",
+          "flat": "No change this week"
+        },
+        "vs_last_week": {
+          "up": "+{count} pts vs last week",
+          "down": "−{count} pts vs last week",
+          "flat": "No change vs last week"
+        },
+        "in_days": {
+          "up": "+{count} pts in the last {days} days",
+          "down": "−{count} pts in the last {days} days",
+          "flat": "No change in the last {days} days"
+        },
+        "vs_days_ago": {
+          "up": "+{count} pts vs {days} days ago",
+          "down": "−{count} pts vs {days} days ago",
+          "flat": "No change vs {days} days ago"
+        }
+      },
+      "no_data": {
+        "students": "no students yet",
+        "graded": "no graded attempts yet",
+        "first_try": "no graded attempts on a pass-mark exercise yet",
+        "completions": "no completions yet",
+        "enrolments": "no enrolments yet",
+        "in_days": "none in the last {days} days"
+      }
+    },
+    "widgets": {
+      "kpi_logged_in_today": {
+        "title": "Logged in today"
+      },
+      "kpi_logged_in_week": {
+        "title": "Logged in, last 7 days"
+      },
+      "kpi_avg_progress": {
+        "title": "Average progress"
+      },
+      "kpi_avg_score": {
+        "title": "Average score"
+      },
+      "kpi_avg_grade": {
+        "title": "Average grade"
+      },
+      "kpi_overdue": {
+        "title": "Overdue"
+      },
+      "kpi_completed": {
+        "title": "Completed"
+      },
+      "kpi_enrolled": {
+        "title": "Enrolled"
+      },
+      "kpi_completion_rate": {
+        "title": "Completion rate"
+      },
+      "kpi_first_try_pass": {
+        "title": "Pass rate"
+      },
+      "kpi_median_days": {
+        "title": "Median days to finish"
+      },
+      "kpi_completions": {
+        "title": "Completions"
+      },
+      "kpi_certificates": {
+        "title": "Certificates issued"
+      },
+      "kpi_needs_attention": {
+        "title": "Needs attention"
+      },
+      "courses_summary": {
+        "title": "Courses in this cohort"
+      },
+      "students_by_status": {
+        "title": "Students by status"
+      },
+      "course_details": {
+        "title": "Course details"
+      },
+      "courses_at_a_glance": {
+        "title": "Courses at a glance"
+      },
+      "scores_by_exercise": {
+        "title": "Scores by exercise, {course}"
+      },
+      "scores_by_exercise_course": {
+        "title": "Scores by exercise"
+      },
+      "progress_distribution": {
+        "title": "Progress distribution"
+      },
+      "section_scores": {
+        "title": "Scores and attendance by section"
+      },
+      "score_distribution": {
+        "title": "Average score distribution"
+      },
+      "section_scorecard": {
+        "title": "Section-by-section scorecard"
+      },
+      "needs_attention": {
+        "title": "Needs attention, by reason"
+      },
+      "overdue": {
+        "title": "Overdue, with reminders"
+      },
+      "hardest_questions": {
+        "title": "Hardest questions"
+      },
+      "students": {
+        "title": "Students"
+      },
+      "logins_per_day": {
+        "title": "Students logged in per day"
+      },
+      "scores_by_exercise_by_cohort": {
+        "title": "Scores by exercise, by cohort"
+      },
+      "exercise_score_distribution": {
+        "title": "Score distribution, {exercise}"
+      },
+      "lesson_dropoff": {
+        "title": "Lesson completion drop-off"
+      },
+      "hardest_exercises": {
+        "title": "Hardest exercises"
+      },
+      "cohorts_in_course": {
+        "title": "Cohorts taking this course"
+      },
+      "cohort_details": {
+        "title": "Cohort details"
+      },
+      "cohorts_at_a_glance": {
+        "title": "Cohorts at a glance"
+      },
+      "cohort_health": {
+        "title": "Students by cohort health"
+      },
+      "hiring_ramp": {
+        "title": "Enrolled students vs target"
+      },
+      "avg_score_by_cohort": {
+        "title": "Average score, by cohort"
+      },
+      "avg_score_by_course": {
+        "title": "Average score, by course"
+      },
+      "courses_by_completion": {
+        "title": "Courses by completion"
+      },
+      "cohort_empty": {
+        "title": "Cohorts without students"
+      }
+    },
+    "measures": {
+      "rows__count": "Students",
+      "progress_pct__avg": "Average progress",
+      "avg_score_pct__avg": "Average score",
+      "avg_progress_pct__value": "Average progress",
+      "avg_score_pct__value": "Average score",
+      "first_try_pass__pooled": "Pass rate",
+      "is_completed__count_if": "Completed",
+      "is_completed__rate": "Completion rate",
+      "is_inactive__count_if": "No login, 2+ days",
+      "is_low_score__count_if": "Average score under 50%",
+      "is_overdue__count_if": "Overdue",
+      "is_low_video__count_if": "Video attendance under 60%",
+      "logged_in__count_if": "Students logged in",
+      "section_score_pct__avg": "Average score",
+      "video_pct__avg": "Video attendance",
+      "attendance__pooled": "Classroom attendance",
+      "best_score_pct__avg": "Average score",
+      "is_complete__rate": "Completed",
+      "members_total__value": "Enrolled students"
+    },
+    "columns": {
+      "student": "Student",
+      "email": "Email",
+      "course": "Course",
+      "students": "Students",
+      "progress": "Progress",
+      "avg_progress": "Avg progress",
+      "avg_score": "Avg score",
+      "average_score": "Average score",
+      "completed": "Completed",
+      "took_pass_mark": "Took a pass-mark exercise",
+      "passed_first_try": "Pass rate",
+      "exercises_passed": "Exercises passed",
+      "now_at": "Now at",
+      "courses_completed": "Courses completed",
+      "video": "Video",
+      "classroom": "Classroom",
+      "video_attendance": "Video attendance",
+      "classroom_attendance": "Classroom attendance",
+      "certificate": "Certificate",
+      "certificates": "Certificates",
+      "last_login": "Last login",
+      "status": "Status",
+      "trend": "Trend",
+      "cohort": "Cohort",
+      "created": "Created",
+      "overdue": "Overdue",
+      "health": "Health",
+      "section": "Course section",
+      "exercises_taken": "Exercises taken",
+      "actions": "Actions"
+    },
+    "column_hints": {
+      "passed_first_try": "Students who reached the pass mark on their first graded attempt, on exercises that have a pass mark.",
+      "section_passed_first_try": "Students who reached the pass mark on their first graded attempt at every exercise with a pass mark in this section.",
+      "took_pass_mark": "Students graded on at least one exercise that has a pass mark.",
+      "exercises_passed": "Exercises with a pass mark that this student has reached the mark on, out of all exercises with a pass mark in the course."
+    },
+    "actions": {
+      "send_reminder": "Send reminder",
+      "queued": "Queued",
+      "remind_all_overdue": "Remind all {count, plural, one {# overdue student} other {# overdue students}}",
+      "reminders_queued": "Reminders queued"
+    },
+    "target": {
+      "set": "Set target",
+      "edit": "Edit target",
+      "label": "Student target",
+      "helper": "How many enrolled students you're aiming for. It shows as a dashed line.",
+      "clear": "Remove target",
+      "save": "Save target"
+    },
+    "hints": {
+      "exercise_score_distribution": "Pick an exercise to see its scores"
+    },
+    "student_sheet": {
+      "last_login": "Last login: {when}",
+      "courses_heading": "Courses",
+      "scores_heading": "Scores by exercise, {course}",
+      "open_profile": "Open course profile",
+      "all_courses": "All courses"
+    },
+    "students": {
+      "search": "Search by name or email",
+      "empty": "No students match these filters",
+      "failed": "Students couldn't load",
+      "cells_failed": "Exercise scores couldn't load",
+      "attempts_unavailable": "Couldn't check which exercises have attempts, so some locked exercises may be hidden.",
+      "showing": {
+        "cohort": "Showing {from}–{to} of {total} matching · {count, plural, one {# student} other {# students}} in cohort",
+        "course": "Showing {from}–{to} of {total} matching · {count, plural, one {# student} other {# students}} in course",
+        "org": "Showing {from}–{to} of {total} matching · {count, plural, one {# student} other {# students}} in organization"
+      },
+      "showing_paged": {
+        "cohort": "Showing {from}–{to} of {count, plural, one {# student} other {# students}} in cohort",
+        "course": "Showing {from}–{to} of {count, plural, one {# student} other {# students}} in course",
+        "org": "Showing {from}–{to} of {count, plural, one {# student} other {# students}} in organization"
+      },
+      "showing_filtered": {
+        "cohort": "{total, plural, one {# student} other {# students}} matching · {count, plural, one {# student} other {# students}} in cohort",
+        "course": "{total, plural, one {# student} other {# students}} matching · {count, plural, one {# student} other {# students}} in course",
+        "org": "{total, plural, one {# student} other {# students}} matching · {count, plural, one {# student} other {# students}} in organization"
+      },
+      "showing_all": {
+        "cohort": "{count, plural, one {# student} other {# students}} in cohort",
+        "course": "{count, plural, one {# student} other {# students}} in course",
+        "org": "{count, plural, one {# student} other {# students}} in organization"
+      },
+      "clear_filters": "{count, plural, one {Clear # filter} other {Clear # filters}}",
+      "sort": {
+        "status": "Sort: lagging first",
+        "progress": "Sort: least progress",
+        "name": "Sort: name A to Z",
+        "low_score": "Sort: lowest average score"
+      },
+      "filters": {
+        "status": {
+          "label": "Status",
+          "any": "All statuses",
+          "at_risk": "At risk",
+          "lagging": "Lagging",
+          "on_track": "On track",
+          "completed": "Completed"
+        },
+        "activity": {
+          "label": "Last login",
+          "any": "Any login",
+          "today": "Logged in today",
+          "idle": "No login 2+ days"
+        },
+        "score": {
+          "label": "Average score",
+          "any": "Any average score",
+          "lt50": "Under 50%",
+          "mid": "50% to 69%",
+          "gte70": "70% and above"
+        },
+        "flag": {
+          "label": "Flags",
+          "any": "Any flag",
+          "overdue": "Overdue",
+          "certified": "Certificate issued",
+          "not_certified": "No certificate"
+        },
+        "completion": {
+          "label": "Completion",
+          "any": "Any completion",
+          "incomplete": "Not completed"
+        },
+        "video": {
+          "label": "Video",
+          "any": "Any video",
+          "low": "Video under 60%"
+        },
+        "cohort_chip": "{count, plural, one {# cohort} other {# cohorts}}"
+      }
+    },
+    "empty_states": {
+      "show_all_time": "Show all time",
+      "create_cohort": "Create a cohort",
+      "range": {
+        "title": "No activity in the last {days} days",
+        "description": "This card counts only what happened in the selected range."
+      },
+      "needs_attention": {
+        "title": "Nobody needs attention",
+        "description": "No student is inactive, scoring under 50%, overdue or behind on videos."
+      },
+      "overdue": {
+        "title": "Nobody is overdue",
+        "description": "Every student is within their deadlines."
+      },
+      "scores": {
+        "title": "No graded attempts yet",
+        "description": "Scores appear once students submit exercises and the attempts are graded."
+      },
+      "student_scores": {
+        "title": "No graded attempts yet",
+        "description": "This student's scores appear once their attempts are graded."
+      },
+      "hardest_exercises": {
+        "title": "Not enough graded attempts yet",
+        "description": "An exercise appears once at least 3 students have a graded attempt."
+      },
+      "questions": {
+        "title": "Not enough answers yet",
+        "description": "A question appears once at least 5 students have answered it in a graded attempt."
+      },
+      "logins": {
+        "title": "No logins yet",
+        "description": "Students appear here on the days they sign in."
+      },
+      "lessons": {
+        "title": "No lesson completions yet",
+        "description": "Each lesson's bar fills in as students complete it."
+      },
+      "growth": {
+        "title": "No students added yet",
+        "description": "The line starts with the first student added to your organization."
+      },
+      "courses_org": {
+        "title": "No course completions yet",
+        "description": "Courses appear here as students enrol and complete them."
+      },
+      "courses_cohort": {
+        "title": "No course activity yet",
+        "description": "Bars and rows fill in once students start lessons or exercises."
+      },
+      "cohorts_org": {
+        "title": "No cohorts yet",
+        "description": "Create a cohort to group students and compare their progress."
+      },
+      "cohorts_org_no_students": {
+        "title": "No students in these cohorts yet",
+        "description": "Add students to your organization to start comparing progress across cohorts."
+      },
+      "cohorts_course": {
+        "title": "No cohort includes this course",
+        "description": "Add this course to a cohort to compare cohorts here."
+      },
+      "cohorts_course_no_students": {
+        "title": "No students in these cohorts yet",
+        "description": "Invite students to this course to start comparing progress across cohorts."
+      },
+      "default": {
+        "title": "No data yet",
+        "description": "This card fills in as students use the course."
+      }
+    },
+    "empty": {
+      "failed": "This chart couldn't load",
+      "dashboard_failed": "Analytics couldn't load",
+      "not_permitted": "You don't have access to these analytics",
+      "no_exercises": "No exercises in this course",
+      "no_exercises_description": "Scores appear once exercises are added and students submit attempts."
+    },
+    "export": {
+      "students_capped": "Student list limited to the first {limit} rows.",
+      "exercises_capped": "Exercise scores limited to the first {limit} results.",
+      "yes": "Yes",
+      "no": "No",
+      "columns": {
+        "segment": "Group",
+        "metric": "Metric",
+        "value": "Value",
+        "details": "Details"
+      },
+      "dimensions": {
+        "student": "Student",
+        "course": "Course",
+        "cohort": "Cohort",
+        "exercise": "Exercise",
+        "section": "Section",
+        "lesson": "Lesson",
+        "question": "Question",
+        "item": "Item",
+        "day": "Day",
+        "period": "Period",
+        "status": "Status",
+        "overdue_kind": "Overdue type",
+        "progress_bucket_25": "Progress",
+        "score_bucket_10": "Average score"
+      }
+    },
+    "org_page_title": "Academy",
+    "widget_menu": {
+      "label": "Actions for {title}",
+      "view_students": "View students",
+      "open_in_students": "Open in Students tab",
+      "click_to_view": "Select a bar or slice to view its students"
+    },
+    "drilldown": {
+      "count": "{count, plural, one {# student} other {# students}}",
+      "description": "The students behind this number.",
+      "cohort_health": {
+        "any": "In cohorts with students",
+        "at_risk": "In at-risk cohorts",
+        "lagging": "In lagging cohorts",
+        "on_track": "In on-track cohorts",
+        "completed": "In completed cohorts"
+      },
+      "cohort_health_note": "The chart counts students in cohorts rated this way, not students with this status.",
+      "count_differs": "The chart counts {expected} because it counts a student once for every cohort they are in. This list shows {total}.",
+      "lesson_incomplete": "Not completed: {lesson}",
+      "lesson_fallback": "this lesson",
+      "score_bucket": "Average score {range}",
+      "scored": "With an average score"
+    }
+  },
+  "oauth": {
+    "consent": {
+      "page_title": "Connect an app to ClassroomIO",
+      "title": "Connect {client} to ClassroomIO",
+      "subtitle": "Pick the workspace {client} can access.",
+      "workspace_label": "Workspace",
+      "no_workspaces_title": "No workspace available",
+      "no_workspaces_description": "Only workspace admins can connect apps. Ask an admin or sign in with an admin account.",
+      "permissions_heading": "{client} will be able to:",
+      "stay_connected": "Stay connected until you remove access",
+      "admin_note": "Only workspace admins can connect apps. Access follows your admin permissions and ends if you lose them.",
+      "redirect_note": "After you approve, you will be sent to {host}.",
+      "allow": "Allow access",
+      "deny": "Deny",
+      "unknown_client": "This app",
+      "error_title": "This connection request is not valid",
+      "error_description": "Go back to the app you were connecting and start again."
+    },
+    "error": {
+      "generic": "Something went wrong. Please try again.",
+      "retry": "Try again"
+    },
+    "scope_group": {
+      "courses": {
+        "read": "View courses and their content",
+        "write": "Create, edit and publish courses and their content"
+      },
+      "exercises": {
+        "read": "View exercises and questions",
+        "write": "Create and edit exercises and questions"
+      },
+      "course_members": {
+        "read": "View course members",
+        "write": "Add and manage course members and their progress"
+      },
+      "certificates": {
+        "read": "View course certificates",
+        "write": "Manage course certificates"
+      },
+      "submissions": {
+        "read": "View exercise submissions and marks",
+        "write": "Grade submissions and manage marks"
+      },
+      "cohorts": {
+        "read": "View cohorts",
+        "write": "Create and manage cohorts"
+      },
+      "audience": {
+        "read": "View your audience",
+        "write": "Add and manage your audience"
+      },
+      "team": {
+        "read": "View team members",
+        "write": "Manage team members"
+      },
+      "organization": {
+        "read": "View workspace settings",
+        "write": "Edit workspace settings, landing page and email templates"
+      },
+      "analytics": {
+        "read": "View analytics",
+        "write": "View analytics"
+      },
+      "media": {
+        "read": "Upload media",
+        "write": "Upload media"
+      }
+    },
+    "connect": {
+      "title": "Connect from Claude or ChatGPT",
+      "description": "Add ClassroomIO as a custom connector in your AI app using this URL, then sign in and approve access.",
+      "step_1": "In your AI app, open the connectors or integrations settings and add a custom connector.",
+      "step_2": "Paste the URL above and start the connection.",
+      "step_3": "Sign in to ClassroomIO, choose this workspace and approve the permissions."
+    },
+    "connected_apps": {
+      "title": "Connected apps",
+      "description": "Apps you approved to act on this workspace. Remove an app to cut off its access immediately.",
+      "table_app": "App",
+      "table_authorized_by": "Authorized by",
+      "table_permissions": "Permissions",
+      "permissions_count": "{count} areas",
+      "revoke": "Remove access",
+      "revoke_confirm": "Remove this app's access? It will stop working immediately."
+    }
   }
 }

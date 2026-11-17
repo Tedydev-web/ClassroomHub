@@ -1,47 +1,19 @@
 {
-  "scorm": {
-    "title": "SCORM",
-    "subtitle": "Import SCORM packages, attach learning content, and review learner results.",
-    "packages": {
-      "heading": "Packages",
-      "description": "Upload a SCORM 1.2 or SCORM 2004 ZIP package.",
-      "drop_label": "Drop a SCORM ZIP here",
-      "drop_help": "One ZIP package",
-      "drop_size": "Up to {size}",
-      "title_label": "Package title",
-      "upload": "Import package",
-      "empty": "No SCORM packages yet.",
-      "delete": "Delete package"
-    },
-    "reports": {
-      "heading": "Learner reports",
-      "description": "Completion, success, scores, and time reported by SCORM content.",
-      "learner": "Learner",
-      "content": "Course / lesson",
-      "status": "Status",
-      "score": "Score",
-      "time": "Time",
-      "empty": "No learner reports yet.",
-      "page": "Page {page} of {totalPages}",
-      "previous": "Previous page",
-      "next": "Next page"
-    }
-  },
   "common": {
     "refresh": "रीफ़्रेश करें",
     "unsaved_changes": {
       "message": "आपके पास सहेजे नहीं गए परिवर्तन हैं. क्या आपकी वाकई छोड़ने की इच्छा है?",
       "label": "सहेजे नहीं गए परिवर्तन"
     },
-    "discard": "त्यागें",
-    "save_changes": "परिवर्तन सहेजें",
-    "cancel": "रद्द करें",
-    "scroll_to_top": "शीर्ष पर स्क्रॉल करें",
     "app_update": {
       "title": "एक नया संस्करण उपलब्ध है।",
       "description": "नवीनतम सुविधाएं और सुधार प्राप्त करने के लिए पुनः लोड करें।",
       "reload": "पुनः लोड करें"
     },
+    "discard": "त्यागें",
+    "save_changes": "परिवर्तन सहेजें",
+    "cancel": "रद्द करें",
+    "scroll_to_top": "शीर्ष पर स्क्रॉल करें",
     "delete": "हटाएँ",
     "restricted_page": {
       "title": "प्रतिबंधित पृष्ठ",
@@ -65,7 +37,15 @@
         "caption": "आपके पाठ्यक्रम, छात्र और सेटिंग्स तैयार की जा रही हैं।"
       }
     },
-    "back": "वापस"
+    "back": "वापस",
+    "range": {
+      "7d": "पिछले 7 दिन",
+      "30d": "पिछले 30 दिन",
+      "90d": "पिछले 90 दिन",
+      "all": "पूरे समय",
+      "label": "समय सीमा",
+      "locked": "इस अवधि को अनलॉक करने के लिए अपग्रेड करें"
+    }
   },
   "validations": {
     "generic": {
@@ -276,8 +256,6 @@
       "section_update_failed": "पाठ्यक्रम अनुभाग अद्यतन करने में विफल",
       "sections_reordered": "पाठ्यक्रम अनुभागों को सफलतापूर्वक पुनः व्यवस्थित किया गया",
       "sections_reorder_failed": "पाठ्यक्रम अनुभागों को पुन: व्यवस्थित करने में विफल",
-      "lessons_reordered": "पाठों को सफलतापूर्वक पुनः व्यवस्थित किया गया",
-      "lessons_reorder_failed": "पाठों को पुन: व्यवस्थित करने में विफल",
       "comment_fetch_failed": "पाठ टिप्पणियाँ लाने में विफल",
       "load_more_comments_failed": "अधिक टिप्पणियाँ लोड करने में विफल",
       "comment_add_failed": "टिप्पणी जोड़ने में विफल",
@@ -292,11 +270,13 @@
       },
       "success": {
         "complete_marked": "पूर्ण के रूप में चिह्नित",
+        "complete_unmarked": "अपूर्ण के रूप में चिह्नित",
         "complete_download": "पूर्ण डाउनलोड करें",
-        "version_restored": "संस्करण सफलतापूर्वक पुनर्स्थापित किया गया",
-        "complete_unmarked": "अपूर्ण के रूप में चिह्नित"
+        "version_restored": "संस्करण सफलतापूर्वक पुनर्स्थापित किया गया"
       },
-      "section_deleted": "पाठ्यक्रम अनुभाग सफलतापूर्वक हटा दिया गया"
+      "section_deleted": "पाठ्यक्रम अनुभाग सफलतापूर्वक हटा दिया गया",
+      "lessons_reordered": "पाठों को सफलतापूर्वक पुनः व्यवस्थित किया गया",
+      "lessons_reorder_failed": "पाठों को पुन: व्यवस्थित करने में विफल"
     },
     "attendance": {
       "error": {
@@ -458,6 +438,8 @@
       "delete_in_use": "यह वीडियो अभी भी एक पाठ से जुड़ा हुआ है। पहले इसे वहां से हटाएं.",
       "delete_failed": "वीडियो हटाने में विफल",
       "added_to_lesson": "पाठ में वीडियो जोड़ा गया",
+      "document_added_to_lesson": "दस्तावेज़ पाठ में जोड़ा गया",
+      "documents_added_to_lesson": "दस्तावेज़ पाठ में जोड़े गए",
       "transcript_unavailable": "ट्रांसक्रिप्ट उपलब्ध नहीं"
     },
     "tags": {
@@ -542,24 +524,43 @@
         "post_updated": "पोस्ट सफलतापूर्वक अपडेट की गई"
       }
     },
+    "report": {
+      "success": "धन्यवाद। हम इस रिपोर्ट की समीक्षा करेंगे।",
+      "error": "रिपोर्ट जमा नहीं हो सकी। कृपया फिर से प्रयास करें।",
+      "already_submitted": "आप पहले ही इसकी रिपोर्ट कर चुके हैं।"
+    },
     "webhooks": {
       "created": "Webhook बनाया गया। हस्ताक्षर सीक्रेट अभी कॉपी करें क्योंकि यह केवल एक बार दिखाया जाता है।",
       "updated": "Webhook अपडेट किया गया।",
       "enabled": "Webhook सक्षम किया गया।",
       "disabled": "Webhook अक्षम किया गया।",
-      "saved": "Webhook saved.",
       "deleted": "Webhook deleted.",
       "secret_regenerated": "हस्ताक्षर सीक्रेट दोबारा जनरेट किया गया। इसे अभी कॉपी करें क्योंकि यह केवल एक बार दिखाया जाता है।",
       "test_success": "टेस्ट इवेंट सफलतापूर्वक डिलीवर हुआ।",
       "test_failed": "टेस्ट इवेंट विफल रहा। कारण देखने के लिए डिलीवरी लॉग खोलें।",
       "redelivered": "इवेंट दोबारा डिलीवरी के लिए कतार में है।",
+      "saved": "Webhook saved.",
       "test_queued": "Test delivery queued.",
       "redelivery_queued": "Webhook redelivery queued."
     },
-    "report": {
-      "success": "धन्यवाद। हम इस रिपोर्ट की समीक्षा करेंगे।",
-      "error": "रिपोर्ट जमा नहीं हो सकी। कृपया फिर से प्रयास करें।",
-      "already_submitted": "आप पहले ही इसकी रिपोर्ट कर चुके हैं।"
+    "analytics": {
+      "reminder_sent": "अनुस्मारक भेजा गया",
+      "reminder_not_sent": "अनुस्मारक नहीं भेजा गया: आज पहले ही भेजा जा चुका है, या छात्र ने ये ईमेल बंद कर दिए हैं",
+      "reminder_failed": "रिमाइंडर नहीं भेजा जा सका",
+      "reminders_sending": "अनुस्मारक भेजे जा रहे हैं…",
+      "reminders_sent": "{count, plural, one {# रिमाइंडर भेजा गया} other {# रिमाइंडर भेजा गया}}",
+      "target_saved": "छात्र लक्ष्य सहेजा गया",
+      "target_failed": "छात्र लक्ष्य सहेजा नहीं जा सका",
+      "target_invalid": "1 से लेकर 1,000,000 तक की कोई भी पूर्ण संख्या दर्ज करें।",
+      "reminders_truncated": "{count, plural, one {# अनुस्मारक भेजा गया} other {# अनुस्मारक भेजे गए}}. एक बार में भेजने के लिए बहुत अधिक विलंबित छात्र हैं — बाकी तक पहुँचने के लिए पाठ्यक्रम को सीमित करें।",
+      "students_refresh_failed": "छात्र सूची रीफ़्रेश नहीं हो सकी",
+      "refresh_failed": "विश्लेषण रीफ़्रेश नहीं हो सके"
+    },
+    "oauth": {
+      "revoked": "ऐप का एक्सेस हटा दिया गया"
+    },
+    "org_switcher": {
+      "open_academy_failed": "वह अकादमी नहीं खोली जा सकी। कृपया पुनः प्रयास करें।"
     }
   },
   "explore": {
@@ -623,8 +624,7 @@
     "unlock_field": "इस सेटिंग को अनलॉक करने के लिए अपग्रेड करें",
     "webhooks_required": "Webhooks का उपयोग करने के लिए Early Adopter या Enterprise में अपग्रेड करें।"
   },
-  "analytics": {
-    "title": "विश्लेषिकी",
+  "student_progress": {
     "courses": "पाठ्यक्रम",
     "progress": "प्रगति",
     "progress_description": "{value, number} का {total, number} पूर्ण",
@@ -646,118 +646,15 @@
     "assignment_completion": "असाइनमेंट पूरा करना",
     "assignment_completion_description": "पूर्ण किये गये कार्यों का प्रतिशत",
     "average_grade_description": "सभी पूर्ण किए गए असाइनमेंट का औसत ग्रेड",
-    "students": "छात्र",
     "lessons": "सबक",
     "tutors": "शिक्षक",
     "avg_grade": "औसत ग्रेड",
-    "completion_rate": "पूर्णता दर",
-    "student_progress_overview": "विद्यार्थी प्रगति अवलोकन",
-    "student_name": "छात्र का नाम",
     "lessons_completed": "पाठ पूरा हुआ",
-    "exercises_submitted": "अभ्यास प्रस्तुत किए गए",
     "average_grade": "औसत ग्रेड",
-    "actions": "क्रियाएँ",
-    "view_details": "विवरण देखें",
-    "no_students_found": "कोई छात्र नहीं मिला",
-    "no_students_description": "इस पाठ्यक्रम में अभी तक कोई भी छात्र नामांकित नहीं है। पाठ्यक्रम में शामिल होने के बाद छात्र यहां उपस्थित होंगे।",
-    "showing_students": "{start} छात्रों को {end} से {total} तक दिखाया जा रहा है",
-    "no_analytics_data": "कोई एनालिटिक्स डेटा नहीं",
-    "no_analytics_description": "इस पाठ्यक्रम के लिए विश्लेषणात्मक डेटा लोड करने में असमर्थ. कृपया बाद में पुनः प्रयास करें या यदि समस्या बनी रहती है तो सहायता से संपर्क करें।",
     "student": "छात्र",
-    "student_progress_distribution": "छात्र प्रगति वितरण",
-    "grade_distribution": "ग्रेड वितरण",
-    "progress_80_plus": "80%+ प्रगति",
-    "progress_60_79": "60-79% प्रगति",
-    "progress_below_60": "60% से कम प्रगति",
-    "grade_90_plus": "90%+ ग्रेड",
-    "grade_80_89": "80-89% ग्रेड",
-    "grade_70_79": "70-79% ग्रेड",
-    "grade_below_70": "70% ग्रेड से नीचे",
-    "number_of_students": "छात्रों की संख्या",
-    "progress_range": "प्रगति रेंज",
-    "grade_range": "ग्रेड रेंज",
-    "no_progress_data": "कोई प्रगति डेटा उपलब्ध नहीं है",
-    "no_grade_data": "कोई ग्रेड डेटा उपलब्ध नहीं है",
     "loading_chart": "चार्ट लोड हो रहा है...",
     "no_data_default": "कोई डेटा उपलब्ध नहीं है",
     "no_data_default_description": "इस समय प्रदर्शित करने के लिए कोई डेटा नहीं है.",
-    "subtitle": "समझें कि विज़िटर आपके पाठ्यक्रमों को कैसे खोजते हैं और छात्रों में परिवर्तित होते हैं।",
-    "refresh": "ताज़ा करें",
-    "popularTypes": {
-      "heading": "लोकप्रिय पाठ्यक्रम प्रकार",
-      "description": "नामांकन पाठ्यक्रम प्रकार के आधार पर समूहीकृत किए गए",
-      "subtitle": "सभी प्रकार के लिए {total} नामांकन",
-      "empty": "अभी तक कोई नामांकन डेटा नहीं है",
-      "course_count": "{count, plural, one {# पाठ्यक्रम} other {# पाठ्यक्रम}}",
-      "views_short": "विचार",
-      "types": {
-        "SELF_PACED": "स्वयं गतिमान",
-        "LIVE_CLASS": "लाइव क्लास",
-        "COMPLIANCE": "अनुपालन",
-        "PUBLIC": "सार्वजनिक"
-      }
-    },
-    "topCourses": {
-      "heading": "पेज व्यू के अनुसार शीर्ष पाठ्यक्रम",
-      "description": "पेज व्यू के आधार पर रैंक किए गए पाठ्यक्रम",
-      "subtitle": "इस अवधि में पेज व्यू के आधार पर रैंक किया गया",
-      "empty": "अभी तक कोई पाठ्यक्रम पेज व्यू नहीं है",
-      "course": "पाठ्यक्रम",
-      "views": "व्यू"
-    },
-    "countries": {
-      "heading": "शीर्ष देश",
-      "subtitle": "कुल {total} विज़िटर",
-      "empty": "अभी तक कोई स्थान डेटा नहीं",
-      "country": "देश",
-      "visitors": "आगंतुक",
-      "enrollments_short": "नामांकित"
-    },
-    "funnel": {
-      "heading": "रूपांतरण फ़नल",
-      "description": "प्रथम विजिट से लेकर कोर्स पूरा होने तक",
-      "empty": "अभी तक कोई फ़नल डेटा नहीं",
-      "step": {
-        "landing_view": "लैंडिंग दृश्य",
-        "course_page_view": "पाठ्यक्रम पृष्ठ दृश्य",
-        "enrollment_completed": "नामांकन",
-        "course_completed": "पूर्णताएँ"
-      }
-    },
-    "trend": {
-      "heading": "समय के साथ यातायात",
-      "description": "दिन के अनुसार पृष्ठ दृश्य और नामांकन",
-      "empty": "चयनित सीमा में कोई ट्रैफ़िक नहीं",
-      "views": "दृश्य",
-      "enrollments": "नामांकन"
-    },
-    "kpi": {
-      "landing_views": "लैंडिंग दृश्य",
-      "unique_visitors": "अद्वितीय आगंतुक",
-      "course_page_views": "पाठ्यक्रम पृष्ठ दृश्य",
-      "enrollments": "नामांकन",
-      "range_description": "चयनित रेंज में"
-    },
-    "range": {
-      "7d": "पिछले 7 दिन",
-      "30d": "पिछले 30 दिन",
-      "90d": "पिछले 90 दिन"
-    },
-    "tabs": {
-      "overview": "सिंहावलोकन",
-      "funnel": "फ़नल",
-      "geography": "भूगोल",
-      "course_types": "पाठ्यक्रम के प्रकार"
-    },
-    "course_metrics": {
-      "page_subtitle": "इस पाठ्यक्रम के लिए नामांकन, पाठ समापन, ग्रेड और प्रति छात्र प्रगति।",
-      "progress_distribution_card_description": "प्रत्येक समापन बैंड में कितने छात्र आते हैं।",
-      "grade_distribution_card_description": "प्रत्येक ग्रेड बैंड में कितने छात्र आते हैं।",
-      "students_table_description": "छात्र प्रोफाइल के लिंक के साथ क्रमबद्ध अवलोकन।",
-      "kpi_team_tutors": "{count, plural, one {पाठ्यक्रम टीम में # शिक्षक} other {पाठ्यक्रम टीम में # शिक्षक}}",
-      "kpi_lessons_exercises": "{count, plural, one {# अभ्यास} other {# अभ्यास}} पाठों के अनुसार मैप किया गया",
-      "kpi_progress_grade": "नामांकित विद्यार्थियों में {ग्रेड}% औसत व्यायाम ग्रेड"
-    },
     "exercises_completed": "अभ्यास पूरे हुए",
     "course_progress": "पाठ्यक्रम प्रगति",
     "just_now": "अभी-अभी",
@@ -817,7 +714,6 @@
       "select_courses": "विशिष्ट पाठ्यक्रम चुनें",
       "select_courses_placeholder": "पाठ्यक्रम चुनें...",
       "send_email": "आयातित उपयोगकर्ताओं को आमंत्रण ईमेल भेजें",
-      "submit": "उपयोगकर्ता आयात करें",
       "back": "दर्शकों के पास वापस जाएँ",
       "snackbar_success": "{imported} नए निमंत्रण, {assigned} मौजूदा छात्रों को पाठ्यक्रम पहुंच, {pendingInvitesRenewed} लंबित निमंत्रण नवीकृत ({emailsSent} ईमेल भेजे गए)",
       "snackbar_no_emails": "कृपया कम से कम एक ईमेल पता दर्ज करें",
@@ -832,6 +728,10 @@
       "csv_hint": "ईमेल कॉलम वाली UTF-8 CSV फ़ाइल। अधिकतम {rows} पंक्तियाँ, 5 MB।",
       "download_template": "टेम्प्लेट डाउनलोड करें",
       "paste_hint": "प्रति पंक्ति एक पता, या अल्पविराम से अलग किया हुआ।",
+      "edit_email": "ईमेल संपादित करें",
+      "edit_name": "नाम संपादित करें",
+      "search_placeholder": "नाम या ईमेल",
+      "search_no_results": "आपकी खोज से कोई पंक्ति मेल नहीं खाती।",
       "review": "समीक्षा",
       "done": "पूर्ण",
       "count_ready": "{count} तैयार",
@@ -852,7 +752,8 @@
       },
       "submit_count": "{count} छात्रों को आयात करें",
       "result_heading": "{count} छात्रों को आयात किया गया",
-      "start_over": "कोई भिन्न फ़ाइल चुनें"
+      "start_over": "कोई भिन्न फ़ाइल चुनें",
+      "submit": "उपयोगकर्ता आयात करें"
     },
     "page_subtitle": "देखें कि आपके संगठन में कौन शामिल है, कौन सीख रहा है, किसे आमंत्रित किया गया है, और उन तक कैसे पहुँचें।",
     "user_analytics": {
@@ -916,29 +817,21 @@
       "undo_success": "वापस लिया गया",
       "confirm_action": {
         "archive": "आर्काइव करें",
-        "deactivate": "निष्क्रिय करें",
-        "reactivate": "पुनः सक्रिय करें",
         "unarchive": "अनआर्काइव करें",
         "delete": "स्थायी रूप से हटाएं"
       },
       "confirm_body": {
         "archive": "वे एक्सेस खो देते हैं और आपके प्लान में एक सीट खाली हो जाती है। आप उन्हें किसी भी समय अनआर्काइव कर सकते हैं।",
-        "deactivate": "वे एक्सेस खो देते हैं लेकिन आपके प्लान में अपनी सीट बनाए रखते हैं। आप उन्हें किसी भी समय पुनः सक्रिय कर सकते हैं।",
-        "reactivate": "वे आपके संगठन और उसके पाठ्यक्रमों तक पुनः पहुँच प्राप्त कर लेते हैं।",
         "unarchive": "वे पुनः पहुँच प्राप्त कर लेते हैं और आपकी योजना में फिर से शामिल हो जाते हैं।",
         "delete": "इससे वे इस संगठन से हट जाते हैं और इसे पूर्ववत नहीं किया जा सकता। उनका खाता, प्रस्तुतियाँ और परिणाम सुरक्षित रहते हैं।"
       },
       "confirm_title": {
         "archive": "{count} छात्रों को आर्काइव करें?",
-        "deactivate": "{count} छात्रों को निष्क्रिय करें?",
-        "reactivate": "{count} छात्रों को पुनः सक्रिय करें?",
         "unarchive": "{count} छात्रों को अनआर्काइव करें?",
         "delete": "{count} छात्रों को स्थायी रूप से हटाएँ?"
       },
       "action": {
         "archive": "{count} छात्रों को आर्काइव करें",
-        "deactivate": "{count} छात्रों को निष्क्रिय करें",
-        "reactivate": "{count} छात्रों को पुनः सक्रिय करें",
         "unarchive": "{count} छात्रों को अनआर्काइव करें",
         "delete": "{count} छात्रों को हटाएँ"
       },
@@ -954,7 +847,6 @@
     "filter": {
       "status": "सदस्यता स्थिति",
       "status_active": "सक्रिय",
-      "status_deactivated": "निष्क्रिय",
       "status_archived": "संग्रहित",
       "last_login": "अंतिम लॉगिन",
       "last_activity": "अंतिम गतिविधि",
@@ -1044,6 +936,7 @@
         "cover_image": "कवर छवि",
         "optional_image": "यह वैकल्पिक छवि आपके स्वागत पृष्ठ पर दिखाई देगी। यदि आप एक को शामिल करते हैं, तो यह कम से कम 280 x 200 होना चाहिए",
         "replace": "बदलें",
+        "remove": "हटाओ",
         "del": "हटाएँ",
         "course_details": "पाठ्यक्रम विवरण",
         "course_title": "पाठ्यक्रम का शीर्षक",
@@ -1051,20 +944,24 @@
         "placeholder": "अपना पाठ्यक्रम विवरण यहां लिखें",
         "course_title_placeholder": "पाठ्यक्रम का शीर्षक यहां लिखें",
         "setup_landing_for_link": "पाठ्यक्रम लिंक प्राप्त करने के लिए लैंडिंग पृष्ठ सेटअप करें",
+        "setup_landing_page": "लैंडिंग पृष्ठ सेटअप करें",
         "coming_soon": "जल्द आ रहा है",
         "link": "कोर्स लिंक",
         "grading": "ग्रेडिंग",
         "reports": "पाठों के लिए ग्रेडिंग रिपोर्ट उपलब्ध कराएं",
         "disabled": "अक्षम",
         "enabled": "सक्षम",
-        "order": "आदेश पाठ टैब",
-        "drag": "अपने सामग्री टैब को पुनः क्रमित करने के लिए लेबल खींचें और छोड़ें",
         "content_grouping_title": "सामग्री समूहन",
         "content_grouping_description": "सामग्री सूची में अनुभाग के अनुसार समूह पाठ और अभ्यास।",
         "progression_mode_title": "छात्र प्रगति",
-        "progression_mode_description": "नियंत्रित करें कि क्या छात्र सभी अनलॉक की गई सामग्री तक पहुंच सकते हैं या उन्हें क्रम में आइटम पूरे करने होंगे। वीडियो देखने की पूर्णता केवल अपलोड किए गए वीडियो को ट्रैक करती है।",
         "progression_mode_free": "मुक्त — अनलॉक सामग्री सुलभ है",
         "progression_mode_sequential": "क्रमिक — अगला अनलॉक करने के लिए पिछले आइटम पूरे करें",
+        "comments": {
+          "title": "पाठ टिप्पणियाँ",
+          "description": "छात्रों को इस पाठ्यक्रम के सभी पाठों पर टिप्पणियाँ देखने और जोड़ने की अनुमति दें। अलग-अलग पाठों के लिए टिप्पणियाँ फिर भी बंद की जा सकती हैं।",
+          "enabled": "इस पाठ्यक्रम के लिए टिप्पणियाँ चालू हैं",
+          "disabled": "इस पाठ्यक्रम के लिए टिप्पणियाँ बंद हैं"
+        },
         "lesson_download": "पाठ डाउनलोड करें",
         "available": "पंजीकृत छात्रों के लिए पाठ को पीडीएफ में डाउनलोड के लिए उपलब्ध कराएं",
         "course_download": "कोर्स डाउनलोड करें",
@@ -1098,7 +995,6 @@
         },
         "compliance": "अनुपालन",
         "public": "सार्वजनिक",
-        "convert_to_public_blocked": "सार्वजनिक पाठ्यक्रमों के लिए केवल ऑटो-ग्रेडेबल प्रश्नों की आवश्यकता होती है।",
         "fix_blocking_questions": "अवरुद्ध करने वाले प्रश्नों को ठीक करें",
         "slug": {
           "label": "यूआरएल स्लग",
@@ -1134,6 +1030,9 @@
           "description": "नामांकन के बाद छात्रों को प्राप्त होने वाले ईमेल को अनुकूलित करें। एक व्यक्तिगत नोट, निर्देश, या एक लाइव सत्र लिंक जोड़ें।",
           "placeholder": "नामांकन के समय विद्यार्थियों को मिलने वाला स्वागत संदेश लिखें..."
         },
+        "general_card_title": "सामान्य",
+        "content_card_title": "सामग्री",
+        "access_card_title": "पहुँच",
         "locked_content": {
           "title": "{count} पाठ्यक्रम आइटम लॉक हैं",
           "description": "नामांकित छात्र तब तक लॉक किए गए पाठ या अभ्यास नहीं ले पाएंगे जब तक आप उन्हें अनलॉक नहीं करते।",
@@ -1141,27 +1040,16 @@
           "unlock_all": "सबको अनलॉक करें"
         },
         "certificate_deadline_required": "पहले प्रमाणपत्र की समय सीमा निर्धारित करें",
-        "certificate_deadline_required_description": "अनुपालन पाठ्यक्रमों में शिक्षार्थियों को नामांकित करने से पहले प्रमाणपत्र की समय सीमा आवश्यक है। कृपया प्रकाशित करने से पहले प्रमाणपत्र सेटिंग्स में समय सीमा निर्धारित करें।",
         "go_to_certificate_settings": "प्रमाणपत्र सेटिंग्स पर जाएं",
+        "completion_deadline_label": "कोर्स पूरा करने की समय सीमा",
+        "completion_deadline_helper": "छात्रों को इस दिनांक और समय (स्थानीय समय) से पहले पाठ्यक्रम पूरा करना होगा। कोई समय-सीमा न हो तो इसे खाली छोड़ दें।",
+        "go_to_completion_deadline": "समापन समय सीमा पर जाएं",
         "generate_link": "नया लिंक जनरेट करें",
         "open_link": "नए टैब में लिंक खोलें",
         "copy_link": "लिंक कॉपी करें",
-        "go_to_completion_deadline": "समापन समय सीमा पर जाएं",
-        "completion_deadline_label": "कोर्स पूरा करने की समय सीमा",
-        "completion_deadline_helper": "छात्रों को इस दिनांक और समय (स्थानीय समय) से पहले पाठ्यक्रम पूरा करना होगा। कोई समय-सीमा न हो तो इसे खाली छोड़ दें।",
-        "comments": {
-          "title": "पाठ टिप्पणियाँ",
-          "description": "छात्रों को इस पाठ्यक्रम के सभी पाठों पर टिप्पणियाँ देखने और जोड़ने की अनुमति दें। अलग-अलग पाठों के लिए टिप्पणियाँ फिर भी बंद की जा सकती हैं।",
-          "enabled": "इस पाठ्यक्रम के लिए टिप्पणियाँ चालू हैं",
-          "disabled": "इस पाठ्यक्रम के लिए टिप्पणियाँ बंद हैं"
-        },
-        "remove": "हटाओ",
-        "setup_landing_page": "लैंडिंग पृष्ठ सेटअप करें",
-        "general_card_title": "सामान्य",
-        "content_card_title": "सामग्री",
-        "access_card_title": "पहुँच",
         "question_in_exercise": "\"{exercise}\" में",
         "fix_question": "संपादित करें",
+        "convert_to_public_blocked": "सार्वजनिक पाठ्यक्रमों के लिए केवल ऑटो-ग्रेडेबल प्रश्नों की आवश्यकता होती है।",
         "convert_to_public_blocked_desc": "सार्वजनिक पाठ्यक्रम में अभ्यासों को ब्राउज़र में स्वचालित रूप से ग्रेड किया जाता है, यही कारण है कि हम केवल ऑटो-ग्रेडेबल प्रश्नों का समर्थन करते हैं। इस पाठ्यक्रम को सार्वजनिक में परिवर्तित करने से पहले निम्नलिखित प्रश्नों को हटा दें या बदल दें:",
         "fix_in_exercise": "व्यायाम में सुधार करें",
         "cancel_conversion": "रूपांतरण रद्द करें",
@@ -1194,6 +1082,8 @@
         },
         "fix": "हल करना",
         "save_changes_to_fix_questions": "प्रश्नों के उत्तर देने से पहले अपने असंरक्षित परिवर्तनों को सहेज लें।",
+        "certificate_deadline_required_description": "अनुपालन पाठ्यक्रमों में शिक्षार्थियों को नामांकित करने से पहले प्रमाणपत्र की समय सीमा आवश्यक है। कृपया प्रकाशित करने से पहले प्रमाणपत्र सेटिंग्स में समय सीमा निर्धारित करें।",
+        "progression_mode_description": "नियंत्रित करें कि क्या छात्र सभी अनलॉक की गई सामग्री तक पहुंच सकते हैं या उन्हें क्रम में आइटम पूरे करने होंगे। वीडियो देखने की पूर्णता केवल अपलोड किए गए वीडियो को ट्रैक करती है।",
         "allow_markdown_export": "शिक्षार्थियों को पाठ पृष्ठ Markdown के रूप में कॉपी करने दें",
         "allow_markdown_export_description": "सक्षम होने पर, सार्वजनिक पाठ पृष्ठ एक पेज कॉपी करें बटन दिखाते हैं जो पाठ सामग्री (वीडियो छोड़कर) को Markdown के रूप में निर्यात करता है। यह प्रत्येक अनलॉक पाठ के लिए एक सार्वजनिक Markdown URL भी प्रकाशित करता है।",
         "live_session_reminders": {
@@ -1309,7 +1199,10 @@
           "enrolled_success": "आप इस पाठ्यक्रम में नामांकित हैं।",
           "enrolled_verify_email": "आप नामांकित हैं! इस पाठ्यक्रम तक पहुँचने के लिए अपना ईमेल सत्यापित करें।",
           "student_limit_reached": "{orgName} अपनी छात्र क्षमता तक पहुंच गया है। कृपया अपने संगठन प्रशासक से संपर्क करें.",
-          "members_only": "केवल इस संगठन के सदस्य ही नामांकन कर सकते हैं। किसी प्रशासक से आमंत्रण मांगें।"
+          "members_only": "केवल इस संगठन के सदस्य ही नामांकन कर सकते हैं। किसी प्रशासक से आमंत्रण मांगें।",
+          "invite_restricted_email": "यह आमंत्रण {inviteEmail} को भेजा गया था, लेकिन आप {currentEmail} के रूप में साइन इन हैं। साइन आउट करें और आमंत्रित ईमेल के साथ जारी रखें।",
+          "invite_restricted": "यह आमंत्रण किसी दूसरे खाते तक सीमित है। साइन आउट करें और आमंत्रित खाते के साथ जारी रखें।",
+          "switch_account": "साइन आउट करें और खाता बदलें"
         },
         "pricing_section": {
           "free": "निःशुल्क",
@@ -1510,6 +1403,12 @@
         "you": "आप",
         "pending": "लंबित",
         "name": "नाम",
+        "progress": "प्रगति",
+        "stage": "चरण",
+        "last_login_at": "अंतिम लॉगिन",
+        "enrolled_at": "नामांकित",
+        "certificate_earned": "प्रमाणपत्र प्राप्त",
+        "not_started": "शुरू नहीं हुआ",
         "role": "भूमिका",
         "action": "कार्रवाई",
         "feedback": "ईमेल को क्लिपबोर्ड पर कॉपी किया गया",
@@ -1616,6 +1515,12 @@
           "no_matching_existing_students": "आपकी खोज से कोई संगठन छात्र मेल नहीं खाते।",
           "notify_existing_students": "पाठ्यक्रम पहुँच ईमेल भेजें",
           "grant_access": "पहुँच प्रदान करें",
+          "grant_access_modal": {
+            "title": "छात्र को एक्सेस दें",
+            "description": "{email} को इस कोर्स का एक्सेस दें। हम उन्हें आपके संगठन में शामिल होने और इस कोर्स में नामांकन के लिए आमंत्रण ईमेल भेजेंगे।",
+            "cancel": "रद्द करें",
+            "send_invite": "निमंत्रण भेजें"
+          },
           "invite_new_students_title": "नए छात्रों को आमंत्रित करें",
           "invite_new_students_description": "अपने संगठन में नए लोगों को आमंत्रित करें और उन्हें इस पाठ्यक्रम में पहले से नियुक्त करें। वे खाता बनाएंगे, निमंत्रण स्वीकार करेंगे और पहुँच प्राप्त करेंगे।",
           "invite_new_students": "छात्रों को आमंत्रित करें",
@@ -1641,7 +1546,7 @@
           "audit_actor": "अभिनेता",
           "audit_ip": "आईपी",
           "scan_qr": "QR स्कैन करें",
-          "classroomhub_brand": "ClassroomHub",
+          "classroomio_brand": "ClassroomHub.com",
           "snackbar_invite_link_copied": "आमंत्रण लिंक कॉपी किया गया",
           "snackbar_invite_link_regenerated": "एक नया आमंत्रण लिंक तैयार किया गया है",
           "snackbar_failed_generate_link": "आमंत्रण लिंक जनरेट करने में विफल",
@@ -1660,13 +1565,7 @@
             "custom": "कस्टम"
           },
           "student_limit_reached": "आप अपनी योजना की छात्र सीमा तक पहुँच गए हैं। अधिक छात्रों को आमंत्रित करने के लिए अपग्रेड करें।",
-          "grant_access_modal": {
-            "title": "छात्र को एक्सेस दें",
-            "description": "{email} को इस कोर्स का एक्सेस दें। हम उन्हें आपके संगठन में शामिल होने और इस कोर्स में नामांकन के लिए आमंत्रण ईमेल भेजेंगे।",
-            "cancel": "रद्द करें",
-            "send_invite": "निमंत्रण भेजें"
-          },
-          "classroomio_brand": "ClassroomHub.com"
+          "classroomhub_brand": "ClassroomHub"
         },
         "learner": "शिक्षार्थी",
         "views": {
@@ -1700,13 +1599,7 @@
           "not_earned": "अर्जित नहीं",
           "no_login_since": "तब से कोई लॉगिन नहीं",
           "joined_within": "भीतर जुड़ गया"
-        },
-        "progress": "प्रगति",
-        "stage": "चरण",
-        "last_login_at": "अंतिम लॉगिन",
-        "enrolled_at": "नामांकित",
-        "certificate_earned": "प्रमाणपत्र प्राप्त",
-        "not_started": "शुरू नहीं हुआ"
+        }
       },
       "marks": {
         "title": "निशान",
@@ -1792,6 +1685,9 @@
         "drag": "पुनः व्यवस्थित करने के लिए कार्ड खींचें",
         "no_lesson": "अभी तक कोई सबक नहीं",
         "share_your_knowledge": "आकर्षक पाठ बनाकर अपना ज्ञान दुनिया के साथ साझा करें। ऐड बटन पर क्लिक करके प्रारंभ करें।",
+        "empty_title": "यह कोर्स खाली है",
+        "empty_description": "इसे बनाना शुरू करने के लिए कोई पाठ, अभ्यास या प्रमाणपत्र जोड़ें।",
+        "empty_drawer_certificates": "प्रमाणपत्र",
         "add_content": "सामग्री जोड़ें",
         "add_content_description": "आप जिस प्रकार की सामग्री जोड़ना चाहते हैं उसे चुनें.",
         "add_content_details": "इस सामग्री के लिए विवरण भरें.",
@@ -1834,7 +1730,6 @@
           "title": "संस्करण इतिहास",
           "fetch_more_versions": "अधिक संस्करण प्राप्त करें",
           "current_version": "वर्तमान संस्करण",
-          "restore_version": "इस संस्करण को पुनर्स्थापित करें",
           "edit_count": "{count, plural, one {# संपादन} other {# संपादन}}",
           "today": "आज",
           "yesterday": "कल",
@@ -1844,7 +1739,40 @@
             "auto": "स्वचालित रूप से सहेजें",
             "manual": "सहेजा गया संस्करण",
             "publish": "प्रकाशित"
-          }
+          },
+          "block_label": "{count} में से टेक्स्ट ब्लॉक {number}",
+          "restore_failed": "इस संस्करण को पुनर्स्थापित नहीं किया जा सका",
+          "shared_restore_hint": "यह टेक्स्ट ब्लॉक अन्य पाठों के साथ साझा किया गया है। पुनर्स्थापित करने से इस पाठ को अपनी प्रति मिल जाती है, और अन्य पाठ अपना वर्तमान पाठ बनाए रखते हैं।",
+          "structure_change": "संरचना",
+          "restore_lesson_failed": "पाठ पुनर्स्थापित नहीं किया जा सका",
+          "undo_change": "पूर्ववत करें",
+          "by_assistant": "सहायक",
+          "by_restore": "पुनर्स्थापित करें",
+          "by_ai_client": "एआई क्लाइंट",
+          "by_api": "API",
+          "change_added": "{name} जोड़ा गया",
+          "change_removed": "{name} हटा दिया गया",
+          "change_moved": "{name} ले जाया गया",
+          "change_edited": "बदला गया {name}",
+          "block_type": {
+            "note": "टेक्स्ट ब्लॉक",
+            "video": "वीडियो",
+            "slides": "स्लाइड",
+            "document": "दस्तावेज़",
+            "image": "छवि"
+          },
+          "change_kind": {
+            "added": "जोड़ा गया",
+            "removed": "हटा दिया गया",
+            "moved": "ले जाया गया",
+            "edited": "बदल गया"
+          },
+          "restore_version": "इस ब्लॉक को पुनर्स्थापित करें",
+          "restore_lesson": "संपूर्ण पाठ पुनर्स्थापित करें",
+          "undo_failed": "इस परिवर्तन को पूर्ववत नहीं किया जा सका. यदि इसमें जो कुछ बदला गया है उसे बाद में संपादित किया गया है, तो इसके बजाय अपने इच्छित संस्करण को पुनर्स्थापित करें।",
+          "removed_block_label": "टेक्स्ट ब्लॉक हटा दिया गया",
+          "restore_lesson_confirm": "पूरे पाठ को इस संस्करण से बदलें?",
+          "structure_state": "प्रारंभिक बिंदु: पहले रिकॉर्ड किए गए परिवर्तन से पहले पाठ के ब्लॉक कैसे तैयार किए गए थे।"
         },
         "comments": {
           "title": "टिप्पणियाँ",
@@ -1853,10 +1781,16 @@
           "placeholder": "आप इस पाठ के बारे में क्या सोचते हैं?",
           "comment_btn": "टिप्पणी करें",
           "cancel_btn": "रद्द करें",
-          "load_more_btn": "और अधिक लोड करें",
           "comment_error": "टिप्पणी पोस्ट करने में विफल. कृपया पुन: प्रयास करें।",
           "edit": "संपादित करें",
-          "delete": "हटाएँ"
+          "delete": "हटाएँ",
+          "save_btn": "सहेजें",
+          "unknown_user": "अज्ञात",
+          "actions": "टिप्पणी क्रियाएँ",
+          "read_more": "और पढ़ें",
+          "show_less": "कम दिखाओ",
+          "see_all": "सभी टिप्पणियाँ देखें ({count})",
+          "show_more": "अधिक टिप्पणियाँ दिखाएँ"
         },
         "exercises": {
           "heading": "सभी व्यायाम",
@@ -1916,7 +1850,8 @@
                 "passed": "पास",
                 "not_passed": "पास नहीं हुआ",
                 "no_submission_title": "इस उपयोगकर्ता ने इस अभ्यास के लिए कोई सबमिशन नहीं किया है।",
-                "no_submission_description": "इस छात्र द्वारा अभ्यास पूरा करने के बाद सबमिशन यहां दिखाई देंगे।"
+                "no_submission_description": "इस छात्र द्वारा अभ्यास पूरा करने के बाद सबमिशन यहां दिखाई देंगे।",
+                "optional": "वैकल्पिक"
               },
               "summary": {
                 "heading": "सारांश",
@@ -2370,21 +2305,11 @@
               "collapse_section": "अनुभाग संकुचित करें",
               "expand_section": "अनुभाग विस्तारित करें"
             },
-            "learner_display": {
-              "label": "प्रश्न प्रदर्शन",
-              "one_question": "एक प्रश्न दिखाएँ",
-              "all_questions": "सभी प्रश्न दिखाएँ"
-            },
             "more": "क्रियाएँ",
             "settings_completion_policy": "समापन नियम",
             "settings_completion_submitted": "सबमिट किया गया - कोई भी सबमिशन मायने रखता है",
             "settings_completion_passed": "उत्तीर्ण - न्यूनतम अंक आवश्यक",
             "settings_pass_threshold": "पास सीमा (%)",
-            "settings_section_display": "अनुभाग प्रश्न प्रदर्शन",
-            "settings_section_display_helper": "चुनें कि शिक्षार्थी एक प्रश्न या पूरा अनुभाग एक समय में करें।",
-            "settings_section_display_one_question": "एक समय में एक प्रश्न",
-            "settings_section_display_all_questions": "अनुभाग के सभी प्रश्न",
-            "settings_section_display_learner_choice": "शिक्षार्थियों को चुनने दें",
             "notify": {
               "action": "छात्रों को सूचित करें",
               "sending": "छात्रों को सूचित किया जा रहा है...",
@@ -2396,21 +2321,6 @@
             "settings_manual_grading_warning": "मैन्युअल रूप से जाँचे गए सबमिशन को पास माना जा सके, उससे पहले उन्हें ग्रेड करना होगा।",
             "settings_single_attempt_warning": "एक ही प्रयास में असफल छात्रों को आगे बढ़ने से पहले प्रशिक्षक की कार्रवाई की आवश्यकता होगी।",
             "settings_existing_submissions_warning": "पास मानदंड बदलने से मौजूदा पूर्णता और प्रगति प्रभावित हो सकती है।",
-            "settings_assignment": "अभ्यास असाइन करें",
-            "settings_assignment_helper": "चुनें कि सभी छात्र या केवल चुने गए छात्र इस अभ्यास को देख सकते हैं।",
-            "settings_assignment_all": "सभी छात्र",
-            "settings_assignment_selected": "चुने गए छात्र",
-            "settings_assignment_empty": "इस पाठ्यक्रम में कोई छात्र नामांकित नहीं है।",
-            "settings_assignment_required": "कम से कम एक छात्र चुनें।",
-            "settings_assignment_load_failed": "असाइनमेंट सेटिंग लोड नहीं हो सकीं। मौजूदा असाइनमेंट की सुरक्षा के लिए सहेजना बंद है।",
-            "settings_assignment_retry": "पुनः प्रयास करें",
-            "settings_save_failed": "अभ्यास सेटिंग सहेजी नहीं जा सकीं। आपके बदलाव पुनः प्रयास के लिए उपलब्ध हैं।",
-            "settings_assignment_save_failed": "असाइनमेंट सेटिंग सहेजी नहीं जा सकीं। आपके बदलाव पुनः प्रयास के लिए उपलब्ध हैं।",
-            "settings_partial_save_failed": "अभ्यास सेटिंग सहेज दी गईं, लेकिन असाइनमेंट सेटिंग नहीं। शेष बदलाव सहेजने के लिए पुनः प्रयास करें।",
-            "settings_assignment_removal_title": "असाइन किए गए छात्रों को हटाएँ?",
-            "settings_assignment_removal_description": "इससे {submissions} मौजूदा सबमिशन वाले {students} छात्र इस अभ्यास से हट जाएंगे। उनके सबमिशन सुरक्षित रहेंगे।",
-            "settings_assignment_removal_cancel": "रद्द करें",
-            "settings_assignment_removal_confirm": "सहेजें और हटाएँ",
             "question_auto_graded_badge": "स्वचालित रूप से ग्रेड किया गया",
             "question_manual_grading_badge": "मैन्युअल ग्रेडिंग",
             "guard": {
@@ -2430,6 +2340,33 @@
               "question_fallback": "प्रश्न {number}",
               "zero_points_field": "उत्तीर्ण पूर्णता के लिए कम से कम एक अंक उपलब्ध होना आवश्यक है।"
             },
+            "settings_completion_none": "कोई नहीं - वैकल्पिक",
+            "settings_completion_none_helper": "यह अभ्यास पाठ्यक्रम की प्रगति को अवरुद्ध नहीं करता है और पाठ्यक्रम पूरा करने या प्रमाणपत्र के लिए इसकी आवश्यकता नहीं है।",
+            "learner_display": {
+              "label": "प्रश्न प्रदर्शन",
+              "one_question": "एक प्रश्न दिखाएँ",
+              "all_questions": "सभी प्रश्न दिखाएँ"
+            },
+            "settings_section_display": "अनुभाग प्रश्न प्रदर्शन",
+            "settings_section_display_helper": "चुनें कि शिक्षार्थी एक प्रश्न या पूरा अनुभाग एक समय में करें।",
+            "settings_section_display_one_question": "एक समय में एक प्रश्न",
+            "settings_section_display_all_questions": "अनुभाग के सभी प्रश्न",
+            "settings_section_display_learner_choice": "शिक्षार्थियों को चुनने दें",
+            "settings_assignment": "अभ्यास असाइन करें",
+            "settings_assignment_helper": "चुनें कि सभी छात्र या केवल चुने गए छात्र इस अभ्यास को देख सकते हैं।",
+            "settings_assignment_all": "सभी छात्र",
+            "settings_assignment_selected": "चुने गए छात्र",
+            "settings_assignment_empty": "इस पाठ्यक्रम में कोई छात्र नामांकित नहीं है।",
+            "settings_assignment_required": "कम से कम एक छात्र चुनें।",
+            "settings_assignment_load_failed": "असाइनमेंट सेटिंग लोड नहीं हो सकीं। मौजूदा असाइनमेंट की सुरक्षा के लिए सहेजना बंद है।",
+            "settings_assignment_retry": "पुनः प्रयास करें",
+            "settings_save_failed": "अभ्यास सेटिंग सहेजी नहीं जा सकीं। आपके बदलाव पुनः प्रयास के लिए उपलब्ध हैं।",
+            "settings_assignment_save_failed": "असाइनमेंट सेटिंग सहेजी नहीं जा सकीं। आपके बदलाव पुनः प्रयास के लिए उपलब्ध हैं।",
+            "settings_partial_save_failed": "अभ्यास सेटिंग सहेज दी गईं, लेकिन असाइनमेंट सेटिंग नहीं। शेष बदलाव सहेजने के लिए पुनः प्रयास करें।",
+            "settings_assignment_removal_title": "असाइन किए गए छात्रों को हटाएँ?",
+            "settings_assignment_removal_description": "इससे {submissions} मौजूदा सबमिशन वाले {students} छात्र इस अभ्यास से हट जाएंगे। उनके सबमिशन सुरक्षित रहेंगे।",
+            "settings_assignment_removal_cancel": "रद्द करें",
+            "settings_assignment_removal_confirm": "सहेजें और हटाएँ",
             "assessment_item": {
               "add": "Add advanced question",
               "add_statement": "कथन जोड़ें",
@@ -2542,12 +2479,6 @@
           }
         },
         "materials": {
-          "body_heading": "इस पाठ के लिए अभी तक कोई नोट, वीडियो या स्लाइड नहीं जोड़ा गया है",
-          "body_content": "आकर्षक सामग्री बनाकर अपने ज्ञान को अपने छात्रों के साथ साझा करें। पर क्लिक करके प्रारंभ करें",
-          "get_started": "आरंभ करें",
-          "no_content": "कोई सामग्री नहीं",
-          "no_translation": "चयनित भाषा के लिए कोई अनुवाद नहीं",
-          "button": "बटन",
           "show_transcript": "प्रतिलेख दिखाएं",
           "summarize_lesson": "पाठ का सारांश",
           "summarize_lesson_prompt": {
@@ -2557,60 +2488,33 @@
           },
           "button_done": "हो गया",
           "tabs": {
-            "settings": {
-              "title": "सेटिंग्स"
-            },
             "document": {
-              "title": "दस्तावेज़",
-              "add_document": "दस्तावेज़ जोड़ें",
-              "no_document": "अभी तक कोई दस्तावेज़ अपलोड नहीं किया गया",
-              "view_document": "दस्तावेज़ देखें",
-              "download": "डाउनलोड करें",
-              "upload_document": "दस्तावेज़ अपलोड करें",
               "upload_title": "दस्तावेज़ अपलोड करें",
-              "upload_description": "PDF, DOCX, या DOC फ़ाइलें अपलोड करें। अधिकतम आकार: 5एमबी",
+              "upload_description": "PDF, DOCX, DOC, CSV, XLSX, XLS, IPYNB, या PY फ़ाइलें अपलोड करें",
+              "up_to_size_each": "(प्रत्येक {size} तक)",
+              "uploading_progress": "अपलोड हो रहा है {percent}%",
+              "queued": "प्रतीक्षा में",
+              "completed": "पूर्ण",
+              "failed": "विफल",
+              "finish": "समाप्त करें",
+              "max_files_error": "आप एक बार में {count} फ़ाइलें तक अपलोड कर सकते हैं।",
+              "size_progress": "{total} में से {uploaded}",
               "drag_drop": "अपने दस्तावेज़ को यहां खींचें और छोड़ें",
-              "or": "या",
-              "choose_file": "फ़ाइल चुनें",
-              "cancel": "रद्द करें",
-              "uploading": "अपलोड हो रहा है...",
-              "upload_success": "दस्तावेज़ सफलतापूर्वक अपलोड हो गया!",
               "upload_error": "दस्तावेज़ अपलोड करने में विफल",
-              "file_type_error": "फ़ाइल प्रकार समर्थित नहीं है. कृपया PDF, DOCX, या DOC फ़ाइलें अपलोड करें।",
+              "file_type_error": "फ़ाइल प्रकार समर्थित नहीं है. कृपया PDF, DOCX, DOC, CSV, XLSX, XLS, IPYNB, या PY फ़ाइलें अपलोड करें।",
               "file_size_error": "फ़ाइल का आकार बहुत बड़ा है. अधिकतम आकार {size} है.",
-              "type": "प्रकार",
-              "size": "आकार",
-              "upload_error_title": "अपलोड करने में त्रुटि",
-              "upload_error_message": "असमर्थित फ़ाइल स्वरूप या अपलोड विफल रहा",
-              "upload_error_try_again": "कृपया वैध दस्तावेज़ फ़ाइल के साथ पुनः प्रयास करें",
-              "try_again": "पुनः प्रयास करें",
               "upgrade": "दस्तावेज़ अपलोड करने की अपनी योजना को अपग्रेड करें",
-              "cancel_upload": "अपलोड रद्द करें",
-              "upload_cancelled": "उपयोगकर्ता द्वारा अपलोड रद्द कर दिया गया",
-              "downloading": "डाउनलोड हो रहा है...",
-              "download_success": "दस्तावेज़ सफलतापूर्वक डाउनलोड हुआ",
-              "download_error": "दस्तावेज़ डाउनलोड करने में विफल",
-              "view_pdf": "पीडीएफ देखें",
-              "remove_document": "दस्तावेज़ हटाएँ",
-              "delete": "हटाएँ",
-              "page_of": "{page} का पेज {total}",
-              "loading_pdf": "पीडीएफ लोड हो रहा है...",
-              "failed_to_load_pdf": "पीडीएफ दस्तावेज़ लोड करने में विफल",
-              "failed_to_render_pdf": "पीडीएफ पेज प्रस्तुत करने में विफल",
-              "use_arrow_keys": "नेविगेट करने के लिए तीर कुंजियों का उपयोग करें, ज़ूम करने के लिए +/- का उपयोग करें, या ऊपर दिए गए नियंत्रणों पर क्लिक करें। राइट-क्लिक अक्षम है.",
-              "empty_title": "अभी तक कोई दस्तावेज़ नहीं",
-              "empty_description": "अपने छात्रों के साथ साझा करने के लिए दस्तावेज़ अपलोड करें",
-              "attachments_heading": "अटैचमेंट",
-              "file_count": "{count, plural, one {# फ़ाइल} other {# फ़ाइलें}}",
-              "view_file": "फ़ाइल देखें",
-              "reorder_file": "फ़ाइल को पुनः क्रमित करें"
+              "no_library_documents": "आपकी मीडिया लाइब्रेरी में कोई दस्तावेज़ उपलब्ध नहीं है",
+              "selected_count": "{count} चयनित",
+              "clear_selection": "साफ़ करें",
+              "add_one_file": "1 फ़ाइल जोड़ें",
+              "add_files": "{count} फ़ाइलें जोड़ें",
+              "remove_document": "दस्तावेज़ हटाएँ"
             },
             "video": {
-              "title": "वीडियो",
               "embed_link": "लिंक एम्बेड करें",
               "upload": "अपलोड करें",
               "library": "पुस्तकालय",
-              "button": "वीडियो जोड़ें/संपादित करें",
               "remove_video": "वीडियो हटाएँ",
               "add_video": {
                 "title": "एक वीडियो जोड़ें",
@@ -2636,7 +2540,8 @@
                 "search_library_action": "खोजें",
                 "loading_library": "मीडिया लाइब्रेरी लोड हो रही है...",
                 "no_library_videos": "आपकी मीडिया लाइब्रेरी में कोई वीडियो उपलब्ध नहीं है",
-                "add_from_library": "लाइब्रेरी से जोड़ें",
+                "add_from_library": "जोड़ें",
+                "upload_not_finished": "अपलोड पूरा नहीं हुआ। इस वीडियो की अभी कोई फ़ाइल नहीं है, इसलिए इसे जोड़ा नहीं जा सकता।",
                 "cancel_upload": "अपलोड रद्द करें",
                 "upload_cancelled": "उपयोगकर्ता द्वारा अपलोड रद्द कर दिया गया",
                 "max_files": "{count, plural, one {You can upload # file} other {You can upload # files}}",
@@ -2677,8 +2582,6 @@
                 "vimeo_privacy_error_domain_suffix": "को वीडियो सेटिंग्स में अनुमति दी गई है)",
                 "vimeo_privacy_error_other_hint": "अन्य Vimeo गोपनीयता सेटिंग्स"
               },
-              "empty_title": "अभी तक कोई वीडियो नहीं",
-              "empty_description": "YouTube से वीडियो जोड़ें, अपलोड करें, या अपनी मीडिया लाइब्रेरी से",
               "google_drive": "गूगल ड्राइव",
               "generate_transcript": "ट्रांसक्रिप्शन बनाएं",
               "transcript_in_progress": "ट्रांसक्रिप्ट प्राप्त किया जा रहा है…",
@@ -2732,11 +2635,6 @@
               "title": "फिसल पट्टी",
               "slide_link": "स्लाइड लिंक",
               "helper_message": "आप Google स्लाइड या Canva प्रेजेंटेशन को एम्बेड कर सकते हैं",
-              "button": "स्लाइड जोड़ें",
-              "remove_slide": "स्लाइड हटाएँ",
-              "menu_aria": "स्लाइड क्रियाएँ",
-              "empty_title": "अभी कोई स्लाइड नहीं",
-              "empty_description": "Google Slides, Canva, PowerPoint, Keynote, Figma, Prezi, Pitch, Gamma, SlideShare या Beautiful.ai एम्बेड करें",
               "add_slide": {
                 "title": "स्लाइड जोड़ें",
                 "search": "प्लेटफ़ॉर्म खोजें",
@@ -2747,7 +2645,9 @@
                 "preview": "पूर्वावलोकन",
                 "embed_ready": "एम्बेड तैयार",
                 "invalid_embed": "इस प्लेटफ़ॉर्म का पूरा iframe एम्बेड कोड पेस्ट करें।",
-                "unsupported": "यह एम्बेड किसी ऐसे प्लेटफ़ॉर्म से है जिसे हम अभी समर्थित नहीं करते।"
+                "unsupported": "यह एम्बेड किसी ऐसे प्लेटफ़ॉर्म से है जिसे हम अभी समर्थित नहीं करते।",
+                "platform_mismatch": "यह {detected} एम्बेड है, {selected} नहीं।",
+                "preview_in_platform": "{platform} में पूर्वावलोकन देखें"
               },
               "platforms": {
                 "google-slides": {
@@ -2810,17 +2710,77 @@
                   "step_2": "Click Get Embed Code.",
                   "step_3": "Paste the iframe embed code here."
                 }
-              },
-              "frame_title": "{platform} ({index} में से {total})"
+              }
             },
             "note": {
-              "title": "नोट",
-              "placeholder": "अपना पाठ नोट यहां लिखें",
-              "ai": {
-                "outline": "पाठ की रूपरेखा तैयार करें",
-                "note": "पाठ नोट तैयार करें",
-                "activities": "पाठ गतिविधियाँ उत्पन्न करें"
-              }
+              "placeholder": "अपना पाठ नोट यहां लिखें"
+            }
+          },
+          "blocks": {
+            "add_content": "सामग्री जोड़ें",
+            "example": "उदाहरण",
+            "change_type": "{type} बदलें",
+            "edit_type": "{type} संपादित करें",
+            "remove": "ब्लॉक हटाएँ",
+            "move_up": "बढ़ाना",
+            "move_down": "नीचे की ओर",
+            "actions": "ब्लॉक क्रियाएँ",
+            "drag": "पुन: व्यवस्थित करने के लिए खींचें",
+            "drag_hint": "किसी ब्लॉक को पुनर्व्यवस्थित करने के लिए उस पर मौजूद हैंडल को खींचें। आप उसके मेनू से 'ऊपर ले जाएं' और 'नीचे ले जाएं' विकल्पों का भी उपयोग कर सकते हैं।",
+            "dismiss_hint": "पुनर्व्यवस्था संकेत को खारिज करें",
+            "empty_title": "इस पाठ को बनाना शुरू करें",
+            "empty_description": "आप नोट, वीडियो, स्लाइड, दस्तावेज़ या छवि जोड़ सकते हैं। आप आवश्यकतानुसार जितने चाहें उतने ब्लॉक किसी भी क्रम में जोड़ सकते हैं।",
+            "empty_note": "यह नोट खाली है।",
+            "scroll_rail": "पाठ खंड",
+            "save_failed": "यह बदलाव सहेजा नहीं जा सका, इसलिए ब्लॉक पहले जैसा कर दिया गया। {reason}",
+            "go_to_block": "ब्लॉक {index} पर जाएं",
+            "image": {
+              "upload": "तस्विर अपलोड करना",
+              "upload_error": "छवि अपलोड करने में विफल। कृपया पुनः प्रयास करें।",
+              "change": "छवि बदलें",
+              "settings": "छवि सेटिंग्स",
+              "alt": "Alt टेक्स्ट",
+              "alt_placeholder": "सहायक तकनीक का उपयोग करने वाले शिक्षार्थियों के लिए चित्र का वर्णन करें।",
+              "fit": "उपयुक्त",
+              "fit_cover": "भरना",
+              "fit_contain": "उपयुक्त"
+            },
+            "settings": {
+              "title": "पाठ व्यवस्था",
+              "description": "कंटेंट कैनवास छोड़े बिना इस पाठ का प्रबंधन करें।"
+            },
+            "reading_density": {
+              "title": "पठन घनत्व",
+              "description": "यह शिक्षार्थियों के लिए ब्लॉकों के बीच की दूरी को नियंत्रित करता है। यह संपादन कैनवास को नहीं बदलता है।",
+              "compact": "सघन",
+              "comfortable": "आरामदायक",
+              "spacious": "विशाल"
+            },
+            "ai": {
+              "title": "एआई की मदद से नोट का मसौदा तैयार करें",
+              "prompt_label": "तत्पर",
+              "prompt_placeholder": "उदाहरण के लिए, शुरुआती लोगों के लिए जल चक्र का संक्षिप्त परिचय।"
+            },
+            "types": {
+              "note": "टिप्पणी",
+              "video": "वीडियो",
+              "slides": "स्लाइड्स",
+              "document": "दस्तावेज़",
+              "image": "छवि"
+            },
+            "empty_preview_title": "अभी पूर्वावलोकन करने के लिए कुछ भी नहीं है",
+            "empty_preview_description": "इस पाठ में विद्यार्थियों के देखने के लिए कोई सामग्री नहीं है। नोट, वीडियो, स्लाइड, दस्तावेज़ या छवि जोड़ने के लिए {editLabel} पर स्विच करें।",
+            "empty_learner_title": "यह पाठ अभी तक तैयार नहीं है",
+            "empty_learner_description": "आपके प्रशिक्षक ने इस पाठ में कोई सामग्री नहीं जोड़ी है। जल्दी वापस जाँच करें।",
+            "document": {
+              "view_file": "फ़ाइल देखें",
+              "download": "डाउनलोड करें",
+              "download_success": "दस्तावेज़ सफलतापूर्वक डाउनलोड हुआ",
+              "download_error": "दस्तावेज़ डाउनलोड करने में विफल",
+              "try_again": "पुनः प्रयास करें"
+            },
+            "slides": {
+              "add_slide": "स्लाइड जोड़ें"
             }
           }
         },
@@ -2874,24 +2834,12 @@
           "manual_label": "मैन्युअल",
           "manual_description": "छात्र स्वयं पाठ को पूर्ण चिह्नित करते हैं।",
           "video_watch_label": "वीडियो देखें",
-          "video_watch_description": "छात्रों द्वारा चयनित अपलोड किए गए वीडियो देखने के बाद पाठ स्वचालित रूप से पूरा हो जाता है। YouTube और बाहरी एम्बेड को ट्रैक नहीं किया जा सकता.",
           "none_label": "कोई नहीं",
           "none_description": "यह पाठ कोर्स प्रगति को रोकता नहीं है।",
-          "watch_threshold": "देखने की सीमा (%)"
+          "watch_threshold": "देखने की सीमा (%)",
+          "video_watch_description": "छात्रों द्वारा चयनित अपलोड किए गए वीडियो देखने के बाद पाठ स्वचालित रूप से पूरा हो जाता है। YouTube और बाहरी एम्बेड को ट्रैक नहीं किया जा सकता."
         },
         "settings": {
-          "progression": {
-            "heading": "प्रगति",
-            "intro": "चुनें कि छात्र इस पाठ को कैसे पूरा करें और कोर्स में आगे बढ़ें।",
-            "option_guide_heading": "प्रत्येक विकल्प का अर्थ",
-            "watch_videos_heading": "लागू करने के लिए वीडियो",
-            "watch_videos_helper": "केवल अपलोड किए गए वीडियो लागू किए जा सकते हैं। YouTube और बाहरी एम्बेड ट्रैक नहीं हो सकते।",
-            "watch_videos_empty": "वीडियो देखने की पूर्णता केवल अपलोड किए गए वीडियो को ट्रैक करती है। YouTube और बाहरी एम्बेड को ट्रैक नहीं किया जा सकता, इसलिए यह पाठ स्वचालित रूप से पूरा नहीं हो सकता और छात्र इसे पूर्ण के रूप में चिह्नित नहीं कर सकते। वीडियो टैब में वीडियो अपलोड करें, या पूर्णता नियम को मैन्युअल पर सेट करें।",
-            "watch_videos_required": "वीडियो देखने के नियम के लिए कम से कम एक वीडियो चुनें।",
-            "students_only_note": "ये नियम केवल छात्रों पर लागू होते हैं। शिक्षक स्वतंत्र रूप से पूर्वावलोकन और नेविगेट कर सकते हैं।",
-            "watch_videos_no_uploads_title": "इस पाठ में कोई वीडियो अपलोड नहीं किया गया",
-            "watch_videos_learn_more": "और अधिक जानें"
-          },
           "comments": {
             "title": "पाठ टिप्पणियाँ",
             "description": "चुनें कि छात्र इस पाठ पर टिप्पणियाँ देख और जोड़ सकते हैं या नहीं।",
@@ -2899,6 +2847,22 @@
             "disabled": "टिप्पणियाँ बंद हैं",
             "disabled_by_course": "पूरे पाठ्यक्रम के लिए टिप्पणियाँ बंद हैं, इसलिए इस पाठ की सेटिंग बदली नहीं जा सकती।",
             "change_course_setting": "पाठ्यक्रम सेटिंग में बदलें"
+          },
+          "progression": {
+            "heading": "प्रगति",
+            "intro": "चुनें कि छात्र इस पाठ को कैसे पूरा करें और कोर्स में आगे बढ़ें।",
+            "option_guide_heading": "प्रत्येक विकल्प का अर्थ",
+            "watch_videos_heading": "लागू करने के लिए वीडियो",
+            "watch_videos_helper": "केवल अपलोड किए गए वीडियो लागू किए जा सकते हैं। YouTube और बाहरी एम्बेड ट्रैक नहीं हो सकते।",
+            "watch_videos_required": "वीडियो देखने के नियम के लिए कम से कम एक वीडियो चुनें।",
+            "students_only_note": "ये नियम केवल छात्रों पर लागू होते हैं। शिक्षक स्वतंत्र रूप से पूर्वावलोकन और नेविगेट कर सकते हैं।",
+            "watch_videos_empty": "वीडियो देखने की पूर्णता केवल अपलोड किए गए वीडियो को ट्रैक करती है। YouTube और बाहरी एम्बेड को ट्रैक नहीं किया जा सकता, इसलिए यह पाठ स्वचालित रूप से पूरा नहीं हो सकता और छात्र इसे पूर्ण के रूप में चिह्नित नहीं कर सकते। वीडियो टैब में वीडियो अपलोड करें, या पूर्णता नियम को मैन्युअल पर सेट करें।",
+            "watch_videos_no_uploads_title": "इस पाठ में कोई वीडियो अपलोड नहीं किया गया",
+            "watch_videos_learn_more": "और अधिक जानें"
+          },
+          "access": {
+            "title": "पहुंच",
+            "description": "छात्र किसी बंद पाठ को तब तक नहीं खोल सकते जब तक आप उसे अनलॉक नहीं करते।"
           }
         },
         "watch_progress": {
@@ -2909,7 +2873,6 @@
         },
         "saving": "सहेजा जा रहा है...",
         "saved": "सहेजा गया",
-        "draft_recovery": "इस पाठ के लिए एक सहेजा न गया ड्राफ्ट मिला। क्या आप इसे पुनर्स्थापित करना चाहेंगे?",
         "stats": {
           "sections": "अनुभाग",
           "lessons": "सबक",
@@ -2971,13 +2934,18 @@
         "add_content_add_to_section": "सामग्री जोड़ें",
         "expand_content": "सामग्री का विस्तार करें",
         "collapse_content": "सामग्री संक्षिप्त करें",
-        "no_section": "कोई अनुभाग नहीं"
+        "no_section": "कोई अनुभाग नहीं",
+        "header": {
+          "mode_label": "पाठ मोड",
+          "mode_edit": "संपादन करना",
+          "mode_preview": "पूर्व दर्शन",
+          "mode_shortcut": "मोड टॉगल करें"
+        }
       },
       "news_feed": {
         "heading": "समाचार फ़ीड",
         "body_header": "अभी तक कोई पोस्ट नहीं",
         "body_content": "अपनी कक्षा के लिए एक पोस्ट बनाएं. ऐड बटन पर क्लिक करके प्रारंभ करें।",
-        "anonymous": "अनाम",
         "pinned": "पिन किया गया",
         "snackbar": {
           "comment_deleted": "टिप्पणी हटा दी गई",
@@ -2989,8 +2957,8 @@
           "successfully": "सफलतापूर्वक",
           "feed_delete_success": "फ़ीड सफलतापूर्वक हटा दी गई",
           "fetch_feed_fail": "समाचार फ़ीड लाने में विफल",
-          "fetch_replies_fail": "उत्तर प्राप्त करने में विफल",
-          "fetching_error": "फ़ीड लाते समय एक त्रुटि उत्पन्न हुई"
+          "fetching_error": "फ़ीड लाते समय एक त्रुटि उत्पन्न हुई",
+          "fetch_replies_fail": "उत्तर प्राप्त करने में विफल"
         },
         "heading_button": {
           "title": "जोड़ें",
@@ -3040,7 +3008,8 @@
           "no": "नहीं",
           "yes": "हाँ"
         },
-        "student_body_content": "इस क्लास में अभी तक कोई पोस्ट नहीं की गई है।"
+        "student_body_content": "इस क्लास में अभी तक कोई पोस्ट नहीं की गई है।",
+        "anonymous": "अनाम"
       },
       "compliance": {
         "title": "अनुपालन",
@@ -3131,7 +3100,11 @@
       "preview": "पाठ्यक्रम का पूर्वावलोकन",
       "preview_missing_slug": "पूर्वावलोकन से पहले पाठ्यक्रम स्लग बनाएं और सहेजें।",
       "view_as_student": "विद्यार्थी के रूप में देखें",
-      "view_course_site": "कोर्स साइट देखें"
+      "view_course_site": "कोर्स साइट देखें",
+      "assistant_pop_out": "चैट पॉप आउट करें",
+      "assistant_close_floating": "फ़्लोटिंग चैट बंद करें",
+      "assistant_tip": "युक्ति: काम करते समय सहायक को फ़्लोट करने के लिए पॉप-आउट आइकन का उपयोग करें।",
+      "assistant_tip_dismiss": "टिप खारिज करें"
     },
     "view_course_site": {
       "unpublished_title": "अपना कोर्स प्रकाशित करें",
@@ -3208,8 +3181,8 @@
       "email_message_label": "ईमेल संदेश",
       "email_message_placeholder": "जैसे हमें आपकी प्रगति पर गर्व है - सीखते रहें!",
       "deadline_required": "जब प्रमाणपत्र डाउनलोड किए जा सकते हैं, तब प्रमाणपत्र की समय सीमा आवश्यक है।",
-      "deadline_required_enroll": "अनुपालन पाठ्यक्रमों में शिक्षार्थियों को नामांकित करने से पहले प्रमाणपत्र की समय सीमा आवश्यक है।",
-      "deadline_invalid": "पाठ्यक्रम पूरा करने की समय सीमा अमान्य है।"
+      "deadline_invalid": "पाठ्यक्रम पूरा करने की समय सीमा अमान्य है।",
+      "deadline_required_enroll": "अनुपालन पाठ्यक्रमों में शिक्षार्थियों को नामांकित करने से पहले प्रमाणपत्र की समय सीमा आवश्यक है।"
     },
     "creator": {
       "heading": "आप कौन सा कोर्स बनाना चाहते हैं?",
@@ -3357,7 +3330,9 @@
       "date_created": "दिनांक निर्मित",
       "last_updated_at": "अंतिम अपडेट",
       "published": "प्रकाशित",
-      "lessons": "सबक"
+      "lessons": "सबक",
+      "name": "नाम",
+      "price": "मूल्य"
     },
     "tag_filters": {
       "filter": "फ़िल्टर करें",
@@ -3494,7 +3469,29 @@
           "paid_plan_note": "साइन-इन पृष्ठभूमि अनुकूलित करने के लिए अपनी योजना अपग्रेड करें।",
           "preview_alt": "साइन-इन पृष्ठभूमि पूर्वावलोकन"
         },
-        "page_subtitle": "चुनें कि छात्र कौन से टैब, बैनर, पाठ्यक्रम उपकरण और अतिरिक्त चीज़ें देखते हैं।"
+        "page_subtitle": "चुनें कि छात्र कौन से टैब, बैनर, पाठ्यक्रम उपकरण और अतिरिक्त चीज़ें देखते हैं।",
+        "student_home": {
+          "heading": "छात्र होम",
+          "description": "चुनें कि साइन-इन किए हुए छात्र आपकी अकादमी का होमपेज खोलने पर कहां जाएं। जो विज़िटर साइन इन नहीं हैं, और आपकी टीम, अभी भी आपका लैंडिंग पृष्ठ देखते हैं।",
+          "label": "लॉग इन किए हुए छात्रों का होम",
+          "placeholder": "पेज और पाठ्यक्रम खोजें",
+          "option_default": "लैंडिंग पृष्ठ (डिफ़ॉल्ट)",
+          "group_pages": "लर्निंग पोर्टल",
+          "group_courses": "पाठ्यक्रम",
+          "reason_disabled_toggle": "इसे नीचे डैशबोर्ड अनुभाग में चालू करें",
+          "reason_paid_plan": "सशुल्क योजनाओं पर उपलब्ध है",
+          "courses_empty": "अभी तक कोई प्रकाशित पाठ्यक्रम नहीं",
+          "load_more": "और अधिक लोड करें",
+          "search_empty": "कोई भी पृष्ठ या पाठ्यक्रम \"{query}\" से मेल नहीं खाता",
+          "warning_unavailable": "{destination} अभी छात्रों के लिए उपलब्ध नहीं है, इसलिए उन्हें इसके बजाय डैशबोर्ड पर भेजा गया है। कोई अन्य गंतव्य चुनें या इसे फिर से उपलब्ध कराएं।",
+          "warning_course_missing": "आपके द्वारा चुना गया पाठ्यक्रम हटा दिया गया था या अप्रकाशित कर दिया गया था, इसलिए छात्रों को इसके बजाय डैशबोर्ड पर भेजा जाता है।",
+          "course_hint_open": "नामांकित छात्र सीधे अपने अगले पाठ में जाते हैं। जो छात्र नामांकित नहीं हैं वे एक क्लिक में शामिल हो सकते हैं।",
+          "course_hint_restricted": "नामांकित छात्र सीधे अपने अगले पाठ में जाते हैं। यह पाठ्यक्रम सशुल्क या केवल-आमंत्रित है, इसलिए जो छात्र नामांकित नहीं हैं वे डैशबोर्ड पर जाएं।",
+          "unavailable_badge": "अनुपलब्ध",
+          "course_type_live": "लाइव",
+          "course_type_compliance": "अनुपालन",
+          "learn_more": "और जानें"
+        }
       },
       "domains": {
         "title": "कस्टम डोमेन",
@@ -3506,7 +3503,7 @@
         "save": "सहेजें",
         "your_domain": "आपका डोमेन",
         "custom_domain_error": "आप किसी शीर्ष स्तरीय डोमेन को कस्टम डोमेन के रूप में नहीं जोड़ सकते. इसके बजाय, 'courses.[yourwebsite].com' या 'www.[yourwebsite].com' जैसे उपडोमेन का उपयोग करें।",
-        "custom_domain_not_classroomhub": "डोमेन में 'classroomhub' नहीं हो सकता",
+        "custom_domain_not_classroomio": "डोमेन में 'classroomhub' नहीं हो सकता",
         "custom_domain_success": "कस्टम डोमेन सफलतापूर्वक जोड़ा गया",
         "dns_description": "जारी रखने के लिए अपने DNS प्रदाता पर निम्नलिखित रिकॉर्ड सेट करें:",
         "dns_type": "प्रकार",
@@ -3541,7 +3538,13 @@
         "ssl_pending_body": "आपका डोमेन हमें इंगित कर रहा है. अब हम एसएसएल प्रमाणपत्र जारी होने और तैनात होने की प्रतीक्षा कर रहे हैं। नीचे दिए गए सभी DNS रिकॉर्ड सही जगह पर आ जाने पर आमतौर पर इसमें कुछ मिनट लगते हैं।",
         "validation_errors_heading": "प्रमाणपत्र जारी करना अवरुद्ध है",
         "verified_snackbar": "कस्टम डोमेन सत्यापित",
-        "custom_domain_not_classroomio": "डोमेन में 'classroomhub' नहीं हो सकता"
+        "custom_domain_not_classroomhub": "डोमेन में 'classroomhub' नहीं हो सकता"
+      },
+      "landing_page": {
+        "student_home_notice": {
+          "notice": "साइन-इन किए हुए छात्र इस पृष्ठ को छोड़ दें और {destination} पर जाएं।",
+          "change": "बदलें"
+        }
       }
     },
     "quiz": {
@@ -3578,22 +3581,16 @@
     "write": "लिखो",
     "preview": "पूर्वावलोकन"
   },
-  "rich_editor": {
-    "expand": "बड़ा करें",
-    "collapse": "छोटा करें",
-    "paste_kept_formatting": "फ़ॉर्मैटिंग रखी गई",
-    "paste_as_plain_text": "सादे टेक्स्ट के रूप में चिपकाएँ",
-    "dismiss": "बंद करें"
-  },
   "navigation": {
     "goto": "पर जाएँ",
     "courses": "पाठ्यक्रम",
     "home": "घर",
-    "classroomhub_home": "क्लासरूमआईओ होम",
+    "classroomio_home": "क्लासरूमआईओ होम",
     "dashboard": "डैशबोर्ड",
     "discussion": "चर्चा",
     "people": "लोग",
     "goto_lms": "एलएमएस पर जाएं",
+    "join_academy": "अकादमी में शामिल हों",
     "goto_home": "क्लासरूमआईओ होम पर जाएं",
     "login": "लॉग इन करें",
     "signup": "साइन अप करें",
@@ -3602,8 +3599,7 @@
     "org_loading_state": "आपको आपके संगठन में ले जा रहा हूँ...",
     "add_organization": "+ संगठन जोड़ें",
     "goto_dashboard": "डैशबोर्ड",
-    "classroomio_home": "क्लासरूमआईओ होम",
-    "join_academy": "अकादमी में शामिल हों"
+    "classroomhub_home": "क्लासरूमआईओ होम"
   },
   "add_org": {
     "create_org": "संगठन बनाएं",
@@ -3612,6 +3608,26 @@
     "create": "बनाएँ",
     "sitename": "अकादमी उपडोमेन पहले से मौजूद है",
     "error_organization": "इस संगठन को बनाते समय कुछ गलत हो गया. कृपया पुनः लोड करें और पुनः प्रयास करें"
+  },
+  "org_chooser": {
+    "page_title": "आपके संगठन",
+    "title": "जारी रखने के लिए एक अकादमी चुनें",
+    "subtitle": "आपके पास {count, plural, one {# अकादमी} other {# अकादमियाँ}} तक पहुँच है। चुनें कि आप कहाँ पहुँचना चाहते हैं।",
+    "managed_heading": "आपके प्रबंधित संगठन",
+    "learning_heading": "जहाँ आप सीखते हैं",
+    "invites_heading": "लंबित निमंत्रण",
+    "open_dashboard": "{name} डैशबोर्ड खोलें",
+    "open_academy": "{host} पर {name} खोलें",
+    "invited_as": "{role} के रूप में आमंत्रित",
+    "accept_invite": "स्वीकार करें",
+    "invites_error": "आपके निमंत्रण लोड नहीं हो सके। अपना कनेक्शन जाँचें और पुनः प्रयास करें।",
+    "invites_retry": "पुनः प्रयास करें",
+    "create_heading": "अपनी अकादमी चलाएँ",
+    "create_description": "संगठन बनाएँ, पाठ्यक्रम प्रकाशित करें और अपने शिक्षार्थियों को आमंत्रित करें।",
+    "create_cta": "संगठन बनाएँ",
+    "for_teams": "टीमों के लिए",
+    "different_account": "आपकी अकादमी नहीं दिख रही?",
+    "different_account_cta": "कोई दूसरा ईमेल आज़माएँ"
   },
   "setup": {
     "your_checklist": "आपकी चेकलिस्ट",
@@ -3700,7 +3716,6 @@
     "tags": "टैग",
     "automation": "स्वचालन",
     "widgets": "विजेट्स",
-    "stats": "आँकड़े",
     "analytics": "विश्लेषिकी",
     "compliance": "अनुपालन",
     "cohorts": "कोहोर्ट",
@@ -3714,7 +3729,9 @@
     "back_to_app": "ऐप पर वापस जाएं",
     "create": "बनाएँ",
     "distribute": "बांटो",
-    "tools": "उपकरण"
+    "tools": "उपकरण",
+    "marketing": "विपणन",
+    "org_analytics": "अकादमी"
   },
   "media_manager": {
     "page_title": "मीडिया मैनेजर - क्लासरूमआईओ",
@@ -3790,7 +3807,8 @@
     "status": {
       "active": "सक्रिय",
       "archived": "संग्रहीत",
-      "processing": "प्रोसेस हो रहा है"
+      "processing": "प्रोसेस हो रहा है",
+      "upload_not_finished": "अपलोड पूरा नहीं हुआ"
     },
     "provider": {
       "upload": "अपलोड करें",
@@ -3825,9 +3843,43 @@
       "refresh": "ताज़ा करना"
     },
     "upload": {
-      "videos": "वीडियो अपलोड करें",
-      "documents": "दस्तावेज़ अपलोड करें",
-      "more_options": "अधिक अपलोड विकल्प"
+      "files": "फ़ाइलें अपलोड करें",
+      "add_video_link": "वीडियो लिंक जोड़ें",
+      "more_options": "अपलोड के और विकल्प",
+      "dialog_title": "फ़ाइलें अपलोड करें",
+      "drag_drop": "फ़ाइलें यहाँ खींचकर छोड़ें, या चुनने के लिए क्लिक करें",
+      "limits": "वीडियो और दस्तावेज़। एक बार में {count} फ़ाइलें तक, प्रत्येक {size}।",
+      "limits_by_kind": "एक बार में {count} फ़ाइलें तक। वीडियो {videoSize} तक, दस्तावेज़ {documentSize} तक।",
+      "add_more": "और फ़ाइलें जोड़ें",
+      "minimize": "छोटा करें",
+      "maximize": "अपलोड विंडो खोलें",
+      "expand": "फ़ाइलें दिखाएँ",
+      "collapse": "फ़ाइलें छिपाएँ",
+      "close": "बंद करें",
+      "done": "हो गया",
+      "keep_in_background": "बैकग्राउंड में जारी रखें",
+      "upgrade": "अपनी मीडिया लाइब्रेरी में फ़ाइलें अपलोड करने के लिए अपग्रेड करें",
+      "status": {
+        "queued": "प्रतीक्षा में",
+        "completed": "पूर्ण",
+        "failed": "विफल",
+        "retry": "फिर से कोशिश करें",
+        "remove": "फ़ाइल हटाएँ",
+        "uploading_progress": "अपलोड हो रहा है {percent}%",
+        "size_progress": "{total} में से {uploaded}"
+      },
+      "summary": {
+        "uploading": "{total} में से {done} फ़ाइलें अपलोड हुईं",
+        "completed": "{count} अपलोड पूर्ण",
+        "failed": "{total} में से {count} अपलोड विफल"
+      },
+      "errors": {
+        "unsupported_type": "{name} समर्थित वीडियो या दस्तावेज़ नहीं है।",
+        "too_large": "{name} {size} से बड़ी है।",
+        "too_many": "आप एक बार में {count} फ़ाइलें तक अपलोड कर सकते हैं।",
+        "generic": "अपलोड विफल"
+      },
+      "switch_organization_confirm": "संगठन बदलने से चल रहे अपलोड रद्द हो जाएँगे। फिर भी बदलें?"
     },
     "storage": {
       "total_bytes": "कुल संग्रहण",
@@ -3887,7 +3939,13 @@
       "active": "आपके पास कोई सक्रिय बिलिंग नहीं है",
       "provider": "हम आपकी बिलिंग प्रबंधित करने में सहायता के लिए पोलर का उपयोग करते हैं",
       "open_billing": "बिलिंग खोलें",
+      "admin_only": "केवल संगठन व्यवस्थापक ही बिलिंग प्रबंधित कर सकते हैं.",
       "error": "बिलिंग खोलते समय एक त्रुटि उत्पन्न हुई",
+      "payment_failed": {
+        "warning": "आपका पिछला भुगतान विफल हो गया। नए छात्रों का नामांकन जारी रखने के लिए {date} से पहले अपनी भुगतान विधि अपडेट करें।",
+        "blocked": "आपका पिछला भुगतान विफल हो गया, इसलिए नए छात्र नामांकन नहीं कर सकते। नामांकन फिर से शुरू करने के लिए अपनी भुगतान विधि अपडेट करें।",
+        "action": "भुगतान विधि अपडेट करें"
+      },
       "page_subtitle": "आपकी योजना, बिलिंग पोर्टल और ClassroomHub के लिए भुगतान का तरीका।",
       "ai_credits": "AI credits",
       "ai_tokens_used": "इस महीने उपयोग किए गए AI credits",
@@ -4175,7 +4233,9 @@
           "popover_title": "पाठ्यक्रम चुनें",
           "popover_empty": "कोई प्रकाशित पाठ्यक्रम उपलब्ध नहीं है।",
           "search_no_results": "आपकी खोज से कोई पाठ्यक्रम मेल नहीं खाता।",
-          "search_placeholder": "पाठ्यक्रम खोजें..."
+          "search_placeholder": "पाठ्यक्रम खोजें...",
+          "featured_toggle": "फ़ीचर्ड कोर्स दिखाएँ",
+          "featured_toggle_desc": "आपके पहले कोर्स को एक बड़े ब्लॉक में हाइलाइट करता है। इसे बंद करने पर वह आपके अन्य कोर्स के साथ सूचीबद्ध दिखेगा।"
         }
       },
       "content": {
@@ -4236,13 +4296,13 @@
       "gallery": {
         "heading": "लोकप्रिय विषय",
         "description": "मुख्य विशेषताओं के साथ बनाया गया जिसे आप आसानी से अनुकूलित कर सकते हैं - किसी कोडिंग की आवश्यकता नहीं है।",
-        "by_classroomhub": "क्लासरूमआईओ द्वारा",
+        "by_classroomio": "क्लासरूमआईओ द्वारा",
         "add": "जोड़ें",
         "upgrade": "अपग्रेड करें",
         "apply_theme": "थीम लागू करें",
         "preview": "पूर्वावलोकन",
         "card_menu_label": "थीम विकल्प",
-        "by_classroomio": "क्लासरूमआईओ द्वारा"
+        "by_classroomhub": "क्लासरूमआईओ द्वारा"
       },
       "current": {
         "title": "वर्तमान विषय",
@@ -4262,13 +4322,6 @@
       }
     },
     "organization": {
-      "exam_import_ai": {
-        "heading": "AI-सहायित परीक्षा आयात",
-        "description": "अनसुलझे दस्तावेज़ भागों को कॉन्फ़िगर किए गए AI गेटवे के माध्यम से भेजने की अनुमति दें। निर्धारक निष्कर्षण हमेशा पहले चलता है और AI से प्राप्त हर उत्तर की समीक्षा आवश्यक है।",
-        "toggle": "अनसुलझी परीक्षा सामग्री के लिए AI का उपयोग करें",
-        "scan_toggle": "स्कैन किए गए PDF का ट्रांसक्रिप्शन अनुमति दें",
-        "scan_description": "स्कैन किए गए पूरे पृष्ठों की छवियां कॉन्फ़िगर किए गए AI गेटवे के माध्यम से भेजें। प्रकाशित करने से पहले निकाले गए हर प्रश्न की समीक्षा आवश्यक है।"
-      },
       "organization_profile": {
         "heading": "संगठन",
         "organization_name": "संगठन का नाम",
@@ -4299,7 +4352,14 @@
           "add_theme": "थीम जोड़ें"
         }
       },
-      "page_subtitle": "इस संगठन के लिए छात्रों को दिखने वाला नाम, लोगो और थीम सेट करें।"
+      "page_subtitle": "इस संगठन के लिए छात्रों को दिखने वाला नाम, लोगो और थीम सेट करें।",
+      "exam_import_ai": {
+        "heading": "AI-सहायित परीक्षा आयात",
+        "description": "अनसुलझे दस्तावेज़ भागों को कॉन्फ़िगर किए गए AI गेटवे के माध्यम से भेजने की अनुमति दें। निर्धारक निष्कर्षण हमेशा पहले चलता है और AI से प्राप्त हर उत्तर की समीक्षा आवश्यक है।",
+        "toggle": "अनसुलझी परीक्षा सामग्री के लिए AI का उपयोग करें",
+        "scan_toggle": "स्कैन किए गए PDF का ट्रांसक्रिप्शन अनुमति दें",
+        "scan_description": "स्कैन किए गए पूरे पृष्ठों की छवियां कॉन्फ़िगर किए गए AI गेटवे के माध्यम से भेजें। प्रकाशित करने से पहले निकाले गए हर प्रश्न की समीक्षा आवश्यक है।"
+      }
     },
     "profile": {
       "heading": "प्रोफाइल",
@@ -4744,10 +4804,14 @@
       "invite_only_message": "साइनअप केवल आमंत्रण के लिए है। खाता बनाने के लिए कृपया आमंत्रण लिंक का उपयोग करें।",
       "go_to_login": "लॉगइन पर जाएं"
     },
-    "continue_with": "या साथ जारी रखें",
     "reset_password": {
       "heading": "नया पासवर्ड",
       "description": "अपना नया पासवर्ड विवरण दर्ज करें"
+    },
+    "continue_with": "या साथ जारी रखें",
+    "existing_account": {
+      "message": "इस ईमेल से पहले से एक खाता मौजूद है।",
+      "cta": "इसके बजाय लॉग इन करें"
     }
   },
   "app": {
@@ -4790,8 +4854,6 @@
     "deeply_appreciate": "हम इसकी गहराई से सराहना करते हैं और आपकी सेवा में हैं।"
   },
   "onboarding": {
-    "sell": "पाठ्यक्रम ऑनलाइन बेचें",
-    "teach": "मेरे वर्तमान छात्रों को ऑनलाइन पढ़ाएं",
     "expanding": "दूसरे मंच पर, यहां विस्तार कर रहा हूं",
     "employees": "मेरे कर्मचारियों को प्रशिक्षित करें",
     "customers": "मेरे ग्राहकों के लिए पाठ्यक्रम बनाएं",
@@ -4910,7 +4972,9 @@
       "headline": "हर ग्राहक को {highlight} प्रशिक्षित करना बंद करें।",
       "headline_highlight": "हाथ से",
       "subtitle": "इसे एक बार सेट अप करें, एपीआई के माध्यम से अपने ग्राहकों को थोक में नामांकित करें। फिर एनालिटिक्स के साथ उनकी प्रगति को ट्रैक करें।"
-    }
+    },
+    "sell": "पाठ्यक्रम ऑनलाइन बेचें",
+    "teach": "मेरे वर्तमान छात्रों को ऑनलाइन पढ़ाएं"
   },
   "new_course_modal": {
     "live_class_label": "लाइव क्लास",
@@ -5077,14 +5141,14 @@
       "go_to_dashboard": "डैशबोर्ड पर जाएं",
       "messages": {
         "email_mismatch": "आप इस आमंत्रण से भिन्न ईमेल से लॉग इन हैं।",
-        "switch_account": "साइन आउट करें और जारी रखें",
         "expired": "यह आमंत्रण लिंक समाप्त हो गया है.",
         "revoked": "यह आमंत्रण लिंक निरस्त कर दिया गया है.",
         "accepted": "इस आमंत्रण का उपयोग पहले ही किया जा चुका है.",
         "invalid": "यह आमंत्रण लिंक मान्य नहीं है.",
         "joined": "संगठन से जुड़े",
         "join_failed": "संगठन में शामिल होने में विफल",
-        "try_again": "फिर से प्रयास करें"
+        "try_again": "फिर से प्रयास करें",
+        "switch_account": "साइन आउट करें और जारी रखें"
       },
       "limit_reached": {
         "title": "यह अकादमी अभी पूरी भर चुकी है",
@@ -5114,18 +5178,11 @@
     "coming_soon": "जल्द आ रहा है",
     "read_docs": "दस्तावेज़ पढ़ें",
     "mcp": {
-      "setup": {
-        "title": "क्लाइंट सेटअप",
-        "description": "प्रति एकीकरण एक ऑर्ग-स्कोप्ड कुंजी का उपयोग करें। यदि कोई कुंजी घुमाई जाती है या निरस्त की जाती है, तो क्लाइंट नया रहस्य कॉन्फ़िगर होने तक काम करना बंद कर देता है।",
-        "claude_code_description": "उत्पन्न ऑर्ग-स्कोप्ड कुंजी का उपयोग करके क्लाउड कोड के साथ `@tedydev/classroom-mcp` को पंजीकृत करता है।",
-        "codex_description": "समान ऑर्ग-स्कोप्ड कुंजी के साथ क्लासरूमआईओ एमसीपी सर्वर को कोडेक्स में जोड़ता है।",
-        "cursor_description": "इसे `~/.cursor/mcp.json` या अपने कार्यक्षेत्र MCP कॉन्फ़िगरेशन में पेस्ट करें।",
-        "opencode_description": "इसे अपने प्रोजेक्ट रूट के `opencode.json` या `~/.config/opencode/opencode.json` में जोड़ें।"
-      },
       "keys": {
         "title": "एमसीपी कुंजी",
         "description": "जब कोई MCP क्लाइंट `@tedydev/classroom-mcp` के माध्यम से ClassroomHub को कॉल करता है तो ये कुंजियाँ वर्तमान संगठन को प्रमाणित करती हैं।",
-        "generate": "MCP कुंजी जनरेट करें",
+        "reveal_title": "आपकी नई एमसीपी कुंजी",
+        "deprecated_badge": "अप्रचलित",
         "modal": {
           "title": "MCP कुंजी बनाएं",
           "description": "इस MCP कुंजी को बनाने से पहले इसका नाम चुनें।",
@@ -5133,8 +5190,17 @@
           "name_placeholder": "ClassroomHub OpenCode",
           "cancel": "रद्द करें",
           "save": "कुंजी बनाएं"
-        },
-        "reveal_title": "आपकी नई एमसीपी कुंजी"
+        }
+      },
+      "page_subtitle": "किसी भी समय घुमाने योग्य संगठन-स्तरीय कुंजियों के साथ AI टूल्स को ClassroomHub से कनेक्ट करें।",
+      "connections_tab": "कनेक्शन",
+      "setup": {
+        "title": "क्लाइंट सेटअप",
+        "description": "प्रति एकीकरण एक ऑर्ग-स्कोप्ड कुंजी का उपयोग करें। यदि कोई कुंजी घुमाई जाती है या निरस्त की जाती है, तो क्लाइंट नया रहस्य कॉन्फ़िगर होने तक काम करना बंद कर देता है।",
+        "claude_code_description": "उत्पन्न ऑर्ग-स्कोप्ड कुंजी का उपयोग करके क्लाउड कोड के साथ `@tedydev/classroom-mcp` को पंजीकृत करता है।",
+        "codex_description": "समान ऑर्ग-स्कोप्ड कुंजी के साथ क्लासरूमआईओ एमसीपी सर्वर को कोडेक्स में जोड़ता है।",
+        "cursor_description": "इसे `~/.cursor/mcp.json` या अपने कार्यक्षेत्र MCP कॉन्फ़िगरेशन में पेस्ट करें।",
+        "opencode_description": "इसे अपने प्रोजेक्ट रूट के `opencode.json` या `~/.config/opencode/opencode.json` में जोड़ें।"
       },
       "usage": {
         "title": "उपयोग और सीमाएँ",
@@ -5146,8 +5212,7 @@
         "rate_limits_title": "दर सीमा",
         "rate_limits_description": "प्रति मिनट पढ़ने/लिखने/प्रकाशित करने के अनुरोधों की अनुमति है।",
         "used_label": "प्रयुक्त:"
-      },
-      "page_subtitle": "किसी भी समय घुमाने योग्य संगठन-स्तरीय कुंजियों के साथ AI टूल्स को ClassroomHub से कनेक्ट करें।"
+      }
     },
     "api": {
       "subtitle": "ClassroomHub सार्वजनिक API के साथ एकीकृत करने के लिए API कुंजियाँ प्रबंधित करें।",
@@ -5177,8 +5242,6 @@
       "revoked": "निरस्त किया गया",
       "rotate": "घुमाएँ",
       "revoke": "निरस्त करें",
-      "empty_title": "अभी तक कोई MCP कुंजी नहीं है",
-      "empty_description": "क्लाउड कोड, कोडेक्स, कर्सर, या OpenCode को कनेक्ट करने के लिए पहली ऑर्ग-स्कोप्ड एमसीपी कुंजी बनाएं।",
       "created_at_label": "बनाया गया:",
       "last_used_label": "अंतिम बार उपयोग किया गया:",
       "never_used": "कभी नहीं",
@@ -5216,7 +5279,7 @@
     },
     "permissions": {
       "disabled_title": "केवल पढ़ने योग्य पहुंच",
-      "disabled_description": "केवल संगठन व्यवस्थापक ही स्वचालन कुंजियाँ बना सकते हैं, घुमा सकते हैं या निरस्त कर सकते हैं। शिक्षक यहां सेटअप निर्देशों की समीक्षा कर सकते हैं।"
+      "disabled_description": "केवल संगठन के एडमिन ऑटोमेशन प्रबंधित कर सकते हैं, जिसमें कनेक्टेड ऐप्स और कुंजियाँ शामिल हैं।"
     },
     "zapier": {
       "page_subtitle": "Zapier के माध्यम से हज़ारों ऐप्स के साथ ClassroomHub को स्वचालित करें। जल्द आ रहा है।"
@@ -5429,7 +5492,22 @@
         "fetch_documentation_url_with_url": "पढ़ना {url}",
         "list_youtube_playlist_videos": "प्लेलिस्ट के वीडियो दिखाए जा रहे हैं",
         "get_lesson_transcript": "वीडियो ट्रांसक्रिप्ट पढ़ा जा रहा है",
-        "add_youtube_video_to_lesson": "YouTube वीडियो एम्बेड किया जा रहा है"
+        "add_youtube_video_to_lesson": "YouTube वीडियो एम्बेड किया जा रहा है",
+        "add_lesson_note_block": "एक टेक्स्ट ब्लॉक जोड़ना",
+        "remove_lesson_block": "टेक्स्ट ब्लॉक हटाना",
+        "move_lesson_block": "एक ब्लॉक को हिलाना",
+        "add_lesson_slides_block": "स्लाइड्स जोड़ना",
+        "add_lesson_image_block": "एक छवि जोड़ना",
+        "update_lesson_block_settings": "ब्लॉक सेटिंग अपडेट कर रहा है",
+        "update_lesson_block_requirements": "पूर्णता नियम अद्यतन किया जा रहा है",
+        "detach_lesson_block": "साझा ब्लॉक को अलग किया जा रहा है",
+        "list_block_library": "ब्लॉक लाइब्रेरी की खोज की जा रही है",
+        "attach_library_block": "लाइब्रेरी ब्लॉक जोड़ना",
+        "move_lesson_block_to_lesson": "एक ब्लॉक को दूसरे पाठ में ले जाना",
+        "attach_document_to_lesson": "दस्तावेज़ जोड़ना",
+        "get_lesson_history": "पाठ इतिहास पढ़ना",
+        "restore_lesson_version": "पुराने संस्करण को पुनर्स्थापित किया जा रहा है",
+        "undo_lesson_change": "किसी परिवर्तन को पूर्ववत करना"
       },
       "meta": {
         "lesson_char_count": "({count, plural, one {# अक्षर} other {# अक्षर}})",
@@ -5469,7 +5547,21 @@
         "get_lesson_transcript_plan_gated": "ट्रांसक्रिप्ट के लिए सशुल्क प्लान आवश्यक है",
         "get_lesson_transcript_no_credits": "ट्रांसक्रिप्ट प्राप्त करने के लिए AI क्रेडिट शेष नहीं हैं",
         "get_lesson_transcript_unavailable": "{title} के लिए कोई ट्रांसक्रिप्ट उपलब्ध नहीं है",
-        "add_youtube_video_to_lesson": "एम्बेड किया गया वीडियो: {title}"
+        "add_youtube_video_to_lesson": "एम्बेड किया गया वीडियो: {title}",
+        "remove_lesson_block": "{title} से एक टेक्स्ट ब्लॉक हटाया गया",
+        "move_lesson_block": "{title} में एक ब्लॉक ले जाया गया",
+        "add_lesson_slides_block": "{title} में स्लाइड जोड़ी गईं",
+        "add_lesson_image_block": "{title} में एक छवि जोड़ी गई",
+        "update_lesson_block_settings": "{title} में एक ब्लॉक अपडेट किया गया",
+        "update_lesson_block_requirements": "{title} में अद्यतन पूर्णता नियम",
+        "detach_lesson_block": "{title} को साझा ब्लॉक की अपनी प्रति दी",
+        "list_block_library": "ब्लॉक लाइब्रेरी की खोज की",
+        "attach_library_block": "{title} में एक लाइब्रेरी ब्लॉक जोड़ा गया",
+        "move_lesson_block_to_lesson": "एक ब्लॉक को {title} पर ले जाया गया",
+        "attach_document_to_lesson": "जोड़ा गया दस्तावेज़: {title}",
+        "get_lesson_history": "पाठ का इतिहास लोड किया गया",
+        "restore_lesson_version": "पाठ का पुराना संस्करण पुनर्स्थापित किया गया",
+        "undo_lesson_change": "एक परिवर्तन पूर्ववत किया"
       }
     },
     "student_empty_state": "इस पाठ्यक्रम के बारे में मुझसे कुछ भी पूछें - स्पष्टीकरण प्राप्त करें, स्वयं प्रश्नोत्तरी करें, या आप जो पढ़ रहे हैं उसे संक्षेप में प्रस्तुत करें।",
@@ -5821,6 +5913,11 @@
     "titles": {
       "ai_assistant": "AI सहायक",
       "transcript": "ट्रांसक्रिप्ट"
+    },
+    "floating": {
+      "resize_aria": "सहायक विंडो का आकार बदलें",
+      "expand_aria": "साइड पैनल का विस्तार करें",
+      "dock_hint": "किनारे पर डॉक करने के लिए छोड़ें"
     }
   },
   "compliance": {
@@ -5946,7 +6043,10 @@
     },
     "switcher": {
       "your_account": "आपका खाता",
-      "other_organizations": "अन्य संगठन"
+      "other_organizations": "अन्य संगठन",
+      "learning": "सीखना",
+      "add_organization": "संगठन जोड़ें",
+      "current": "वर्तमान संगठन"
     }
   },
   "aiTutor": {
@@ -6195,7 +6295,8 @@
       "newsfeed": "न्यूज़फीड",
       "courses": "पाठ्यक्रम",
       "people": "लोग",
-      "settings": "सेटिंग्स"
+      "settings": "सेटिंग्स",
+      "analytics": "विश्लेषिकी"
     },
     "status": {
       "active": "सक्रिय",
@@ -6301,6 +6402,1156 @@
         "cancel": "रद्द करें"
       }
     }
+  },
+  "invite_link": {
+    "tab_label": "आमंत्रण लिंक",
+    "title": "आमंत्रण लिंक",
+    "description": "इस लिंक से कोई भी जुड़ सकता है। ईमेल एक-एक करके दर्ज करने के बजाय इसे साझा करें।",
+    "course_description": "इस लिंक से कोई भी इस कोर्स में छात्र के रूप में शामिल हो सकता है। ईमेल एक-एक करके दर्ज करने के बजाय इसे साझा करें।",
+    "cohort_description": "इस लिंक से कोई भी इस बैच और इसके सभी कोर्स में शामिल हो सकता है। ईमेल एक-एक करके दर्ज करने के बजाय इसे साझा करें।",
+    "generate": "आमंत्रण लिंक बनाएं",
+    "copy": "आमंत्रण लिंक कॉपी करें",
+    "copied": "आमंत्रण लिंक कॉपी हो गया",
+    "copy_failed": "आमंत्रण लिंक कॉपी नहीं हो सका",
+    "toggle_label": "लिंक सक्रिय है",
+    "disabled_notice": "यह लिंक निष्क्रिय है। जब तक आप इसे पुनः सक्रिय नहीं करते, कोई भी इससे जुड़ नहीं सकता।",
+    "join_count": "इस लिंक से {count} लोग जुड़ चुके हैं",
+    "snackbar": {
+      "enabled": "आमंत्रण लिंक सक्रिय है",
+      "disabled": "आमंत्रण लिंक निष्क्रिय है"
+    },
+    "join": {
+      "page_title": "क्लासरूमआईओ पर {resourceName} से जुड़ें",
+      "invitation": "आपको {orgName} पर {resourceName} से जुड़ने के लिए आमंत्रित किया गया है।",
+      "course_button": "कोर्स से जुड़ें",
+      "cohort_button": "कोहोर्ट से जुड़ें",
+      "disabled": "यह आमंत्रण लिंक निष्क्रिय कर दिया गया है।",
+      "closed": "अब इसमें नए सदस्य शामिल नहीं हो रहे हैं।",
+      "succeeded": "आप जुड़ चुके हैं",
+      "failed": "जुड़ नहीं पाए। कृपया पुनः प्रयास करें।"
+    },
+    "load_failed": "आमंत्रण लिंक लोड नहीं हो सका",
+    "generate_failed": "आमंत्रण लिंक नहीं बन सका",
+    "toggle_failed": "आमंत्रण लिंक अपडेट नहीं हो सका"
+  },
+  "lms": {
+    "view_landing_page": "मुखपृष्ठ"
+  },
+  "notifications": {
+    "title": "सूचनाएं",
+    "empty_title": "कोई सूचना नहीं",
+    "empty_description": "आप सभी सूचनाओं से अवगत हैं। नई सूचनाएं यहां दिखाई देंगी।",
+    "refresh": "रिफ्रेश करें",
+    "pending_invite": {
+      "heading": "संगठन का आमंत्रण",
+      "body": "{orgName} ने आपको {role} के रूप में शामिल होने के लिए आमंत्रित किया है।",
+      "action": "आमंत्रण देखें"
+    },
+    "latest": "नवीनतम",
+    "only_show_unread": "केवल अपठित दिखाएँ",
+    "unread": "अपठित",
+    "more_options": "अधिक विकल्प",
+    "give_feedback": "प्रतिक्रिया दें",
+    "watching_empty_title": "अभी देखने के लिए कुछ नहीं है",
+    "watching_empty_description": "आपके द्वारा फ़ॉलो किए गए आइटमों के अपडेट यहां दिखाई देंगे।",
+    "tabs": {
+      "direct": "सीधा",
+      "watching": "देख रहे हैं"
+    }
+  },
+  "export": {
+    "as_csv": "CSV के रूप में निर्यात करें",
+    "as_excel": "Excel के रूप में निर्यात करें",
+    "as_pdf": "PDF के रूप में निर्यात करें",
+    "as_html": "HTML के रूप में निर्यात करें",
+    "more_formats": "अन्य निर्यात प्रारूप",
+    "pdf_too_many_rows": "बहुत अधिक पंक्तियाँ - {limit} से अधिक CSV या Excel का उपयोग करें",
+    "nothing_to_export": "निर्यात करने के लिए कुछ भी नहीं है",
+    "failed": "निर्यात विफल",
+    "label": "निर्यात करें",
+    "copy": "प्रतिलिपि",
+    "format_csv": "सीएसवी",
+    "format_excel": "एक्सेल",
+    "format_pdf": "पीडीएफ",
+    "format_html": "एचटीएमएल",
+    "format_json": "JSON",
+    "copied": "क्लिपबोर्ड पर कॉपी किया गया",
+    "copy_failed": "क्लिपबोर्ड पर कॉपी नहीं किया जा सका"
+  },
+  "report": {
+    "menu": "रिपोर्ट करें",
+    "title": "सामग्री की रिपोर्ट करें",
+    "description": "बताएँ कि क्या गलत है। हमारी टीम इस रिपोर्ट की समीक्षा करेगी।",
+    "reason_label": "कारण",
+    "reason_placeholder": "एक कारण चुनें",
+    "reason_required": "कृपया एक कारण चुनें",
+    "details_label": "अतिरिक्त विवरण",
+    "details_placeholder": "कोई भी संदर्भ जोड़ें जो समीक्षा में मदद करे (वैकल्पिक)",
+    "submit": "रिपोर्ट जमा करें",
+    "cancel": "रद्द करें",
+    "reasons": {
+      "spam": "स्पैम",
+      "harassment": "उत्पीड़न या धमकाना",
+      "hate_speech": "घृणा भाषण",
+      "sexual_content": "यौन सामग्री",
+      "violence": "हिंसा या धमकियाँ",
+      "misinformation": "गलत जानकारी",
+      "privacy": "गोपनीयता उल्लंघन",
+      "other": "अन्य"
+    }
+  },
+  "landing": {
+    "learner_menu": {
+      "trigger_label": "खाता मेनू, {email} के रूप में साइन इन किया गया",
+      "trigger_label_anonymous": "खाता मेनू",
+      "my_courses": "मेरे पाठ्यक्रम",
+      "my_certificates": "मेरे प्रमाणपत्र",
+      "account_settings": "खाता सेटिंग्स",
+      "theme": "थीम",
+      "continue_learning": "सीखना जारी रखें",
+      "not_enrolled_note": "अभी तक इस अकादमी में नामांकित नहीं हैं — शामिल होने के बाद शिक्षार्थी गंतव्य दिखाई देंगे।",
+      "theme_light": "प्रकाश",
+      "theme_dark": "अंधेरा",
+      "theme_system": "सिस्टम"
+    }
+  },
+  "course_templates": {
+    "row": {
+      "heading": "एक नया पाठ्यक्रम बनाएं",
+      "gallery": "टेम्पलेट गैलरी",
+      "yours": "आपके पाठ्यक्रम",
+      "blank": "रिक्त पाठ्यक्रम",
+      "blank_subtitle": "शून्य से शुरू करें"
+    },
+    "card": {
+      "yours": "आपका टेम्पलेट",
+      "used": "आपका टेम्प्लेट · प्रयुक्त {date}",
+      "curated": "क्यूरेटेड टेम्पलेट"
+    },
+    "gallery": {
+      "title": "टेम्पलेट गैलरी",
+      "subtitle": "अपने किसी टेम्प्लेट या ClassroomHub द्वारा निर्मित किसी टेम्प्लेट से पाठ्यक्रम प्रारंभ करें।",
+      "search": "टेम्पलेट ढूंढें",
+      "scope_all": "सभी टेम्पलेट",
+      "scope_org": "मेरे टेम्पलेट्स",
+      "scope_global": "क्लासरूमआईओ",
+      "empty_org": "आपने अभी तक कोई टेम्पलेट नहीं बनाया है. किसी भी पाठ्यक्रम को उसके ⋯ मेनू से टेम्पलेट के रूप में सहेजें।",
+      "no_match": "कोई भी टेम्प्लेट \"{query}\" से मेल नहीं खाता।",
+      "empty_global": "अभी कोई ClassroomHub टेम्प्लेट नहीं है।",
+      "back": "सभी पाठ्यक्रम"
+    },
+    "preview": {
+      "course_name": "कोर्स का नाम",
+      "use": "टेम्प्लेट का उपयोग करें",
+      "open": "टेम्प्लेट खोलें",
+      "cancel": "रद्द करें",
+      "copying": "{sections, plural, one {# अनुभाग} other {# अनुभाग}}, {lessons, plural, one {# पाठ} other {# पाठ}} कॉपी हो रहे हैं…",
+      "created": "पाठ्यक्रम {title} से बनाया गया",
+      "shows_off": "दिखावा करता है",
+      "counts": "{sections} अनुभाग · {lessons} पाठ · {exercises} अभ्यास",
+      "questions": "{count, plural, one {# प्रश्न} other {# प्रश्न}}",
+      "loading": "टेम्पलेट लोड हो रहा है…",
+      "settings": "सेटिंग्स",
+      "certificate": "प्रमाणपत्र सक्षम",
+      "deadline": "समयसीमा {date}",
+      "sequential": "पाठ क्रम में अनलॉक होते हैं",
+      "grading": "एक ट्यूटर प्रस्तुतियाँ ग्रेड करता है",
+      "comments_off": "पाठ टिप्पणियाँ बंद हैं",
+      "lesson_download": "शिक्षार्थी पाठ डाउनलोड कर सकते हैं",
+      "self_enrollment": "शिक्षार्थी स्वयं शामिल हो सकते हैं",
+      "ai_tutor": "एआई ट्यूटर चालू है",
+      "compliance_retake": "हर {months, plural, one {# महीने} other {# महीने}} दोबारा लें",
+      "compliance_mandatory": "अनिवार्य"
+    },
+    "menu": {
+      "open": "खुला",
+      "duplicate": "डुप्लिकेट",
+      "delete": "हटाएँ",
+      "save": "टेम्पलेट के रूप में सहेजें...",
+      "create_course": "टेम्प्लेट से पाठ्यक्रम बनाएं",
+      "duplicated": "टेम्प्लेट डुप्लिकेट किया गया",
+      "deleted": "टेम्पलेट हटा दिया गया"
+    },
+    "save": {
+      "title": "टेम्पलेट के रूप में सहेजें",
+      "copy": "एक प्रति टेम्पलेट के रूप में सहेजें",
+      "copy_description": "पाठ्यक्रम जस का तस है.",
+      "convert": "इस पाठ्यक्रम को परिवर्तित करें",
+      "convert_description": "पाठ्यक्रम एक टेम्पलेट बन जाता है. इसे प्रकाशित नहीं किया जा सकता या इसमें छात्र नहीं हो सकते।",
+      "has_students": "{count, plural, one {# विद्यार्थी है} other {# विद्यार्थी हैं}} — इसके बजाय एक प्रति सहेजें।",
+      "unpublish": "परिवर्तित करने से यह पाठ्यक्रम अप्रकाशित हो जाता है।",
+      "name": "टेम्पलेट का नाम",
+      "save_button": "टेम्प्लेट सहेजें",
+      "convert_button": "टेम्पलेट में कनवर्ट करें",
+      "saved": "टेम्प्लेट सहेजा गया",
+      "converted": "पाठ्यक्रम को एक टेम्पलेट में परिवर्तित किया गया",
+      "limit_title": "आपकी योजना में {count, plural, one {# टेम्प्लेट} other {# टेम्प्लेट}} शामिल हैं",
+      "limit_body": "आपके पास पहले से {used, plural, one {{title}} other {# टेम्पलेट}} हैं। अधिक टेम्पलेट के लिए अपग्रेड करें, या जो आपके पास है उसे हटा दें।",
+      "upgrade": "अपग्रेड करें",
+      "manage": "टेम्प्लेट प्रबंधित करें",
+      "view_templates": "टेम्प्लेट देखें"
+    },
+    "empty": {
+      "title": "अभी तक कोई पाठ्यक्रम नहीं",
+      "description": "यह देखने के लिए कि एक बढ़िया ClassroomHub पाठ्यक्रम कैसा दिखता है, एक टेम्पलेट चुनें, या एक रिक्त पाठ्यक्रम से शुरुआत करें।",
+      "enrolled": "नामांकित"
+    },
+    "editor": {
+      "badge": "टेम्पलेट"
+    },
+    "sync": {
+      "alert_title": "टेम्प्लेट में {count, plural, one {# अपडेट} other {# अपडेट}} हैं",
+      "alert_body": "आपके द्वारा अंतिम बार {title} को खींचे जाने के बाद से {date} बदल गया है।",
+      "review_in_settings": "सेटिंग्स में समीक्षा करें",
+      "section_title": "टेम्पलेट",
+      "last_pulled": "अंतिम बार निकाला गया {date}",
+      "review": "अद्यतनों की समीक्षा करें",
+      "up_to_date": "टेम्पलेट के साथ अद्यतित।",
+      "deleted": "{title} हटा दिया गया. यह पाठ्यक्रम अपनी सारी सामग्री रखता है; खींचने के लिए कुछ भी नहीं बचा है.",
+      "deleted_unknown": "यह टेम्प्लेट हटा दिया गया था. यह पाठ्यक्रम अपनी सारी सामग्री रखता है; खींचने के लिए कुछ भी नहीं बचा है.",
+      "available_detail": "{count, plural, one {# अपडेट उपलब्ध} other {# अपडेट उपलब्ध}} — {list}।",
+      "join": "{rest} और {last}",
+      "sections_count": "{count, plural, one {# अनुभाग} other {# अनुभाग}}",
+      "settings_count": "{count, plural, one {# सेटिंग} other {# सेटिंग}}",
+      "content": "सामग्री",
+      "settings": "सेटिंग्स",
+      "select_all": "सभी का चयन करें",
+      "new": "नया",
+      "updated": "अद्यतन किया गया",
+      "locked": "{count, plural, one {# सबमिशन — अपडेट नहीं हो सकता} other {# सबमिशन — अपडेट नहीं हो सकते}}",
+      "edited_locally": "आपने इसे {date} को संपादित किया - खींचने से आपके परिवर्तन प्रतिस्थापित हो जाते हैं।",
+      "removed_locally": "आपने इसे अपने पाठ्यक्रम से हटा दिया है.",
+      "also_adds": "{kind} भी जोड़ता है: {title}",
+      "template_value": "टेम्पलेट: {value}",
+      "yours_value": "आपका: {value}",
+      "yes": "हाँ",
+      "no": "नहीं",
+      "empty_value": "कोई नहीं",
+      "custom_value": "कस्टम",
+      "selected": "{count, plural, one {# चयनित} other {# चयनित}}",
+      "pull": "{count, plural, one {# बदलाव} other {# बदलाव}} खींचें",
+      "pulled": "{title} से {count, plural, one {# बदलाव} other {# बदलाव}} खींचे गए",
+      "kind": {
+        "section": "धारा",
+        "lesson": "पाठ",
+        "exercise": "व्यायाम"
+      },
+      "detail": {
+        "title": "शीर्षक",
+        "content": "सामग्री",
+        "locales": "{locales} जोड़ा गया"
+      },
+      "setting": {
+        "description": "विवरण",
+        "bannerImage": "कवर छवि",
+        "welcomeEmail": "आपका स्वागत है ईमेल",
+        "completionDeadline": "पूर्ण करने की समय सीमा",
+        "contentGrouping": "सामग्री समूहन",
+        "progression": "प्रगति",
+        "comments": "पाठ टिप्पणियाँ",
+        "selfEnrollment": "स्व-नामांकन",
+        "markdownExport": "मार्कडाउन निर्यात",
+        "lessonDownload": "पाठ डाउनलोड करें",
+        "landingRequirements": "लैंडिंग आवश्यकताएँ",
+        "landingDescription": "लैंडिंग विवरण",
+        "landingGoals": "लैंडिंग लक्ष्य",
+        "landingSkills": "कौशल",
+        "landingTools": "उपकरण",
+        "landingInstructor": "प्रशिक्षक",
+        "pricing": "मूल्य निर्धारण",
+        "certificateDesign": "प्रमाणपत्र डिज़ाइन",
+        "certificateRules": "प्रमाणपत्र नियम",
+        "aiTutor": "एआई ट्यूटर"
+      },
+      "section_description": "यह पाठ्यक्रम एक टेम्प्लेट से बना है। बदलाव तब खींचें जब आप चाहें — अपने आप कुछ नहीं बदलता।",
+      "updates_title": "{count, plural, one {# अपडेट उपलब्ध} other {# अपडेट उपलब्ध}}",
+      "deleted_title": "टेम्प्लेट हटाया गया",
+      "sheet_title": "टेम्प्लेट अपडेट",
+      "sheet_description": "{title} से, {date} के बाद से। चुनें कि क्या खींचना है — आपके पाठ्यक्रम से कुछ नहीं हटता।",
+      "nothing_selected": "कुछ भी चयनित नहीं",
+      "loading": "अपडेट लोड हो रहे हैं…",
+      "value": {
+        "free": "मुक्त",
+        "sequential": "क्रमिक",
+        "no_price": "निःशुल्क"
+      },
+      "template_label": "टेम्पलेट",
+      "yours_label": "आपका"
+    },
+    "home": {
+      "heading": "या किसी टेम्पलेट से प्रारंभ करें",
+      "description": "पाठ, अभ्यास और सेटिंग्स के साथ एक संपूर्ण पाठ्यक्रम। इसे कॉपी करें, फिर इसे अपना बनाएं।",
+      "browse": "सभी टेम्प्लेट ब्राउज़ करें"
+    }
+  },
+  "early_adopter_claim": {
+    "page": {
+      "title": "भुगतान मिल गया। बस एक कदम बाकी है।",
+      "body": "अपना खाता बनाएं या लॉग इन करें, और हम आपका Early Adopter प्लान आपकी एकेडमी से अपने आप जोड़ देंगे।",
+      "sign_up": "मेरा खाता बनाएं",
+      "log_in": "लॉग इन करें",
+      "continue": "मेरी एकेडमी पर जाएं"
+    },
+    "success": {
+      "title": "आपका Early Adopter प्लान सक्रिय है",
+      "body": "आपकी दर पक्की हो गई है और सभी Early Adopter सुविधाएं अब आपकी एकेडमी के लिए खुल गई हैं।",
+      "continue": "बनाना शुरू करें"
+    },
+    "errors": {
+      "invalid": "यह लिंक मान्य नहीं है। हमारे भेजे ईमेल की जांच करें या सहायता से संपर्क करें।",
+      "expired": "यह लिंक समाप्त हो चुका है। सहायता से संपर्क करें, हम आपका प्लान जोड़ने में मदद करेंगे।",
+      "unavailable": "यह प्लान लिंक पहले ही इस्तेमाल हो चुका है या अब सक्रिय नहीं है। अगर यह गलती है तो सहायता से संपर्क करें।",
+      "conflict": "इस एकेडमी में पहले से भुगतान वाला प्लान है, इसलिए हम इसे नहीं जोड़ सके। सहायता से संपर्क करें, हम मदद करेंगे।"
+    }
+  },
+  "whats_new": {
+    "new_badge": "नया",
+    "read_full": "पूरा चेंजलॉग पढ़ें",
+    "close": "बंद करें"
+  },
+  "marketing": {
+    "title": "विपणन",
+    "subtitle": "समझें कि आगंतुक आपके पाठ्यक्रमों को कैसे खोजते हैं और छात्रों में परिवर्तित होते हैं।",
+    "popularTypes": {
+      "heading": "लोकप्रिय पाठ्यक्रम प्रकार",
+      "description": "नामांकन पाठ्यक्रम प्रकार के आधार पर समूहीकृत किए गए",
+      "subtitle": "सभी प्रकार के लिए {total} नामांकन",
+      "empty": "अभी तक कोई नामांकन डेटा नहीं है",
+      "course_count": "{count, plural, one {# पाठ्यक्रम} other {# पाठ्यक्रम}}",
+      "views_short": "विचार",
+      "types": {
+        "SELF_PACED": "स्वयं गतिमान",
+        "LIVE_CLASS": "लाइव क्लास",
+        "COMPLIANCE": "अनुपालन",
+        "PUBLIC": "सार्वजनिक"
+      }
+    },
+    "topCourses": {
+      "heading": "पेज व्यू के अनुसार शीर्ष पाठ्यक्रम",
+      "description": "पेज व्यू के आधार पर रैंक किए गए पाठ्यक्रम",
+      "subtitle": "इस अवधि में पेज व्यू के आधार पर रैंक किया गया",
+      "empty": "अभी तक कोई पाठ्यक्रम पेज व्यू नहीं है",
+      "course": "पाठ्यक्रम",
+      "views": "व्यू"
+    },
+    "countries": {
+      "heading": "शीर्ष देश",
+      "subtitle": "कुल {total} विज़िटर",
+      "empty": "अभी तक कोई स्थान डेटा नहीं",
+      "country": "देश",
+      "visitors": "आगंतुक",
+      "enrollments_short": "नामांकित"
+    },
+    "funnel": {
+      "heading": "रूपांतरण फ़नल",
+      "description": "प्रथम विजिट से लेकर कोर्स पूरा होने तक",
+      "empty": "अभी तक कोई फ़नल डेटा नहीं",
+      "step": {
+        "landing_view": "लैंडिंग दृश्य",
+        "course_page_view": "पाठ्यक्रम पृष्ठ दृश्य",
+        "enrollment_completed": "नामांकन",
+        "course_completed": "पूर्णताएँ"
+      }
+    },
+    "trend": {
+      "heading": "समय के साथ यातायात",
+      "description": "दिन के अनुसार पृष्ठ दृश्य और नामांकन",
+      "empty": "चयनित सीमा में कोई ट्रैफ़िक नहीं",
+      "views": "दृश्य",
+      "enrollments": "नामांकन"
+    },
+    "kpi": {
+      "landing_views": "लैंडिंग दृश्य",
+      "unique_visitors": "अद्वितीय आगंतुक",
+      "course_page_views": "पाठ्यक्रम पृष्ठ दृश्य",
+      "enrollments": "नामांकन",
+      "range_description": "चयनित रेंज में"
+    },
+    "tabs": {
+      "overview": "सिंहावलोकन",
+      "funnel": "फ़नल",
+      "geography": "भूगोल",
+      "course_types": "पाठ्यक्रम के प्रकार"
+    }
+  },
+  "analytics": {
+    "title": "एनालिटिक्स",
+    "updated_seconds_ago": "{count}s पहले अपडेट किया गया",
+    "updated_minutes_ago": "{count, plural, one {# मिनट पहले अपडेट किया गया} other {# मिनट पहले अपडेट किया गया}}",
+    "retry": "पुनः प्रयास करें",
+    "all_courses": "सभी पाठ्यक्रम",
+    "course_picker": "पाठ्यक्रम",
+    "exercise_picker": "व्यायाम",
+    "not_in_section": "किसी अनुभाग में नहीं",
+    "section_number": "अनुभाग {number}",
+    "section_with_title": "अनुभाग {number} · {title}",
+    "finished": "खत्म",
+    "awaiting_grade": "प्रतीक्षित वर्ग",
+    "awaiting_grade_short": "लंबित",
+    "pass_mark_tag": "उत्तीर्ण अंक {mark}%",
+    "of_total": "{total} में से {count}",
+    "never": "कभी नहीं",
+    "invited": "{count} ने आमंत्रित किया",
+    "no_students": "कोई छात्र नहीं",
+    "no_students_yet": "अभी कोई छात्र नहीं",
+    "no_graded_attempts": "कोई ग्रेड किया गया प्रयास नहीं",
+    "names_and_more": "{names} और {count} अन्य",
+    "certificate_issued": "{count, plural, one {जारी किए गए} other {# जारी किए गए}}",
+    "question_hint": {
+      "context_and_answer": "{context} · सबसे आम गलत उत्तर: {answer}",
+      "answer": "सबसे आम गलत उत्तर: {answer}"
+    },
+    "chips": {
+      "label": "इस डैशबोर्ड के बारे में",
+      "live": "लाइव · {updated}",
+      "live_every": "लाइव · {updated} · हर {seconds} को रीफ़्रेश होता है",
+      "students": "{count, plural, one {# छात्र} other {# छात्र}}",
+      "courses": "पाठ्यक्रम: {count}",
+      "cohorts": "समूह: {count}",
+      "active_cohorts": "{count, plural, one {# सक्रिय समूह} other {#सक्रिय दल}}",
+      "seats": "सीटें: {limit} में से {used}",
+      "seats_not_joined": "{count} अभी तक शामिल नहीं हुए"
+    },
+    "now_tag": {
+      "label": "अब",
+      "hint": "यह कार्ड छात्रों की वर्तमान स्थिति को दर्शाता है। इस कार्ड में दी गई श्रेणी में कोई परिवर्तन नहीं होता।"
+    },
+    "student_chips": {
+      "latest": "नवीनतम",
+      "progress": "प्रगति",
+      "now_at": "अब {place} पर"
+    },
+    "donut": {
+      "students": "{count, plural, one {छात्र} other {छात्रों}}"
+    },
+    "status": {
+      "at_risk": "जोखिम में",
+      "lagging": "पिछड़ रहे",
+      "on_track": "ट्रैक पर",
+      "completed": "पूर्ण"
+    },
+    "flags": {
+      "overdue": "अतिदेय"
+    },
+    "legend": {
+      "middle_half": "मध्य 50% छात्र",
+      "cohort_average": "समूह औसत",
+      "student": "छात्र",
+      "all_students": "सभी छात्र",
+      "in_progress": "{name} (प्रगति में)",
+      "enrolled_students": "नामांकित छात्र",
+      "target": "लक्ष्य",
+      "logins": "लॉगिन",
+      "direct_students": "प्रत्यक्ष छात्र"
+    },
+    "notes": {
+      "score_distribution": "प्रत्येक स्कोर वर्ग के लिए छात्र।",
+      "course_details": "अभ्यास के अनुसार अंक, अनुभाग-वार स्कोरकार्ड और सबसे कठिन प्रश्न देखने के लिए ऊपर दिए गए पाठ्यक्रमों में से एक चुनें।",
+      "section_scorecard": "प्रत्येक पाठ्यक्रम अनुभाग के लिए एक पंक्ति। वीडियो उपस्थिति देखे गए पाठ वीडियो का प्रतिशत है। कक्षा में उपस्थिति शिक्षक द्वारा दर्ज की जाती है।",
+      "needs_attention": "एक छात्र एक से अधिक कारणों से उपस्थित हो सकता है।",
+      "overdue": "छात्रों को पहले से ही समय सीमा से पहले निर्धारित रिमाइंडर ईमेल मिलते हैं। \"रिमाइंडर भेजें\" विकल्प चुनने पर तुरंत एक रिमाइंडर भेजा जाएगा।",
+      "hardest_questions": "वे प्रश्न जिनके उत्तर छात्र सबसे अधिक गलत देते हैं, और उनके सबसे आम गलत उत्तर।",
+      "logins_per_day": "वे छात्र जिन्होंने प्रतिदिन अपनी उपस्थिति दर्ज कराई।",
+      "students": {
+        "all_courses": "छात्र के पाठ्यक्रम देखने के लिए उस पर क्लिक करें।",
+        "one_course": "चार्ट में किसी छात्र के स्कोर देखने के लिए उस पर क्लिक करें। खोज, फ़िल्टर और सॉर्ट विकल्प निर्यात पर भी लागू होते हैं।",
+        "course_scope": "इस कोर्स में किसी छात्र की प्रगति देखने के लिए उसे चुनें। खोज, फ़िल्टर और सॉर्ट विकल्प निर्यात पर भी लागू होते हैं।"
+      },
+      "showing_first": "{total} में से पहले {shown} दिखा रहा है।",
+      "cohorts_select": "किसी समूह का डैशबोर्ड खोलने के लिए उसका चयन करें.",
+      "cohorts_in_table": "उपरोक्त तालिका में {count, plural, one {पलटन} other {#दल}}।",
+      "courses_in_table": "{count, plural, one {ऊपर की तालिका में कोर्स} other {ऊपर की तालिका में # कोर्स}}",
+      "not_counted_empty": "गणना में नहीं: {names} (अभी कोई छात्र नहीं)।",
+      "not_charted_empty": "चार्ट में नहीं: {names} (अभी कोई छात्र नहीं)।",
+      "lesson_dropoff": "सबसे तीव्र गिरावट {from} और {to} के बीच है।",
+      "no_pass_mark": "यहां किसी भी अभ्यास के लिए अभी तक कोई उत्तीर्ण अंक निर्धारित नहीं किया गया है, इसलिए उत्तीर्णता दर उपलब्ध नहीं है। इसे देखने के लिए किसी अभ्यास के लिए उत्तीर्ण अंक निर्धारित करें।",
+      "bucketed_total": "प्रत्येक बार {days} दिनों के लॉगिन को जोड़ता है। एक छात्र की गिनती प्रति दिन एक बार होती है।",
+      "student_sheet_pick_course": "अभ्यास के अनुसार उनके स्कोर को चार्ट करने के लिए किसी पाठ्यक्रम पर क्लिक करें।",
+      "direct_students_charted": "प्रत्यक्ष छात्र किसी समूह में नहीं हैं; वे अपनी अलग पंक्ति में दिखते हैं।",
+      "courses_select": "किसी पाठ्यक्रम का डैशबोर्ड खोलने के लिए उसका चयन करें."
+    },
+    "buckets": {
+      "progress": {
+        "0": "0–25",
+        "1": "25–50",
+        "2": "50–75",
+        "3": "75–99",
+        "4": "हो गया"
+      },
+      "score": {
+        "4": "<50",
+        "5": "50–59",
+        "6": "60–69",
+        "7": "70–79",
+        "8": "80–89",
+        "9": "90+",
+        "null": "कोई स्कोर नहीं"
+      }
+    },
+    "kpi": {
+      "share_of_cohort": "समूह का {percent}",
+      "share_of_enrolled": "नामांकित का {percent}",
+      "share_of_completions": "पूर्णता का {percent}",
+      "avg_progress_hint": "आवश्यक पाठ और अभ्यास पूर्ण/कुल",
+      "avg_score_hint": "पूरे अभ्यास में लिया गया",
+      "overdue_hint": "उनकी समय सीमा समाप्त हो गई, पूरा नहीं हुआ",
+      "completed_certified": "समूह का {percent} · {count} प्रमाणित",
+      "enrolled_this_week": "{count, plural, =0 {इस सप्ताह कोई नया छात्र नहीं} other {+# इस सप्ताह}}",
+      "enrolled_in_days": "{count, plural, =0 {पिछले {days} दिनों में कोई नया छात्र नहीं} other {+# पिछले {days} दिनों में}}",
+      "added_in_days": "{count, plural, =0 {पिछले {days} दिनों में कोई नहीं} other {+# पिछले {days} दिनों में}}",
+      "completed_in_days": "समूह{count, plural, =0 {} other { · +# पिछले {days} दिनों में}} का {percent}",
+      "logged_in_days": "पिछले {days} दिनों में लॉग इन किया गया",
+      "avg_score_in_days": "पिछले {days} दिनों में प्रयास",
+      "first_try_in_days": "पिछले {days} दिनों में {took} का ग्रेड {still, plural, =0 {} other { · # अभी भी गुजरना बाकी है}}",
+      "median_days_in_days": "पिछले {days} दिनों में पूर्णता के लिए",
+      "first_try_context": "{took} का जिसने पास-मार्क अभ्यास{still, plural, =0 {} other { · # अभी भी गुजरना बाकी है}} लिया",
+      "median_days_hint": "नामांकन पूरा होने तक",
+      "needs_attention_hint": "निष्क्रिय, कम स्कोर या अतिदेय",
+      "delta": {
+        "this_week": {
+          "up": "इस सप्ताह +{count} अंक",
+          "down": "−{count} अंक इस सप्ताह",
+          "flat": "इस सप्ताह कोई बदलाव नहीं हुआ है।"
+        },
+        "vs_last_week": {
+          "up": "पिछले सप्ताह की तुलना में +{count} अंक",
+          "down": "−{count} अंक बनाम पिछले सप्ताह",
+          "flat": "पिछले सप्ताह की तुलना में कोई बदलाव नहीं हुआ है।"
+        },
+        "in_days": {
+          "up": "पिछले {days} दिनों में +{count} अंक",
+          "down": "−{count} अंक पिछले {days} दिनों में",
+          "flat": "पिछले {days} दिनों में कोई बदलाव नहीं हुआ है"
+        },
+        "vs_days_ago": {
+          "up": "+{count} अंक बनाम {days} दिन पहले",
+          "down": "−{count} अंक बनाम {days} दिन पहले",
+          "flat": "पिछले {days} दिनों की तुलना में कोई बदलाव नहीं"
+        }
+      },
+      "no_data": {
+        "students": "अभी तक कोई छात्र नहीं",
+        "graded": "अभी तक कोई मूल्यांकित प्रयास नहीं",
+        "first_try": "पास-मार्क वाले अभ्यास पर अभी तक कोई मूल्यांकित प्रयास नहीं",
+        "completions": "अभी तक कोई पूर्णता नहीं",
+        "enrolments": "अभी तक कोई नामांकन नहीं",
+        "in_days": "पिछले {days} दिनों में कोई नहीं"
+      }
+    },
+    "widgets": {
+      "kpi_logged_in_today": {
+        "title": "आज लॉग इन किया"
+      },
+      "kpi_logged_in_week": {
+        "title": "पिछले 7 दिनों में लॉग इन किया गया"
+      },
+      "kpi_avg_progress": {
+        "title": "औसत प्रगति"
+      },
+      "kpi_avg_score": {
+        "title": "औसत स्कोर"
+      },
+      "kpi_avg_grade": {
+        "title": "औसत क्षेणी"
+      },
+      "kpi_overdue": {
+        "title": "अतिदेय"
+      },
+      "kpi_completed": {
+        "title": "पूर्ण"
+      },
+      "kpi_enrolled": {
+        "title": "दाखिला लिया"
+      },
+      "kpi_completion_rate": {
+        "title": "पूर्णता दर"
+      },
+      "kpi_first_try_pass": {
+        "title": "उत्तीर्णता दर"
+      },
+      "kpi_median_days": {
+        "title": "पूरा करने में लगने वाले दिनों की माध्यिका"
+      },
+      "kpi_completions": {
+        "title": "प्राप्तियां"
+      },
+      "kpi_certificates": {
+        "title": "जारी किए गए प्रमाणपत्र"
+      },
+      "kpi_needs_attention": {
+        "title": "ध्यान देने की आवश्यकता है"
+      },
+      "courses_summary": {
+        "title": "इस बैच के पाठ्यक्रम"
+      },
+      "students_by_status": {
+        "title": "छात्र, स्थिति के अनुसार"
+      },
+      "course_details": {
+        "title": "पाठ्यक्रम विवरण"
+      },
+      "scores_by_exercise": {
+        "title": "व्यायाम के अनुसार अंक, {course}"
+      },
+      "progress_distribution": {
+        "title": "प्रगति वितरण"
+      },
+      "section_scores": {
+        "title": "अनुभागवार अंक और उपस्थिति"
+      },
+      "score_distribution": {
+        "title": "औसत स्कोर वितरण"
+      },
+      "section_scorecard": {
+        "title": "अनुभाग-दर-अनुभाग स्कोरकार्ड"
+      },
+      "needs_attention": {
+        "title": "ध्यान देने की आवश्यकता है, कारणवश"
+      },
+      "overdue": {
+        "title": "समय सीमा समाप्त हो गई है, अनुस्मारक भी भेजे जा रहे हैं।"
+      },
+      "hardest_questions": {
+        "title": "सबसे कठिन प्रश्न"
+      },
+      "students": {
+        "title": "छात्रों"
+      },
+      "logins_per_day": {
+        "title": "प्रतिदिन लॉग इन करने वाले छात्र"
+      },
+      "scores_by_exercise_by_cohort": {
+        "title": "अभ्यास के अनुसार स्कोर, समूह के अनुसार"
+      },
+      "exercise_score_distribution": {
+        "title": "स्कोर वितरण, {exercise}"
+      },
+      "lesson_dropoff": {
+        "title": "पाठ पूरा होने पर जमा करना"
+      },
+      "hardest_exercises": {
+        "title": "सबसे कठिन व्यायाम"
+      },
+      "cohorts_in_course": {
+        "title": "इस पाठ्यक्रम में भाग लेने वाले समूह"
+      },
+      "cohort_details": {
+        "title": "समूह विवरण"
+      },
+      "cohorts_at_a_glance": {
+        "title": "समूहों पर एक नजर"
+      },
+      "cohort_health": {
+        "title": "समूह के अनुसार छात्र स्वास्थ्य"
+      },
+      "hiring_ramp": {
+        "title": "नामांकित छात्र बनाम लक्षित छात्र"
+      },
+      "avg_score_by_cohort": {
+        "title": "समूहवार औसत स्कोर"
+      },
+      "courses_by_completion": {
+        "title": "पाठ्यक्रम पूर्ण होने पर"
+      },
+      "courses_at_a_glance": {
+        "title": "एक नजर में पाठ्यक्रम"
+      },
+      "scores_by_exercise_course": {
+        "title": "अभ्यास के अनुसार स्कोर"
+      },
+      "avg_score_by_course": {
+        "title": "औसत स्कोर, पाठ्यक्रम के अनुसार"
+      },
+      "cohort_empty": {
+        "title": "बिना छात्रों वाले कोहोर्ट"
+      }
+    },
+    "measures": {
+      "rows__count": "छात्रों",
+      "progress_pct__avg": "औसत प्रगति",
+      "avg_score_pct__avg": "औसत स्कोर",
+      "avg_progress_pct__value": "औसत प्रगति",
+      "avg_score_pct__value": "औसत स्कोर",
+      "first_try_pass__pooled": "उत्तीर्णता दर",
+      "is_completed__count_if": "पूर्ण",
+      "is_completed__rate": "पूर्णता दर",
+      "is_inactive__count_if": "लॉगिन नहीं किया, 2+ दिन",
+      "is_low_score__count_if": "औसत स्कोर 50% से कम",
+      "is_overdue__count_if": "अतिदेय",
+      "is_low_video__count_if": "वीडियो के माध्यम से उपस्थिति 60% से कम",
+      "logged_in__count_if": "छात्र लॉग इन हैं",
+      "section_score_pct__avg": "औसत स्कोर",
+      "video_pct__avg": "वीडियो उपस्थिति",
+      "attendance__pooled": "कक्षा में उपस्थिति",
+      "best_score_pct__avg": "औसत स्कोर",
+      "is_complete__rate": "पूर्ण",
+      "members_total__value": "नामांकित छात्र"
+    },
+    "columns": {
+      "student": "छात्र",
+      "email": "ईमेल",
+      "course": "पाठ्यक्रम",
+      "students": "छात्रों",
+      "progress": "प्रगति",
+      "avg_progress": "औसत प्रगति",
+      "avg_score": "औसत स्कोर",
+      "average_score": "औसत स्कोर",
+      "completed": "पूर्ण",
+      "took_pass_mark": "एक उत्तीर्ण अंक प्राप्त करने वाला अभ्यास किया।",
+      "passed_first_try": "उत्तीर्णता दर",
+      "exercises_passed": "अभ्यास सफल रहे",
+      "now_at": "अब में",
+      "courses_completed": "पूर्ण किए गए पाठ्यक्रम",
+      "video": "वीडियो",
+      "classroom": "कक्षा",
+      "video_attendance": "वीडियो उपस्थिति",
+      "classroom_attendance": "कक्षा में उपस्थिति",
+      "certificate": "प्रमाणपत्र",
+      "certificates": "प्रमाण पत्र",
+      "last_login": "आखरी लॉगइन",
+      "status": "स्थिति",
+      "trend": "रुझान",
+      "cohort": "समूह",
+      "created": "बनाया था",
+      "overdue": "अतिदेय",
+      "health": "स्वास्थ्य",
+      "section": "पाठ्यक्रम अनुभाग",
+      "exercises_taken": "लिए गए अभ्यास",
+      "actions": "कार्रवाई"
+    },
+    "column_hints": {
+      "passed_first_try": "जिन छात्रों ने अपने पहले मूल्यांकन प्रयास में उत्तीर्ण अंक प्राप्त किए, उन अभ्यासों में जिनमें उत्तीर्ण अंक निर्धारित थे।",
+      "section_passed_first_try": "इस खंड में उत्तीर्ण अंक प्राप्त करने वाले प्रत्येक अभ्यास में अपने पहले ही प्रयास में उत्तीर्ण अंक प्राप्त करने वाले छात्र।",
+      "took_pass_mark": "छात्रों को कम से कम एक ऐसे अभ्यास के आधार पर ग्रेड दिया जाएगा जिसमें उत्तीर्ण अंक आवश्यक हों।",
+      "exercises_passed": "पाठ्यक्रम में उत्तीर्ण अंक प्राप्त करने वाले सभी अभ्यासों में से, इस छात्र ने उत्तीर्ण अंक प्राप्त कर लिए हैं।"
+    },
+    "actions": {
+      "send_reminder": "अनुस्मारक भेजें",
+      "queued": "कतारबद्ध",
+      "remind_all_overdue": "सभी {count, plural, one {# अतिदेय छात्र} other {# अतिदेय छात्र}} को याद दिलाएं",
+      "reminders_queued": "अनुस्मारक कतार में हैं"
+    },
+    "target": {
+      "set": "लक्ष्य सेट करें",
+      "edit": "लक्ष्य संपादित करें",
+      "label": "छात्र लक्ष्य",
+      "helper": "आप कितने नामांकित छात्रों का लक्ष्य रख रहे हैं? इसे एक खंडित रेखा के रूप में दर्शाया गया है।",
+      "clear": "लक्ष्य हटाएँ",
+      "save": "लक्ष्य सहेजें"
+    },
+    "hints": {
+      "exercise_score_distribution": "स्कोर देखने के लिए कोई अभ्यास चुनें"
+    },
+    "students": {
+      "search": "नाम या ईमेल द्वारा खोजें",
+      "empty": "इन फ़िल्टरों से कोई छात्र मेल नहीं खाता।",
+      "showing": {
+        "cohort": "{total} मिलान का {from}–{to} दिखा रहा है · समूह में {count, plural, one {# छात्र} other {# छात्र}}",
+        "course": "{from}–{to} का {total} मिलान · {count, plural, one {# छात्र} other {# छात्र}} पाठ्यक्रम में दिखाया जा रहा है",
+        "org": "{total} मिलान का {from}–{to} दिखा रहा है · संगठन में {count, plural, one {# छात्र} other {# छात्र}}"
+      },
+      "clear_filters": "{count, plural, one {# फ़िल्टर साफ़ करें} other {# फ़िल्टर साफ़ करें}}",
+      "sort": {
+        "status": "क्रम: पिछड़ने वाले पहले",
+        "progress": "क्रम: सबसे कम प्रगति",
+        "name": "नाम को A से Z तक क्रमबद्ध करें",
+        "low_score": "क्रमबद्ध करें: न्यूनतम औसत स्कोर"
+      },
+      "filters": {
+        "status": {
+          "label": "स्थिति",
+          "any": "सभी स्थितियाँ",
+          "at_risk": "जोखिम में",
+          "lagging": "पिछड़ रहे",
+          "on_track": "ट्रैक पर",
+          "completed": "पूर्ण"
+        },
+        "activity": {
+          "label": "आखरी लॉगइन",
+          "any": "किसी भी लॉगिन",
+          "today": "आज लॉग इन किया",
+          "idle": "2+ दिनों से लॉगिन नहीं हुआ"
+        },
+        "score": {
+          "label": "औसत स्कोर",
+          "any": "कोई भी औसत स्कोर",
+          "lt50": "50% से कम",
+          "mid": "50% से 69%",
+          "gte70": "70% और उससे अधिक"
+        },
+        "flag": {
+          "label": "झंडे",
+          "any": "कोई भी झंडा",
+          "overdue": "अतिदेय",
+          "certified": "प्रमाणपत्र जारी किया गया",
+          "not_certified": "कोई प्रमाणपत्र नहीं"
+        },
+        "completion": {
+          "label": "पूर्णता",
+          "any": "कोई भी पूर्णता",
+          "incomplete": "पूर्ण नहीं"
+        },
+        "video": {
+          "label": "वीडियो",
+          "any": "कोई भी वीडियो",
+          "low": "60% से कम वीडियो"
+        },
+        "cohort_chip": "{count, plural, one {# समूह} other {# समूह}}"
+      },
+      "showing_paged": {
+        "cohort": "{from}–{to} दिखा रहा है · समूह में {count, plural, one {# छात्र} other {# छात्र}}",
+        "course": "{from}–{to} दिखाया जा रहा है · पाठ्यक्रम में {count, plural, one {# छात्र} other {# छात्र}}",
+        "org": "{from}–{to} दिखा रहा है · संगठन में {count, plural, one {# छात्र} other {# छात्र}}"
+      },
+      "showing_filtered": {
+        "cohort": "{total, plural, one {# छात्र} other {# छात्र}} मिलान · समूह में {count, plural, one {# छात्र} other {# छात्र}}",
+        "course": "{total, plural, one {# छात्र} other {# छात्र}} मिलान · पाठ्यक्रम में {count, plural, one {# छात्र} other {# छात्र}}",
+        "org": "{total, plural, one {# छात्र} other {# छात्र}} मिलान · संगठन में {count, plural, one {# छात्र} other {# छात्र}}"
+      },
+      "showing_all": {
+        "cohort": "समूह में {count, plural, one {# छात्र} other {# छात्र}}",
+        "course": "पाठ्यक्रम में {count, plural, one {# छात्र} other {# छात्र}}",
+        "org": "संगठन में {count, plural, one {# छात्र} other {# छात्र}}"
+      },
+      "failed": "छात्र लोड नहीं हो सके",
+      "cells_failed": "अभ्यास स्कोर लोड नहीं हो सके",
+      "attempts_unavailable": "यह जाँच नहीं हो सकी कि किन अभ्यासों में प्रयास हैं, इसलिए कुछ लॉक किए गए अभ्यास छिपे हो सकते हैं।"
+    },
+    "empty": {
+      "failed": "यह चार्ट लोड नहीं हो सका",
+      "dashboard_failed": "एनालिटिक्स लोड नहीं हो सका",
+      "not_permitted": "आपको इन एनालिटिक्स तक पहुंच नहीं है।",
+      "no_exercises": "इस पाठ्यक्रम में कोई अभ्यास नहीं है",
+      "no_exercises_description": "अभ्यास जोड़े जाने और छात्रों द्वारा प्रयास जमा किए जाने पर स्कोर दिखाई देते हैं।"
+    },
+    "scope_empty": {
+      "title": {
+        "cohort": "इस कोहोर्ट में अभी कोई छात्र नहीं है",
+        "course": "इस कोर्स में अभी कोई छात्र नहीं है",
+        "org": "आपके संगठन में अभी कोई छात्र नहीं है"
+      },
+      "description": {
+        "cohort": "जैसे ही छात्र पाठ खोलते हैं और अभ्यास जमा करते हैं, विश्लेषण भर जाते हैं।",
+        "cohort_no_courses": "कोर्स जोड़ें, फिर छात्रों को आमंत्रित करें। जैसे ही वे पाठ खोलते हैं और अभ्यास जमा करते हैं, विश्लेषण भर जाते हैं।",
+        "course": "जैसे ही छात्र पाठ खोलते हैं और अभ्यास जमा करते हैं, विश्लेषण भर जाते हैं।",
+        "org": "अपने अकादमी में छात्र जोड़ें, फिर उन्हें कोर्स या कोहोर्ट में नामांकित करें।"
+      },
+      "pending": "{count, plural, one {# आमंत्रण} other {# आमंत्रण}} स्वीकार होने की प्रतीक्षा में है। छात्रों के जुड़ने पर विश्लेषण भर जाएंगे।",
+      "invite_students": "छात्रों को आमंत्रित करें",
+      "add_courses": "कोर्स जोड़ें",
+      "add_students": "छात्र जोड़ें"
+    },
+    "student_sheet": {
+      "last_login": "आखरी लॉगइन: {when}",
+      "courses_heading": "पाठ्यक्रम",
+      "scores_heading": "व्यायाम के अनुसार अंक, {course}",
+      "open_profile": "पाठ्यक्रम प्रोफ़ाइल खोलें",
+      "all_courses": "सभी पाठ्यक्रम"
+    },
+    "pagination": {
+      "showing": "{total} में से {from}–{to} दिख रहा है",
+      "cohorts_org": "संगठन में {total, plural, one {# कोहॉर्ट} other {# कोहॉर्ट}} में से {from}–{to} दिख रहा है",
+      "cohorts_course": "यह कोर्स ले रहे {total, plural, one {# कोहॉर्ट} other {# कोहॉर्ट}} में से {from}–{to} दिख रहा है",
+      "courses_cohort": "कोहॉर्ट में {total, plural, one {# कोर्स} other {# कोर्स}} में से {from}–{to} दिख रहा है",
+      "courses_org": "संगठन में {total, plural, one {# कोर्स} other {# कोर्स}} में से {from}–{to} दिख रहा है",
+      "sections_course": "कोर्स में {total, plural, one {# सेक्शन} other {# सेक्शन}} में से {from}–{to} दिख रहा है",
+      "overdue_cohort": "कोहॉर्ट में {total, plural, one {# विलंबित छात्र} other {# विलंबित छात्रों}} में से {from}–{to} दिख रहा है"
+    },
+    "breakdown": {
+      "label": "विवरण",
+      "courses": "पाठ्यक्रम ({count})",
+      "cohorts": "समूह ({count})",
+      "all_students": "सभी छात्र",
+      "by_cohort": "समूह के अनुसार ({count})"
+    },
+    "cohorts": {
+      "picker": "कोहोर्ट: {total} में से {selected}",
+      "search": "कोहोर्ट खोजें",
+      "empty": "कोई कोहोर्ट मेल नहीं खाता",
+      "newest": "नवीनतम {count}",
+      "none": "साफ़ करें",
+      "students": "{count, plural, one {# छात्र} other {# छात्र}}",
+      "no_students": "अभी कोई छात्र नहीं",
+      "direct_included": "प्रत्यक्ष छात्र हमेशा शामिल होते हैं।",
+      "select_all": "सभी चुनें",
+      "select_shown": "दिखाए गए चुनें",
+      "load_more": "और लोड करें",
+      "showing_matches": "{total} में से {shown} दिखाए जा रहे हैं",
+      "loading": "कोहोर्ट लोड हो रहे हैं…",
+      "load_failed": "कोहोर्ट लोड नहीं हो सके।"
+    },
+    "course_search": "पाठ्यक्रम खोजें",
+    "course_search_empty": "कोई पाठ्यक्रम नहीं मिला",
+    "empty_states": {
+      "show_all_time": "सारा समय दिखाएं",
+      "create_cohort": "समूह बनाएं",
+      "range": {
+        "title": "पिछले {days} दिनों में कोई गतिविधि नहीं",
+        "description": "यह कार्ड केवल चयनित अवधि में हुई गतिविधि की गणना करता है।"
+      },
+      "needs_attention": {
+        "title": "किसी को ध्यान देने की आवश्यकता नहीं",
+        "description": "कोई भी छात्र निष्क्रिय नहीं है, 50% से कम स्कोर नहीं कर रहा, समय से पीछे नहीं है और वीडियो में पीछे नहीं है।"
+      },
+      "overdue": {
+        "title": "कोई भी समय-सीमा से आगे नहीं",
+        "description": "हर छात्र अपनी समय-सीमा के भीतर है।"
+      },
+      "scores": {
+        "title": "अभी तक कोई मूल्यांकित प्रयास नहीं",
+        "description": "स्कोर तब दिखते हैं जब छात्र अभ्यास जमा करते हैं और प्रयासों का मूल्यांकन होता है।"
+      },
+      "student_scores": {
+        "title": "अभी तक कोई मूल्यांकित प्रयास नहीं",
+        "description": "इस छात्र के स्कोर तब दिखते हैं जब उनके प्रयासों का मूल्यांकन हो जाता है।"
+      },
+      "hardest_exercises": {
+        "title": "अभी पर्याप्त मूल्यांकित प्रयास नहीं",
+        "description": "कोई अभ्यास तब दिखता है जब कम से कम 3 छात्रों का मूल्यांकित प्रयास हो।"
+      },
+      "questions": {
+        "title": "अभी पर्याप्त उत्तर नहीं",
+        "description": "कोई प्रश्न तब दिखता है जब कम से कम 5 छात्रों ने मूल्यांकित प्रयास में उसका उत्तर दिया हो।"
+      },
+      "logins": {
+        "title": "अभी तक कोई लॉगिन नहीं",
+        "description": "छात्र यहां उन दिनों दिखते हैं जब वे साइन इन करते हैं।"
+      },
+      "lessons": {
+        "title": "अभी तक कोई पाठ पूर्ण नहीं",
+        "description": "हर पाठ का बार तब भरता है जब छात्र उसे पूरा करते हैं।"
+      },
+      "growth": {
+        "title": "अभी तक कोई छात्र नहीं जोड़ा गया",
+        "description": "रेखा उस पहले छात्र से शुरू होती है जिसे आपके संगठन में जोड़ा गया है।"
+      },
+      "courses_org": {
+        "title": "अभी तक कोई पाठ्यक्रम पूर्ण नहीं",
+        "description": "पाठ्यक्रम यहां तब दिखते हैं जब छात्र नामांकन करते हैं और उन्हें पूरा करते हैं।"
+      },
+      "courses_cohort": {
+        "title": "अभी तक कोई पाठ्यक्रम गतिविधि नहीं",
+        "description": "बार और पंक्तियां तब भरती हैं जब छात्र पाठ या अभ्यास शुरू करते हैं।"
+      },
+      "cohorts_org": {
+        "title": "अभी तक कोई समूह नहीं",
+        "description": "छात्रों को समूहित करने और उनकी प्रगति की तुलना करने के लिए समूह बनाएं।"
+      },
+      "cohorts_org_no_students": {
+        "title": "इन समूहों में अभी तक कोई छात्र नहीं",
+        "description": "समूहों के बीच प्रगति की तुलना शुरू करने के लिए अपने संगठन में छात्र जोड़ें।"
+      },
+      "cohorts_course": {
+        "title": "किसी भी समूह में यह पाठ्यक्रम शामिल नहीं है",
+        "description": "यहां समूहों की तुलना करने के लिए इस पाठ्यक्रम को किसी समूह में जोड़ें।"
+      },
+      "cohorts_course_no_students": {
+        "title": "इन समूहों में अभी तक कोई छात्र नहीं",
+        "description": "समूहों के बीच प्रगति की तुलना शुरू करने के लिए छात्रों को इस पाठ्यक्रम में आमंत्रित करें।"
+      },
+      "default": {
+        "title": "अभी तक कोई डेटा नहीं",
+        "description": "यह कार्ड तब भरता है जब छात्र पाठ्यक्रम का उपयोग करते हैं।"
+      }
+    },
+    "export": {
+      "students_capped": "छात्र सूची पहली {limit} पंक्तियों तक सीमित है।",
+      "exercises_capped": "अभ्यास स्कोर पहले {limit} परिणामों तक सीमित हैं।",
+      "yes": "हाँ",
+      "no": "नहीं",
+      "columns": {
+        "segment": "श्रेणी",
+        "metric": "मापदंड",
+        "value": "मान",
+        "details": "विवरण"
+      },
+      "dimensions": {
+        "student": "छात्र",
+        "course": "कोर्स",
+        "cohort": "समूह",
+        "exercise": "अभ्यास",
+        "section": "अनुभाग",
+        "lesson": "पाठ",
+        "question": "प्रश्न",
+        "item": "आइटम",
+        "day": "दिन",
+        "period": "अवधि",
+        "status": "स्थिति",
+        "overdue_kind": "अतिदेय का प्रकार",
+        "progress_bucket_25": "प्रगति",
+        "score_bucket_10": "औसत स्कोर"
+      }
+    },
+    "org_page_title": "अकादमी",
+    "widget_menu": {
+      "label": "{title} के लिए कार्रवाइयाँ",
+      "view_students": "छात्र देखें",
+      "open_in_students": "छात्र टैब में खोलें",
+      "click_to_view": "इसके छात्र देखने के लिए कोई बार या हिस्सा चुनें"
+    },
+    "drilldown": {
+      "count": "{count, plural, one {# छात्र} other {# छात्र}}",
+      "description": "इस संख्या के पीछे के छात्र।",
+      "cohort_health": {
+        "any": "छात्रों वाले समूह में",
+        "at_risk": "जोखिम वाले समूह में",
+        "lagging": "पिछड़ रहे समूह में",
+        "on_track": "ट्रैक पर चल रहे समूह में",
+        "completed": "पूर्ण हो चुके समूह में"
+      },
+      "cohort_health_note": "चार्ट इस रेटिंग वाले समूह के छात्रों को गिनता है, इस स्थिति वाले छात्रों को नहीं।",
+      "count_differs": "चार्ट {expected} गिनता है क्योंकि वह हर छात्र को उसके प्रत्येक समूह के लिए एक बार गिनता है। यह सूची {total} दिखाती है।",
+      "lesson_incomplete": "पूर्ण नहीं: {lesson}",
+      "lesson_fallback": "यह पाठ",
+      "score_bucket": "औसत स्कोर {range}",
+      "scored": "औसत स्कोर के साथ"
+    },
+    "course_metrics": {
+      "page_subtitle": "इस पाठ्यक्रम के लिए नामांकन, पाठ समापन, ग्रेड और प्रति छात्र प्रगति।",
+      "progress_distribution_card_description": "प्रत्येक समापन बैंड में कितने छात्र आते हैं।",
+      "grade_distribution_card_description": "प्रत्येक ग्रेड बैंड में कितने छात्र आते हैं।",
+      "students_table_description": "छात्र प्रोफाइल के लिंक के साथ क्रमबद्ध अवलोकन।",
+      "kpi_team_tutors": "{count, plural, one {पाठ्यक्रम टीम में # शिक्षक} other {पाठ्यक्रम टीम में # शिक्षक}}",
+      "kpi_lessons_exercises": "{count, plural, one {# अभ्यास} other {# अभ्यास}} पाठों के अनुसार मैप किया गया",
+      "kpi_progress_grade": "नामांकित विद्यार्थियों में {ग्रेड}% औसत व्यायाम ग्रेड"
+    }
+  },
+  "oauth": {
+    "consent": {
+      "page_title": "ClassroomHub से कोई ऐप कनेक्ट करें",
+      "title": "{client} को ClassroomHub से कनेक्ट करें",
+      "subtitle": "वह वर्कस्पेस चुनें जिसे {client} एक्सेस कर सकता है।",
+      "workspace_label": "वर्कस्पेस",
+      "no_workspaces_title": "कोई वर्कस्पेस उपलब्ध नहीं",
+      "no_workspaces_description": "केवल वर्कस्पेस एडमिन ही ऐप कनेक्ट कर सकते हैं। किसी एडमिन से कहें या एडमिन खाते से साइन इन करें।",
+      "permissions_heading": "{client} यह कर सकेगा:",
+      "stay_connected": "जब तक आप एक्सेस न हटाएँ, कनेक्टेड रहें",
+      "admin_note": "केवल वर्कस्पेस एडमिन ही ऐप कनेक्ट कर सकते हैं। एक्सेस आपकी एडमिन अनुमतियों पर निर्भर है और उनके हटने पर समाप्त हो जाता है।",
+      "redirect_note": "स्वीकृत करने के बाद आपको {host} पर भेजा जाएगा।",
+      "allow": "एक्सेस की अनुमति दें",
+      "deny": "अस्वीकार करें",
+      "unknown_client": "यह ऐप",
+      "error_title": "यह कनेक्शन अनुरोध मान्य नहीं है",
+      "error_description": "जिस ऐप को आप कनेक्ट कर रहे थे उस पर वापस जाएँ और फिर से शुरू करें।"
+    },
+    "error": {
+      "generic": "कुछ गलत हो गया। कृपया फिर से प्रयास करें।",
+      "retry": "फिर से कोशिश करें"
+    },
+    "scope_group": {
+      "courses": {
+        "read": "कोर्स और उनकी सामग्री देखना",
+        "write": "कोर्स और उनकी सामग्री बनाना, संपादित करना और प्रकाशित करना"
+      },
+      "exercises": {
+        "read": "अभ्यास और प्रश्न देखना",
+        "write": "अभ्यास और प्रश्न बनाना और संपादित करना"
+      },
+      "course_members": {
+        "read": "कोर्स सदस्य देखना",
+        "write": "कोर्स सदस्यों और उनकी प्रगति को जोड़ना और प्रबंधित करना"
+      },
+      "certificates": {
+        "read": "कोर्स प्रमाणपत्र देखना",
+        "write": "कोर्स प्रमाणपत्र प्रबंधित करना"
+      },
+      "submissions": {
+        "read": "सबमिशन और अंक देखना",
+        "write": "सबमिशन को ग्रेड देना और अंक प्रबंधित करना"
+      },
+      "cohorts": {
+        "read": "कोहॉर्ट देखना",
+        "write": "कोहॉर्ट बनाना और प्रबंधित करना"
+      },
+      "audience": {
+        "read": "आपके दर्शक देखना",
+        "write": "आपके दर्शकों को जोड़ना और प्रबंधित करना"
+      },
+      "team": {
+        "read": "टीम सदस्य देखना",
+        "write": "टीम सदस्य प्रबंधित करना"
+      },
+      "organization": {
+        "read": "वर्कस्पेस सेटिंग्स देखना",
+        "write": "सेटिंग्स, लैंडिंग पेज और ईमेल टेम्पलेट संपादित करना"
+      },
+      "analytics": {
+        "read": "एनालिटिक्स देखना",
+        "write": "एनालिटिक्स देखना"
+      },
+      "media": {
+        "read": "मीडिया अपलोड करना",
+        "write": "मीडिया अपलोड करना"
+      }
+    },
+    "connect": {
+      "title": "Claude या ChatGPT से कनेक्ट करें",
+      "description": "इस URL से अपने AI ऐप में ClassroomHub को कस्टम कनेक्टर के रूप में जोड़ें, फिर साइन इन करें और एक्सेस स्वीकृत करें।",
+      "step_1": "अपने AI ऐप में कनेक्टर या इंटीग्रेशन सेटिंग्स खोलें और एक कस्टम कनेक्टर जोड़ें।",
+      "step_2": "ऊपर दिया गया URL पेस्ट करें और कनेक्शन शुरू करें।",
+      "step_3": "ClassroomHub में साइन इन करें, यह वर्कस्पेस चुनें और अनुमतियाँ स्वीकृत करें।"
+    },
+    "connected_apps": {
+      "title": "कनेक्टेड ऐप्स",
+      "description": "वे ऐप जिन्हें आपने इस वर्कस्पेस पर काम करने की अनुमति दी है। किसी ऐप को हटाने पर उसका एक्सेस तुरंत बंद हो जाता है।",
+      "table_app": "ऐप",
+      "table_authorized_by": "अधिकृत करने वाला",
+      "table_permissions": "अनुमतियाँ",
+      "permissions_count": "{count} क्षेत्र",
+      "revoke": "एक्सेस हटाएँ",
+      "revoke_confirm": "इस ऐप का एक्सेस हटाएँ? यह तुरंत काम करना बंद कर देगा।"
+    }
+  },
+  "video_guide": {
+    "watch_video": "वीडियो देखें",
+    "new_badge": "नया",
+    "connect_claude": {
+      "title": "ClassroomHub को Claude से कनेक्ट करें",
+      "description": "देखें कि ClassroomHub को Claude से कैसे कनेक्ट करें और आप उससे क्या पूछ सकते हैं। 4 मिनट।"
+    },
+    "lesson_blocks": {
+      "title": "पाठ ब्लॉकों का परिचय",
+      "description": "अब पाठ ब्लॉकों से बनाए जाते हैं। देखें कि यह 5 मिनट में कैसे काम करता है।",
+      "coach_description": "प्रत्येक पाठ को किसी भी क्रम में नोट, वीडियो, स्लाइड, दस्तावेज़ और छवि ब्लॉक से बनाएं। इसे आज़माने के लिए संपादित करें का चयन करें.",
+      "coach_title": "🎉 नया! पाठ अब लचीले हैं."
+    },
+    "close": "बंद करें",
+    "dismiss": "समझ गया"
+  },
+  "scorm": {
+    "title": "SCORM",
+    "subtitle": "Import SCORM packages, attach learning content, and review learner results.",
+    "packages": {
+      "heading": "Packages",
+      "description": "Upload a SCORM 1.2 or SCORM 2004 ZIP package.",
+      "drop_label": "Drop a SCORM ZIP here",
+      "drop_help": "One ZIP package",
+      "drop_size": "Up to {size}",
+      "title_label": "Package title",
+      "upload": "Import package",
+      "empty": "No SCORM packages yet.",
+      "delete": "Delete package"
+    },
+    "reports": {
+      "heading": "Learner reports",
+      "description": "Completion, success, scores, and time reported by SCORM content.",
+      "learner": "Learner",
+      "content": "Course / lesson",
+      "status": "Status",
+      "score": "Score",
+      "time": "Time",
+      "empty": "No learner reports yet.",
+      "page": "Page {page} of {totalPages}",
+      "previous": "Previous page",
+      "next": "Next page"
+    }
+  },
+  "rich_editor": {
+    "expand": "बड़ा करें",
+    "collapse": "छोटा करें",
+    "paste_kept_formatting": "फ़ॉर्मैटिंग रखी गई",
+    "paste_as_plain_text": "सादे टेक्स्ट के रूप में चिपकाएँ",
+    "dismiss": "बंद करें"
   },
   "exam_import": {
     "upload": {
@@ -6520,312 +7771,5 @@
       "option_ownership_ambiguous": "An option could belong to more than one question.",
       "option_continuation_attached": "A continuation line was attached to an option and should be verified."
     }
-  },
-  "invite_link": {
-    "tab_label": "आमंत्रण लिंक",
-    "title": "आमंत्रण लिंक",
-    "description": "इस लिंक से कोई भी जुड़ सकता है। ईमेल एक-एक करके दर्ज करने के बजाय इसे साझा करें।",
-    "course_description": "इस लिंक से कोई भी इस कोर्स में छात्र के रूप में शामिल हो सकता है। ईमेल एक-एक करके दर्ज करने के बजाय इसे साझा करें।",
-    "cohort_description": "इस लिंक से कोई भी इस बैच और इसके सभी कोर्स में शामिल हो सकता है। ईमेल एक-एक करके दर्ज करने के बजाय इसे साझा करें।",
-    "generate": "आमंत्रण लिंक बनाएं",
-    "copy": "आमंत्रण लिंक कॉपी करें",
-    "copied": "आमंत्रण लिंक कॉपी हो गया",
-    "copy_failed": "आमंत्रण लिंक कॉपी नहीं हो सका",
-    "toggle_label": "लिंक सक्रिय है",
-    "disabled_notice": "यह लिंक निष्क्रिय है। जब तक आप इसे पुनः सक्रिय नहीं करते, कोई भी इससे जुड़ नहीं सकता।",
-    "join_count": "इस लिंक से {count} लोग जुड़ चुके हैं",
-    "snackbar": {
-      "enabled": "आमंत्रण लिंक सक्रिय है",
-      "disabled": "आमंत्रण लिंक निष्क्रिय है"
-    },
-    "join": {
-      "page_title": "क्लासरूमआईओ पर {resourceName} से जुड़ें",
-      "invitation": "आपको {orgName} पर {resourceName} से जुड़ने के लिए आमंत्रित किया गया है।",
-      "course_button": "कोर्स से जुड़ें",
-      "cohort_button": "कोहोर्ट से जुड़ें",
-      "disabled": "यह आमंत्रण लिंक निष्क्रिय कर दिया गया है।",
-      "closed": "अब इसमें नए सदस्य शामिल नहीं हो रहे हैं।",
-      "succeeded": "आप जुड़ चुके हैं",
-      "failed": "जुड़ नहीं पाए। कृपया पुनः प्रयास करें।"
-    },
-    "load_failed": "आमंत्रण लिंक लोड नहीं हो सका",
-    "generate_failed": "आमंत्रण लिंक नहीं बन सका",
-    "toggle_failed": "आमंत्रण लिंक अपडेट नहीं हो सका"
-  },
-  "lms": {
-    "view_landing_page": "मुखपृष्ठ"
-  },
-  "notifications": {
-    "title": "सूचनाएं",
-    "empty_title": "कोई सूचना नहीं",
-    "empty_description": "आप सभी सूचनाओं से अवगत हैं। नई सूचनाएं यहां दिखाई देंगी।",
-    "refresh": "रिफ्रेश करें",
-    "pending_invite": {
-      "heading": "संगठन का आमंत्रण",
-      "body": "{orgName} ने आपको {role} के रूप में शामिल होने के लिए आमंत्रित किया है।",
-      "action": "आमंत्रण देखें"
-    },
-    "latest": "नवीनतम",
-    "only_show_unread": "केवल अपठित दिखाएँ",
-    "unread": "अपठित",
-    "more_options": "अधिक विकल्प",
-    "give_feedback": "प्रतिक्रिया दें",
-    "watching_empty_title": "अभी देखने के लिए कुछ नहीं है",
-    "watching_empty_description": "आपके द्वारा फ़ॉलो किए गए आइटमों के अपडेट यहां दिखाई देंगे।",
-    "tabs": {
-      "direct": "सीधा",
-      "watching": "देख रहे हैं"
-    }
-  },
-  "export": {
-    "as_csv": "CSV के रूप में निर्यात करें",
-    "as_excel": "Excel के रूप में निर्यात करें",
-    "as_pdf": "PDF के रूप में निर्यात करें",
-    "as_html": "HTML के रूप में निर्यात करें",
-    "more_formats": "अन्य निर्यात प्रारूप",
-    "pdf_too_many_rows": "बहुत अधिक पंक्तियाँ - {limit} से अधिक CSV या Excel का उपयोग करें",
-    "nothing_to_export": "निर्यात करने के लिए कुछ भी नहीं है",
-    "failed": "निर्यात विफल",
-    "label": "निर्यात करें",
-    "copy": "प्रतिलिपि",
-    "format_csv": "सीएसवी",
-    "format_excel": "एक्सेल",
-    "format_pdf": "पीडीएफ",
-    "format_html": "एचटीएमएल",
-    "format_json": "JSON",
-    "copied": "क्लिपबोर्ड पर कॉपी किया गया",
-    "copy_failed": "क्लिपबोर्ड पर कॉपी नहीं किया जा सका"
-  },
-  "report": {
-    "menu": "रिपोर्ट करें",
-    "title": "सामग्री की रिपोर्ट करें",
-    "description": "बताएँ कि क्या गलत है। हमारी टीम इस रिपोर्ट की समीक्षा करेगी।",
-    "reason_label": "कारण",
-    "reason_placeholder": "एक कारण चुनें",
-    "reason_required": "कृपया एक कारण चुनें",
-    "details_label": "अतिरिक्त विवरण",
-    "details_placeholder": "कोई भी संदर्भ जोड़ें जो समीक्षा में मदद करे (वैकल्पिक)",
-    "submit": "रिपोर्ट जमा करें",
-    "cancel": "रद्द करें",
-    "reasons": {
-      "spam": "स्पैम",
-      "harassment": "उत्पीड़न या धमकाना",
-      "hate_speech": "घृणा भाषण",
-      "sexual_content": "यौन सामग्री",
-      "violence": "हिंसा या धमकियाँ",
-      "misinformation": "गलत जानकारी",
-      "privacy": "गोपनीयता उल्लंघन",
-      "other": "अन्य"
-    }
-  },
-  "landing": {
-    "learner_menu": {
-      "trigger_label": "खाता मेनू, {email} के रूप में साइन इन किया गया",
-      "trigger_label_anonymous": "खाता मेनू",
-      "my_courses": "मेरे पाठ्यक्रम",
-      "my_certificates": "मेरे प्रमाणपत्र",
-      "account_settings": "खाता सेटिंग्स",
-      "theme": "थीम",
-      "continue_learning": "सीखना जारी रखें",
-      "not_enrolled_note": "अभी तक इस अकादमी में नामांकित नहीं हैं — शामिल होने के बाद शिक्षार्थी गंतव्य दिखाई देंगे।",
-      "theme_light": "प्रकाश",
-      "theme_dark": "अंधेरा",
-      "theme_system": "सिस्टम"
-    }
-  },
-  "course_templates": {
-    "row": {
-      "heading": "एक नया पाठ्यक्रम बनाएं",
-      "gallery": "टेम्पलेट गैलरी",
-      "yours": "आपके पाठ्यक्रम",
-      "blank": "रिक्त पाठ्यक्रम",
-      "blank_subtitle": "शून्य से शुरू करें"
-    },
-    "card": {
-      "yours": "आपका टेम्पलेट",
-      "used": "आपका टेम्प्लेट · प्रयुक्त {date}",
-      "curated": "क्यूरेटेड टेम्पलेट"
-    },
-    "gallery": {
-      "title": "टेम्पलेट गैलरी",
-      "subtitle": "अपने किसी टेम्प्लेट या ClassroomHub द्वारा निर्मित किसी टेम्प्लेट से पाठ्यक्रम प्रारंभ करें।",
-      "search": "टेम्पलेट ढूंढें",
-      "scope_all": "सभी टेम्पलेट",
-      "scope_org": "मेरे टेम्पलेट्स",
-      "scope_global": "क्लासरूमआईओ",
-      "empty_org": "आपने अभी तक कोई टेम्पलेट नहीं बनाया है. किसी भी पाठ्यक्रम को उसके ⋯ मेनू से टेम्पलेट के रूप में सहेजें।",
-      "no_match": "कोई भी टेम्प्लेट \"{query}\" से मेल नहीं खाता।",
-      "empty_global": "अभी कोई ClassroomHub टेम्प्लेट नहीं है।",
-      "back": "सभी पाठ्यक्रम"
-    },
-    "preview": {
-      "course_name": "कोर्स का नाम",
-      "use": "टेम्प्लेट का उपयोग करें",
-      "open": "टेम्प्लेट खोलें",
-      "cancel": "रद्द करें",
-      "copying": "{sections, plural, one {# अनुभाग} other {# अनुभाग}}, {lessons, plural, one {# पाठ} other {# पाठ}} कॉपी हो रहे हैं…",
-      "created": "पाठ्यक्रम {title} से बनाया गया",
-      "shows_off": "दिखावा करता है",
-      "counts": "{sections} अनुभाग · {lessons} पाठ · {exercises} अभ्यास",
-      "questions": "{count, plural, one {# प्रश्न} other {# प्रश्न}}",
-      "loading": "टेम्पलेट लोड हो रहा है…",
-      "settings": "सेटिंग्स",
-      "certificate": "प्रमाणपत्र सक्षम",
-      "deadline": "समयसीमा {date}",
-      "sequential": "पाठ क्रम में अनलॉक होते हैं",
-      "grading": "एक ट्यूटर प्रस्तुतियाँ ग्रेड करता है",
-      "comments_off": "पाठ टिप्पणियाँ बंद हैं",
-      "lesson_download": "शिक्षार्थी पाठ डाउनलोड कर सकते हैं",
-      "self_enrollment": "शिक्षार्थी स्वयं शामिल हो सकते हैं",
-      "ai_tutor": "एआई ट्यूटर चालू है",
-      "compliance_retake": "हर {months, plural, one {# महीने} other {# महीने}} दोबारा लें",
-      "compliance_mandatory": "अनिवार्य"
-    },
-    "menu": {
-      "open": "खुला",
-      "duplicate": "डुप्लिकेट",
-      "delete": "हटाएँ",
-      "save": "टेम्पलेट के रूप में सहेजें...",
-      "create_course": "टेम्प्लेट से पाठ्यक्रम बनाएं",
-      "duplicated": "टेम्प्लेट डुप्लिकेट किया गया",
-      "deleted": "टेम्पलेट हटा दिया गया"
-    },
-    "save": {
-      "title": "टेम्पलेट के रूप में सहेजें",
-      "copy": "एक प्रति टेम्पलेट के रूप में सहेजें",
-      "copy_description": "पाठ्यक्रम जस का तस है.",
-      "convert": "इस पाठ्यक्रम को परिवर्तित करें",
-      "convert_description": "पाठ्यक्रम एक टेम्पलेट बन जाता है. इसे प्रकाशित नहीं किया जा सकता या इसमें छात्र नहीं हो सकते।",
-      "has_students": "{count, plural, one {# विद्यार्थी है} other {# विद्यार्थी हैं}} — इसके बजाय एक प्रति सहेजें।",
-      "unpublish": "परिवर्तित करने से यह पाठ्यक्रम अप्रकाशित हो जाता है।",
-      "name": "टेम्पलेट का नाम",
-      "save_button": "टेम्प्लेट सहेजें",
-      "convert_button": "टेम्पलेट में कनवर्ट करें",
-      "saved": "टेम्प्लेट सहेजा गया",
-      "converted": "पाठ्यक्रम को एक टेम्पलेट में परिवर्तित किया गया",
-      "limit_title": "आपकी योजना में {count, plural, one {# टेम्प्लेट} other {# टेम्प्लेट}} शामिल हैं",
-      "limit_body": "आपके पास पहले से {used, plural, one {{title}} other {# टेम्पलेट}} हैं। अधिक टेम्पलेट के लिए अपग्रेड करें, या जो आपके पास है उसे हटा दें।",
-      "upgrade": "अपग्रेड करें",
-      "manage": "टेम्प्लेट प्रबंधित करें",
-      "view_templates": "टेम्प्लेट देखें"
-    },
-    "empty": {
-      "title": "अभी तक कोई पाठ्यक्रम नहीं",
-      "description": "यह देखने के लिए कि एक बढ़िया ClassroomHub पाठ्यक्रम कैसा दिखता है, एक टेम्पलेट चुनें, या एक रिक्त पाठ्यक्रम से शुरुआत करें।",
-      "browse": "टेम्प्लेट ब्राउज़ करें"
-    },
-    "editor": {
-      "badge": "टेम्पलेट"
-    },
-    "sync": {
-      "alert_title": "टेम्प्लेट में {count, plural, one {# अपडेट} other {# अपडेट}} हैं",
-      "alert_body": "आपके द्वारा अंतिम बार {title} को खींचे जाने के बाद से {date} बदल गया है।",
-      "review_in_settings": "सेटिंग्स में समीक्षा करें",
-      "section_title": "टेम्पलेट",
-      "last_pulled": "अंतिम बार निकाला गया {date}",
-      "review": "अद्यतनों की समीक्षा करें",
-      "up_to_date": "टेम्पलेट के साथ अद्यतित।",
-      "deleted": "{title} हटा दिया गया. यह पाठ्यक्रम अपनी सारी सामग्री रखता है; खींचने के लिए कुछ भी नहीं बचा है.",
-      "deleted_unknown": "यह टेम्प्लेट हटा दिया गया था. यह पाठ्यक्रम अपनी सारी सामग्री रखता है; खींचने के लिए कुछ भी नहीं बचा है.",
-      "available_detail": "{count, plural, one {# अपडेट उपलब्ध} other {# अपडेट उपलब्ध}} — {list}।",
-      "join": "{rest} और {last}",
-      "sections_count": "{count, plural, one {# अनुभाग} other {# अनुभाग}}",
-      "settings_count": "{count, plural, one {# सेटिंग} other {# सेटिंग}}",
-      "content": "सामग्री",
-      "settings": "सेटिंग्स",
-      "select_all": "सभी का चयन करें",
-      "new": "नया",
-      "updated": "अद्यतन किया गया",
-      "locked": "{count, plural, one {# सबमिशन — अपडेट नहीं हो सकता} other {# सबमिशन — अपडेट नहीं हो सकते}}",
-      "edited_locally": "आपने इसे {date} को संपादित किया - खींचने से आपके परिवर्तन प्रतिस्थापित हो जाते हैं।",
-      "removed_locally": "आपने इसे अपने पाठ्यक्रम से हटा दिया है.",
-      "also_adds": "{kind} भी जोड़ता है: {title}",
-      "template_value": "टेम्पलेट: {value}",
-      "yours_value": "आपका: {value}",
-      "yes": "हाँ",
-      "no": "नहीं",
-      "empty_value": "कोई नहीं",
-      "custom_value": "कस्टम",
-      "selected": "{count, plural, one {# चयनित} other {# चयनित}}",
-      "pull": "{count, plural, one {# बदलाव} other {# बदलाव}} खींचें",
-      "pulled": "{title} से {count, plural, one {# बदलाव} other {# बदलाव}} खींचे गए",
-      "kind": {
-        "section": "धारा",
-        "lesson": "पाठ",
-        "exercise": "व्यायाम"
-      },
-      "detail": {
-        "title": "शीर्षक",
-        "content": "सामग्री",
-        "locales": "{locales} जोड़ा गया"
-      },
-      "setting": {
-        "description": "विवरण",
-        "bannerImage": "कवर छवि",
-        "welcomeEmail": "आपका स्वागत है ईमेल",
-        "completionDeadline": "पूर्ण करने की समय सीमा",
-        "lessonTabsOrder": "पाठ टैब",
-        "contentGrouping": "सामग्री समूहन",
-        "progression": "प्रगति",
-        "comments": "पाठ टिप्पणियाँ",
-        "selfEnrollment": "स्व-नामांकन",
-        "markdownExport": "मार्कडाउन निर्यात",
-        "lessonDownload": "पाठ डाउनलोड करें",
-        "landingRequirements": "लैंडिंग आवश्यकताएँ",
-        "landingDescription": "लैंडिंग विवरण",
-        "landingGoals": "लैंडिंग लक्ष्य",
-        "landingSkills": "कौशल",
-        "landingTools": "उपकरण",
-        "landingInstructor": "प्रशिक्षक",
-        "pricing": "मूल्य निर्धारण",
-        "certificateDesign": "प्रमाणपत्र डिज़ाइन",
-        "certificateRules": "प्रमाणपत्र नियम",
-        "aiTutor": "एआई ट्यूटर"
-      },
-      "section_description": "यह पाठ्यक्रम एक टेम्प्लेट से बना है। बदलाव तब खींचें जब आप चाहें — अपने आप कुछ नहीं बदलता।",
-      "updates_title": "{count, plural, one {# अपडेट उपलब्ध} other {# अपडेट उपलब्ध}}",
-      "deleted_title": "टेम्प्लेट हटाया गया",
-      "sheet_title": "टेम्प्लेट अपडेट",
-      "sheet_description": "{title} से, {date} के बाद से। चुनें कि क्या खींचना है — आपके पाठ्यक्रम से कुछ नहीं हटता।",
-      "nothing_selected": "कुछ भी चयनित नहीं",
-      "loading": "अपडेट लोड हो रहे हैं…",
-      "value": {
-        "free": "मुक्त",
-        "sequential": "क्रमिक",
-        "no_price": "निःशुल्क"
-      },
-      "template_label": "टेम्पलेट",
-      "yours_label": "आपका"
-    },
-    "home": {
-      "heading": "या किसी टेम्पलेट से प्रारंभ करें",
-      "description": "पाठ, अभ्यास और सेटिंग्स के साथ एक संपूर्ण पाठ्यक्रम। इसे कॉपी करें, फिर इसे अपना बनाएं।",
-      "browse": "सभी टेम्प्लेट ब्राउज़ करें"
-    }
-  },
-  "early_adopter_claim": {
-    "page": {
-      "title": "भुगतान मिल गया। बस एक कदम बाकी है।",
-      "body": "अपना खाता बनाएं या लॉग इन करें, और हम आपका Early Adopter प्लान आपकी एकेडमी से अपने आप जोड़ देंगे।",
-      "sign_up": "मेरा खाता बनाएं",
-      "log_in": "लॉग इन करें",
-      "continue": "मेरी एकेडमी पर जाएं"
-    },
-    "success": {
-      "title": "आपका Early Adopter प्लान सक्रिय है",
-      "body": "आपकी दर पक्की हो गई है और सभी Early Adopter सुविधाएं अब आपकी एकेडमी के लिए खुल गई हैं।",
-      "continue": "बनाना शुरू करें"
-    },
-    "errors": {
-      "invalid": "यह लिंक मान्य नहीं है। हमारे भेजे ईमेल की जांच करें या सहायता से संपर्क करें।",
-      "expired": "यह लिंक समाप्त हो चुका है। सहायता से संपर्क करें, हम आपका प्लान जोड़ने में मदद करेंगे।",
-      "unavailable": "यह प्लान लिंक पहले ही इस्तेमाल हो चुका है या अब सक्रिय नहीं है। अगर यह गलती है तो सहायता से संपर्क करें।",
-      "conflict": "इस एकेडमी में पहले से भुगतान वाला प्लान है, इसलिए हम इसे नहीं जोड़ सके। सहायता से संपर्क करें, हम मदद करेंगे।"
-    }
-  },
-  "whats_new": {
-    "new_badge": "नया",
-    "read_full": "पूरा चेंजलॉग पढ़ें",
-    "close": "बंद करें"
   }
 }

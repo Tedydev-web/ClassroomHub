@@ -25,7 +25,7 @@ import {
   getLessonsWithCompletion,
   getProfileCourseProgress,
   getUserExercisesStats
-} from '@cio/db/queries/analytics/analytics';
+} from '@cio/db/queries/student-progress';
 import { getStudentCourseProgressImpactCounts } from '@cio/db/queries/course/reset-progress';
 import { getCourseGroupId } from '@cio/db/queries/course/people';
 
@@ -39,6 +39,8 @@ import {
   type TCourseCreate
 } from '@cio/utils/validation/course';
 import { db } from '@cio/db/drizzle';
+import { sealBlockVersionsOnPublish } from '../block/block-version';
+import { sealLatestLessonRevisionsForCourse } from '@cio/db/queries/block';
 import * as schema from '@cio/db/schema';
 import { and, eq } from 'drizzle-orm';
 import { skipRemovedOffsetReminderDeliveries } from '@cio/db/queries/course/live-session-reminder';
@@ -49,8 +51,10 @@ import {
   getOrganizationMemberIdByOrgAndProfile,
   insertOrganizationMembersOnConflictDoNothing
 } from '@cio/db/queries/organization';
-import { getStudentLimit } from '@cio/utils/plans';
+import { getStudentLimit, isPaymentBlocked } from '@cio/utils/plans';
 import { hasFullProductEntitlements } from '../../config/deployment';
+import { env } from '../../config/env';
+import { invalidateAnalyticsCourseStructure } from '../../utils/redis/analytics-cache';
 import { invalidateOrgStats } from '../../utils/redis/org-stats-cache';
 import { captureCourseEvent, captureServerEvent, type TEventSource } from '../posthog';
 import { annotateCourseContentWithProgression } from './progression';
@@ -69,6 +73,11 @@ export interface UpdateCourseResult {
   /** True when this update took the course from unpublished to published. */
   publishedNow: boolean;
   publishChange?: 'published' | 'unpublished' | null;
+  /**
+   * True when the content-grouping setting changed. Callers that pass a transaction must drop the cached analytics
+   * structure after it commits; this call skips the invalidation while it does not own the transaction.
+   */
+  groupingChanged: boolean;
 }
 
 /**
@@ -80,6 +89,8 @@ async function isStudentLimitReached(orgId: string): Promise<boolean> {
   if (hasFullProductEntitlements) return false;
 
   const activePlan = await getActiveOrganizationPlan(orgId);
+  if (isPaymentBlocked(activePlan)) return true;
+
   const limit = getStudentLimit(activePlan?.planName);
   if (!Number.isFinite(limit)) return false;
 
@@ -294,7 +305,7 @@ export async function getCourse(courseId?: string, slug?: string, profileId?: st
  */
 export async function createCourse(
   profileId: string,
-  data: TCourseCreate,
+  data: TCourseCreate & { bannerImage?: string },
   source: TEventSource = 'dashboard'
 ): Promise<{ course: TCourse; groupId: string; memberId: string }> {
   try {
@@ -320,6 +331,7 @@ export async function createCourse(
           description,
           type: data.type,
           groupId: newGroup.id,
+          ...(data.bannerImage ? { bannerImage: data.bannerImage, logo: data.bannerImage } : {}),
           compliance: data.compliance ? sanitizeUnknownStrings(data.compliance) : undefined
         },
         tx
@@ -479,7 +491,18 @@ export async function updateCourse(
       );
     }
 
-    const updated = await updateCourseQuery(courseId, sanitizeUnknownStrings(sanitizedData), dbClient);
+    const courseValues = sanitizeUnknownStrings(sanitizedData);
+    const isPublishing = !currentCourse.isPublished && data.isPublished === true;
+    const writeCourse = async (client: DbOrTxClient) => {
+      const row = await updateCourseQuery(courseId, courseValues, client);
+      if (row && isPublishing) {
+        await sealBlockVersionsOnPublish(courseId, client);
+        await sealLatestLessonRevisionsForCourse(courseId, client);
+      }
+
+      return row;
+    };
+    const updated = isPublishing && dbClient === db ? await db.transaction(writeCourse) : await writeCourse(dbClient);
     if (!updated) {
       throw new AppError('Course not found', ErrorCodes.COURSE_NOT_FOUND, 404);
     }
@@ -494,13 +517,22 @@ export async function updateCourse(
       await invalidateOrgStats(statsOrgId);
     }
 
+    const groupingChanged =
+      (currentCourse.metadata?.isContentGroupingEnabled ?? DEFAULT_CONTENT_GROUPING) !==
+      (updated.metadata?.isContentGroupingEnabled ?? DEFAULT_CONTENT_GROUPING);
+
+    if (groupingChanged && dbClient === db) {
+      void invalidateAnalyticsCourseStructure(courseId);
+    }
+
     const publishChange = resolvePublishChange(currentCourse.isPublished, updated.isPublished);
 
     return {
       course: updated,
       conversionOffenders,
       publishedNow: !currentCourse.isPublished && !!updated.isPublished,
-      publishChange
+      publishChange,
+      groupingChanged
     };
   } catch (error) {
     if (error instanceof AppError) {
@@ -578,155 +610,6 @@ export async function getCourseProgress(courseId: string, profileId: string) {
   }
 }
 
-type TCourseAnalyticsMember = {
-  profileId: string | null;
-  profile?: { fullname?: string | null; email?: string | null; avatarUrl?: string | null } | null;
-};
-
-/**
- * Builds per-student progress, exercise and grade rows for the given course members. Members without a profile,
- * and members whose stats fail to load, are left out. With `failOnError`, a failed load throws instead.
- */
-export async function buildCourseStudentAnalytics(
-  courseId: string,
-  students: TCourseAnalyticsMember[],
-  options: { failOnError?: boolean } = {}
-) {
-  const studentsWithProfile = students.filter(
-    (student): student is TCourseAnalyticsMember & { profileId: string } => student.profileId !== null
-  );
-  const lastSeenByProfileId = await getLastSeenForUserIds(studentsWithProfile.map((student) => student.profileId));
-
-  const studentAnalytics = await Promise.all(
-    studentsWithProfile.map(async (student) => {
-      try {
-        const [courseProgress, userExercisesStats] = await Promise.all([
-          getCourseProgressQuery(courseId, student.profileId),
-          getUserExercisesStats(courseId, student.profileId, options)
-        ]);
-
-        if (!courseProgress) {
-          return null;
-        }
-
-        const completedExercises = userExercisesStats?.filter((exercise) => exercise.isCompleted)?.length || 0;
-        const totalExercises = userExercisesStats?.length || 0;
-
-        const totalEarnedPoints = userExercisesStats?.reduce((sum, exercise) => sum + exercise.score, 0) || 0;
-        const totalPoints = userExercisesStats?.reduce((sum, exercise) => sum + exercise.totalPoints, 0) || 0;
-        const averageGrade = calcPercentageWithRounding(totalEarnedPoints, totalPoints);
-
-        const lessonsCompleted = courseProgress.lessonsCompleted || 0;
-        const totalLessons = courseProgress.lessonsCount || 0;
-        // Lessons and exercises together, matching `calcCourseProgress` in
-        // the dashboard and the audience roster. Counting lessons alone
-        // reported a learner who had submitted nothing as fully complete.
-        const progressPercentage = calcPercentageWithRounding(
-          lessonsCompleted + completedExercises,
-          totalLessons + totalExercises
-        );
-        const lastSeen = lastSeenByProfileId.get(student.profileId) ?? undefined;
-
-        return {
-          id: student.profileId,
-          profile: {
-            fullname: student.profile?.fullname || 'Unknown',
-            email: student.profile?.email || '',
-            avatar_url: student.profile?.avatarUrl || ''
-          },
-          lessonsCompleted,
-          totalLessons,
-          exercisesSubmitted: completedExercises,
-          totalExercises,
-          averageGrade,
-          lastSeen,
-          progressPercentage
-        };
-      } catch (error) {
-        console.error('Error getting student overview:', error);
-        if (options.failOnError) {
-          throw new AppError('Failed to load student analytics', ErrorCodes.INTERNAL_ERROR, 500);
-        }
-        return null;
-      }
-    })
-  );
-
-  return studentAnalytics.filter((student): student is NonNullable<typeof student> => student !== null);
-}
-
-/**
- * Gets course analytics including student progress, completion rates, and grades
- * @param courseId Course ID
- * @returns Course analytics data
- */
-export async function getCourseAnalytics(courseId: string) {
-  try {
-    // Get course with members (no profileId needed for analytics)
-    const course = await getCourseWithRelations(courseId);
-    if (!course) {
-      throw new AppError('Course not found', ErrorCodes.COURSE_NOT_FOUND, 404);
-    }
-
-    // Get all members
-    const members = course.group?.members || [];
-
-    // Filter students and tutors
-    const students = members.filter((member) => member.roleId === ROLE.STUDENT);
-    const tutors = members.filter((member) => member.roleId === ROLE.ADMIN || member.roleId === ROLE.TUTOR);
-
-    // Get lessons and exercises
-    const lessons = course.contentItems.filter((item) => item.type === ContentType.Lesson);
-    const exercises = course.contentItems.filter((item) => item.type === ContentType.Exercise);
-
-    const validStudentAnalytics = await buildCourseStudentAnalytics(courseId, students);
-
-    // Calculate aggregated metrics
-    let lessonCompletionRate = 0;
-    let exerciseCompletionRate = 0;
-    let averageGrade = 0;
-
-    if (validStudentAnalytics.length > 0) {
-      lessonCompletionRate = Math.round(
-        validStudentAnalytics.reduce((sum, student) => sum + student.progressPercentage, 0) /
-          validStudentAnalytics.length
-      );
-
-      exerciseCompletionRate = Math.round(
-        validStudentAnalytics.reduce((sum, student) => {
-          const completionRate =
-            student.totalExercises > 0 ? (student.exercisesSubmitted / student.totalExercises) * 100 : 0;
-          return sum + completionRate;
-        }, 0) / validStudentAnalytics.length
-      );
-
-      averageGrade = Math.round(
-        validStudentAnalytics.reduce((sum, student) => sum + student.averageGrade, 0) / validStudentAnalytics.length
-      );
-    }
-
-    return {
-      totalTutors: tutors.length,
-      totalStudents: students.length,
-      totalLessons: lessons.length,
-      totalExercises: exercises.length,
-      lessonCompletionRate,
-      exerciseCompletionRate,
-      averageGrade,
-      students: validStudentAnalytics
-    };
-  } catch (error) {
-    if (error instanceof AppError) {
-      throw error;
-    }
-    throw new AppError(
-      error instanceof Error ? error.message : 'Failed to get course analytics',
-      ErrorCodes.INTERNAL_ERROR,
-      500
-    );
-  }
-}
-
 /**
  * Gets user course analytics for a specific course
  * @param courseId Course ID
@@ -774,14 +657,16 @@ export async function getUserCourseAnalytics(
     // percents. null = "no grade yet", never 0.
     const averageGrade = totalPoints > 0 ? Math.round((totalEarnedPoints / totalPoints) * 100) : null;
 
-    const completedLessons = lessons.filter((lesson) => lesson.completed);
-    const progressPercentage = calcPercentageWithRounding(completedLessons.length, lessons.length);
-
-    const completedExercises = userExercisesStats.filter((exercise) => exercise.isCompleted).length;
+    const progressExerciseStats = userExercisesStats.filter((exercise) => exercise.completionPolicy !== 'none');
+    const completedExercises = progressExerciseStats.filter((exercise) => exercise.isCompleted).length;
     const totalExercises = courseProgress.exercises_count || 0;
 
     const lessonsCompleted = courseProgress.lessons_completed || 0;
     const lessonsCount = courseProgress.lessons_count || 0;
+    const progressPercentage = calcPercentageWithRounding(
+      lessonsCompleted + completedExercises,
+      lessonsCount + totalExercises
+    );
 
     let progressImpact = null;
 

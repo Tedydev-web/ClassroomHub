@@ -1,5 +1,8 @@
 import { localeFromPath } from '$lib/i18n';
 import type { Handle, RequestEvent } from '@sveltejs/kit';
+import { buildPricingMarkdown } from '$lib/server/agent-resources';
+import { prefersMarkdown } from '$lib/utils/accept-header';
+import { resolveLegacyRedirect } from '$lib/utils/legacy-redirects';
 
 /**
  * This deployment's own Help Center worker.
@@ -30,6 +33,8 @@ function proxy(origin: string, pathname: string, event: RequestEvent) {
   });
 }
 
+const DISCOVERY_LINK = '</llms.txt>; rel="describedby"; type="text/plain"';
+
 export const handle: Handle = async ({ event, resolve }) => {
   const { pathname } = event.url;
 
@@ -51,11 +56,31 @@ export const handle: Handle = async ({ event, resolve }) => {
     return proxy(HELP_ORIGIN, pathname, event);
   }
 
-  return resolve(event, {
+  if (pathname === '/pricing' && prefersMarkdown(event.request.headers.get('accept'))) {
+    return new Response(buildPricingMarkdown(), {
+      headers: { 'content-type': 'text/markdown; charset=utf-8', vary: 'Accept', link: DISCOVERY_LINK }
+    });
+  }
+
+  const legacyTarget = resolveLegacyRedirect(pathname);
+  if (legacyTarget) {
+    const location = legacyTarget.startsWith('http') ? new URL(legacyTarget) : new URL(legacyTarget, event.url);
+    location.search = event.url.search;
+
+    const status = legacyTarget.startsWith('http') ? 308 : 301;
+
+    return Response.redirect(location.toString(), status);
+  }
+
+  const resolved = await resolve(event, {
     // A screen reader picks its voice from `<html lang>`, and a browser offers to
     // translate the page based on it, so it has to be the language actually
     // written. The prerenderer runs this hook too, so both trees are stamped at
     // build time.
     transformPageChunk: ({ html }) => html.replace('%cio.lang%', localeFromPath(pathname))
   });
+  const response = new Response(resolved.body, resolved);
+  response.headers.append('link', DISCOVERY_LINK);
+
+  return response;
 };

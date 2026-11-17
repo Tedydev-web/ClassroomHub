@@ -88,6 +88,11 @@ type GoalsOverviewSuccess = Extract<GoalsOverviewResponse, { success: true }>;
 export type GoalsOverview = GoalsOverviewSuccess['data'];
 export type GoalsOverviewRow = GoalsOverview['goals'][number];
 
+export type RemindOverdueGoalsRequest =
+  (typeof classroomhub.cohort)[':cohortId']['goal-assignments']['remind-overdue']['$post'];
+type RemindOverdueGoalsSuccess = Extract<InferResponseType<RemindOverdueGoalsRequest>, { success: true }>;
+export type RemindOverdueGoalsResult = RemindOverdueGoalsSuccess['data'];
+
 export type GetCohortInviteLinkRequest = (typeof classroomhub.cohort)[':cohortId']['invite-link']['$get'];
 export type CreateCohortInviteLinkRequest = (typeof classroomhub.cohort)[':cohortId']['invite-link']['$post'];
 export type ToggleCohortInviteLinkRequest = (typeof classroomhub.cohort)[':cohortId']['invite-link']['$patch'];

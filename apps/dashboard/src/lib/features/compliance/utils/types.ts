@@ -1,6 +1,6 @@
 import { classroomhub, type InferResponseType } from '$lib/utils/services/api';
 
-export type ComplianceOverviewRequest = (typeof classroomhub.dash)['compliance-overview']['$get'];
+export type ComplianceOverviewRequest = typeof classroomhub.compliance.overview.$get;
 
 export type ComplianceOverviewSuccess = Extract<InferResponseType<ComplianceOverviewRequest>, { success: true }>;
 

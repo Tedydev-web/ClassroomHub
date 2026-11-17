@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { describe, expect, it } from 'vitest';
 
-import { sessionCors } from './cors';
+import { isPublicOAuthPath, sessionCors } from './cors';
 
 /**
  * The preflight a sitter's browser sends before starting an exam.
@@ -39,5 +39,21 @@ describe('the exam-sitting preflight', () => {
     const response = await preflight('https://not-ours.example', 'content-type,x-exam-sitting');
 
     expect(response.headers.get('access-control-allow-origin')).not.toBe('https://not-ours.example');
+  });
+});
+
+describe('isPublicOAuthPath', () => {
+  it.each([
+    '/.well-known/oauth-authorization-server',
+    '/api/auth/.well-known/oauth-authorization-server',
+    '/api/auth/.well-known/openid-configuration',
+    '/api/auth/oauth2/token',
+    '/api/auth/jwks'
+  ])('treats %s as public', (path) => {
+    expect(isPublicOAuthPath(path)).toBe(true);
+  });
+
+  it('keeps session routes private', () => {
+    expect(isPublicOAuthPath('/api/auth/sign-in/email')).toBe(false);
   });
 });

@@ -1,3 +1,4 @@
+import { ORG_ANALYTICS_PAGE } from '../constants/analytics-pages';
 import { PRODUCT_HOSTS, PRODUCT_NAME } from '../constants/product-identity';
 
 export const PUBLIC_API_BASE_URL = `https://${PRODUCT_HOSTS.api}/public-api/v1`;
@@ -138,33 +139,102 @@ function applySecurityToOperations(paths: Record<string, unknown>) {
   }
 }
 
+type JsonSchemaNode = Record<string, unknown>;
+
+const isNullSchema = (schema: unknown): boolean =>
+  !!schema &&
+  typeof schema === 'object' &&
+  (schema as JsonSchemaNode).type === 'null' &&
+  Object.keys(schema).length === 1;
+
+const isConstSchema = (schema: unknown): schema is JsonSchemaNode =>
+  !!schema &&
+  typeof schema === 'object' &&
+  'const' in schema &&
+  Object.keys(schema).every((key) => key === 'const' || key === 'type');
+
+// Zod writes a nullable field as `anyOf: [X, { type: 'null' }]` and a union of literals as `anyOf` of
+// `const` branches; the API reference renders both as "Any of" blocks. OpenAPI 3.1 allows
+// `type: [X, 'null']` and `enum` instead, which render as "X | null" and a list of allowed values.
+function collapseNullableUnions(value: unknown): void {
+  if (!value || typeof value !== 'object') return;
+
+  if (Array.isArray(value)) {
+    value.forEach(collapseNullableUnions);
+    return;
+  }
+
+  const node = value as JsonSchemaNode;
+  Object.values(node).forEach(collapseNullableUnions);
+
+  const branches = node.anyOf;
+  if (!Array.isArray(branches)) return;
+
+  const literalTypes = new Set(branches.map((branch) => (isConstSchema(branch) ? branch.type : undefined)));
+  const [literalType] = literalTypes;
+  if (branches.every(isConstSchema) && literalTypes.size === 1 && typeof literalType === 'string') {
+    delete node.anyOf;
+    Object.assign(node, { type: literalType, enum: branches.map((branch) => (branch as JsonSchemaNode).const) });
+    return;
+  }
+
+  if (branches.length !== 2 || !branches.some(isNullSchema)) return;
+
+  const valueBranch = branches.find((branch) => !isNullSchema(branch)) as JsonSchemaNode | undefined;
+  if (!valueBranch || typeof valueBranch.type !== 'string') return;
+
+  delete node.anyOf;
+  const merged: JsonSchemaNode = { ...valueBranch, ...node, type: [valueBranch.type, 'null'] };
+  if (Array.isArray(valueBranch.enum)) merged.enum = [...valueBranch.enum, null];
+
+  Object.assign(node, merged);
+}
+
 // hono-openapi sets `description` per operation but never `summary`. Scalar's
 // endpoint list prefers `summary` and falls back to the raw path when it's
 // missing — since every path here starts with `/public-api/v1/...`, every
 // entry in the reference's sidebar rendered as a near-duplicate route string.
 // Keyed by "METHOD /path" (the exact template, including `{param}` braces).
-const OPERATION_SUMMARIES: Record<string, string> = {
+export const OPERATION_SUMMARIES: Record<string, string> = {
   'GET /public-api/v1/audience': 'List audience members',
   'POST /public-api/v1/audience': 'Invite audience members',
   'POST /public-api/v1/audience/assign-courses': 'Assign members to courses',
+  'POST /public-api/v1/audience/bulk-status': 'Change student status in bulk',
   'GET /public-api/v1/audience/{memberId}': 'Get an audience member',
   'PUT /public-api/v1/audience/{memberId}': 'Update an audience member',
   'DELETE /public-api/v1/audience/{memberId}': 'Remove an audience member',
   'GET /public-api/v1/team': 'List team members',
   'GET /public-api/v1/team/{memberId}': 'Get a team member',
   'PUT /public-api/v1/team/{memberId}': 'Update a team member',
+  'DELETE /public-api/v1/team/{memberId}': 'Remove a team member',
+  'POST /public-api/v1/team/invites': 'Invite team members',
+  'GET /public-api/v1/team/invite-link': 'Get the team invite link',
+  'POST /public-api/v1/team/invite-link': 'Create the team invite link',
+  'PATCH /public-api/v1/team/invite-link': 'Turn the team invite link off or on',
+  'GET /public-api/v1/organization': 'Get the organization',
+  'PATCH /public-api/v1/organization': 'Update the organization',
+  'GET /public-api/v1/organization/customization': 'Get the LMS customization',
+  'PATCH /public-api/v1/organization/customization': 'Update the LMS customization',
   'GET /public-api/v1/organization/email-templates': 'List student email templates',
   'GET /public-api/v1/organization/email-templates/{emailId}/{locale}': 'Get a student email template',
   'PUT /public-api/v1/organization/email-templates/{emailId}/{locale}': 'Save a student email template',
   'DELETE /public-api/v1/organization/email-templates/{emailId}/{locale}': 'Reset a student email template',
   'POST /public-api/v1/organization/email-templates/{emailId}/{locale}/test': 'Send a test student email',
   'PUT /public-api/v1/organization/landing-page/featured-courses': 'Set featured courses',
+  'GET /public-api/v1/organization/domain': 'Get domain settings',
+  'PATCH /public-api/v1/organization/domain': 'Update subdomain or favicon',
+  'PUT /public-api/v1/organization/domain/custom': 'Connect a custom domain',
+  'POST /public-api/v1/organization/domain/custom/refresh': 'Refresh custom domain status',
+  'DELETE /public-api/v1/organization/domain/custom': 'Remove the custom domain',
   'GET /public-api/v1/courses': 'List courses',
   'POST /public-api/v1/courses': 'Create a course',
   'GET /public-api/v1/courses/{courseId}': 'Get a course',
   'PUT /public-api/v1/courses/{courseId}': 'Update a course',
   'DELETE /public-api/v1/courses/{courseId}': 'Delete a course',
+  'POST /public-api/v1/courses/{courseId}/publish': 'Publish a course',
+  'POST /public-api/v1/courses/{courseId}/unpublish': 'Unpublish a course',
   'POST /public-api/v1/courses/{courseId}/clone': 'Clone a course',
+  'GET /public-api/v1/courses/{courseId}/related': 'List related courses',
   'GET /public-api/v1/courses/{courseId}/students': 'List course students',
   'GET /public-api/v1/courses/{courseId}/export': 'Export course structure',
   'GET /public-api/v1/courses/{courseId}/structure': 'Get course structure',
@@ -182,6 +252,19 @@ const OPERATION_SUMMARIES: Record<string, string> = {
   'DELETE /public-api/v1/courses/{courseId}/lessons/{lessonId}': 'Delete a course lesson',
   'POST /public-api/v1/courses/{courseId}/lessons/{lessonId}/notify-session-update':
     'Notify students of a session update',
+  'GET /public-api/v1/courses/{courseId}/lessons/{lessonId}/blocks': 'List lesson blocks',
+  'POST /public-api/v1/courses/{courseId}/lessons/{lessonId}/blocks': 'Add a lesson block',
+  'POST /public-api/v1/courses/{courseId}/lessons/{lessonId}/blocks/attach': 'Reuse a lesson block',
+  'PATCH /public-api/v1/courses/{courseId}/lessons/{lessonId}/blocks/placements/{placementId}':
+    'Update a lesson block placement',
+  'PUT /public-api/v1/courses/{courseId}/lessons/{lessonId}/blocks/placements/{placementId}/move':
+    'Move a lesson block',
+  'DELETE /public-api/v1/courses/{courseId}/lessons/{lessonId}/blocks/placements/{placementId}':
+    'Remove a lesson block from a lesson',
+  'PATCH /public-api/v1/courses/{courseId}/lessons/{lessonId}/blocks/{blockId}': 'Update a lesson block',
+  'PUT /public-api/v1/courses/{courseId}/lessons/{lessonId}/blocks/{blockId}/locale/{locale}':
+    'Save a lesson block translation',
+  'POST /public-api/v1/courses/{courseId}/lessons/{lessonId}/blocks/{blockId}/duplicate': 'Duplicate a lesson block',
   'GET /public-api/v1/courses/{courseId}/lessons/{lessonId}/translations': 'List lesson translations',
   'PUT /public-api/v1/courses/{courseId}/lessons/{lessonId}/translations/{locale}': 'Save a lesson translation',
   'GET /public-api/v1/courses/{courseId}/lessons/{lessonId}/history': 'List lesson version history',
@@ -265,6 +348,7 @@ const OPERATION_SUMMARIES: Record<string, string> = {
   'POST /public-api/v1/cohorts/{cohortId}/goals/{goalId}/archive': 'Archive a cohort goal',
   'POST /public-api/v1/cohorts/{cohortId}/goals/{goalId}/evaluate': 'Re-evaluate a cohort goal',
   'POST /public-api/v1/cohorts/{cohortId}/goals/evaluate-all': 'Re-evaluate all cohort goals',
+  'POST /public-api/v1/cohorts/{cohortId}/goals/remind-overdue': 'Send overdue goal reminders now',
   'GET /public-api/v1/cohorts/goals/overview': 'Get the organization goals overview',
   'GET /public-api/v1/cohorts/my/goals': 'List your cohort goal assignments',
   'GET /public-api/v1/cohorts/enrolled': 'List cohorts you are enrolled in',
@@ -273,14 +357,29 @@ const OPERATION_SUMMARIES: Record<string, string> = {
   'GET /public-api/v1/cohorts/{cohortId}/invite-link': 'Get the cohort join link',
   'POST /public-api/v1/cohorts/{cohortId}/invite-link': 'Create the cohort join link',
   'PATCH /public-api/v1/cohorts/{cohortId}/invite-link': 'Disable or re-enable the cohort join link',
-  'GET /public-api/v1/analytics': 'Get organization analytics',
-  'GET /public-api/v1/analytics/compliance/learners': 'List compliance status per learner',
-  'GET /public-api/v1/analytics/learners/{profileId}': "Get a learner's analytics",
-  'GET /public-api/v1/courses/{courseId}/analytics': 'Get course analytics',
-  'GET /public-api/v1/courses/{courseId}/analytics/students': 'List per-student course analytics'
+  [`GET /public-api/v1/analytics/${ORG_ANALYTICS_PAGE.slug}`]: `Get the ${ORG_ANALYTICS_PAGE.label} dashboard for the organization`,
+  [`GET /public-api/v1/analytics/${ORG_ANALYTICS_PAGE.slug}/students`]: `List students on the ${ORG_ANALYTICS_PAGE.label} page`,
+  [`GET /public-api/v1/analytics/${ORG_ANALYTICS_PAGE.slug}/catalog`]: `List ${ORG_ANALYTICS_PAGE.label} sources, metrics and filters`,
+  [`POST /public-api/v1/analytics/${ORG_ANALYTICS_PAGE.slug}/query`]: `Query ${ORG_ANALYTICS_PAGE.label} analytics`,
+  'GET /public-api/v1/courses/{courseId}/analytics': "Get a course's analytics",
+  'GET /public-api/v1/courses/{courseId}/analytics/students': "List a course's students with analytics",
+  'GET /public-api/v1/cohorts/{cohortId}/analytics': "Get a cohort's analytics",
+  'GET /public-api/v1/cohorts/{cohortId}/analytics/students': "List a cohort's students with analytics",
+  'GET /public-api/v1/analytics/marketing': 'Get marketing analytics',
+  'GET /public-api/v1/analytics/marketing/courses/{courseId}': "Get a course's marketing funnel",
+  'GET /public-api/v1/analytics/compliance': 'Get compliance analytics',
+  'GET /public-api/v1/analytics/compliance/students': 'List compliance status per student',
+  'GET /public-api/v1/organization/overview': 'Get the organization overview',
+  'GET /public-api/v1/audience/{profileId}/analytics': "Get a student's analytics",
+  'GET /public-api/v1/tags': 'List tag groups and tags',
+  'POST /public-api/v1/tags': 'Create a tag',
+  'PUT /public-api/v1/tags/{tagId}': 'Update a tag',
+  'POST /public-api/v1/tags/groups': 'Create a tag group',
+  'PUT /public-api/v1/tags/groups/{groupId}': 'Update a tag group'
 };
 
 const OPERATION_TAGS = [
+  { name: 'Organization', description: "Read and update your organization's name, logo and theme." },
   { name: 'Audience', description: 'Manage people in your organization.' },
   { name: 'Team', description: 'Manage the admins and tutors of your organization.' },
   {
@@ -288,6 +387,18 @@ const OPERATION_TAGS = [
     description: 'Read, customize, translate and reset the emails your organization sends to students.'
   },
   { name: 'Organization Landing Page', description: "Manage your organization's public landing page." },
+  {
+    name: 'Tags',
+    description: 'Create tag groups and tags. Set them on a course with tagIds or addTagIds on the course update.'
+  },
+  {
+    name: 'Organization Domain',
+    description: 'Manage where your site is served: its subdomain, favicon and custom domain.'
+  },
+  {
+    name: 'Organization Customization',
+    description: 'Turn LMS features on or off for students, and set the dashboard banner and login background.'
+  },
   { name: 'Courses', description: 'Create, update, delete, and clone courses.' },
   { name: 'Course Structure', description: 'Export, read, and sync a course structure snapshot.' },
   { name: 'Course Members', description: 'Manage the people in a course and their progress.' },
@@ -295,7 +406,13 @@ const OPERATION_TAGS = [
   { name: 'Course Sections', description: 'Add, rename, move and delete course sections.' },
   {
     name: 'Course Lessons',
-    description: 'List, create, read, update and delete lessons, including attached videos.'
+    description:
+      'List, create, read, update and delete lessons. The note, videos, slides and documents fields are deprecated: use Lesson Blocks.'
+  },
+  {
+    name: 'Lesson Blocks',
+    description:
+      'Read and edit the content blocks of a lesson: add, reorder, reuse, copy and remove notes, videos and slides.'
   },
   {
     name: 'Lesson Translations',
@@ -322,7 +439,16 @@ const OPERATION_TAGS = [
   { name: 'Cohort Newsfeed', description: 'Post, react, and moderate a cohort newsfeed.' },
   { name: 'Cohort Newsfeed Comments', description: 'Manage comments on cohort newsfeed posts.' },
   { name: 'Cohort Goals', description: 'Create and manage cohort goals.' },
-  { name: 'Analytics', description: 'Read organization, course, learner, and compliance analytics.' }
+  {
+    name: ORG_ANALYTICS_PAGE.label,
+    description: `The numbers on the organization's ${ORG_ANALYTICS_PAGE.label} page and on each course's and cohort's Analytics page.`
+  },
+  {
+    name: 'Marketing',
+    description:
+      "The numbers on the organization's Marketing page: traffic, countries, funnel, course types and top courses."
+  },
+  { name: 'Compliance', description: "The numbers on the organization's Compliance page." }
 ];
 
 function applySummariesToOperations(paths: Record<string, unknown>) {
@@ -356,6 +482,8 @@ export function enrichPublicApiOpenApiSpec<T extends OpenApiDocument>(spec: T): 
 
   applySecurityToOperations(paths);
   applySummariesToOperations(paths);
+  collapseNullableUnions(paths);
+  collapseNullableUnions(components.schemas);
 
   return {
     ...spec,

@@ -2,10 +2,10 @@ import { sql } from 'drizzle-orm';
 
 import { ContentType, ROLE } from '@cio/utils/constants';
 import { shouldScopeExercisesToAssignments } from '@cio/utils/functions/course-enrollment';
-import { and, count, db, eq, inArray, sql as drizzleSql, type DbOrTxClient } from '@db/drizzle';
+import { and, count, db, eq, inArray, or, sql as drizzleSql, type DbOrTxClient } from '@db/drizzle';
 import * as schema from '@db/schema';
 import { getExerciseVisibilityCondition } from '@db/queries/exercise/assignment';
-import { isExerciseCompletedSql } from './progression';
+import { getCompletedExerciseIdsForProfile, getCompletedLessonIdsForProfile } from './progression';
 
 export type CourseContentItemRow = {
   id: string;
@@ -16,6 +16,7 @@ export type CourseContentItemRow = {
   sectionId: string | null;
   isUnlocked: boolean | null;
   isComplete: boolean | null;
+  completionPolicy: string | null;
   lessonAt: string | null;
   callUrl: string | null;
   sessionDurationMinutes: number | null;
@@ -28,46 +29,52 @@ export type CourseContentItemRow = {
   dueBy: string | null;
 };
 
+export type CourseContentItemOptions = {
+  includeNoteContent?: boolean;
+};
+
 /**
- * Fetches raw course content items (sections, lessons, exercises) for a course.
- * @param courseId Course ID
- * @param profileId Optional profile ID for completion state
+ * Fetches a course's structure — sections, lessons, exercises, counts and flags — with no
+ * per-student data: `isComplete` is always `false` for lesson/exercise rows. This is the same
+ * for every student and changes only when an author edits the course, so it's the half of
+ * `getCourseContentItems` that's safe to cache; see `apps/api/src/utils/redis/course-content-cache.ts`.
+ *
+ * The exercise union is split into two legs instead of one `exercise.course_id = $1 OR
+ * lesson.course_id = $1`: an `OR` across a left-joined table blocks index usage on both sides, so
+ * each leg here runs its own indexed lookup. The two `WHERE` clauses are mutually exclusive by
+ * construction (the second only matches exercises the first didn't), so `UNION ALL` is safe and
+ * there's nothing to de-duplicate. The second leg only matches exercises still linked solely
+ * through the deprecated `exercise.lesson_id` column; new exercises always carry their own
+ * `course_id`, and a one-off backfill (see the migration) moves `lesson.course_id` onto any
+ * existing exercise still missing it.
+ *
+ * @param options `includeNoteContent` fills `hasNoteContent` by scanning every lesson's note HTML, which is expensive; it is `null` otherwise
  */
-export async function getCourseContentItems(
+export async function getCourseContentStructure(
   courseId: string,
-  profileId?: string,
-  dbClient: DbOrTxClient = db
+  dbClient: DbOrTxClient = db,
+  { includeNoteContent = false }: CourseContentItemOptions = {}
 ): Promise<CourseContentItemRow[]> {
   try {
-    const [viewerMember] = profileId
-      ? await db
-          .select({ id: schema.groupmember.id, roleId: schema.groupmember.roleId })
-          .from(schema.groupmember)
-          .innerJoin(schema.course, eq(schema.course.groupId, schema.groupmember.groupId))
-          .where(and(eq(schema.course.id, courseId), eq(schema.groupmember.profileId, profileId)))
-          .limit(1)
-      : [];
-    const lessonCompletionSql = profileId
-      ? drizzleSql`COALESCE(
-          (
-            SELECT bool_or(is_complete)
-            FROM lesson_completion
-            WHERE lesson_id = lesson.id AND profile_id = ${profileId}
-          ),
-          false
+    const noteContentSql = includeNoteContent
+      ? drizzleSql`EXISTS (
+          SELECT 1
+          FROM block_placement bp
+          JOIN block b ON b.id = bp.block_id AND b.type = 'note'
+          JOIN block_locale bl ON bl.block_id = b.id
+          WHERE bp.lesson_id = lesson.id
+            AND length(
+              trim(
+                regexp_replace(
+                  regexp_replace(COALESCE(bl.content, ''), '<[^>]*>', '', 'g'),
+                  '&nbsp;|&#160;',
+                  ' ',
+                  'g'
+                )
+              )
+            ) > 0
         )`
-      : drizzleSql`false`;
-
-    const exerciseCompletionSql = profileId ? isExerciseCompletedSql('exercise', { profileId }) : drizzleSql`false`;
-    // Narrowed to assignments only for a student; see `shouldScopeExercisesToAssignments`
-    // for who that is and, more to the point, who it is not. Whoever reaches this function
-    // has already been authorised for the course by the route, and the lessons selected in
-    // the same query were never gated — so leaving the filter off here grants nothing the
-    // same response did not already carry.
-    const exerciseVisibilitySql =
-      viewerMember && shouldScopeExercisesToAssignments(viewerMember, ROLE.STUDENT)
-        ? drizzleSql`AND ${getExerciseVisibilityCondition(viewerMember.id, viewerMember.roleId)}`
-        : drizzleSql``;
+      : drizzleSql`NULL::boolean`;
 
     const result = await dbClient.execute(drizzleSql`
       SELECT
@@ -79,6 +86,7 @@ export async function getCourseContentItems(
         NULL::uuid AS "sectionId",
         NULL::boolean AS "isUnlocked",
         NULL::boolean AS "isComplete",
+        NULL::text AS "completionPolicy",
         NULL::timestamptz AS "lessonAt",
         NULL::text AS "callUrl",
         NULL::int AS "sessionDurationMinutes",
@@ -102,37 +110,31 @@ export async function getCourseContentItems(
         created_at AS "createdAt",
         section_id AS "sectionId",
         is_unlocked AS "isUnlocked",
-        ${lessonCompletionSql} AS "isComplete",
+        false AS "isComplete",
+        completion_policy AS "completionPolicy",
         lesson_at AS "lessonAt",
         call_url AS "callUrl",
         session_duration_minutes AS "sessionDurationMinutes",
         recording_url AS "recordingUrl",
-        (
-          (
-            length(trim(COALESCE(note, ''))) > 0
-          )
-          OR EXISTS (
-            SELECT 1
-            FROM lesson_language
-            WHERE lesson_language.lesson_id = lesson.id
-              AND length(
-                trim(
-                  regexp_replace(
-                    regexp_replace(COALESCE(lesson_language.content, ''), '<[^>]*>', '', 'g'),
-                    '&nbsp;|&#160;',
-                    ' ',
-                    'g'
-                  )
-                )
-              ) > 0
-          )
-        ) AS "hasNoteContent",
-        (
-          length(trim(COALESCE(slide_url, ''))) > 0
-          OR COALESCE(jsonb_array_length(slides), 0) > 0
+        ${noteContentSql} AS "hasNoteContent",
+        EXISTS (
+          SELECT 1
+          FROM block_placement bp
+          JOIN block b ON b.id = bp.block_id AND b.type = 'slides'
+          WHERE bp.lesson_id = lesson.id
         ) AS "hasSlideContent",
-        COALESCE(jsonb_array_length(videos), 0) AS "videosCount",
-        COALESCE(jsonb_array_length(documents), 0) AS "documentsCount",
+        (
+          SELECT count(*)::int
+          FROM block_placement bp
+          JOIN block b ON b.id = bp.block_id AND b.type = 'video'
+          WHERE bp.lesson_id = lesson.id
+        ) AS "videosCount",
+        (
+          SELECT count(*)::int
+          FROM block_placement bp
+          JOIN block b ON b.id = bp.block_id AND b.type = 'document'
+          WHERE bp.lesson_id = lesson.id
+        ) AS "documentsCount",
         NULL::int AS "questionCount",
         NULL::timestamp AS "dueBy"
       FROM lesson
@@ -146,9 +148,11 @@ export async function getCourseContentItems(
         exercise.title,
         exercise."order",
         exercise.created_at AS "createdAt",
-        COALESCE(exercise.section_id, lesson.section_id) AS "sectionId",
+        COALESCE(exercise.section_id, (SELECT lesson.section_id FROM lesson WHERE lesson.id = exercise.lesson_id))
+          AS "sectionId",
         exercise.is_unlocked AS "isUnlocked",
-        ${exerciseCompletionSql} AS "isComplete",
+        false AS "isComplete",
+        exercise.completion_policy AS "completionPolicy",
         NULL::timestamptz AS "lessonAt",
         NULL::text AS "callUrl",
         NULL::int AS "sessionDurationMinutes",
@@ -181,9 +185,50 @@ export async function getCourseContentItems(
         )::int AS "questionCount",
         exercise.due_by AS "dueBy"
       FROM exercise
-      LEFT JOIN lesson ON lesson.id = exercise.lesson_id
-      WHERE (exercise.course_id = ${courseId} OR lesson.course_id = ${courseId})
-      ${exerciseVisibilitySql}
+      WHERE exercise.course_id = ${courseId}
+
+      UNION ALL
+
+      SELECT
+        exercise.id,
+        ${ContentType.Exercise}::text AS type,
+        exercise.title,
+        exercise."order",
+        exercise.created_at AS "createdAt",
+        COALESCE(exercise.section_id, lesson.section_id) AS "sectionId",
+        exercise.is_unlocked AS "isUnlocked",
+        false AS "isComplete",
+        exercise.completion_policy AS "completionPolicy",
+        NULL::timestamptz AS "lessonAt",
+        NULL::text AS "callUrl",
+        NULL::int AS "sessionDurationMinutes",
+        NULL::text AS "recordingUrl",
+        NULL::boolean AS "hasNoteContent",
+        NULL::boolean AS "hasSlideContent",
+        NULL::int AS "videosCount",
+        NULL::int AS "documentsCount",
+        (
+          SELECT COALESCE(SUM(
+            GREATEST(1, (
+              CASE WHEN jsonb_typeof(revision.definition -> 'blocks') = 'array' THEN (
+                SELECT COUNT(*)
+                FROM jsonb_array_elements(revision.definition -> 'blocks') AS block
+                WHERE block ->> 'kind' = 'interaction'
+              ) ELSE 0 END
+            ))
+          ), 0)
+          FROM question
+          LEFT JOIN question_revision AS revision
+            ON revision.id = question.current_revision_id
+           AND revision.question_id = question.id
+          WHERE question.exercise_id = exercise.id
+            AND question.archived_at IS NULL
+        )::int AS "questionCount",
+        exercise.due_by AS "dueBy"
+      FROM exercise
+      JOIN lesson ON lesson.id = exercise.lesson_id
+      WHERE (exercise.course_id IS NULL OR exercise.course_id <> ${courseId})
+        AND lesson.course_id = ${courseId}
     `);
 
     const rows = result.map((row) => row as CourseContentItemRow);
@@ -199,11 +244,75 @@ export async function getCourseContentItems(
       questionCount: row.questionCount === null ? null : Number(row.questionCount)
     }));
   } catch (error) {
-    console.error('getCourseContentItems error:', error);
+    console.error('getCourseContentStructure error:', error);
     throw new Error(
-      `Failed to get course content items for course "${courseId}": ${error instanceof Error ? error.message : 'Unknown error'}`
+      `Failed to get course content structure for course "${courseId}": ${error instanceof Error ? error.message : 'Unknown error'}`
     );
   }
+}
+
+/**
+ * Fetches course content items (sections, lessons, exercises) for a course, with the given
+ * student's completion state merged in. Structure is shared by every student; only completion
+ * is looked up per profile, via two small indexed queries instead of a per-row correlated
+ * subquery embedded in the structure query.
+ * @param courseId Course ID
+ * @param profileId Optional profile ID for completion state
+ * @param options `includeNoteContent` fills `hasNoteContent` by scanning every lesson's note HTML, which is expensive; it is `null` otherwise
+ */
+export async function getCourseContentItems(
+  courseId: string,
+  profileId?: string,
+  dbClient: DbOrTxClient = db,
+  options: CourseContentItemOptions = {}
+): Promise<CourseContentItemRow[]> {
+  const structure = await getCourseContentStructure(courseId, dbClient, options);
+
+  if (!profileId) {
+    return structure;
+  }
+
+  let visibleItems = structure;
+  const [viewerMember] = await dbClient
+    .select({ id: schema.groupmember.id, roleId: schema.groupmember.roleId })
+    .from(schema.groupmember)
+    .innerJoin(schema.course, eq(schema.course.groupId, schema.groupmember.groupId))
+    .where(and(eq(schema.course.id, courseId), eq(schema.groupmember.profileId, profileId)))
+    .limit(1);
+
+  if (viewerMember && shouldScopeExercisesToAssignments(viewerMember, ROLE.STUDENT)) {
+    const assignedExercises = await dbClient
+      .select({ id: schema.exercise.id })
+      .from(schema.exercise)
+      .leftJoin(schema.lesson, eq(schema.exercise.lessonId, schema.lesson.id))
+      .where(
+        and(
+          or(eq(schema.exercise.courseId, courseId), eq(schema.lesson.courseId, courseId)),
+          getExerciseVisibilityCondition(viewerMember.id, viewerMember.roleId)
+        )
+      );
+    const assignedExerciseIds = new Set(assignedExercises.map((e) => e.id));
+    visibleItems = visibleItems.filter(
+      (item) => item.type !== ContentType.Exercise || assignedExerciseIds.has(item.id)
+    );
+  }
+
+  const [completedLessonIds, completedExerciseIds] = await Promise.all([
+    getCompletedLessonIdsForProfile(courseId, profileId, dbClient),
+    getCompletedExerciseIdsForProfile(courseId, profileId, dbClient)
+  ]);
+
+  return visibleItems.map((item) => {
+    if (item.type === ContentType.Lesson) {
+      return { ...item, isComplete: completedLessonIds.has(item.id) };
+    }
+
+    if (item.type === ContentType.Exercise) {
+      return { ...item, isComplete: completedExerciseIds.has(item.id) };
+    }
+
+    return item;
+  });
 }
 
 /** Counts the student work (exercise submissions and lesson completions) attached to the given lessons and exercises. */

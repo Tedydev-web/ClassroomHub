@@ -89,15 +89,19 @@ async function triggerCertificationIfExerciseComplete(
   exerciseId: string,
   groupMemberId: string
 ): Promise<void> {
-  const profile = await getProfileByGroupMemberId(groupMemberId);
-  if (!profile?.id) return;
+  try {
+    const profile = await getProfileByGroupMemberId(groupMemberId);
+    if (!profile?.id) return;
 
-  const isComplete = await isExerciseCompletedForMember(exerciseId, groupMemberId);
-  if (!isComplete) return;
+    const isComplete = await isExerciseCompletedForMember(exerciseId, groupMemberId);
+    if (!isComplete) return;
 
-  void evaluateCourseCertification(courseId, profile.id).catch((certError) => {
-    console.error('Failed to evaluate course certification after exercise submission:', certError);
-  });
+    void evaluateCourseCertification(courseId, profile.id).catch((certError) => {
+      console.error('Failed to evaluate course certification after exercise submission:', certError);
+    });
+  } catch (lookupError) {
+    console.error('Failed to check course certification after exercise submission:', lookupError);
+  }
 }
 
 const LEGACY_BOARD_STATUS_LABELS: Record<number, string> = {
@@ -1475,6 +1479,11 @@ export async function updateSubmissionService(
       });
     }
 
+    if (updated.gradingState === 'completed' && updated.courseId && updated.submittedBy) {
+      await syncComplianceProgressFromSubmission(updated.courseId, updated.submittedBy, updated.exerciseId);
+      await triggerCertificationIfExerciseComplete(updated.courseId, updated.exerciseId, updated.submittedBy);
+    }
+
     if (statusChanged || gradingStateChanged) {
       void emitSubmissionStatusChangedWebhookEvent(
         updated,
@@ -1483,14 +1492,6 @@ export async function updateSubmissionService(
       ).catch((error) => {
         console.error('Failed to emit submission status changed webhook:', error);
       });
-    }
-
-    if (updated.gradingState === 'completed' && updated.courseId && updated.submittedBy) {
-      void syncComplianceProgressFromSubmission(updated.courseId, updated.submittedBy, updated.exerciseId).catch(
-        (error) => {
-          console.error('Failed to sync compliance after submission update:', error);
-        }
-      );
     }
 
     void emitExerciseCompletionIfReached(updated, wasCompleteBefore).catch((error) => {
@@ -1676,6 +1677,11 @@ export async function updateSubmissionGradesBatch(
       });
     }
 
+    if (updated.courseId && updated.submittedBy) {
+      await syncComplianceProgressFromSubmission(updated.courseId, updated.submittedBy, updated.exerciseId);
+      await triggerCertificationIfExerciseComplete(updated.courseId, updated.exerciseId, updated.submittedBy);
+    }
+
     if (statusChanged || currentGradingState !== targetGradingState) {
       void emitSubmissionStatusChangedWebhookEvent(
         updated,
@@ -1684,19 +1690,6 @@ export async function updateSubmissionGradesBatch(
       ).catch((error) => {
         console.error('Failed to emit submission status changed webhook:', error);
       });
-    }
-
-    if (updated.courseId && updated.submittedBy) {
-      void syncComplianceProgressFromSubmission(updated.courseId, updated.submittedBy, updated.exerciseId).catch(
-        (error) => {
-          console.error('Failed to sync compliance after submission grading:', error);
-        }
-      );
-      void triggerCertificationIfExerciseComplete(updated.courseId, updated.exerciseId, updated.submittedBy).catch(
-        (error) => {
-          console.error('Failed to evaluate certification after submission grading:', error);
-        }
-      );
     }
 
     void emitExerciseCompletionIfReached(updated, wasCompleteBefore).catch((error) => {

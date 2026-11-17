@@ -65,7 +65,7 @@
   });
 </script>
 
-<Page.Root class="mx-auto flex w-full px-3 sm:w-[90%] sm:px-4 lg:max-w-5xl">
+<Page.Root class="mx-auto flex w-full gap-0! pb-0!">
   {#if data.loadFailed}
     <!-- Must come before everything else: the editor below renders from the store, so
          letting it mount on a failed load shows an empty exercise that a save would

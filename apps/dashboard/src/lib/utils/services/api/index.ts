@@ -290,6 +290,9 @@ export const classroomhub = hcWithType(getRequestBaseUrl(), {
   }
 });
 
+// Alias for upstream compatibility
+export const classroomio = classroomhub;
+
 // Utility functions for common use cases
 export const createApiClient = (config: ApiClientConfig) => new ApiClient(config);
 
@@ -313,6 +316,8 @@ export type { InferResponseType, InferRequestType } from '@cio/api/rpc-types';
 
 // Export base API classes
 export { BaseApi, BaseApiWithErrors } from './base.svelte';
+export { hasErrorCode, matchesError, toNormalizedApiError } from './errors';
+export type { ApiErrorMatch, NormalizedApiError } from './errors';
 
 /**
  * Gets headers with cookies and organization ID for API calls

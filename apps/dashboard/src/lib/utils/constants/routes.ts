@@ -19,7 +19,8 @@ export const ROUTE = {
   LOGOUT: '/logout',
   AUTH_FAILED: '/auth-failed',
   EXAM: '/exam',
-  VERIFY_EMAIL_ERROR: '/verify-email-error'
+  VERIFY_EMAIL_ERROR: '/verify-email-error',
+  OAUTH: '/oauth'
 };
 
 export const PUBLIC_ROUTES = [
@@ -57,5 +58,6 @@ export const ROUTES_TO_HIDE_NAV = [
   `^${ROUTE.RESET}$`,
   `^${ROUTE.ONBOARDING}$`,
   `^${ROUTE.VERIFY_EMAIL_ERROR}$`,
-  `^${ROUTE.EXAM}/[^/]+/?$`
+  `^${ROUTE.EXAM}/[^/]+/?$`,
+  `^${ROUTE.OAUTH}/.*`
 ];

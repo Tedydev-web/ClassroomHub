@@ -4,11 +4,14 @@
   import { Button } from '@cio/ui/base/button';
   import { Empty } from '@cio/ui/custom/empty';
   import { ExternalLinkIcon, HomeIcon, HoverableItem } from '@cio/ui/custom/moving-icons';
-  import HeartCrack from '@lucide/svelte/icons/heart-crack';
   import { PRODUCT_HOSTS } from '@cio/utils/constants';
   import { t } from '$lib/utils/functions/translations';
   import LanguagePicker from '$features/ui/language-picker.svelte';
+  import { MachineBrokenTrack, MachineRunnerBorder } from '@cio/ui/custom/animation';
 
+  let runnerState = $state({ status: 'idle', passed: 0, isNewRecord: false });
+
+  const isPlaying = $derived(runnerState.status !== 'idle');
   const isNotFound = $derived(page.status === 404);
   const isOrgSite = $derived(Boolean(page.data.isOrgSite));
 
@@ -41,14 +44,27 @@
   <LanguagePicker variant="outline" />
 </div>
 
+{#snippet gameBorder()}
+  <MachineRunnerBorder snapshot={runnerState} />
+{/snippet}
+
+{#snippet brokenTrack()}
+  <div class="mx-auto w-full {isPlaying ? '' : 'h-72 max-w-[480px]'}" style:--machine-face="var(--background)">
+    <MachineBrokenTrack onstatechange={(next) => (runnerState = next)} />
+  </div>
+{/snippet}
+
 {#if isNotFound}
   <Empty
     title={$t('error_page.not_found_title')}
     description={$t('error_page.not_found_description')}
-    icon={HeartCrack}
     variant="page"
     layout="full-page"
     showLogo={true}
+    media={brokenTrack}
+    size="lg"
+    mediaOnly={isPlaying}
+    overlay={isPlaying ? gameBorder : undefined}
   >
     <div class="flex items-center gap-2">
       {#if isOrgSite}
@@ -68,10 +84,13 @@
   <Empty
     title={$t('error_page.unexpected_title')}
     description={$t('error_page.unexpected_description')}
-    icon={HeartCrack}
     variant="page"
     layout="full-page"
     showLogo={true}
+    media={brokenTrack}
+    size="lg"
+    mediaOnly={isPlaying}
+    overlay={isPlaying ? gameBorder : undefined}
   >
     <div class="flex gap-2">
       <HoverableItem>

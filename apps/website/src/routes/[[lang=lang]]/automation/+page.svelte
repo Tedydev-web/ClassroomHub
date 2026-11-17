@@ -187,7 +187,7 @@
             class="flex h-6 min-w-9 shrink-0 items-center justify-center rounded-xs bg-blue-50 px-1.5 font-mono text-[10px] font-medium text-blue-700"
             >MCP</span
           >
-          {$t('dev.stack_mcp')} <span class="font-mono text-xs">@tedydev/classroom-mcp</span>
+          {$t('dev.stack_mcp')} <span class="font-mono text-xs">mcp.classroom.io.vn</span>
         </li>
       </ul>
     </div>

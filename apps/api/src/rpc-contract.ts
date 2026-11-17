@@ -5,7 +5,9 @@ import { agentRouter } from '@api/routes/agent';
 import { cohortRouter } from '@api/routes/cohort';
 import { communityRouter } from '@api/routes/community';
 import { courseRouter } from '@api/routes/course';
-import { dashAnalyticsRouter } from '@api/routes/dash';
+import { dashRouter } from '@api/routes/dash';
+import { marketingRouter } from '@api/routes/marketing';
+import { orgComplianceRouter } from '@api/routes/compliance';
 import { domainRouter } from '@api/routes/domain/domain';
 import { hlsRouter } from '@api/routes/hls';
 import { inviteRouter } from '@api/routes/invite';
@@ -27,7 +29,9 @@ const agentRpc = new Hono().route('/agent', agentRouter);
 const cohortRpc = new Hono().route('/cohort', cohortRouter);
 const communityRpc = new Hono().route('/community', communityRouter);
 const courseRpc = new Hono().route('/course', courseRouter);
-const dashRpc = new Hono().route('/dash', dashAnalyticsRouter);
+const dashRpc = new Hono().route('/dash', dashRouter);
+const marketingRpc = new Hono().route('/marketing', marketingRouter);
+const complianceRpc = new Hono().route('/compliance', orgComplianceRouter);
 const domainRpc = new Hono().route('/domain', domainRouter);
 const hlsRpc = new Hono().route('/hls', hlsRouter);
 const inviteRpc = new Hono().route('/invite', inviteRouter);
@@ -50,6 +54,8 @@ export type Client = ReturnType<typeof hc<typeof accountRpc>> &
   ReturnType<typeof hc<typeof communityRpc>> &
   ReturnType<typeof hc<typeof courseRpc>> &
   ReturnType<typeof hc<typeof dashRpc>> &
+  ReturnType<typeof hc<typeof marketingRpc>> &
+  ReturnType<typeof hc<typeof complianceRpc>> &
   ReturnType<typeof hc<typeof domainRpc>> &
   ReturnType<typeof hc<typeof hlsRpc>> &
   ReturnType<typeof hc<typeof inviteRpc>> &
