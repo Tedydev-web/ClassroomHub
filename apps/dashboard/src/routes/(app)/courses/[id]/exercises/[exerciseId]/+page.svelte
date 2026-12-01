@@ -5,19 +5,21 @@
   import { Spinner } from '@cio/ui/base/spinner';
   import * as Page from '@cio/ui/base/page';
   import { ExercisePage } from '$features/course/pages';
-  import { questionnaireMetaData, reset } from '$features/course/components/exercise/store';
+  import { questionnaire, questionnaireMetaData, reset } from '$features/course/components/exercise/store';
   import { courseApi } from '$features/course/api';
   import { isOrgStudent } from '$lib/utils/store/app';
-  import { hydrateExercisePageData } from '$features/course/utils/exercise-page-utils';
-  import { restoreExerciseDraft } from '$features/course/utils/exercise-draft';
+  import { profile } from '$lib/utils/store/user';
+  import { exerciseRemoteUpdateNotice, hydrateExercisePageData } from '$features/course/utils/exercise-page-utils';
+  import { hasQuestionnaireChanges } from '$features/course/utils/exercise-state-merge';
+  import { applyExerciseDraft, clearExerciseDraft, peekExerciseDraft } from '$features/course/utils/exercise-draft';
   import { getStudentContentLockReason } from '$features/ai-assistant/utils/content-ask-ai-bar';
   import { snackbar } from '$features/ui/snackbar/store';
+  import { t } from '$lib/utils/functions/translations';
   import { ContentType } from '@cio/utils/constants/content';
   import { invalidateAll } from '$app/navigation';
   import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
   import { Empty } from '@cio/ui/custom/empty';
   import { Button } from '@cio/ui/base/button';
-  import { t } from '$lib/utils/functions/translations';
   import { fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
   import { MOTION_DURATION, motionDuration } from '$lib/utils/motion';
@@ -45,23 +47,62 @@
     return false;
   });
 
+  let draftCheckedKey = '';
+
   $effect(() => {
-    if (!data.exercise || isLockedForStudent) return;
+    const currentExerciseId = data.exerciseId;
+    if (!currentExerciseId || !data.exercise || isLockedForStudent) return;
 
     const meta = get(questionnaireMetaData);
-    if (meta.isFinished && meta.exerciseId === data.exerciseId) {
-      return;
-    }
-    if (meta.exerciseId != null && meta.exerciseId !== data.exerciseId) {
+    if (meta.exerciseId === currentExerciseId) return;
+
+    if (meta.exerciseId != null) {
       reset();
     }
 
-    hydrateExercisePageData(data.exercise, data.exerciseId);
+    hydrateExercisePageData(data.exercise, currentExerciseId);
+  });
 
-    // Puts back work stashed before an upgrade checkout redirect.
-    if (restoreExerciseDraft(data.courseId, data.exerciseId)) {
-      snackbar.success('snackbar.exercise.draft_restored');
+  $effect(() => {
+    const currentExerciseId = data.exerciseId;
+    const profileId = $profile.id;
+    if (!currentExerciseId || !profileId || !data.exercise || isLockedForStudent) return;
+    if ($questionnaireMetaData.exerciseId !== currentExerciseId) return;
+
+    const draftKey = `${profileId}:${data.courseId}:${currentExerciseId}`;
+    if (draftCheckedKey === draftKey) return;
+
+    draftCheckedKey = draftKey;
+
+    const pendingDraft = peekExerciseDraft(data.courseId, currentExerciseId, profileId);
+    if (!pendingDraft) return;
+
+    if (!hasQuestionnaireChanges(pendingDraft.questionnaire, get(questionnaire))) {
+      clearExerciseDraft(data.courseId, currentExerciseId, profileId);
+      return;
     }
+
+    const shouldRestore = window.confirm(t.get('course.navItem.lessons.exercises.all_exercises.draft_recovery'));
+
+    if (!shouldRestore) {
+      clearExerciseDraft(data.courseId, currentExerciseId, profileId);
+      return;
+    }
+
+    const restoredDraft = applyExerciseDraft(data.courseId, currentExerciseId, profileId);
+    if (!restoredDraft) return;
+
+    if (restoredDraft.conflictCount > 0) {
+      exerciseRemoteUpdateNotice.set({
+        baseState: restoredDraft.baseState,
+        conflictCount: restoredDraft.conflictCount,
+        exerciseId: currentExerciseId,
+        remoteState: restoredDraft.remoteState,
+        source: 'draft',
+        type: 'conflict'
+      });
+    }
+    snackbar.success('snackbar.exercise.draft_restored');
   });
 </script>
 

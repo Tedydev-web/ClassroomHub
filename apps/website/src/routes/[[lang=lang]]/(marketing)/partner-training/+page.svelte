@@ -170,6 +170,30 @@
       sample: $t('partner_training.langs.9.sample'),
       tone: 'from-red-100 to-rose-200',
       ring: 'ring-red-200'
+    },
+    {
+      code: 'tr',
+      native: 'Türkçe',
+      en: 'Turkish',
+      sample: 'Uygulama kontrol listesi',
+      tone: 'from-red-100 to-orange-200',
+      ring: 'ring-red-200'
+    },
+    {
+      code: 'it',
+      native: 'Italiano',
+      en: 'Italian',
+      sample: 'Checklist di implementazione',
+      tone: 'from-emerald-100 to-red-200',
+      ring: 'ring-emerald-200'
+    },
+    {
+      code: 'ja',
+      native: '日本語',
+      en: 'Japanese',
+      sample: '導入チェックリスト',
+      tone: 'from-rose-100 to-slate-200',
+      ring: 'ring-rose-200'
     }
   ];
 </script>

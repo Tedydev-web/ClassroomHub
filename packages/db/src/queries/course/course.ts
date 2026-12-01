@@ -92,6 +92,7 @@ export const getPublishedCoursesBySiteName = async (
       eq(schema.organization.siteName, siteName),
       eq(schema.course.status, 'ACTIVE'),
       eq(schema.course.isPublished, true),
+      eq(schema.course.isPrivate, false),
       eq(schema.course.isTemplate, false)
     ];
 
@@ -164,6 +165,24 @@ export const getPublishedCoursesBySiteName = async (
   }
 };
 
+export async function getPrivateCourseIds(courseIds: string[], dbClient: DbOrTxClient = db): Promise<string[]> {
+  try {
+    if (courseIds.length === 0) {
+      return [];
+    }
+
+    const rows = await dbClient
+      .select({ id: schema.course.id })
+      .from(schema.course)
+      .where(and(inArray(schema.course.id, courseIds), eq(schema.course.isPrivate, true)));
+
+    return rows.map((row) => row.id);
+  } catch (error) {
+    console.error('getPrivateCourseIds error:', error);
+    throw new Error(`Failed to get private course ids: ${error instanceof Error ? error.message : 'Unknown error'}`);
+  }
+}
+
 export const countPublishedCoursesBySiteName = async (
   siteName: string,
   courseIds?: string[],
@@ -180,6 +199,7 @@ export const countPublishedCoursesBySiteName = async (
       eq(schema.organization.siteName, siteName),
       eq(schema.course.status, 'ACTIVE'),
       eq(schema.course.isPublished, true),
+      eq(schema.course.isPrivate, false),
       eq(schema.course.isTemplate, false)
     ];
 
@@ -611,6 +631,34 @@ export async function updateCourse(courseId: string, data: Partial<TCourse>, dbC
 }
 
 /**
+ * Shallow-merges `patch` into a course's metadata in one statement, so concurrent writers never drop each other's keys.
+ * Returns the updated course, or undefined when it does not exist.
+ */
+export async function mergeCourseMetadata(
+  courseId: string,
+  patch: Partial<NonNullable<TCourse['metadata']>>,
+  dbClient: DbOrTxClient = db
+) {
+  try {
+    const patchJson = JSON.stringify(patch);
+    const updatedAt = new Date().toISOString();
+    const [updated] = await dbClient
+      .update(schema.course)
+      .set({
+        metadata: sql`COALESCE(${schema.course.metadata}, '{}'::jsonb) || ${patchJson}::jsonb`,
+        updatedAt
+      })
+      .where(eq(schema.course.id, courseId))
+      .returning();
+
+    return updated;
+  } catch (error) {
+    console.error('mergeCourseMetadata error:', error);
+    throw new Error(`Failed to update course metadata: ${error instanceof Error ? error.message : 'Unknown error'}`);
+  }
+}
+
+/**
  * Bumps updatedAt on a course without changing any other fields.
  * Call this whenever course content (lessons, exercises) changes.
  */
@@ -813,7 +861,7 @@ export async function getCourseCertificationRow(courseId: string): Promise<TCour
   }
 }
 
-type OrgCoursePublishedStatus = 'published' | 'unpublished';
+type OrgCoursePublishedStatus = 'published' | 'unpublished' | 'private';
 type OrgCourseSortKey = 'date_created' | 'last_updated_at' | 'published' | 'lessons' | 'name' | 'price';
 type OrgCourseSortOrder = 'asc' | 'desc';
 
@@ -826,6 +874,10 @@ interface GetOrgCoursesOptions {
   courseIds?: string[];
   /** Optional search query against the course title */
   search?: string;
+  /** Optional exact course slug */
+  slug?: string;
+  /** Optional exact course title, case-insensitive */
+  title?: string;
   type?: TCourseType;
   publishedStatus?: OrgCoursePublishedStatus;
   sortKey?: OrgCourseSortKey;
@@ -848,9 +900,11 @@ function orgCourseListConditions({
   orgId,
   courseIds,
   search,
+  slug,
+  title,
   type,
   publishedStatus
-}: Pick<GetOrgCoursesOptions, 'orgId' | 'courseIds' | 'search' | 'type' | 'publishedStatus'>) {
+}: Pick<GetOrgCoursesOptions, 'orgId' | 'courseIds' | 'search' | 'slug' | 'title' | 'type' | 'publishedStatus'>) {
   const conditions = [
     eq(schema.group.organizationId, orgId),
     eq(schema.course.status, 'ACTIVE'),
@@ -865,6 +919,14 @@ function orgCourseListConditions({
     conditions.push(ilike(schema.course.title, `%${search.trim()}%`));
   }
 
+  if (slug) {
+    conditions.push(eq(schema.course.slug, slug));
+  }
+
+  if (title) {
+    conditions.push(eq(sql`lower(${schema.course.title})`, title.trim().toLowerCase()));
+  }
+
   if (type) {
     conditions.push(eq(schema.course.type, type));
   }
@@ -875,6 +937,10 @@ function orgCourseListConditions({
 
   if (publishedStatus === 'unpublished') {
     conditions.push(eq(schema.course.isPublished, false));
+  }
+
+  if (publishedStatus === 'private') {
+    conditions.push(eq(schema.course.isPrivate, true));
   }
 
   return conditions;
@@ -903,18 +969,20 @@ export async function countOrgCourses({
   profileId,
   courseIds,
   search,
+  slug,
+  title,
   type,
   publishedStatus
 }: Pick<
   GetOrgCoursesOptions,
-  'orgId' | 'profileId' | 'courseIds' | 'search' | 'type' | 'publishedStatus'
+  'orgId' | 'profileId' | 'courseIds' | 'search' | 'slug' | 'title' | 'type' | 'publishedStatus'
 >): Promise<number> {
   try {
     if (courseIds && courseIds.length === 0) {
       return 0;
     }
 
-    const conditions = orgCourseListConditions({ orgId, courseIds, search, type, publishedStatus });
+    const conditions = orgCourseListConditions({ orgId, courseIds, search, slug, title, type, publishedStatus });
 
     const totalQuery = profileId
       ? db
@@ -952,6 +1020,8 @@ export const getOrgCourses = async ({
   profileId,
   courseIds,
   search,
+  slug,
+  title,
   type,
   publishedStatus,
   sortKey,
@@ -970,8 +1040,8 @@ export const getOrgCourses = async ({
       };
     }
 
-    const conditions = orgCourseListConditions({ orgId, courseIds, search, type, publishedStatus });
-    const total = await countOrgCourses({ orgId, profileId, courseIds, search, type, publishedStatus });
+    const conditions = orgCourseListConditions({ orgId, courseIds, search, slug, title, type, publishedStatus });
+    const total = await countOrgCourses({ orgId, profileId, courseIds, search, slug, title, type, publishedStatus });
 
     const baseQuery = db
       .select({
@@ -1308,6 +1378,7 @@ export const getExploreCourses = async ({
       eq(schema.group.organizationId, orgId),
       eq(schema.course.status, 'ACTIVE'),
       eq(schema.course.isPublished, true),
+      eq(schema.course.isPrivate, false),
       eq(schema.course.isTemplate, false),
       isNull(schema.groupmember.id),
       // Mirrors isSelfEnrollmentAllowed in @cio/utils: current key, then the
@@ -1408,6 +1479,7 @@ export async function getCourseWithOrgData(
   orgAvatarUrl: string | null;
   orgTheme: string | null;
   groupId: string | null;
+  isPrivate: boolean;
   welcomeEmailMessage: string | null;
 } | null> {
   try {
@@ -1422,6 +1494,7 @@ export async function getCourseWithOrgData(
         orgAvatarUrl: schema.organization.avatarUrl,
         orgTheme: schema.organization.theme,
         groupId: schema.course.groupId,
+        isPrivate: schema.course.isPrivate,
         metadata: schema.course.metadata
       })
       .from(schema.course)
@@ -1805,5 +1878,21 @@ export async function updateCourseSlug(courseId: string, slug: string): Promise<
   } catch (error) {
     console.error('updateCourseSlug error:', error);
     throw new Error(`Failed to update course slug: ${error instanceof Error ? error.message : 'Unknown error'}`);
+  }
+}
+
+export async function getCourseTitlesByIds(courseIds: string[]): Promise<Map<string, string | null>> {
+  if (courseIds.length === 0) return new Map();
+
+  try {
+    const rows = await db
+      .select({ id: schema.course.id, title: schema.course.title })
+      .from(schema.course)
+      .where(inArray(schema.course.id, courseIds));
+
+    return new Map(rows.map((row) => [row.id, row.title]));
+  } catch (error) {
+    console.error('getCourseTitlesByIds error:', error);
+    throw new Error('Failed to load course titles');
   }
 }

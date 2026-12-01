@@ -1,4 +1,6 @@
 import { BaseApiWithErrors, classroomhub } from '$lib/utils/services/api';
+import { courseApi } from './course.svelte';
+import { ContentType } from '@cio/utils/constants/content';
 import type {
   CreateExerciseFromTemplateRequest,
   CreateAssessmentItemRequest,
@@ -75,7 +77,7 @@ function notifyAssessmentItemError(result: unknown) {
  * API class for exercise operations
  */
 export class ExerciseApi extends BaseApiWithErrors {
-  exercise = $state<Exercise | null>(null);
+  exercise = $state.raw<Exercise | null>(null);
   assignments = $state<ExerciseAssignments | null>(null);
   assignmentsError = $state<string | null>(null);
 
@@ -332,6 +334,12 @@ export class ExerciseApi extends BaseApiWithErrors {
           this.exercise = response.data as unknown as Exercise;
           this.success = true;
           this.errors = {};
+
+          if (result.data.completionPolicy) {
+            courseApi.updateContentItem(exerciseId, ContentType.Exercise, {
+              completionPolicy: result.data.completionPolicy
+            });
+          }
         }
       },
       onError: (result) => {

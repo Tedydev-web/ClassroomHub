@@ -9,6 +9,7 @@
   import LockKeyhole from '@lucide/svelte/icons/lock-keyhole';
   import PencilIcon from '@lucide/svelte/icons/pencil';
   import { onDestroy, onMount, tick, untrack } from 'svelte';
+  import { get } from 'svelte/store';
   import * as DropdownMenu from '@cio/ui/base/dropdown-menu';
   import CirclePlusIcon from '@lucide/svelte/icons/circle-plus';
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
@@ -32,6 +33,7 @@
   import { mapZodErrorsToTranslations } from '$lib/utils/validation';
   import { transformQuestionsToApiFormat } from '$features/course/components/exercise/functions';
   import { isOrgStudent, isCourseLearnerView, isStudentExperience } from '$lib/utils/store/app';
+  import { profile } from '$lib/utils/store/user';
   import { isMobileStore } from '@cio/ui/hooks/is-mobile.svelte';
   import { getCourseProgress } from '$features/course/utils/content';
   import { isCourseMobileBottomNavVisible } from '$features/course/utils/mobile-bottom-nav';
@@ -56,13 +58,20 @@
   } from '$features/ui';
   import { isSelfPacedLikeCourse } from '$features/course/utils/compliance-utils';
   import { getOrderedNavigableContent } from '$features/course/utils/content';
-  import { saveExerciseDraft } from '$features/course/utils/exercise-draft';
+  import { clearExerciseDraft, saveExerciseDraft } from '$features/course/utils/exercise-draft';
   import { onUpgradeCheckoutHandoff } from '$lib/utils/store/upgrade-modal';
   import {
+    applyAssistantExerciseConflicts,
+    clearExercisePageState,
+    dismissExerciseRemoteUpdateNotice,
+    exerciseRemoteUpdateNotice,
+    getExerciseServerState,
+    hasUnsavedExerciseState,
     hydrateExercisePageData
     // , refreshExercisePageData
   } from '$features/course/utils/exercise-page-utils';
   import StudentContentLockedNotice from '$features/course/components/student-content-locked-notice.svelte';
+  import { getProgressionBlockingItemTitle } from '$features/course/utils/content-lock-utils';
   import {
     getQuestionTypeId,
     getQuestionTypeKeyFromId
@@ -149,11 +158,41 @@
   let acknowledgedPassedPolicyReviewSignature = $state<string | null>(null);
   let passedPolicyAttemptChoice = $state<PassedPolicyAttemptChoice>('retry');
   const passedPolicyReviewStoragePrefix = 'classroomhub:passed-policy-review';
+  let lastHandledHighlight = $state<string | null>(null);
+  let draftSaveTimer: ReturnType<typeof setTimeout> | null = null;
+  const questionnaireHasChanges = $derived(!$isOrgStudent && hasUnsavedExerciseState(exerciseId, $questionnaire));
 
   // The rules live in `questionnaire-dirty.ts`, asserted rather than only reachable by
   // driving the screen. This wrapper keeps the call sites below unchanged.
   function hasDirtyQuestionnaire() {
     return isQuestionnaireDirty($questionnaire);
+  }
+
+  function discardExerciseDraft() {
+    const courseId = courseApi.course?.id;
+    const profileId = get(profile).id;
+
+    if (draftSaveTimer) {
+      clearTimeout(draftSaveTimer);
+      draftSaveTimer = null;
+    }
+
+    if (courseId && profileId) {
+      clearExerciseDraft(courseId, exerciseId, profileId);
+    }
+  }
+
+  function applyAssistantExerciseConflictChoice() {
+    const shouldClearDraft = $exerciseRemoteUpdateNotice?.source === 'draft';
+    applyAssistantExerciseConflicts(exerciseId);
+
+    if (!shouldClearDraft) return;
+
+    const courseId = courseApi.course?.id;
+    const profileId = get(profile).id;
+    if (courseId && profileId) {
+      clearExerciseDraft(courseId, exerciseId, profileId);
+    }
   }
 
   async function handleDeleteExercise() {
@@ -449,6 +488,10 @@
         if (exerciseApi.exercise) {
           hydrateExercisePageData(exerciseApi.exercise, exerciseId);
         }
+        const profileId = get(profile).id;
+        if (profileId) {
+          clearExerciseDraft(courseApi.course.id, exerciseId, profileId);
+        }
         hasUnsavedChanges = false;
         patchExerciseListItemLocally();
         if (!silent) {
@@ -470,6 +513,20 @@
   }
 
   onDestroy(() => {
+    if (draftSaveTimer) {
+      clearTimeout(draftSaveTimer);
+    }
+
+    const courseId = courseApi.course?.id;
+    const profileId = get(profile).id;
+    if (hasUnsavedChanges && courseId && profileId && hasDirtyQuestionnaire()) {
+      const baseState = getExerciseServerState(exerciseId);
+      if (baseState) {
+        saveExerciseDraft(courseId, exerciseId, profileId, $questionnaire, baseState);
+      }
+    }
+
+    clearExercisePageState(exerciseId);
     reset();
     questionnaire.update((q) => ({ ...q, questions: [] }));
   });
@@ -484,9 +541,15 @@
   onMount(() =>
     onUpgradeCheckoutHandoff(() => {
       const courseId = courseApi.course?.id;
-      if ($isOrgStudent || !courseId || !hasDirtyQuestionnaire()) return;
+      const profileId = get(profile).id;
+      if ($isOrgStudent || !courseId || !profileId || !hasDirtyQuestionnaire()) return;
 
-      saveExerciseDraft(courseId, exerciseId, $questionnaire);
+      const baseState = getExerciseServerState(exerciseId);
+      if (!baseState) return;
+
+      const isDraftSaved = saveExerciseDraft(courseId, exerciseId, profileId, $questionnaire, baseState);
+      if (!isDraftSaved) return;
+
       hasUnsavedChanges = false;
     })
   );
@@ -504,7 +567,33 @@
   });
 
   $effect(() => {
-    hasUnsavedChanges = !$isOrgStudent && hasDirtyQuestionnaire();
+    hasUnsavedChanges = questionnaireHasChanges;
+  });
+
+  $effect(() => {
+    const courseId = courseApi.course?.id;
+    const profileId = get(profile).id;
+    const state = $questionnaire;
+    const hasUnresolvedDraftConflict =
+      $exerciseRemoteUpdateNotice?.exerciseId === exerciseId &&
+      $exerciseRemoteUpdateNotice.source === 'draft' &&
+      $exerciseRemoteUpdateNotice.type === 'conflict';
+    const shouldSaveDraft = !!courseId && !!profileId && questionnaireHasChanges && !hasUnresolvedDraftConflict;
+
+    if (draftSaveTimer) {
+      clearTimeout(draftSaveTimer);
+      draftSaveTimer = null;
+    }
+
+    if (!shouldSaveDraft || !courseId || !profileId) return;
+
+    draftSaveTimer = setTimeout(() => {
+      const baseState = getExerciseServerState(exerciseId);
+      if (baseState) {
+        saveExerciseDraft(courseId, exerciseId, profileId, state, baseState);
+      }
+      draftSaveTimer = null;
+    }, 750);
   });
 
   $effect(() => {
@@ -564,6 +653,11 @@
   const isExerciseTeacherLocked = $derived((exerciseContentItem?.isUnlocked ?? true) === false);
   const isExerciseProgressionLocked = $derived(
     $isOrgStudent && exerciseContentItem?.accessible === false && !isExerciseTeacherLocked
+  );
+  const progressionBlockingItemTitle = $derived(
+    isExerciseProgressionLocked
+      ? getProgressionBlockingItemTitle(courseApi.course, exerciseId, ContentType.Exercise)
+      : null
   );
   const isExerciseAccessible = $derived.by(() => {
     if ($isOrgStudent && (!isCourseContentReady || !exerciseContentItem)) {
@@ -770,6 +864,40 @@
   </Page.Action>
 </Page.Header>
 
+{#if $exerciseRemoteUpdateNotice?.exerciseId === exerciseId}
+  <Alert.Root variant="information" class="mx-3 mb-4 sm:mx-4">
+    <InfoIcon />
+    <Alert.Title>
+      {$exerciseRemoteUpdateNotice.type === 'conflict'
+        ? $t('course.navItem.lessons.exercises.all_exercises.remote_update.conflict_title')
+        : $t('course.navItem.lessons.exercises.all_exercises.remote_update.merged_title')}
+    </Alert.Title>
+    <Alert.Description class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <span>
+        {$exerciseRemoteUpdateNotice.type === 'conflict'
+          ? $t('course.navItem.lessons.exercises.all_exercises.remote_update.conflict_description', {
+              count: $exerciseRemoteUpdateNotice.conflictCount
+            })
+          : $t('course.navItem.lessons.exercises.all_exercises.remote_update.merged_description')}
+      </span>
+      <div class="flex shrink-0 gap-2">
+        {#if $exerciseRemoteUpdateNotice.type === 'conflict'}
+          <Button size="sm" variant="outline" onclick={dismissExerciseRemoteUpdateNotice}>
+            {$t('course.navItem.lessons.exercises.all_exercises.remote_update.keep_mine')}
+          </Button>
+          <Button size="sm" onclick={applyAssistantExerciseConflictChoice}>
+            {$t('course.navItem.lessons.exercises.all_exercises.remote_update.use_assistant')}
+          </Button>
+        {:else}
+          <Button size="sm" variant="outline" onclick={dismissExerciseRemoteUpdateNotice}>
+            {$t('course.navItem.lessons.exercises.all_exercises.remote_update.dismiss')}
+          </Button>
+        {/if}
+      </div>
+    </Alert.Description>
+  </Alert.Root>
+{/if}
+
 <Page.Body class="w-full gap-0">
   {#snippet child()}
     <div class="mx-auto w-full overflow-x-hidden px-3 pt-4 pb-20 sm:w-[90%] sm:px-4 lg:max-w-5xl">
@@ -792,6 +920,7 @@
           <StudentContentLockedNotice
             reason={isExerciseProgressionLocked ? 'progression_locked' : 'teacher_locked'}
             contentType={ContentType.Exercise}
+            blockingItemTitle={progressionBlockingItemTitle}
           />
         {/if}
       {:else}
@@ -985,4 +1114,4 @@
   {/snippet}
 </Page.Body>
 
-<UnsavedChanges bind:hasUnsavedChanges />
+<UnsavedChanges bind:hasUnsavedChanges onAbandon={discardExerciseDraft} />

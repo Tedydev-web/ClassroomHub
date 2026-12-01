@@ -32,6 +32,7 @@ import {
 import { PLAN } from '@cio/utils/plans';
 import { ROLE } from '@cio/utils/constants';
 import { db, type DbOrTxClient } from '@db/drizzle';
+import type { OrganizationMemberStatus } from './member-lifecycle';
 import type { TAudienceSortBy, TAudienceSortOrder } from '@cio/utils/validation/organization';
 
 export function getOrgIdBySiteName(siteName: string) {
@@ -578,6 +579,7 @@ export const deleteOrganizationAudienceMember = async (orgId: string, memberId: 
 
       if (deleted.profileId) {
         await deleteGroupMembershipsForOrgProfiles(orgId, [deleted.profileId], tx);
+        await deleteCohortMembershipsForOrgProfiles(orgId, [deleted.profileId], tx);
       }
 
       return deleted;
@@ -613,6 +615,36 @@ export const deleteGroupMembershipsForOrgProfiles = async (
   } catch (error) {
     console.error('deleteGroupMembershipsForOrgProfiles error:', error);
     throw new Error('Failed to delete group memberships for organization profiles');
+  }
+};
+
+/** Scoped through `cohort.organization_id`, so other orgs are left alone. */
+export const deleteCohortMembershipsForOrgProfiles = async (
+  orgId: string,
+  profileIds: string[],
+  dbClient: DbOrTxClient = db
+): Promise<number> => {
+  if (profileIds.length === 0) {
+    return 0;
+  }
+
+  try {
+    const orgCohortIds = dbClient
+      .select({ id: schema.cohort.id })
+      .from(schema.cohort)
+      .where(eq(schema.cohort.organizationId, orgId));
+
+    const removed = await dbClient
+      .delete(schema.cohortMember)
+      .where(
+        and(inArray(schema.cohortMember.profileId, profileIds), inArray(schema.cohortMember.cohortId, orgCohortIds))
+      )
+      .returning({ id: schema.cohortMember.id });
+
+    return removed.length;
+  } catch (error) {
+    console.error('deleteCohortMembershipsForOrgProfiles error:', error);
+    throw new Error('Failed to delete cohort memberships for organization profiles');
   }
 };
 
@@ -1601,11 +1633,11 @@ export const getActiveOrganizationPlan = async (orgId: string, dbClient: DbOrTxC
  * @param profileIds Array of profile IDs to look up
  * @returns Array of { profileId, email } for matching members
  */
-export async function getOrgMembersByProfileIds(orgId: string, profileIds: string[]) {
+export async function getOrgMembersByProfileIds(orgId: string, profileIds: string[], dbClient: DbOrTxClient = db) {
   try {
     if (profileIds.length === 0) return [];
 
-    return db
+    return dbClient
       .select({
         profileId: schema.organizationmember.profileId,
         email: schema.organizationmember.email,
@@ -1630,6 +1662,7 @@ export type TOrganizationMemberByEmail = {
   normalizedEmail: string;
   profileId: string | null;
   roleId: number;
+  status: OrganizationMemberStatus;
   /** See `hasLapsedStudentInvite`. */
   hasLapsedInvite: boolean;
 };
@@ -1650,10 +1683,10 @@ export async function getOrganizationMembersByNormalizedEmails(
       .select({
         roleId: schema.organizationmember.roleId,
         profileId: schema.organizationmember.profileId,
+        status: schema.organizationmember.status,
         matchEmail: sql<string>`lower(trim(coalesce(${schema.profile.email}, ${schema.organizationmember.email})))`.as(
           'matchEmail'
         ),
-        status: schema.organizationmember.status,
         inviteHoldsSeat: inviteHoldsSeatSql.as('inviteHoldsSeat')
       })
       .from(schema.organizationmember)
@@ -1669,6 +1702,7 @@ export async function getOrganizationMembersByNormalizedEmails(
       normalizedEmail: row.matchEmail,
       profileId: row.profileId,
       roleId: row.roleId,
+      status: row.status,
       hasLapsedInvite: row.roleId === ROLE.STUDENT && row.status !== 'ARCHIVED' && !row.inviteHoldsSeat
     }));
   } catch (error) {

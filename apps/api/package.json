@@ -22,7 +22,8 @@
     "seed:passage-workspace": "tsx scripts/seed-passage-workspace-demo.ts",
     "lint": "eslint . --ext .ts",
     "format": "prettier --write .",
-    "upload:openapi": "tsx scripts/upload-openapi-spec.ts"
+    "upload:openapi": "tsx scripts/upload-openapi-spec.ts",
+    "test:db": "vitest run --config vitest.db.config.ts"
   },
   "repository": {
     "type": "git",

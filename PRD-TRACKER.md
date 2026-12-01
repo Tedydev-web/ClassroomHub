@@ -20,13 +20,13 @@ Use this file to keep a single prioritized view of all PRDs.
 | 7 | - | `prd/selective-exercise-assignment` | done |
 | - | - | `prd/scorm-support` | done |
 | - | 4 | `prd/course-content-search` | todo |
-| - | 9 | `prd/onboarding-ai-bootstrap` | todo |
+| - | 9 | `prd/onboarding` | todo |
 | - | 10 | `prd/pricing-improvements` | todo |
 | - | - | `prd/customer-course-documentation` | todo |
 | - | - | `prd/walkthrough-widget` | draft |
 | - | - | `prd/copy-page-as-markdown` | todo |
-| - | 15 | `prd/webhooks` | done |
-| - | - | `prd/zapier` | draft |
+| - | 15 | `prd/webhooks` | todo |
+| - | - | `prd/zapier` | in progress (built; Zapier app unpublished, so the private invite has not gone out) |
 | - | - | `prd/release-process` | draft |
 | - | - | `prd/events` | draft |
 | - | - | `prd/plugin-system` | proposal |

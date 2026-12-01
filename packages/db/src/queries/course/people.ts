@@ -13,7 +13,8 @@ import {
   type TCoursePeopleSortBy,
   type TCoursePeopleSortOrder
 } from '@cio/utils/validation/course';
-import { db } from '@db/drizzle';
+import { db, type DbOrTxClient } from '@db/drizzle';
+import { addGroupMembers } from '@db/queries/group/group';
 import { isExerciseCompletedSql } from '@db/queries/course/progression';
 
 export type CourseMemberWithProfile = TGroupmember & {
@@ -30,6 +31,7 @@ export interface PaginatedCourseMembersOptions {
   page: number;
   limit: number;
   search?: string;
+  email?: string;
   roleId?: number;
   certificateEarned?: boolean;
   sortBy?: TCoursePeopleSortBy;
@@ -221,7 +223,7 @@ export async function getPaginatedCourseMembers(
   courseId: string,
   options: PaginatedCourseMembersOptions
 ): Promise<PaginatedCourseMembersResult> {
-  const { page, limit, search, roleId, certificateEarned, sortBy, sortOrder } = options;
+  const { page, limit, search, email, roleId, certificateEarned, sortBy, sortOrder } = options;
   const progress = sortBy ?? 'role';
   const { bucket, percent } = progressExpressions();
 
@@ -272,6 +274,17 @@ export async function getPaginatedCourseMembers(
       if (searchCondition) {
         conditions.push(searchCondition);
       }
+    }
+
+    if (email) {
+      const normalizedEmail = email.trim().toLowerCase();
+
+      conditions.push(
+        or(
+          eq(sql`lower(${schema.groupmember.email})`, normalizedEmail),
+          eq(sql`lower(${schema.profile.email})`, normalizedEmail)
+        )!
+      );
     }
 
     const whereClause = and(...conditions)!;
@@ -396,9 +409,9 @@ export async function getCourseMember(
  * @param courseId Course ID
  * @returns Group ID or null if not found
  */
-export async function getCourseGroupId(courseId: string): Promise<string | null> {
+export async function getCourseGroupId(courseId: string, dbClient: DbOrTxClient = db): Promise<string | null> {
   try {
-    const result = await db
+    const result = await dbClient
       .select({ groupId: schema.course.groupId })
       .from(schema.course)
       .where(eq(schema.course.id, courseId))
@@ -464,39 +477,33 @@ export async function getCourseTeachers(options: {
 }
 
 /**
- * Adds a course member (person) to a course
- * @param courseId Course ID
- * @param memberData Member data (profileId, roleId, email)
- * @returns Created member
+ * Adds many members to a course's group, all or none: one duplicate fails the whole call with the unique
+ * violation as its cause.
  */
-export async function addCourseMember(
+export async function addCourseMembers(
   courseId: string,
-  memberData: { profileId?: string; roleId: number; email?: string }
-): Promise<TGroupmember> {
+  members: Array<{ profileId?: string; roleId: number; email?: string }>,
+  dbClient: DbOrTxClient = db
+): Promise<TGroupmember[]> {
   try {
-    const groupId = await getCourseGroupId(courseId);
+    const groupId = await getCourseGroupId(courseId, dbClient);
     if (!groupId) {
       throw new Error('Course group not found');
     }
 
-    const [newMember] = await db
-      .insert(schema.groupmember)
-      .values({
-        groupId,
-        profileId: memberData.profileId,
-        roleId: memberData.roleId,
-        email: memberData.email
-      })
-      .returning();
+    const rows = members.map((member) => ({
+      groupId,
+      profileId: member.profileId,
+      roleId: member.roleId,
+      email: member.email
+    }));
 
-    if (!newMember) {
-      throw new Error('Failed to create course member');
-    }
-
-    return newMember;
+    return await (dbClient === db
+      ? db.transaction((tx) => addGroupMembers(rows, tx))
+      : addGroupMembers(rows, dbClient));
   } catch (error) {
-    console.error('addCourseMember error:', error);
-    const message = `Failed to add course member: ${error instanceof Error ? error.message : 'Unknown error'}`;
+    console.error('addCourseMembers error:', error);
+    const message = `Failed to add course members: ${error instanceof Error ? error.message : 'Unknown error'}`;
     throw Object.assign(new Error(message), { cause: error });
   }
 }
@@ -695,5 +702,34 @@ export async function setMemberCertificationEmailSent(memberId: string, sentAt: 
     throw new Error(
       `Failed to set certification email sent: ${error instanceof Error ? error.message : 'Unknown error'}`
     );
+  }
+}
+
+/**
+ * The course membership for `email`, matched on the member's own email or their profile's, or null.
+ */
+export async function getCourseMemberIdByEmail(courseId: string, email: string): Promise<string | null> {
+  try {
+    const normalizedEmail = email.trim().toLowerCase();
+    const [row] = await db
+      .select({ id: schema.groupmember.id })
+      .from(schema.groupmember)
+      .innerJoin(schema.course, eq(schema.course.groupId, schema.groupmember.groupId))
+      .leftJoin(schema.profile, eq(schema.profile.id, schema.groupmember.profileId))
+      .where(
+        and(
+          eq(schema.course.id, courseId),
+          or(
+            eq(sql`lower(${schema.groupmember.email})`, normalizedEmail),
+            eq(sql`lower(${schema.profile.email})`, normalizedEmail)
+          )
+        )
+      )
+      .limit(1);
+
+    return row?.id ?? null;
+  } catch (error) {
+    console.error('getCourseMemberIdByEmail error:', error);
+    throw new Error('Failed to look up course member');
   }
 }

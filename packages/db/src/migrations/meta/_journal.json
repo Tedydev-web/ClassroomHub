@@ -463,6 +463,55 @@
       "when": 1794581127466,
       "tag": "0051_analytics_performance_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1795003401943,
+      "tag": "0052_token_auth_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1795015813395,
+      "tag": "0053_webhook_subscriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1795634851304,
+      "tag": "0054_organization_invite_lower_email_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1795691316750,
+      "tag": "0055_api_change_tracking",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1795705631862,
+      "tag": "0056_course_is_private",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1795776340440,
+      "tag": "0057_add_japanese_locale",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1796019442686,
+      "tag": "0058_cohort_newsfeed_author_set_null",
+      "breakpoints": true
     }
   ]
 }

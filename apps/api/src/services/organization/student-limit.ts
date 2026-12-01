@@ -5,13 +5,17 @@ import { getStudentLimit, isPaymentBlocked } from '@cio/utils/plans';
 import { env } from '@cio/core/config/env';
 import { hasFullProductEntitlements } from '@cio/core/config/deployment';
 import { capturePlanLimitReached } from '@cio/core/services/posthog';
+import {
+  type StudentCapacityCheck,
+  StudentCapacityError,
+  checkStudentCapacity
+} from '@cio/core/services/organization/student-capacity';
 import { type DbOrTxClient, db } from '@cio/db/drizzle';
 import {
   countActiveStudents,
   getActiveOrganizationPlan,
   getOrganizationAdminEmails,
   getOrganizationById,
-  lockOrganizationForStudentCapacity,
   updateOrganization
 } from '@cio/db/queries/organization';
 
@@ -95,43 +99,25 @@ export async function assertStudentCapacityOrThrow(
   dbClient: DbOrTxClient = db,
   options: { deferNotification?: boolean } = {}
 ): Promise<StudentMilestoneNotification | null> {
-  if (additionalStudents <= 0) return null;
   // A self-owned deployment has no seat plan to enforce, the same as a self-hosted one —
   // this fork's entitlement flag covers both, where upstream only checks self-hosted.
   if (hasFullProductEntitlements) return null;
 
-  await lockOrganizationForStudentCapacity(orgId, dbClient);
+  let check: StudentCapacityCheck | null;
 
-  const activePlan = await getActiveOrganizationPlan(orgId, dbClient);
+  try {
+    check = await checkStudentCapacity(orgId, additionalStudents, dbClient);
+  } catch (error) {
+    if (error instanceof StudentCapacityError) {
+      throw new AppError(error.message, ErrorCodes.UPGRADE_REQUIRED, 403);
+    }
 
-  if (isPaymentBlocked(activePlan)) {
-    throw new AppError('This organization is not accepting new students right now', ErrorCodes.UPGRADE_REQUIRED, 403);
+    throw error;
   }
 
-  const limit = getStudentLimit(activePlan?.planName);
+  if (!check) return null;
 
-  if (!Number.isFinite(limit)) return null;
-
-  const currentCount = await countActiveStudents(orgId, dbClient);
-  const newCount = currentCount + additionalStudents;
-
-  if (newCount > limit) {
-    capturePlanLimitReached({
-      orgId,
-      limitType: 'students',
-      plan: activePlan?.planName,
-      limit,
-      current: currentCount,
-      blocked: true
-    });
-
-    throw new AppError(
-      `This organization has reached its ${limit}-student limit on the Free plan`,
-      ErrorCodes.UPGRADE_REQUIRED,
-      403
-    );
-  }
-
+  const { planName, limit, currentCount, newCount } = check;
   const halfway = Math.ceil(limit / 2);
   const crossedReached = currentCount < limit && newCount >= limit;
   const crossedHalf = currentCount < halfway && newCount >= halfway;
@@ -140,7 +126,7 @@ export async function assertStudentCapacityOrThrow(
     capturePlanLimitReached({
       orgId,
       limitType: 'students',
-      plan: activePlan?.planName,
+      plan: planName,
       limit,
       current: newCount,
       blocked: false

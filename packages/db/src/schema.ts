@@ -26,6 +26,7 @@ import {
 
 import type { AnswerData } from '@cio/question-types';
 import { COURSE_TYPE_VALUES } from '@cio/utils/constants/course-type';
+import type { TAutomationChannel, TCreatedVia } from '@cio/utils/constants/created-via';
 import type { CourseProgressionMode } from '@cio/utils/functions/course-progression';
 import { EMAIL_LOCALES } from '@cio/utils/email';
 import { LESSON_VERSION_KIND_VALUES, type TBlockChangeSource } from '@cio/utils/constants/lesson-version';
@@ -556,7 +557,8 @@ export const courseSection = pgTable(
       onUpdate: 'cascade'
     }),
     sourceId: uuid('source_id').references((): AnyPgColumn => courseSection.id, { onDelete: 'set null' }),
-    sourceSyncedAt: timestamp('source_synced_at', { withTimezone: true, mode: 'string' })
+    sourceSyncedAt: timestamp('source_synced_at', { withTimezone: true, mode: 'string' }),
+    createdVia: varchar('created_via').$type<TCreatedVia>()
   },
   (table) => [
     index('course_section_source_id_idx')
@@ -917,6 +919,7 @@ export const course = pgTable(
     templateId: uuid('template_id').references((): AnyPgColumn => course.id, { onDelete: 'set null' }),
     publicForAll: boolean('public_for_all').default(false).notNull(),
     seedKey: varchar('seed_key'),
+    createdVia: varchar('created_via').$type<TCreatedVia>(),
     logo: text().default('').notNull(),
     slug: varchar(),
     metadata: jsonb().default({ goals: '', description: '', requirements: '' }).notNull().$type<{
@@ -1003,6 +1006,7 @@ export const course = pgTable(
     currency: varchar().default('USD').notNull(),
     bannerImage: text('banner_image'),
     isPublished: boolean('is_published').default(false),
+    isPrivate: boolean('is_private').default(false).notNull(),
     /** Manual display position on public surfaces; NULL = not curated (sorts by createdAt DESC). */
     displayOrder: integer('display_order'),
     certificate: jsonb().default({}).$type<{
@@ -1338,7 +1342,8 @@ export const lesson = pgTable(
     }),
     slug: varchar().notNull(),
     sourceId: uuid('source_id').references((): AnyPgColumn => lesson.id, { onDelete: 'set null' }),
-    sourceSyncedAt: timestamp('source_synced_at', { withTimezone: true, mode: 'string' })
+    sourceSyncedAt: timestamp('source_synced_at', { withTimezone: true, mode: 'string' }),
+    createdVia: varchar('created_via').$type<TCreatedVia>()
   },
   (table) => [
     foreignKey({
@@ -1623,7 +1628,8 @@ export const exercise = pgTable(
     assignmentMode: exerciseAssignmentMode('assignment_mode').default('ALL_STUDENTS').notNull(),
     slug: varchar().notNull(),
     sourceId: uuid('source_id').references((): AnyPgColumn => exercise.id, { onDelete: 'set null' }),
-    sourceSyncedAt: timestamp('source_synced_at', { withTimezone: true, mode: 'string' })
+    sourceSyncedAt: timestamp('source_synced_at', { withTimezone: true, mode: 'string' }),
+    createdVia: varchar('created_via').$type<TCreatedVia>()
   },
   (table) => [
     foreignKey({
@@ -1664,7 +1670,8 @@ export const exerciseSection = pgTable(
     colorTheme: varchar('color_theme').notNull().default('blue'),
     afterBehavior: jsonb('after_behavior').notNull().default({ action: 'continue' }),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).defaultNow(),
-    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'string' }).defaultNow()
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'string' }).defaultNow(),
+    createdVia: varchar('created_via').$type<TCreatedVia>()
   },
   (table) => [
     foreignKey({
@@ -1907,6 +1914,12 @@ export const organizationInvite = pgTable(
     unique('organization_invite_token_hash_key').on(table.tokenHash),
     index('idx_organization_invite_organization_id').on(table.organizationId),
     index('idx_organization_invite_email_org').on(table.email, table.organizationId),
+    index('idx_organization_invite_org_lower_email_created_at').using(
+      'btree',
+      table.organizationId.asc(),
+      sql`lower(${table.email})`,
+      table.createdAt.desc().nullsFirst()
+    ),
     index('idx_organization_invite_expires_at').on(table.expiresAt),
     index('idx_organization_invite_created_by').on(table.createdByProfileId),
     index('idx_organization_invite_accepted_by').on(table.acceptedByProfileId),
@@ -3792,6 +3805,35 @@ export const organizationTokenAuth = pgTable(
   (table) => [index('idx_organization_token_auth_org_id').on(table.organizationId)]
 );
 
+/**
+ * Binds an external app's stable user id (`sub`) to a ClassroomIO user, per org.
+ * Token exchange keys off this, not the email, so one org's secret can never sign
+ * in a user it has not provisioned.
+ */
+export const organizationTokenAuthIdentity = pgTable(
+  'organization_token_auth_identity',
+  {
+    id: uuid('id')
+      .default(sql`gen_random_uuid()`)
+      .primaryKey()
+      .notNull(),
+    organizationId: uuid('organization_id')
+      .notNull()
+      .references(() => organization.id, { onDelete: 'cascade' }),
+    externalSubject: text('external_subject').notNull(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' })
+      .default(sql`timezone('utc'::text, now())`)
+      .notNull()
+  },
+  (table) => [
+    uniqueIndex('organization_token_auth_identity_org_subject_unique').on(table.organizationId, table.externalSubject),
+    index('idx_organization_token_auth_identity_user_id').on(table.userId)
+  ]
+);
+
 export const organizationApiKey = pgTable(
   'organization_api_key',
   {
@@ -3857,6 +3899,38 @@ export const organizationAutomationUsage = pgTable(
     index('idx_org_automation_usage_org_created_at').on(table.organizationId, table.createdAt),
     index('idx_org_automation_usage_key_created_at').on(table.organizationApiKeyId, table.createdAt),
     index('idx_org_automation_usage_type_created_at').on(table.type, table.createdAt)
+  ]
+);
+
+export const automationChangeLog = pgTable(
+  'automation_change_log',
+  {
+    id: uuid()
+      .default(sql`gen_random_uuid()`)
+      .primaryKey()
+      .notNull(),
+    organizationId: uuid('organization_id')
+      .notNull()
+      .references(() => organization.id, { onDelete: 'cascade' }),
+    organizationApiKeyId: uuid('organization_api_key_id').references(() => organizationApiKey.id, {
+      onDelete: 'set null'
+    }),
+    oauthClientId: text('oauth_client_id'),
+    keyType: organizationApiKeyType('key_type').notNull(),
+    channel: varchar('channel', { length: 20 }).notNull().$type<TAutomationChannel>(),
+    clientName: varchar('client_name', { length: 120 }),
+    actorProfileId: uuid('actor_profile_id').references(() => profile.id, { onDelete: 'set null' }),
+    method: varchar('method', { length: 10 }).notNull(),
+    route: varchar('route', { length: 255 }).notNull(),
+    action: varchar('action', { length: 160 }).notNull(),
+    resourceIds: jsonb('resource_ids').default({}).$type<Record<string, string>>().notNull(),
+    statusCode: integer('status_code').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).defaultNow().notNull()
+  },
+  (table) => [
+    index('idx_automation_change_log_org_created_at').on(table.organizationId, table.createdAt),
+    index('idx_automation_change_log_channel_created_at').on(table.channel, table.createdAt),
+    index('idx_automation_change_log_action').on(table.action)
   ]
 );
 
@@ -4499,13 +4573,14 @@ export const cohortNewsfeed = pgTable(
       columns: [table.authorId],
       foreignColumns: [cohortMember.id],
       name: 'cohort_newsfeed_author_id_fkey'
-    }),
+    }).onDelete('set null'),
     foreignKey({
       columns: [table.cohortId],
       foreignColumns: [cohort.id],
       name: 'cohort_newsfeed_cohort_id_fkey'
     }).onDelete('cascade'),
-    index('idx_cohort_newsfeed_cohort_id').on(table.cohortId)
+    index('idx_cohort_newsfeed_cohort_id').on(table.cohortId),
+    index('idx_cohort_newsfeed_author_id').on(table.authorId)
   ]
 );
 
@@ -4529,12 +4604,13 @@ export const cohortNewsfeedComment = pgTable(
       columns: [table.authorId],
       foreignColumns: [cohortMember.id],
       name: 'cohort_newsfeed_comment_author_id_fkey'
-    }),
+    }).onDelete('set null'),
     foreignKey({
       columns: [table.cohortNewsfeedId],
       foreignColumns: [cohortNewsfeed.id],
       name: 'cohort_newsfeed_comment_cohort_newsfeed_id_fkey'
-    }).onDelete('cascade')
+    }).onDelete('cascade'),
+    index('idx_cohort_newsfeed_comment_author_id').on(table.authorId)
   ]
 );
 
@@ -5706,10 +5782,19 @@ export const webhookEndpoint = pgTable(
     lastDeliveryAt: timestamp('last_delivery_at', { withTimezone: true, mode: 'string' }),
     createdByProfileId: uuid('created_by_profile_id').references(() => profile.id, { onDelete: 'set null' }),
     updatedByProfileId: uuid('updated_by_profile_id').references(() => profile.id, { onDelete: 'set null' }),
+    oauthConsentId: uuid('oauth_consent_id').references(() => oauthConsent.id, { onDelete: 'cascade' }),
+    filterCourseId: uuid('filter_course_id'),
+    filterCohortId: uuid('filter_cohort_id'),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'string' }).defaultNow().notNull()
   },
-  (table) => [index('idx_webhook_endpoint_org_id').on(table.organizationId)]
+  (table) => [
+    index('idx_webhook_endpoint_org_id').on(table.organizationId),
+    index('idx_webhook_endpoint_oauth_consent_id').on(table.oauthConsentId),
+    uniqueIndex('uq_webhook_endpoint_consent_target')
+      .on(table.oauthConsentId, table.payloadUrl)
+      .where(sql`${table.oauthConsentId} IS NOT NULL`)
+  ]
 );
 
 export const webhookSubscription = pgTable(
@@ -5743,7 +5828,8 @@ export const webhookEvent = pgTable(
   },
   (table) => [
     index('idx_webhook_event_created_at').on(table.createdAt),
-    index('idx_webhook_event_org_created_at').on(table.organizationId, table.createdAt)
+    index('idx_webhook_event_org_created_at').on(table.organizationId, table.createdAt),
+    index('idx_webhook_event_org_type_created_at').on(table.organizationId, table.eventType, table.createdAt.desc())
   ]
 );
 

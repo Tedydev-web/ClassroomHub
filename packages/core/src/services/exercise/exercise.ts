@@ -1,3 +1,4 @@
+import type { TCreatedVia } from '@cio/utils/constants/created-via';
 import { AppError, ErrorCodes } from '@cio/utils/errors';
 import { sanitizeHtml, sanitizeOptionalHtml, sanitizeUnknownStrings } from '../../utils/sanitize-html';
 import type { TExercise, TExerciseTemplate, TNewOption, TNewQuestion } from '@cio/db/types';
@@ -264,7 +265,8 @@ async function syncExerciseSections(
   exerciseId: string,
   sections: NonNullable<TExerciseUpdate['sections']>,
   canonicalQuestionPlacements: TExerciseUpdate['canonicalQuestionPlacements'],
-  txClient: DbOrTxClient
+  txClient: DbOrTxClient,
+  createdVia: TCreatedVia
 ) {
   const currentSections = await getExerciseSectionsByExerciseId(exerciseId, txClient);
   const currentSectionIds = new Set(currentSections.map((section) => section.id));
@@ -324,7 +326,8 @@ async function syncExerciseSections(
       description: section.description ?? null,
       order: section.order,
       colorTheme: section.colorTheme,
-      afterBehavior: section.afterBehavior
+      afterBehavior: section.afterBehavior,
+      createdVia
     }));
 
   if (sectionsToCreate.length > 0) {
@@ -549,9 +552,14 @@ async function claimUpdatedExerciseOrder(
 /**
  * Creates a new exercise with optional questions and options
  * @param data Exercise creation data
+ * @param createdVia Channel the exercise was created through
  * @returns Created exercise
  */
-async function createExerciseWithClient(data: TExerciseCreate, txClient: DbOrTxClient): Promise<TExercise> {
+async function createExerciseWithClient(
+  data: TExerciseCreate,
+  txClient: DbOrTxClient,
+  createdVia: TCreatedVia = 'dashboard'
+): Promise<TExercise> {
   const sanitizedData = sanitizeExercisePayload(data);
   const questions = sanitizedData.questions ?? [];
 
@@ -576,6 +584,7 @@ async function createExerciseWithClient(data: TExerciseCreate, txClient: DbOrTxC
     sectionId: sanitizedData.sectionId || null,
     order: sanitizedData.order ?? null,
     dueBy: sanitizedData.dueBy || null,
+    createdVia,
     slug
   };
 
@@ -612,15 +621,19 @@ async function createExerciseWithClient(data: TExerciseCreate, txClient: DbOrTxC
   return result;
 }
 
-export async function createExercise(data: TExerciseCreate, dbClient?: DbOrTxClient): Promise<TExercise> {
+export async function createExercise(
+  data: TExerciseCreate,
+  createdVia: TCreatedVia = 'dashboard',
+  dbClient?: DbOrTxClient
+): Promise<TExercise> {
   try {
     if (dbClient) {
-      return await createExerciseWithClient(data, dbClient);
+      return await createExerciseWithClient(data, dbClient, createdVia);
     }
 
     return await db.transaction(async (tx) => {
       const txClient = tx as DbOrTxClient;
-      return createExerciseWithClient(data, txClient);
+      return createExerciseWithClient(data, txClient, createdVia);
     });
   } catch (error) {
     console.error('createExercise error:', error);
@@ -636,14 +649,18 @@ export async function createExercise(data: TExerciseCreate, dbClient?: DbOrTxCli
   }
 }
 
-export async function createExerciseForCourseService(courseId: string, data: TExerciseCreate): Promise<TExercise> {
+export async function createExerciseForCourseService(
+  courseId: string,
+  data: TExerciseCreate,
+  createdVia: TCreatedVia = 'dashboard'
+): Promise<TExercise> {
   if (data.courseId !== courseId) {
     throw new AppError('Course ID does not match the route', ErrorCodes.VALIDATION_ERROR, 400);
   }
 
   await assertExercisePlacementBelongsToCourse(courseId, data);
 
-  return createExercise({ ...data, courseId });
+  return createExercise({ ...data, courseId }, createdVia);
 }
 
 async function createExerciseFromAuthoringPlanWithClient(
@@ -687,7 +704,7 @@ async function createExerciseFromAuthoringPlanWithClient(
     dbClient: txClient
   });
 
-  const exercise = await createExercise({ ...plan.exercise, questions: [] }, txClient);
+  const exercise = await createExercise({ ...plan.exercise, questions: [] }, 'dashboard', txClient);
   const createdSections = await createExerciseSections(
     plan.sections.map((section) => ({
       exerciseId: exercise.id,
@@ -943,11 +960,13 @@ export async function getExerciseForCourseService(
  * Only updates what has changed by querying the current state first and computing a diff.
  * @param exerciseId Exercise ID
  * @param data Partial exercise update data
+ * @param createdVia Channel stamped on any exercise section this update adds
  * @returns Updated exercise, with the ids of the questions this update created
  */
 export async function updateExerciseService(
   exerciseId: string,
   data: TExerciseUpdate,
+  createdVia: TCreatedVia = 'dashboard',
   profileId?: string
 ): Promise<ExerciseWithQuestions<VisibleQuestionWithRelations> & { createdQuestionIds: number[] }> {
   try {
@@ -995,7 +1014,8 @@ export async function updateExerciseService(
           exerciseId,
           sanitizedData.sections,
           sanitizedData.canonicalQuestionPlacements,
-          txClient
+          txClient,
+          createdVia
         );
       }
 
@@ -1170,7 +1190,8 @@ export async function updateExerciseForCourseService(
   courseId: string,
   exerciseId: string,
   data: TExerciseUpdate,
-  profileId?: string
+  profileId?: string,
+  createdVia: TCreatedVia = 'dashboard'
 ): Promise<ExerciseWithQuestions<VisibleQuestionWithRelations>> {
   const exercise = await getExerciseById(exerciseId);
   if (!exercise) {
@@ -1184,7 +1205,7 @@ export async function updateExerciseForCourseService(
 
   await assertExercisePlacementBelongsToCourse(courseId, data);
 
-  return updateExerciseService(exerciseId, data, profileId);
+  return updateExerciseService(exerciseId, data, createdVia, profileId);
 }
 
 export async function updateExerciseSectionMetadataService(
@@ -1261,7 +1282,8 @@ export async function createExerciseSectionService(
       | { action: 'continue' }
       | { action: 'submit' }
       | { action: 'go_to_section'; exerciseSectionId: string };
-  }
+  },
+  createdVia: TCreatedVia = 'dashboard'
 ) {
   try {
     const sections = await getExerciseSectionsByExerciseId(exerciseId);
@@ -1286,7 +1308,8 @@ export async function createExerciseSectionService(
         description: data.description ?? null,
         order: data.order,
         colorTheme: data.colorTheme ?? 'blue',
-        afterBehavior: data.afterBehavior ?? { action: 'continue' }
+        afterBehavior: data.afterBehavior ?? { action: 'continue' },
+        createdVia
       }
     ]);
 
@@ -1637,6 +1660,7 @@ export async function listExercises(
  * @param courseId Course ID
  * @param lessonId Lesson ID
  * @param template Exercise template with questionnaire
+ * @param createdVia Channel the exercise was created through
  * @returns Created exercise with questions and options
  */
 export async function createExerciseFromTemplate(
@@ -1644,7 +1668,8 @@ export async function createExerciseFromTemplate(
   lessonId: string | undefined,
   sectionId: string | undefined,
   order: number,
-  template: TExerciseTemplate
+  template: TExerciseTemplate,
+  createdVia: TCreatedVia = 'dashboard'
 ): Promise<TExercise> {
   try {
     await assertExercisePlacementBelongsToCourse(courseId, { lessonId, sectionId });
@@ -1668,7 +1693,7 @@ export async function createExerciseFromTemplate(
 
     const exercise = await db.transaction(async (tx) => {
       const txClient = tx as DbOrTxClient;
-      const exercise = await createExerciseWithClient(exerciseData, txClient);
+      const exercise = await createExerciseWithClient(exerciseData, txClient, createdVia);
 
       if (questions && questions.length > 0) {
         const hasTemplateOptions = questions.some(

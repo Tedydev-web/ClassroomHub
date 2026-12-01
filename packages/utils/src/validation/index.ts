@@ -32,3 +32,4 @@ export * from './scorm';
 export * from './invite-link';
 export * from './webhook';
 export * from './analytics';
+export * from './automation';

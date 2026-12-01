@@ -41,7 +41,7 @@
     </div>
   </div>
 
-  <div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+  <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-4">
     {#each lanes as lane, i}
       <BlurFade delay={0.05 * i} once class="h-full">
         <NotchCard class="h-full bg-white" notchClass="bg-gray-50">
