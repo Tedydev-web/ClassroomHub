@@ -18,6 +18,11 @@ import {
   lessonCompletion,
   lessonLanguage,
   lessonLanguageHistory,
+  block,
+  blockPlacement,
+  blockLocale,
+  blockLocaleHistory,
+  oauthConsent,
   option,
   organization,
   organizationContacts,
@@ -38,7 +43,8 @@ import {
   tag,
   tagAssignment,
   tagGroup,
-  user
+  user,
+  webhookEndpoint
 } from './schema';
 
 import { relations } from 'drizzle-orm/relations';
@@ -280,7 +286,8 @@ export const lessonRelations = relations(lesson, ({ one, many }) => ({
   }),
   exercises: many(exercise),
   lessonCompletions: many(lessonCompletion),
-  lessonLanguages: many(lessonLanguage)
+  lessonLanguages: many(lessonLanguage),
+  blockPlacements: many(blockPlacement)
 }));
 
 export const assetRelations = relations(asset, ({ one, many }) => ({
@@ -476,6 +483,41 @@ export const lessonLanguageHistoryRelations = relations(lessonLanguageHistory, (
   })
 }));
 
+export const blockRelations = relations(block, ({ one, many }) => ({
+  organization: one(organization, {
+    fields: [block.organizationId],
+    references: [organization.id]
+  }),
+  placements: many(blockPlacement),
+  locales: many(blockLocale)
+}));
+
+export const blockPlacementRelations = relations(blockPlacement, ({ one }) => ({
+  lesson: one(lesson, {
+    fields: [blockPlacement.lessonId],
+    references: [lesson.id]
+  }),
+  block: one(block, {
+    fields: [blockPlacement.blockId],
+    references: [block.id]
+  })
+}));
+
+export const blockLocaleRelations = relations(blockLocale, ({ one, many }) => ({
+  block: one(block, {
+    fields: [blockLocale.blockId],
+    references: [block.id]
+  }),
+  histories: many(blockLocaleHistory)
+}));
+
+export const blockLocaleHistoryRelations = relations(blockLocaleHistory, ({ one }) => ({
+  blockLocale: one(blockLocale, {
+    fields: [blockLocaleHistory.blockLocaleId],
+    references: [blockLocale.id]
+  })
+}));
+
 export const questionTypeRelations = relations(questionType, ({ many }) => ({
   questions: many(question)
 }));
@@ -493,4 +535,15 @@ export const questionAnswerRelations = relations(questionAnswer, ({ one }) => ({
     fields: [questionAnswer.submissionId],
     references: [submission.id]
   })
+}));
+
+export const webhookEndpointRelations = relations(webhookEndpoint, ({ one }) => ({
+  oauthConsent: one(oauthConsent, {
+    fields: [webhookEndpoint.oauthConsentId],
+    references: [oauthConsent.id]
+  })
+}));
+
+export const oauthConsentRelations = relations(oauthConsent, ({ many }) => ({
+  webhookEndpoints: many(webhookEndpoint)
 }));

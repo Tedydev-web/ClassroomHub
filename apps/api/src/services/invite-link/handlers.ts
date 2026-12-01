@@ -1,4 +1,5 @@
 import { AppError, ErrorCodes } from '@api/utils/errors';
+import { ROLE } from '@cio/utils/constants';
 import { addGroupMember, enrollUsersInCourseGroups, getGroupMemberIdByGroupAndProfile } from '@cio/db/queries/group';
 import { getCourseGroupIds, getCourseWithOrgData, lockCourseStatusForAccept } from '@cio/db/queries/course';
 import {
@@ -19,7 +20,8 @@ import { captureLearnersEnrolled } from '@api/services/product-events';
 import {
   buildMemberSource,
   emitCohortMemberWebhookEvent,
-  emitCourseMemberAddedWebhookEvent
+  emitCourseMemberAddedWebhookEvent,
+  emitCourseWebhookEvent
 } from '@cio/core/services/webhook/emit';
 import type { TInviteLinkWithContext } from '@cio/db/queries/invite-link';
 import type { TInviteLinkResourceType } from '@cio/utils/validation/invite-link';
@@ -163,8 +165,17 @@ const courseHandler: InviteLinkHandler = {
     return { isFreshJoin, enrolledMembers };
   },
 
-  async afterCommit(context, profileId, _email, { enrolledMembers }) {
+  async afterCommit(context, profileId, email, { enrolledMembers }) {
     const course = requireCourse(context);
+
+    if (enrolledMembers && enrolledMembers.length > 0) {
+      await emitCourseWebhookEvent(course.id, 'course.invite.accepted', {
+        inviteId: null,
+        inviteLinkId: context.invite.id,
+        email,
+        actorProfileId: profileId
+      });
+    }
 
     for (const courseMember of enrolledMembers ?? []) {
       await emitCourseMemberAddedWebhookEvent(course.id, courseMember, {
@@ -179,8 +190,14 @@ const courseHandler: InviteLinkHandler = {
     captureLearnersEnrolled(enrolledMembers ?? [], 'invite_link');
   },
 
-  redirectTo() {
-    return '/lms';
+  redirectTo(context) {
+    const course = requireCourse(context);
+
+    if (!course.isPublished && context.invite.roleId === ROLE.STUDENT) {
+      return '/lms';
+    }
+
+    return `/courses/${course.id}/lessons?next=true`;
   }
 };
 
@@ -268,8 +285,11 @@ const cohortHandler: InviteLinkHandler = {
     }
   },
 
-  redirectTo() {
-    return '/lms';
+  redirectTo(context) {
+    const cohort = requireCohort(context);
+    const cohortNewsfeedPath = `/cohorts/${cohort.id}/newsfeed`;
+
+    return context.invite.roleId === ROLE.STUDENT ? `${cohortNewsfeedPath}?source=lms` : cohortNewsfeedPath;
   }
 };
 

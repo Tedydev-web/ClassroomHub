@@ -2,12 +2,21 @@ import 'dotenv/config';
 
 import * as Sentry from '@sentry/node';
 import { consumeHandoffPayload, storeHandoffPayload } from '@api/utils/redis/oauth-handoff';
-import { isPublicCorsPath, sessionCors } from '@api/middlewares/cors';
+import {
+  isMcpPath,
+  isPublicCorsPath,
+  isPublicOAuthPath,
+  isUserContentPath,
+  mcpCors,
+  publicApiCors,
+  sessionCors
+} from '@api/middlewares/cors';
 import { randomBytes } from 'crypto';
 
 import { API_SERVER_URL } from '@api/constants';
 import {
   resolveOAuthBrowserOrigin,
+  restoreAuthorizeNavigationMode,
   rewriteAuthRequestUrl,
   rewriteOAuthProxyCallbackLocation,
   shouldRewriteOAuthProxyCallbackLocation
@@ -15,6 +24,7 @@ import {
 import { Hono } from '@api/utils/hono';
 import type { AuthSession } from '@api/types/auth';
 import type { Hono as HonoBase } from 'hono';
+import { setInternalDispatch } from '@api/utils/internal-dispatch';
 import { ErrorCodes, handlePublicApiError } from '@api/utils/errors';
 import { accountRouter } from '@api/routes/account';
 import { agentRouter } from '@api/routes/agent';
@@ -22,7 +32,9 @@ import { auth } from '@cio/db/auth';
 import { communityRouter } from '@api/routes/community';
 import { courseRouter } from '@api/routes/course';
 import { examRouter, examSittingRouter } from '@api/routes/exam';
-import { dashAnalyticsRouter } from '@api/routes/dash';
+import { dashRouter } from '@api/routes/dash';
+import { marketingRouter } from '@api/routes/marketing';
+import { orgComplianceRouter } from '@api/routes/compliance';
 import { domainRouter } from '@api/routes/domain/domain';
 import { internalRouter } from '@api/routes/internal';
 import { inviteRouter } from '@api/routes/invite';
@@ -30,7 +42,9 @@ import { jobsRouter } from '@api/routes/jobs';
 import { licenseRouter } from '@api/routes/license';
 import { logger } from 'hono/logger';
 // ROUTES
+import { isDedicatedHtmlContentHost } from '@cio/core/utils/html-content';
 import { hlsRouter } from '@api/routes/hls';
+import { userContentRouter } from '@api/routes/usercontent';
 import { mailRouter } from '@api/routes/mail';
 import { mediaRouter } from '@api/routes/media';
 import { transcriptsRouter } from '@api/routes/transcripts';
@@ -39,34 +53,47 @@ import { adminAiRouter } from '@api/routes/admin/ai';
 import { adminRouter } from '@api/routes/admin';
 import { onboardingRouter } from '@api/routes/onboarding';
 import { notificationRouter } from '@api/routes/notification';
+import { mcpRouter } from '@api/routes/mcp';
+import {
+  buildAuthorizationServerMetadata,
+  isAuthServerDiscoveryPath,
+  oauthRouter,
+  wellKnownRouter
+} from '@api/routes/oauth';
 import { organizationRouter } from '@api/routes/organization';
 import { organizationSsoRouter } from '@api/routes/organization/sso';
 import { organizationTokenAuthRouter } from '@api/routes/organization/token-auth';
 import { prettyJSON } from 'hono/pretty-json';
 import { cohortRouter } from '@api/routes/cohort';
+import { analyticsRouter } from '@api/routes/analytics';
 import { publicCourseRouter, orgSiteOgRouter } from '@api/routes/org-site';
 import { publicWidgetsRouter } from '@api/routes/widgets';
 import { reportRouter } from '@api/routes/report';
 import rateLimiter from '@api/middlewares/rate-limiter';
-import { secureHeaders } from 'hono/secure-headers';
+import { apiSecureHeadersMiddleware } from '@api/middlewares/secure-headers';
 import { signupGuard } from '@api/middlewares/signup-guard';
 import { ssoDiscoveryRouter } from '@api/routes/sso/discovery';
+import { upgradeRequiredEvent } from '@api/middlewares/upgrade-required-event';
+import { automationChangeLogMiddleware } from '@api/middlewares/automation-change-log';
 import { unsplashRouter } from '@api/routes/unsplash/unsplash';
 import { v1Router } from '@api/routes/v1';
 
 // Create Hono app with chaining for RPC support
 export const app: HonoBase<AuthSession> = new Hono()
   // Middleware
+  .use('*', async (c, next) => {
+    if (isDedicatedHtmlContentHost(c.req.header('host')) && !isUserContentPath(c.req.path)) return c.notFound();
+
+    await next();
+  })
   .use('*', logger())
   .use('*', prettyJSON())
-  // `Cross-Origin-Resource-Policy: same-origin` (Hono's default) blocks the
-  // dashboard from embedding api-served media (e.g. HLS segments via
-  // `<video>`) when the dashboard and api live on different origins in
-  // local dev / self-hosted. We're an API server — every response is
-  // designed for cross-origin consumption, so the right value is
-  // `cross-origin`. CORS still gates which origins can read the bytes.
-  .use('*', secureHeaders({ crossOriginResourcePolicy: 'cross-origin' }))
+  .use('*', (c, next) => (isUserContentPath(c.req.path) ? next() : apiSecureHeadersMiddleware(c, next)))
   .use('*', async (c, next) => {
+    if (isPublicOAuthPath(c.req.path)) return publicApiCors(c, next);
+
+    if (isMcpPath(c.req.path)) return mcpCors(c, next);
+
     if (isPublicCorsPath(c.req.path)) return next();
 
     return sessionCors(c, next);
@@ -110,6 +137,8 @@ export const app: HonoBase<AuthSession> = new Hono()
     await next();
   })
   .use('*', rateLimiter)
+  .use('*', upgradeRequiredEvent)
+  .use('*', automationChangeLogMiddleware)
 
   // Routes
   .get('/', (c) =>
@@ -119,6 +148,10 @@ export const app: HonoBase<AuthSession> = new Hono()
   )
   .use('/api/auth/sign-up/*', signupGuard)
   .on(['POST', 'GET'], '/api/auth/*', async (c) => {
+    if (c.req.method === 'GET' && isAuthServerDiscoveryPath(c.req.path)) {
+      return c.json(buildAuthorizationServerMetadata());
+    }
+
     // Behind the Cloudflare Worker proxy the raw Request URL points at the
     // upstream `.onrender.com` host. Better Auth (and the oauth-proxy plugin)
     // need the original tenant/admin host to construct correct OAuth callback
@@ -173,7 +206,7 @@ export const app: HonoBase<AuthSession> = new Hono()
       }
     }
 
-    const response = await auth.handler(request);
+    const response = await auth.handler(restoreAuthorizeNavigationMode(request));
 
     // Outbound: if the OAuth callback redirected to
     // `/oauth-proxy-callback?cookies=…<huge>`, stash the cookies payload
@@ -246,6 +279,7 @@ export const app: HonoBase<AuthSession> = new Hono()
   .route('/exam-sitting', examSittingRouter)
   .route('/domain', domainRouter)
   .route('/hls', hlsRouter)
+  .route('/usercontent', userContentRouter)
   .route('/transcripts', transcriptsRouter)
   .route('/mail', mailRouter)
   .route('/media', mediaRouter)
@@ -255,12 +289,15 @@ export const app: HonoBase<AuthSession> = new Hono()
   .route('/organization/sso', organizationSsoRouter)
   .route('/organization/token-auth', organizationTokenAuthRouter)
   .route('/sso', ssoDiscoveryRouter)
-  .route('/dash', dashAnalyticsRouter)
+  .route('/dash', dashRouter)
+  .route('/marketing', marketingRouter)
+  .route('/compliance', orgComplianceRouter)
   .route('/community', communityRouter)
   .route('/invite', inviteRouter)
   .route('/org-site/course', publicCourseRouter)
   .route('/org-site/og', orgSiteOgRouter)
   .route('/cohort', cohortRouter)
+  .route('/analytics', analyticsRouter)
   .route('/unsplash', unsplashRouter)
   .route('/widgets', publicWidgetsRouter)
   .route('/report', reportRouter)
@@ -268,6 +305,7 @@ export const app: HonoBase<AuthSession> = new Hono()
   .route('/agent', agentRouter)
   .route('/admin/ai', adminAiRouter)
   .route('/admin', adminRouter)
+  .route('/oauth', oauthRouter)
 
   // Error handling
   .onError((err, c) => {
@@ -285,6 +323,10 @@ export const app: HonoBase<AuthSession> = new Hono()
 // typed RPC chain so its routes stay out of the client type, which tsc can no longer serialize
 // once they are included (TS7056).
 app.route('/public-api/v1', v1Router);
+app.route('/mcp', mcpRouter);
+app.route('/.well-known', wellKnownRouter);
+
+setInternalDispatch((request, env) => app.fetch(request, env));
 
 // Dev-only BullMQ dashboard at /admin/queues. Mounted after the typed RPC
 // chain so it doesn't pollute the client type.

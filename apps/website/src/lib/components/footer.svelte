@@ -11,12 +11,6 @@
   }
 
   /*
-    The four columns as data. Written out as markup they were 110 lines of
-    near-identical anchors, which is how the OSS Friends link survived a rebrand
-    unnoticed. /privacy and /tos are translated pages; everything else here is an
-    absolute URL or a mailto already.
-  */
-  /*
     Reaching a human. The addresses and numbers come from `@cio/utils` so the
     footer, the help centre and transactional email cannot drift apart.
   */
@@ -97,7 +91,7 @@
     </div>
 
     <!-- Nav columns -->
-    <nav class="grid grid-cols-2 gap-x-12 gap-y-10 sm:grid-cols-4">
+    <nav class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {#each columns as column}
         <div>
           <p class="ui:text-foreground mb-5 text-sm font-semibold">{column.heading}</p>

@@ -7,7 +7,7 @@
   import { cubicOut } from 'svelte/easing';
   import { MOTION_DURATION, motionDuration } from '$lib/utils/motion';
   import { Empty } from '@cio/ui/custom/empty';
-  import { BlockLoader } from '@cio/ui/custom/block-loader';
+  import * as Block from '@cio/ui/custom/block';
   import { CourseSidebar } from '$features/course/components/sidebar';
   import { CourseHeader } from '$features/course/components';
   import type { Course } from '$features/course/types';
@@ -15,6 +15,7 @@
   import { Button } from '@cio/ui/base/button';
   import { Confetti } from '$features/ui';
   import { courseApi } from '$features/course/api';
+  import { switchToOwnerOrg } from '$features/org/utils/owner-org';
   import ContentCreateModal from '$features/course/components/content/content-create-modal.svelte';
   import CourseCompletionModal from '$features/course/components/certificate/course-completion-modal.svelte';
   import { aiAssistantPanelDefinition, ContentAskAiBar, AI_ASSISTANT_PANEL_ID } from '$features/ai-assistant';
@@ -31,7 +32,7 @@
   import { get } from 'svelte/store';
   import { page } from '$app/state';
   import { profile } from '$lib/utils/store/user';
-  import { isOrgAdmin } from '$lib/utils/store/org';
+  import { currentOrg, isOrgAdmin, orgs } from '$lib/utils/store/org';
   import { isCourseLearnerView } from '$lib/utils/store/app';
   import { isMobileStore } from '@cio/ui/hooks/is-mobile.svelte';
   import { CourseMobileBottomNav } from '$features/course/components/mobile';
@@ -102,6 +103,12 @@
     courseLoadFailed = !course;
   }
 
+  $effect(() => {
+    if (!courseId || loadedCourseId !== courseId) return;
+
+    switchToOwnerOrg(courseApi.course?.group?.organizationId, $currentOrg.id, $orgs);
+  });
+
   const isCourseReady = $derived(loadedCourseId === courseId && !!courseApi.group.id);
 
   const user: CourseMember | undefined = $derived(
@@ -147,6 +154,7 @@
    * dropped there rather than stacked on top of the exam.
    */
   const belowSplitLayout = new IsMobile(SPLIT_LAYOUT_BREAKPOINT);
+  const isEditingLesson = $derived(currentPath.includes('/lessons/') && isLessonEditMode);
 
   const showContentAskAiBar = $derived(
     isCourseReady &&
@@ -154,7 +162,8 @@
       IS_AI_ENABLED &&
       !belowSplitLayout.current &&
       !($isCourseLearnerView && isContentLockedForStudent) &&
-      sidePanel.activePanelId !== AI_ASSISTANT_PANEL_ID
+      sidePanel.activePanelId !== AI_ASSISTANT_PANEL_ID &&
+      !isEditingLesson
   );
 
   const courseProgress = $derived(getCourseProgress(courseApi.course));
@@ -308,7 +317,7 @@
       </div>
     {:else if !isCourseReady}
       <div class="mx-auto flex h-[calc(100vh-56px)] w-full items-center justify-center">
-        <BlockLoader
+        <Block.Loader
           blockText={false}
           title={$t('common.loading_states.opening_course.title')}
           caption={$t('common.loading_states.opening_course.caption')}

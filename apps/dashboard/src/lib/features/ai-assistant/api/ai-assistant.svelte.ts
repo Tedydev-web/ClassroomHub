@@ -20,6 +20,7 @@ class AiAssistantApi extends BaseApiWithErrors {
   currentConversation: AgentConversation | null = $state(null);
   runs: AgentRunSummary[] = $state([]);
   currentRun: AgentRunDetail | null = $state(null);
+  private runRequestEpoch = 0;
 
   /**
    * `courseId` is optional so course-less surfaces (the org home "create a
@@ -321,6 +322,8 @@ class AiAssistantApi extends BaseApiWithErrors {
   }): Promise<AgentRunDetail | null> {
     let runDetail: AgentRunDetail | null = null;
 
+    this.runRequestEpoch += 1;
+
     await this.execute<typeof classroomhub.agent.runs.$post>({
       requestFn: () =>
         classroomhub.agent.runs.$post({
@@ -345,6 +348,7 @@ class AiAssistantApi extends BaseApiWithErrors {
 
   async loadRun(runId: string): Promise<AgentRunDetail | null> {
     let runDetail: AgentRunDetail | null = null;
+    const requestEpoch = ++this.runRequestEpoch;
 
     await this.execute<(typeof classroomhub.agent.runs)[':runId']['$get']>({
       requestFn: () =>
@@ -353,6 +357,8 @@ class AiAssistantApi extends BaseApiWithErrors {
         }),
       logContext: 'loading agent run',
       onSuccess: (result) => {
+        if (requestEpoch !== this.runRequestEpoch) return;
+
         runDetail = result.data as AgentRunDetail;
         this.currentRun = runDetail;
         this.runs = this.runs.map((run) => (run.id === runDetail!.run.id ? runDetail!.run : run));
@@ -365,6 +371,8 @@ class AiAssistantApi extends BaseApiWithErrors {
   async cancelRun(runId: string): Promise<AgentRunDetail | null> {
     let runDetail: AgentRunDetail | null = null;
 
+    this.runRequestEpoch += 1;
+
     await this.execute<(typeof classroomhub.agent.runs)[':runId']['cancel']['$post']>({
       requestFn: () =>
         classroomhub.agent.runs[':runId'].cancel.$post({
@@ -375,6 +383,33 @@ class AiAssistantApi extends BaseApiWithErrors {
         runDetail = result.data as AgentRunDetail;
         this.currentRun = runDetail;
         this.runs = this.runs.map((run) => (run.id === runDetail!.run.id ? runDetail!.run : run));
+      },
+      onError: (error) => {
+        snackbar.error(error.message || t.get('ai_assistant.cancel_failed'));
+      }
+    });
+
+    return runDetail;
+  }
+
+  async pauseRun(runId: string): Promise<AgentRunDetail | null> {
+    let runDetail: AgentRunDetail | null = null;
+
+    this.runRequestEpoch += 1;
+
+    await this.execute<(typeof classroomhub.agent.runs)[':runId']['pause']['$post']>({
+      requestFn: () =>
+        classroomhub.agent.runs[':runId'].pause.$post({
+          param: { runId }
+        }),
+      logContext: 'pausing agent run',
+      onSuccess: (result) => {
+        runDetail = result.data as AgentRunDetail;
+        this.currentRun = runDetail;
+        this.runs = this.runs.map((run) => (run.id === runDetail!.run.id ? runDetail!.run : run));
+      },
+      onError: (error) => {
+        snackbar.error(error.message || t.get('ai_assistant.pause_failed'));
       }
     });
 
@@ -383,6 +418,8 @@ class AiAssistantApi extends BaseApiWithErrors {
 
   async retryRun(runId: string): Promise<AgentRunDetail | null> {
     let runDetail: AgentRunDetail | null = null;
+
+    this.runRequestEpoch += 1;
 
     await this.execute<(typeof classroomhub.agent.runs)[':runId']['retry']['$post']>({
       requestFn: () =>
@@ -394,6 +431,9 @@ class AiAssistantApi extends BaseApiWithErrors {
         runDetail = result.data as AgentRunDetail;
         this.currentRun = runDetail;
         this.runs = this.runs.map((run) => (run.id === runDetail!.run.id ? runDetail!.run : run));
+      },
+      onError: (error) => {
+        snackbar.error(error.message || t.get('ai_assistant.retry_failed'));
       }
     });
 
@@ -402,6 +442,8 @@ class AiAssistantApi extends BaseApiWithErrors {
 
   async resumeRun(runId: string): Promise<AgentRunDetail | null> {
     let runDetail: AgentRunDetail | null = null;
+
+    this.runRequestEpoch += 1;
 
     await this.execute<(typeof classroomhub.agent.runs)[':runId']['resume']['$post']>({
       requestFn: () =>
@@ -413,6 +455,9 @@ class AiAssistantApi extends BaseApiWithErrors {
         runDetail = result.data as AgentRunDetail;
         this.currentRun = runDetail;
         this.runs = this.runs.map((run) => (run.id === runDetail!.run.id ? runDetail!.run : run));
+      },
+      onError: (error) => {
+        snackbar.error(error.message || t.get('ai_assistant.resume_failed'));
       }
     });
 

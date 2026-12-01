@@ -1,19 +1,22 @@
 import { PRODUCT_URLS } from '@cio/utils/constants';
 import { z } from 'zod';
 
-/** Replaced with the package version at build time; absent when run from source. */
-declare const __MCP_VERSION__: string | undefined;
-
-const packageVersion = typeof __MCP_VERSION__ === 'string' ? __MCP_VERSION__ : 'dev';
+import { MCP_VERSION } from './version';
 
 const ZConfig = z.object({
-  CLASSROOM_API_URL: z.url().default(PRODUCT_URLS.api),
-  CLASSROOM_API_KEY: z.string().min(1),
-  CLASSROOMHUB_USER_AGENT: z.string().min(1).default(`classroom-mcp/${packageVersion}`)
+  CLASSROOMIO_API_URL: z.string().url().default(PRODUCT_URLS.api),
+  CLASSROOMIO_API_KEY: z.string().min(1),
+  CLASSROOMIO_USER_AGENT: z.string().min(1).default(`classroom-mcp/${MCP_VERSION}`)
 });
 
 export type McpServerConfig = z.infer<typeof ZConfig>;
 
 export function getConfig(env: NodeJS.ProcessEnv = process.env): McpServerConfig {
-  return ZConfig.parse(env);
+  const normalized = {
+    ...env,
+    CLASSROOMIO_API_URL: env.CLASSROOMIO_API_URL || env.CLASSROOM_API_URL,
+    CLASSROOMIO_API_KEY: env.CLASSROOMIO_API_KEY || env.CLASSROOM_API_KEY,
+    CLASSROOMIO_USER_AGENT: env.CLASSROOMIO_USER_AGENT || env.CLASSROOMHUB_USER_AGENT
+  };
+  return ZConfig.parse(normalized);
 }

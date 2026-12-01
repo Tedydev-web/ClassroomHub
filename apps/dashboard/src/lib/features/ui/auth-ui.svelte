@@ -21,6 +21,8 @@
     showOnlyContent?: boolean;
     isLoading?: boolean;
     showLogo?: boolean;
+    logoUrl?: string | null;
+    logoName?: string;
     hideGoogleAuth?: boolean;
     redirectPathname?: string;
     newUserCallbackPathname?: string;
@@ -34,6 +36,8 @@
     showOnlyContent = false,
     isLoading = false,
     showLogo = false,
+    logoUrl,
+    logoName,
     hideGoogleAuth = false,
     redirectPathname = '',
     newUserCallbackPathname,
@@ -76,6 +80,8 @@
   }
 
   const authBackgroundUrl = $derived($currentOrg.customization.auth?.backgroundImage?.trim() ?? '');
+  const brandName = $derived(logoName ?? $currentOrg.name);
+  const brandAvatarUrl = $derived(logoName !== undefined ? logoUrl : $currentOrg.avatarUrl);
   const showBlockFooter = $derived(page.data.isOrgSite === false);
 </script>
 
@@ -110,21 +116,11 @@
     <Card.Root class="ui:notch-cutout w-full shadow-none">
       {#if !showOnlyContent || showLogo}
         <Card.Header class="flex flex-col items-center gap-4">
-          <a
-            href={resolve(ROUTE.HOME, {})}
-            class="ui:inline-flex"
-            aria-label={$currentOrg.name ? $currentOrg.name : 'ClassroomHub'}
-          >
+          <a href={resolve(ROUTE.HOME, {})} class="ui:inline-flex" aria-label={brandName ? brandName : 'ClassroomHub'}>
             <Avatar.Root class="ui:size-14 ui:bg-transparent">
-              <!--
-                An organisation's logo can go missing — the file is deleted, the asset host
-                answers 404 — and a broken image renders its alt text, so the organisation's
-                own name appeared as clipped letters inside the avatar circle. Falling back to
-                the platform mark is the honest failure: a generic logo reads as a logo.
-              -->
               <Avatar.Image
-                src={$currentOrg.avatarUrl ? $currentOrg.avatarUrl : '/logo-192.png'}
-                alt={$currentOrg.name ? $currentOrg.name : 'ClassroomHub'}
+                src={brandAvatarUrl ? brandAvatarUrl : '/logo-192.png'}
+                alt={brandName ? brandName : 'ClassroomHub'}
                 class="ui:object-contain"
                 onerror={(event: Event) => {
                   const image = event.currentTarget as HTMLImageElement;

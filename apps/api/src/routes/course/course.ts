@@ -23,10 +23,9 @@ import {
   createCourse,
   deleteCourse,
   getCourse,
-  getCourseAnalytics,
-  getCourseProgress,
   updateCourse
 } from '@cio/core/services/course/course';
+import { getCourseProgressForRequester } from '@api/services/course/progress-access';
 import { assertCertificateDownloadAllowed, evaluateCourseCertification } from '@api/services/course/completion';
 import { getCourseTags, replaceCourseTags } from '@api/services/tag';
 
@@ -38,6 +37,7 @@ import { authMiddleware } from '@api/middlewares/auth';
 import { getEventSource } from '@api/utils/event-source';
 import { authOrAutomationKeyMiddleware } from '@api/middlewares/auth-or-automation-key';
 import { cloneCourse } from '@api/services/course/clone';
+import { getCourseLandingPage } from '@api/services/course/landing-page';
 import {
   courseTemplateActionsRouter,
   courseTemplateRouter,
@@ -63,8 +63,10 @@ import { generateCoursePdf } from '@api/utils/course';
 import { getCourseById, getCourseOrganizationId } from '@db/queries';
 import { ROLE } from '@cio/utils/constants';
 import { AppError, ErrorCodes, handleError } from '@api/utils/errors';
+import { invalidCourseIdHook } from '@api/utils/id-validation';
 import { invitesRouter } from '@api/routes/course/invite';
 import { katexRouter } from '@api/routes/course/katex';
+import { blockLibraryRouter } from '@api/routes/course/block-library';
 import { lessonRouter } from '@api/routes/course/lesson';
 import { markRouter } from '@api/routes/course/mark';
 import { membersRouter } from '@api/routes/course/people';
@@ -125,11 +127,7 @@ export const courseRouter = new Hono()
   .get('/slug/:slug', zValidator('param', ZCourseGetBySlugParam), async (c) => {
     try {
       const { slug } = c.req.valid('param');
-      const course = await getCourse(undefined, slug);
-
-      if (!course.isPublished) {
-        throw new AppError('Course not found', ErrorCodes.COURSE_NOT_FOUND, 404);
-      }
+      const course = await getCourseLandingPage(slug);
 
       return c.json(
         {
@@ -173,7 +171,7 @@ export const courseRouter = new Hono()
     '/:courseId/enroll',
     authMiddleware,
     enrollRateLimit,
-    zValidator('param', ZCourseEnrollParam),
+    zValidator('param', ZCourseEnrollParam, invalidCourseIdHook),
     zValidator('json', ZCourseEnrollBody),
     async (c) => {
       try {
@@ -465,7 +463,7 @@ export const courseRouter = new Hono()
    * GET /course/:courseId/progress
    * Gets course progress for a profile
    * Query param: profileId (required)
-   * Requires authentication and course membership
+   * Requires course membership; reading another member's progress requires a course team member or org admin
    */
   .get(
     '/:courseId/progress',
@@ -477,7 +475,8 @@ export const courseRouter = new Hono()
       try {
         const { courseId } = c.req.valid('param');
         const { profileId } = c.req.valid('query');
-        const progress = await getCourseProgress(courseId, profileId);
+        const user = c.get('user')!;
+        const progress = await getCourseProgressForRequester({ courseId, requesterId: user.id, profileId });
 
         return c.json(
           {
@@ -515,33 +514,6 @@ export const courseRouter = new Hono()
         );
       } catch (error) {
         return handleError(c, error, 'Failed to evaluate certification');
-      }
-    }
-  )
-  /**
-   * GET /course/:courseId/analytics
-   * Gets course analytics including student progress, completion rates, and grades
-   * Requires authentication and course membership (admin/tutor role)
-   */
-  .get(
-    '/:courseId/analytics',
-    authMiddleware,
-    courseTeamMemberMiddleware,
-    zValidator('param', ZCourseProgressParam),
-    async (c) => {
-      try {
-        const { courseId } = c.req.valid('param');
-        const analytics = await getCourseAnalytics(courseId);
-
-        return c.json(
-          {
-            success: true,
-            data: analytics
-          },
-          200
-        );
-      } catch (error) {
-        return handleError(c, error, 'Failed to fetch course analytics');
       }
     }
   )
@@ -640,7 +612,7 @@ export const courseRouter = new Hono()
     '/:courseId/clone',
     authMiddleware,
     orgTeamMemberMiddleware,
-    zValidator('param', ZCourseCloneParam),
+    zValidator('param', ZCourseCloneParam, invalidCourseIdHook),
     zValidator('json', ZCourseClone),
     async (c) => {
       try {
@@ -691,6 +663,7 @@ export const courseRouter = new Hono()
   .route('/:courseId/compliance', complianceRouter)
   .route('/:courseId/section', sectionRouter)
   .route('/:courseId/lesson', lessonRouter)
+  .route('/:courseId/block-library', blockLibraryRouter)
   .route('/:courseId/exercise', exerciseRouter)
   .route('/:courseId/exam-import', examImportRouter)
   .route('/:courseId/submission', submissionRouter)

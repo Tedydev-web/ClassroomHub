@@ -4,6 +4,7 @@ import { OPERATOR_EMAIL, PRODUCT_NAME } from '@cio/utils/constants';
 export const EMAIL_IDS = [
   'forgotPassword',
   'inviteTeacher',
+  'teamRoleChanged',
   'newsfeedComment',
   'newsfeedPost',
   'onPasswordReset',
@@ -17,6 +18,7 @@ export const EMAIL_IDS = [
   'earlyAdopterReminder',
   'studentLimitReached',
   'studentLimitApproaching',
+  'paymentFailed',
   'contentReportAlert',
   'webhookFailing',
   'webhookDisabled',
@@ -30,6 +32,7 @@ export const EMAIL_IDS = [
   'teacherStudentBuyRequest',
   'teacherStudentJoined',
   'verifyEmail',
+  'profileUpdated',
   'welcome'
 ] as const;
 

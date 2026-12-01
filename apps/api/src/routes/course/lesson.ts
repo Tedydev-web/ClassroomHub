@@ -4,11 +4,13 @@ import {
   ZLessonCommentUpdate,
   ZLessonCommentsQuery,
   ZLessonCompletionUpdate,
+  ZLessonChangeSetUndo,
   ZLessonCreate,
   ZLessonGetParam,
   ZLessonHistoryParam,
   ZLessonHistoryQuery,
   ZLessonListQuery,
+  ZLessonHistoryEntryRestore,
   ZLessonUpdate,
   ZUpdateLessonWatchProgress
 } from '@cio/utils/validation/lesson';
@@ -41,10 +43,16 @@ import { ZLessonDownloadContent } from '@cio/utils/validation/course';
 import { authMiddleware } from '@api/middlewares/auth';
 import { courseMemberMiddleware } from '@api/middlewares/course-member';
 import { courseTeamMemberMiddleware } from '@api/middlewares/course-team-member';
+import { lessonInCourseMiddleware } from '@api/middlewares/lesson-in-course';
+import { restoreLessonToEntry, undoLessonChangeSet } from '@cio/core/services/block/lesson-structure';
+import { restoreLessonBlockVersion } from '@cio/core/services/block/block';
+import { ZBlockVersionRestore } from '@cio/utils/validation/block';
 import { notifyCourseSessionUpdateService } from '@api/services/course/notify-session';
 import { generateLessonPdf } from '@api/utils/lesson';
 import { ensureCourseGroupMemberId } from '@cio/core/services/course/course';
 import { AppError, ErrorCodes, handleError } from '@api/utils/errors';
+import { getEventSource } from '@api/utils/event-source';
+import { lessonBlockRouter } from '@api/routes/course/lesson-block';
 import { lessonLanguageRouter } from '@api/routes/course/lesson-language';
 import { zValidator } from '@hono/zod-validator';
 import {
@@ -121,7 +129,7 @@ export const lessonRouter = new Hono()
       const createdLesson = await createLesson(
         courseId,
         { ...data, courseId },
-        { actorProfileId: c.get('user')?.id ?? null }
+        { actorProfileId: c.get('user')?.id ?? null, createdVia: getEventSource(c) }
       );
       const [lesson] = await hideLessonRecordingsFromLearners(courseId, user.id, [createdLesson]);
 
@@ -502,7 +510,8 @@ export const lessonRouter = new Hono()
   .get(
     '/:lessonId/history',
     authMiddleware,
-    courseMemberMiddleware,
+    courseTeamMemberMiddleware,
+    lessonInCourseMiddleware,
     zValidator('param', ZLessonHistoryParam),
     zValidator('query', ZLessonHistoryQuery),
     async (c) => {
@@ -523,6 +532,81 @@ export const lessonRouter = new Hono()
       }
     }
   )
+  /**
+   * POST /course/:courseId/lesson/:lessonId/history/restore
+   * Restores one text block to a past version. A shared block is first replaced in this
+   * lesson by its own copy, so other lessons keep their current text.
+   */
+  .post(
+    '/:lessonId/history/restore',
+    authMiddleware,
+    courseTeamMemberMiddleware,
+    lessonInCourseMiddleware,
+    zValidator('param', ZLessonHistoryParam),
+    zValidator('json', ZBlockVersionRestore),
+    async (c) => {
+      try {
+        const { lessonId } = c.req.valid('param');
+        const input = c.req.valid('json');
+        const user = c.get('user')!;
+        const restored = await restoreLessonBlockVersion(lessonId, input, { actorProfileId: user.id });
+
+        return c.json({ success: true, data: restored }, 200);
+      } catch (error) {
+        return handleError(c, error, 'Failed to restore lesson version');
+      }
+    }
+  )
+  /**
+   * POST /course/:courseId/lesson/:lessonId/history/restore-lesson
+   * Restores the whole lesson to the moment of one history entry: block order and settings, and
+   * every locale of every text block as saved then.
+   */
+  .post(
+    '/:lessonId/history/restore-lesson',
+    authMiddleware,
+    courseTeamMemberMiddleware,
+    lessonInCourseMiddleware,
+    zValidator('param', ZLessonHistoryParam),
+    zValidator('json', ZLessonHistoryEntryRestore),
+    async (c) => {
+      try {
+        const { lessonId } = c.req.valid('param');
+        const entry = c.req.valid('json');
+        const user = c.get('user')!;
+        const restored = await restoreLessonToEntry(lessonId, entry, { authorId: user.id });
+
+        return c.json({ success: true, data: restored }, 200);
+      } catch (error) {
+        return handleError(c, error, 'Failed to restore lesson');
+      }
+    }
+  )
+  /**
+   * POST /course/:courseId/lesson/:lessonId/history/undo
+   * Reverts one change set (an assistant chat request or a restore) in this lesson, and refuses
+   * when something it touched was edited again afterwards.
+   */
+  .post(
+    '/:lessonId/history/undo',
+    authMiddleware,
+    courseTeamMemberMiddleware,
+    lessonInCourseMiddleware,
+    zValidator('param', ZLessonHistoryParam),
+    zValidator('json', ZLessonChangeSetUndo),
+    async (c) => {
+      try {
+        const { lessonId } = c.req.valid('param');
+        const { changeSetId } = c.req.valid('json');
+        const user = c.get('user')!;
+        const undone = await undoLessonChangeSet({ lessonId, changeSetId, authorId: user.id });
+
+        return c.json({ success: true, data: undone }, 200);
+      } catch (error) {
+        return handleError(c, error, 'Failed to undo lesson change');
+      }
+    }
+  )
   // PDF download route (existing)
   .post('/download/pdf', courseMemberMiddleware, zValidator('json', ZLessonDownloadContent), async (c) => {
     const validatedData = c.req.valid('json');
@@ -539,4 +623,5 @@ export const lessonRouter = new Hono()
       })
     );
   })
-  .route('/:lessonId/language', lessonLanguageRouter);
+  .route('/:lessonId/language', lessonLanguageRouter)
+  .route('/:lessonId/blocks', lessonBlockRouter);

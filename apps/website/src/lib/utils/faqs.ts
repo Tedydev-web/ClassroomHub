@@ -22,7 +22,7 @@ export const faqs = [
   {
     question: 'What kind of team plans does ClassroomHub offer?',
     answer:
-      'ClassroomHub offers a Team plan designed to cater to organizations of any size. Depending on the plan you select, you can invite other teachers into your organization.'
+      'ClassroomHub offers Basic, Early Adopters and Enterprise plans to cater to organizations of any size. Depending on the plan you select, you can invite other teachers into your organization.'
   },
   {
     question: 'Can I try ClassroomHub before I buy it?',

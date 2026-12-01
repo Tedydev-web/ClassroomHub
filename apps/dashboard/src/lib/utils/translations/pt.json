@@ -1,47 +1,21 @@
 {
-  "scorm": {
-    "title": "SCORM",
-    "subtitle": "Import SCORM packages, attach learning content, and review learner results.",
-    "packages": {
-      "heading": "Packages",
-      "description": "Upload a SCORM 1.2 or SCORM 2004 ZIP package.",
-      "drop_label": "Drop a SCORM ZIP here",
-      "drop_help": "One ZIP package",
-      "drop_size": "Up to {size}",
-      "title_label": "Package title",
-      "upload": "Import package",
-      "empty": "No SCORM packages yet.",
-      "delete": "Delete package"
-    },
-    "reports": {
-      "heading": "Learner reports",
-      "description": "Completion, success, scores, and time reported by SCORM content.",
-      "learner": "Learner",
-      "content": "Course / lesson",
-      "status": "Status",
-      "score": "Score",
-      "time": "Time",
-      "empty": "No learner reports yet.",
-      "page": "Page {page} of {totalPages}",
-      "previous": "Previous page",
-      "next": "Next page"
-    }
-  },
   "common": {
     "refresh": "Atualizar",
     "unsaved_changes": {
       "message": "Você tem alterações não salvas. Tem certeza de que deseja sair?",
-      "label": "Alterações não salvas"
+      "label": "Alterações não salvas",
+      "stay": "Ficar",
+      "leave": "Sair sem salvar"
     },
-    "discard": "Descartar",
-    "save_changes": "Salvar alterações",
-    "cancel": "Cancelar",
-    "scroll_to_top": "Voltar ao topo",
     "app_update": {
       "title": "Uma nova versão está disponível.",
       "description": "Recarregue para obter os recursos e correções mais recentes.",
       "reload": "Recarregar"
     },
+    "discard": "Descartar",
+    "save_changes": "Salvar alterações",
+    "cancel": "Cancelar",
+    "scroll_to_top": "Voltar ao topo",
     "delete": "Excluir",
     "restricted_page": {
       "title": "Página restrita",
@@ -65,7 +39,16 @@
         "caption": "Preparando seus cursos, alunos e configurações."
       }
     },
-    "back": "Voltar"
+    "back": "Voltar",
+    "range": {
+      "7d": "Últimos 7 dias",
+      "30d": "Últimos 30 dias",
+      "90d": "Últimos 90 dias",
+      "all": "Todo o tempo",
+      "label": "Intervalo de tempo",
+      "locked": "Faça upgrade para desbloquear este período"
+    },
+    "dismiss": "Dispensar"
   },
   "validations": {
     "generic": {
@@ -119,7 +102,8 @@
     },
     "auth": {
       "password": {
-        "min_char": "Deve ter 8 ou mais caracteres"
+        "min_char": "Deve ter 8 ou mais caracteres",
+        "max_bytes": "Não deve exceder 72 bytes"
       },
       "email": {
         "invalid_email": "Endereço de e-mail inválido"
@@ -276,8 +260,6 @@
       "section_update_failed": "Falha ao atualizar a seção do curso",
       "sections_reordered": "Seções do curso reordenadas com sucesso",
       "sections_reorder_failed": "Falha ao reordenar as seções do curso",
-      "lessons_reordered": "Lições reordenadas com sucesso",
-      "lessons_reorder_failed": "Falha ao reordenar aulas",
       "comment_fetch_failed": "Falha ao buscar comentários da lição",
       "load_more_comments_failed": "Falha ao carregar mais comentários",
       "comment_add_failed": "Falha ao adicionar comentário",
@@ -292,11 +274,13 @@
       },
       "success": {
         "complete_marked": "Marcado como concluído",
+        "complete_unmarked": "Marcado como incompleto",
         "complete_download": "Download completo",
-        "version_restored": "Versão restaurada com sucesso",
-        "complete_unmarked": "Marcado como incompleto"
+        "version_restored": "Versão restaurada com sucesso"
       },
-      "section_deleted": "Seção do curso excluída com sucesso"
+      "section_deleted": "Seção do curso excluída com sucesso",
+      "lessons_reordered": "Lições reordenadas com sucesso",
+      "lessons_reorder_failed": "Falha ao reordenar aulas"
     },
     "attendance": {
       "error": {
@@ -380,12 +364,14 @@
         "successful_integration": "Integração bem-sucedida",
         "successful_deletion": "Integração excluída",
         "update_successful": "Atualização bem-sucedida",
-        "unlocked_all_content": "Todos os itens do curso desbloqueados",
-        "all_content_already_unlocked": "Todo o conteúdo já está desbloqueado",
+        "unlocked_all_content": "Todos os itens do curso foram liberados",
+        "all_content_already_unlocked": "Todo o conteúdo já está liberado",
         "content_grouping_enabled": "Agrupamento de conteúdo ativado",
         "content_grouping_disabled": "Agrupamento de conteúdo desativado",
         "link_generated": "Link do curso atualizado com sucesso",
-        "converted_to_public": "Curso convertido para Público com sucesso"
+        "converted_to_public": "Curso convertido para Público com sucesso",
+        "all_content_required": "Todo o conteúdo marcado como obrigatório",
+        "all_content_optional": "Todo o conteúdo marcado como opcional"
       },
       "info": {
         "conversion_blocked": "Corrija as perguntas abaixo para concluir a conversão para Público."
@@ -458,6 +444,8 @@
       "delete_in_use": "Este vídeo ainda está anexado a uma aula. Remova-o primeiro.",
       "delete_failed": "Falha ao excluir vídeo",
       "added_to_lesson": "Vídeo adicionado à aula",
+      "document_added_to_lesson": "Documento adicionado à lição",
+      "documents_added_to_lesson": "Documentos adicionados à lição",
       "transcript_unavailable": "Transcrição indisponível"
     },
     "tags": {
@@ -542,24 +530,49 @@
         "post_updated": "Postagem atualizada com sucesso"
       }
     },
+    "report": {
+      "success": "Obrigado. Vamos analisar esta denúncia.",
+      "error": "Não foi possível enviar a denúncia. Tente novamente.",
+      "already_submitted": "Já denunciou este conteúdo."
+    },
     "webhooks": {
       "created": "Webhook criado. Copie agora o segredo de assinatura, pois ele é mostrado apenas uma vez.",
       "updated": "Webhook atualizado.",
       "enabled": "Webhook ativado.",
       "disabled": "Webhook desativado.",
-      "saved": "Webhook saved.",
       "deleted": "Webhook deleted.",
       "secret_regenerated": "Segredo de assinatura regenerado. Copie-o agora, pois ele é mostrado apenas uma vez.",
       "test_success": "Evento de teste entregue com sucesso.",
       "test_failed": "O evento de teste falhou. Abra o registro de entregas para ver o motivo.",
       "redelivered": "Evento enfileirado para reenvio.",
+      "saved": "Webhook saved.",
       "test_queued": "Test delivery queued.",
       "redelivery_queued": "Webhook redelivery queued."
     },
-    "report": {
-      "success": "Obrigado. Vamos analisar esta denúncia.",
-      "error": "Não foi possível enviar a denúncia. Tente novamente.",
-      "already_submitted": "Já denunciou este conteúdo."
+    "analytics": {
+      "reminder_sent": "Lembrete enviado",
+      "reminder_not_sent": "Lembrete não enviado: já foi enviado hoje ou o estudante desativou estes e-mails",
+      "reminder_failed": "Não foi possível enviar o lembrete.",
+      "reminders_sending": "Enviando lembretes…",
+      "reminders_sent": "{count, plural, one {# lembrete enviado} other {# lembretes enviados}}",
+      "target_saved": "Meta de estudantes salva",
+      "target_failed": "Não foi possível salvar a meta de estudantes",
+      "target_invalid": "Insira um número inteiro de 1 a 1.000.000",
+      "reminders_truncated": "{count, plural, one {# lembrete enviado} other {# lembretes enviados}}. Há estudantes atrasados demais para um único envio — restrinja o curso para alcançar os demais.",
+      "students_refresh_failed": "Não foi possível atualizar a lista de alunos",
+      "refresh_failed": "Não foi possível atualizar as análises"
+    },
+    "oauth": {
+      "revoked": "Acesso do app removido"
+    },
+    "org_switcher": {
+      "open_academy_failed": "Não foi possível abrir essa academia. Tente novamente."
+    },
+    "zapier": {
+      "removed": "Acesso do Zapier removido",
+      "remove_failed": "Não foi possível remover o acesso do Zapier. Tente novamente.",
+      "redelivered": "{count} eventos com falha na fila para nova entrega",
+      "redeliver_failed": "Não foi possível reenviar eventos com falha"
     }
   },
   "explore": {
@@ -584,7 +597,12 @@
     "any_progress": "Qualquer curso que você iniciar será exibido aqui",
     "not_completed": "Nenhum curso concluído",
     "any_course": "Qualquer curso que você concluir será exibido aqui",
-    "find_courses": "Encontre cursos"
+    "find_courses": "Encontre cursos",
+    "pending_invites": {
+      "title": "Você tem convites para cursos pendentes",
+      "description": "Aceite-os para começar a aprender.",
+      "review": "Ver convites"
+    }
   },
   "certificates": {
     "heading": "Certificados",
@@ -621,10 +639,10 @@
     "enterprise_required": "Este recurso requer um plano Enterprise.",
     "public_api_required": "Faça upgrade para Early Adopter ou Enterprise para acessar a API pública.",
     "unlock_field": "Atualize para desbloquear esta configuração",
-    "webhooks_required": "Faça upgrade para Early Adopter ou Enterprise para usar webhooks."
+    "webhooks_required": "Faça upgrade para Early Adopter ou Enterprise para usar webhooks.",
+    "zapier_required": "O Zapier requer o plano Early Adopter ou Enterprise."
   },
-  "analytics": {
-    "title": "Análises",
+  "student_progress": {
     "courses": "Cursos",
     "progress": "Progresso",
     "progress_description": "{value, number} de {total, number} concluído",
@@ -646,118 +664,15 @@
     "assignment_completion": "Conclusão da tarefa",
     "assignment_completion_description": "Porcentagem de tarefas concluídas",
     "average_grade_description": "Nota média de todas as tarefas concluídas",
-    "students": "Alunos",
     "lessons": "Lições",
     "tutors": "tutores",
     "avg_grade": "Nota média",
-    "completion_rate": "Taxa de conclusão",
-    "student_progress_overview": "Visão geral do progresso do aluno",
-    "student_name": "Nome do Aluno",
     "lessons_completed": "Lições concluídas",
-    "exercises_submitted": "Exercícios enviados",
     "average_grade": "Nota Média",
-    "actions": "Ações",
-    "view_details": "Ver detalhes",
-    "no_students_found": "Nenhum aluno encontrado",
-    "no_students_description": "Ainda não há alunos matriculados neste curso. Os alunos aparecerão aqui assim que ingressarem no curso.",
-    "showing_students": "Mostrando {start} a {end} de {total} alunos",
-    "no_analytics_data": "Sem dados analíticos",
-    "no_analytics_description": "Não foi possível carregar dados analíticos para este curso. Tente novamente mais tarde ou entre em contato com o suporte se o problema persistir.",
     "student": "Aluno",
-    "student_progress_distribution": "Distribuição do progresso dos alunos",
-    "grade_distribution": "Distribuição de notas",
-    "progress_80_plus": "80%+ Progresso",
-    "progress_60_79": "60-79% de progresso",
-    "progress_below_60": "Abaixo de 60% de progresso",
-    "grade_90_plus": "90%+ nota",
-    "grade_80_89": "Nota 80-89%",
-    "grade_70_79": "Nota 70-79%",
-    "grade_below_70": "Nota abaixo de 70%",
-    "number_of_students": "Número de alunos",
-    "progress_range": "Faixa de progresso",
-    "grade_range": "Faixa de notas",
-    "no_progress_data": "Não há dados de progresso disponíveis",
-    "no_grade_data": "Não há dados de notas disponíveis",
     "loading_chart": "Carregando gráfico...",
     "no_data_default": "Não há dados disponíveis",
     "no_data_default_description": "Não há dados para exibir neste momento.",
-    "subtitle": "Entenda como os visitantes descobrem seus cursos e se convertem em alunos.",
-    "refresh": "Atualizar",
-    "popularTypes": {
-      "heading": "Tipos de cursos populares",
-      "description": "Matrículas agrupadas por tipo de curso",
-      "subtitle": "{total} matrículas em todos os tipos",
-      "empty": "Ainda não há dados de inscrição",
-      "course_count": "{count, plural, one {# curso} other {# cursos}}",
-      "views_short": "visualizações",
-      "types": {
-        "SELF_PACED": "Individualizado",
-        "LIVE_CLASS": "Aula ao vivo",
-        "COMPLIANCE": "Conformidade",
-        "PUBLIC": "Público"
-      }
-    },
-    "topCourses": {
-      "heading": "Principais cursos por visualizações",
-      "description": "Cursos classificados por visualizações de página",
-      "subtitle": "Classificados por visualizações de página neste intervalo",
-      "empty": "Ainda não há visualizações de páginas de cursos",
-      "course": "Curso",
-      "views": "Visualizações"
-    },
-    "countries": {
-      "heading": "Principais países",
-      "subtitle": "Total de {total} visitantes",
-      "empty": "Ainda não há dados de localização",
-      "country": "País",
-      "visitors": "Visitantes",
-      "enrollments_short": "matriculado"
-    },
-    "funnel": {
-      "heading": "Funil de conversão",
-      "description": "Desde a primeira visita até a conclusão do curso",
-      "empty": "Ainda não há dados de funil",
-      "step": {
-        "landing_view": "Visualizações de destino",
-        "course_page_view": "Visualizações de páginas do curso",
-        "enrollment_completed": "Inscrições",
-        "course_completed": "Conclusões"
-      }
-    },
-    "trend": {
-      "heading": "Tráfego ao longo do tempo",
-      "description": "Visualizações de página e inscrições por dia",
-      "empty": "Nenhum tráfego no intervalo selecionado",
-      "views": "Visualizações",
-      "enrollments": "Inscrições"
-    },
-    "kpi": {
-      "landing_views": "Visualizações de destino",
-      "unique_visitors": "Visitantes únicos",
-      "course_page_views": "Visualizações de páginas do curso",
-      "enrollments": "Inscrições",
-      "range_description": "No intervalo selecionado"
-    },
-    "range": {
-      "7d": "Últimos 7 dias",
-      "30d": "Últimos 30 dias",
-      "90d": "Últimos 90 dias"
-    },
-    "tabs": {
-      "overview": "Visão geral",
-      "funnel": "Funil",
-      "geography": "Geografia",
-      "course_types": "Tipos de curso"
-    },
-    "course_metrics": {
-      "page_subtitle": "Inscrição, conclusão da lição, notas e progresso por aluno neste curso.",
-      "progress_distribution_card_description": "Quantos alunos se enquadram em cada faixa de conclusão.",
-      "grade_distribution_card_description": "Quantos alunos se enquadram em cada faixa de série.",
-      "students_table_description": "Visão geral classificável com links para perfis de alunos.",
-      "kpi_team_tutors": "{count, plural, one {# tutor na equipe do curso} other {# tutores na equipe do curso}}",
-      "kpi_lessons_exercises": "{count, plural, one {# exercício} other {# exercícios}} mapeados para lições",
-      "kpi_progress_grade": "{grade}% da nota média do exercício entre os alunos matriculados"
-    },
     "exercises_completed": "Exercícios Concluídos",
     "course_progress": "Progresso do curso",
     "just_now": "Agora mesmo",
@@ -817,7 +732,6 @@
       "select_courses": "Selecione cursos específicos",
       "select_courses_placeholder": "Escolha cursos...",
       "send_email": "Enviar e-mail de convite para usuários importados",
-      "submit": "Importar usuários",
       "back": "Voltar ao público",
       "snackbar_success": "{imported} novos convites, {assigned} estudantes existentes com acesso ao curso, {pendingInvitesRenewed} convites pendentes renovados ({emailsSent} e-mails enviados)",
       "snackbar_no_emails": "Insira pelo menos um endereço de e-mail",
@@ -832,6 +746,10 @@
       "csv_hint": "CSV em UTF-8 com uma coluna de e-mail. Até {rows} linhas, 5 MB.",
       "download_template": "Baixe o modelo",
       "paste_hint": "Um endereço por linha ou separado por vírgulas.",
+      "edit_email": "Editar e-mail",
+      "edit_name": "Editar nome",
+      "search_placeholder": "Nome ou e-mail",
+      "search_no_results": "Nenhuma linha corresponde à sua pesquisa.",
       "review": "Revisar",
       "done": "Concluído",
       "count_ready": "{count} prontos",
@@ -852,7 +770,8 @@
       },
       "submit_count": "Importar {count} alunos",
       "result_heading": "{count} alunos importados",
-      "start_over": "Escolha um arquivo diferente"
+      "start_over": "Escolha um arquivo diferente",
+      "submit": "Importar usuários"
     },
     "page_subtitle": "Veja quem pertence à sua organização, quem está aprendendo, quem foi convidado e como entrar em contato.",
     "user_analytics": {
@@ -916,29 +835,21 @@
       "undo_success": "Revertido",
       "confirm_action": {
         "archive": "Arquivar",
-        "deactivate": "Desativar",
-        "reactivate": "Reativar",
         "unarchive": "Desarquivar",
         "delete": "Excluir permanentemente"
       },
       "confirm_body": {
         "archive": "Eles perdem o acesso e liberam uma vaga no seu plano. Você pode desarquivá-los a qualquer momento.",
-        "deactivate": "Eles perdem o acesso, mas mantêm o lugar no seu plano. Você pode reativá-los a qualquer momento.",
-        "reactivate": "Eles recuperam o acesso à sua organização e aos seus cursos.",
         "unarchive": "Eles recuperam o acesso e voltam a ocupar um lugar no seu plano.",
-        "delete": "Isso os remove desta organização e a ação é irreversível. Suas contas, envios e resultados serão mantidos."
+        "delete": "Isso os remove desta organização, dos seus cursos e das suas coortes, e a ação é irreversível. Suas contas e envios serão mantidos; as conclusões de cursos e o progresso nas metas da coorte serão excluídos."
       },
       "confirm_title": {
         "archive": "Arquivar {count} alunos?",
-        "deactivate": "Desativar {count} alunos?",
-        "reactivate": "Reativar {count} alunos?",
         "unarchive": "Desarquivar {count} alunos?",
         "delete": "Remover permanentemente {count} alunos?"
       },
       "action": {
         "archive": "Arquivar {count} alunos",
-        "deactivate": "Desativar {count} alunos",
-        "reactivate": "Reativar {count} alunos",
         "unarchive": "Desarquivar {count} alunos",
         "delete": "Excluir {count} alunos"
       },
@@ -954,7 +865,6 @@
     "filter": {
       "status": "Status do membro",
       "status_active": "Ativo",
-      "status_deactivated": "Desativado",
       "status_archived": "Arquivado",
       "last_login": "Último login",
       "last_activity": "Última atividade",
@@ -1044,6 +954,7 @@
         "cover_image": "Imagem da capa",
         "optional_image": "Esta imagem opcional aparecerá na sua página de boas-vindas. Se você incluir um, ele deverá ter pelo menos 280 x 200",
         "replace": "Substituir",
+        "remove": "Remover",
         "del": "Excluir",
         "course_details": "Detalhes do curso",
         "course_title": "Título do curso",
@@ -1051,20 +962,24 @@
         "placeholder": "Escreva aqui a descrição do seu curso",
         "course_title_placeholder": "Escreva o título do curso aqui",
         "setup_landing_for_link": "Configure a página de destino para obter o link do curso",
+        "setup_landing_page": "Configurar a página de destino",
         "coming_soon": "Em breve",
         "link": "Link do curso",
         "grading": "Classificação",
         "reports": "Disponibilizar relatórios de notas para aulas",
         "disabled": "Desativado",
         "enabled": "Habilitado",
-        "order": "Guia Solicitar aulas",
-        "drag": "Arraste e solte os rótulos para reordenar suas guias de materiais",
         "content_grouping_title": "Agrupamento de conteúdo",
         "content_grouping_description": "Aulas e exercícios em grupo por seção na lista de conteúdo.",
         "progression_mode_title": "Progressão do aluno",
-        "progression_mode_description": "Controle se os alunos podem acessar todo o conteúdo desbloqueado ou se devem completar os itens em ordem. A conclusão da exibição do vídeo rastreia apenas os vídeos enviados.",
-        "progression_mode_free": "Livre — conteúdo desbloqueado é acessível",
-        "progression_mode_sequential": "Sequencial — concluir itens anteriores para desbloquear o próximo",
+        "progression_mode_free": "Livre — os alunos podem abrir qualquer item liberado",
+        "progression_mode_sequential": "Sequencial — os alunos concluem cada item obrigatório antes que o próximo seja aberto",
+        "comments": {
+          "title": "Comentários das aulas",
+          "description": "Permita que os alunos vejam e adicionem comentários nas aulas deste curso. Os comentários ainda podem ser desativados em aulas individuais.",
+          "enabled": "Comentários ativados para este curso",
+          "disabled": "Comentários desativados para este curso"
+        },
         "lesson_download": "Lições baixadas",
         "available": "Disponibilizar a Lição para Download em PDF para alunos matriculados",
         "course_download": "Download do curso",
@@ -1075,6 +990,12 @@
         "access_people": "Pessoas",
         "publish": "Publicar curso",
         "determines": "Isso determina se o seu curso será exibido na sua página de destino",
+        "private": {
+          "label": "Curso privado",
+          "description": "Oculto na sua página inicial, em explorar e na pesquisa. Os alunos só podem acessar este curso quando você os matricula.",
+          "public_type_blocked": "Um tipo de curso público fica aberto a qualquer pessoa com o link, por isso não pode ser privado.",
+          "badge": "Privado"
+        },
         "published": "Publicado",
         "unpublished": "Não publicado",
         "type": "Tipo de curso",
@@ -1098,7 +1019,6 @@
         },
         "compliance": "Conformidade",
         "public": "Público",
-        "convert_to_public_blocked": "Os cursos públicos exigem apenas perguntas com avaliação automática.",
         "fix_blocking_questions": "Corrigir perguntas de bloqueio",
         "slug": {
           "label": "Slug de URL",
@@ -1108,7 +1028,7 @@
         },
         "callout": {
           "legend": "Chamada pública do curso",
-          "description": "Mostrado na parte inferior de cada lição e no lugar dos itens bloqueados. Use-o para direcionar os alunos ao seu site ou a um curso pago.",
+          "description": "Mostrado na parte inferior de cada lição e no lugar dos itens que você ainda não liberou. Use-o para direcionar os alunos ao seu site ou a um curso pago.",
           "title_label": "Título",
           "title_placeholder": "Quer se aprofundar nisso?",
           "description_label": "Descrição",
@@ -1134,34 +1054,26 @@
           "description": "Personalize o e-mail que os alunos recebem após a inscrição. Adicione uma nota pessoal, instruções ou um link de sessão ao vivo.",
           "placeholder": "Escreva a mensagem de boas-vindas que os alunos recebem quando se matriculam…"
         },
-        "locked_content": {
-          "title": "{count} itens do curso estão bloqueados",
-          "description": "Os alunos inscritos não poderão fazer aulas ou exercícios bloqueados até que você os desbloqueie.",
-          "description_live": "Aulas e exercícios bloqueados permanecem ocultos aos alunos até que você os desbloqueie – o que é útil se você liberar conteúdo semana após semana.",
-          "unlock_all": "Desbloquear tudo"
-        },
-        "certificate_deadline_required": "Defina primeiro o prazo do certificado",
-        "certificate_deadline_required_description": "Os cursos de conformidade exigem um prazo de certificado antes que os alunos possam ser inscritos. Defina um prazo nas configurações do certificado antes de publicar.",
-        "go_to_certificate_settings": "Ir para as configurações do certificado",
-        "generate_link": "Gerar novo link",
-        "open_link": "Abrir link em nova aba",
-        "copy_link": "Copiar link",
-        "go_to_completion_deadline": "Ir para o prazo de conclusão",
-        "completion_deadline_label": "Prazo para conclusão do curso",
-        "completion_deadline_helper": "Os alunos devem concluir o curso antes desta data e hora (hora local). Deixe em branco para não definir um prazo.",
-        "comments": {
-          "title": "Comentários das aulas",
-          "description": "Permita que os alunos vejam e adicionem comentários nas aulas deste curso. Os comentários ainda podem ser desativados em aulas individuais.",
-          "enabled": "Comentários ativados para este curso",
-          "disabled": "Comentários desativados para este curso"
-        },
-        "remove": "Remover",
-        "setup_landing_page": "Configurar a página de destino",
         "general_card_title": "Geral",
         "content_card_title": "Conteúdo",
         "access_card_title": "Acesso",
+        "locked_content": {
+          "title": "{count} itens do curso ainda não foram liberados",
+          "description": "Os alunos matriculados não podem abrir estas lições ou exercícios até que você os libere.",
+          "description_live": "Os alunos não podem abrir lições e exercícios não liberados até que você os libere — útil se você libera conteúdo semana a semana.",
+          "unlock_all": "Liberar todos"
+        },
+        "certificate_deadline_required": "Defina primeiro o prazo do certificado",
+        "go_to_certificate_settings": "Ir para as configurações do certificado",
+        "completion_deadline_label": "Prazo para conclusão do curso",
+        "completion_deadline_helper": "Os alunos devem concluir o curso antes desta data e hora (hora local). Deixe em branco para não definir um prazo.",
+        "go_to_completion_deadline": "Ir para o prazo de conclusão",
+        "generate_link": "Gerar novo link",
+        "open_link": "Abrir link em nova aba",
+        "copy_link": "Copiar link",
         "question_in_exercise": "Em \"{exercise}\"",
         "fix_question": "Editar",
+        "convert_to_public_blocked": "Os cursos públicos exigem apenas perguntas com avaliação automática.",
         "convert_to_public_blocked_desc": "Os exercícios em um curso público são avaliados automaticamente no navegador, por isso oferecemos suporte apenas a perguntas com avaliação automática. Remova ou substitua as seguintes perguntas antes de converter este curso para Público:",
         "fix_in_exercise": "Corrigir no exercício",
         "cancel_conversion": "Cancelar conversão",
@@ -1194,8 +1106,10 @@
         },
         "fix": "Corrigir",
         "save_changes_to_fix_questions": "Salve suas alterações não salvas antes de prosseguir para a seção de correção de perguntas.",
+        "certificate_deadline_required_description": "Os cursos de conformidade exigem um prazo de certificado antes que os alunos possam ser inscritos. Defina um prazo nas configurações do certificado antes de publicar.",
+        "progression_mode_description": "Controle se os alunos podem abrir qualquer item liberado ou devem concluir os itens em ordem. A conclusão por visualização de vídeo só acompanha vídeos enviados.",
         "allow_markdown_export": "Permitir que os alunos copiem as páginas das lições como Markdown",
-        "allow_markdown_export_description": "Quando ativado, as páginas públicas das lições mostram um botão Copiar página que exporta o conteúdo da lição (excluindo vídeos) como Markdown. Isso também publica um URL público de Markdown para cada lição desbloqueada.",
+        "allow_markdown_export_description": "Quando ativado, as páginas públicas das lições mostram um botão Copiar página que exporta o conteúdo da lição (excluindo vídeos) como Markdown. Isso também publica um URL público de Markdown para cada lição liberada.",
         "live_session_reminders": {
           "legend": "Lembretes de sessão por e-mail",
           "description": "Escolha quando os alunos inscritos recebem um e-mail com o link de participação antes de cada sessão ao vivo.",
@@ -1309,7 +1223,10 @@
           "enrolled_success": "Você está inscrito neste curso.",
           "enrolled_verify_email": "Você está inscrito! Verifique seu e-mail para acessar este curso.",
           "student_limit_reached": "{orgName} atingiu sua capacidade de alunos. Entre em contato com o administrador da sua organização.",
-          "members_only": "Apenas membros desta organização podem se inscrever. Solicite um convite a um administrador."
+          "members_only": "Apenas membros desta organização podem se inscrever. Solicite um convite a um administrador.",
+          "invite_restricted_email": "Este convite foi enviado para {inviteEmail}, mas você está conectado como {currentEmail}. Saia e continue com o e-mail convidado.",
+          "invite_restricted": "Este convite é restrito a outra conta. Saia e continue com a conta convidada.",
+          "switch_account": "Sair e trocar de conta"
         },
         "pricing_section": {
           "free": "Grátis",
@@ -1510,6 +1427,12 @@
         "you": "Você",
         "pending": "Pendente",
         "name": "Nome",
+        "progress": "Progresso",
+        "stage": "Etapa",
+        "last_login_at": "Último login",
+        "enrolled_at": "Matriculado em",
+        "certificate_earned": "Certificado obtido",
+        "not_started": "Não iniciado",
         "role": "Função",
         "action": "Ação",
         "feedback": "E-mail copiado para a área de transferência",
@@ -1616,6 +1539,12 @@
           "no_matching_existing_students": "Nenhum aluno da organização corresponde à sua pesquisa.",
           "notify_existing_students": "Enviar e-mail de acesso ao curso",
           "grant_access": "Conceder acesso",
+          "grant_access_modal": {
+            "title": "Conceder acesso ao aluno",
+            "description": "Conceda acesso a {email} a este curso. Enviaremos um e-mail de convite para que a pessoa entre na sua organização e se inscreva neste curso.",
+            "cancel": "Cancelar",
+            "send_invite": "Enviar convite"
+          },
           "invite_new_students_title": "Convidar novos alunos",
           "invite_new_students_description": "Convide novas pessoas para sua organização e pré-atribua-as a este curso. Elas criarão uma conta, aceitarão o convite e terão acesso.",
           "invite_new_students": "Convidar alunos",
@@ -1641,7 +1570,7 @@
           "audit_actor": "Ator",
           "audit_ip": "PI",
           "scan_qr": "Escanear QR",
-          "classroomhub_brand": "ClassroomHub.com",
+          "classroomio_brand": "ClassroomHub.com",
           "snackbar_invite_link_copied": "Link de convite copiado",
           "snackbar_invite_link_regenerated": "Um novo link de convite foi gerado",
           "snackbar_failed_generate_link": "Falha ao gerar link de convite",
@@ -1660,13 +1589,7 @@
             "custom": "Personalizado"
           },
           "student_limit_reached": "Você atingiu o limite de alunos do seu plano. Atualize para convidar mais alunos.",
-          "grant_access_modal": {
-            "title": "Conceder acesso ao aluno",
-            "description": "Conceda acesso a {email} a este curso. Enviaremos um e-mail de convite para que a pessoa entre na sua organização e se inscreva neste curso.",
-            "cancel": "Cancelar",
-            "send_invite": "Enviar convite"
-          },
-          "classroomio_brand": "ClassroomHub.com"
+          "classroomhub_brand": "ClassroomHub.com"
         },
         "learner": "Aluno",
         "views": {
@@ -1700,13 +1623,7 @@
           "not_earned": "Não ganho",
           "no_login_since": "Sem login desde",
           "joined_within": "Juntou-se dentro"
-        },
-        "progress": "Progresso",
-        "stage": "Etapa",
-        "last_login_at": "Último login",
-        "enrolled_at": "Matriculado em",
-        "certificate_earned": "Certificado obtido",
-        "not_started": "Não iniciado"
+        }
       },
       "marks": {
         "title": "Marcas",
@@ -1792,6 +1709,9 @@
         "drag": "arraste um cartão para reordenar",
         "no_lesson": "Ainda não há aulas",
         "share_your_knowledge": "Compartilhe seu conhecimento com o mundo criando aulas envolventes. Comece clicando no botão Adicionar.",
+        "empty_title": "Este curso está vazio",
+        "empty_description": "Adicione uma lição, um exercício ou um certificado para começar a criá-lo.",
+        "empty_drawer_certificates": "Certificados",
         "add_content": "Adicionar conteúdo",
         "add_content_description": "Selecione o tipo de conteúdo que deseja adicionar.",
         "add_content_details": "Preencha os detalhes deste conteúdo.",
@@ -1809,7 +1729,7 @@
         "add_content_lesson_title_placeholder": "por exemplo, Introdução às variáveis",
         "content_menu": {
           "label": "Opções de conteúdo",
-          "unlock_all": "Desbloquear todo o conteúdo",
+          "unlock_all": "Liberar todo o conteúdo",
           "enable_grouping": "Ativar agrupamento de conteúdo",
           "disable_grouping": "Desativar agrupamento de conteúdo"
         },
@@ -1834,7 +1754,6 @@
           "title": "Histórico de versões",
           "fetch_more_versions": "Buscar mais versões",
           "current_version": "Versão atual",
-          "restore_version": "Restaurar esta versão",
           "edit_count": "{count, plural, one {# edição} other {# edições}}",
           "today": "Hoje",
           "yesterday": "Ontem",
@@ -1844,7 +1763,46 @@
             "auto": "Salvamento automático",
             "manual": "Versão salva",
             "publish": "Publicado"
-          }
+          },
+          "block_label": "Bloco de texto {number} de {count}",
+          "restore_failed": "Não foi possível restaurar esta versão",
+          "shared_restore_hint": "Este bloco de texto é compartilhado com outras lições. A restauração dá a esta lição uma cópia própria e as outras lições mantêm o texto atual.",
+          "structure_change": "Estrutura",
+          "restore_lesson_failed": "Não foi possível restaurar a lição",
+          "undo_change": "Desfazer",
+          "by_assistant": "Assistente",
+          "by_restore": "Restaurar",
+          "by_ai_client": "Cliente de IA",
+          "by_api": "API",
+          "change_added": "Adicionado {name}",
+          "change_removed": "{name} removido",
+          "change_moved": "Mudou {name}",
+          "change_edited": "{name} alterado",
+          "block_type": {
+            "note": "bloco de texto",
+            "video": "vídeo",
+            "slides": "diapositivos",
+            "document": "documento",
+            "image": "imagem",
+            "chart": "gráfico",
+            "flashcards": "flashcards",
+            "tabs": "abas",
+            "multiple_choice": "pergunta de múltipla escolha",
+            "process": "processo",
+            "html": "página HTML"
+          },
+          "change_kind": {
+            "added": "Adicionado",
+            "removed": "Removido",
+            "moved": "Movido",
+            "edited": "Alterado"
+          },
+          "restore_version": "Restaurar este bloco",
+          "restore_lesson": "Restaurar a lição inteira",
+          "undo_failed": "Não foi possível desfazer esta alteração. Se algo alterado foi editado posteriormente, restaure a versão desejada.",
+          "removed_block_label": "Bloco de texto removido",
+          "restore_lesson_confirm": "Substituir a lição inteira por esta versão?",
+          "structure_state": "Ponto de partida: como os blocos da aula foram dispostos antes da primeira alteração registrada."
         },
         "comments": {
           "title": "Comentários",
@@ -1853,10 +1811,16 @@
           "placeholder": "O que você acha desta lição?",
           "comment_btn": "Comentário",
           "cancel_btn": "Cancelar",
-          "load_more_btn": "Carregar mais",
           "comment_error": "Falha ao postar comentário. Por favor, tente novamente.",
           "edit": "Editar",
-          "delete": "Excluir"
+          "delete": "Excluir",
+          "save_btn": "Salvar",
+          "unknown_user": "Desconhecido",
+          "actions": "Ações de comentários",
+          "read_more": "Leia mais",
+          "show_less": "Mostrar menos",
+          "see_all": "Ver todos os comentários ({count})",
+          "show_more": "Mostrar mais comentários"
         },
         "exercises": {
           "heading": "Todos os exercícios",
@@ -1866,6 +1830,16 @@
           "chill": "relaxe com os garotos grandes",
           "add_exercise": "Compartilhe seu conhecimento com o mundo criando exercícios envolventes. Adicione um exercício agora.",
           "all_exercises": {
+            "draft_recovery": "Um rascunho não salvo foi encontrado para este exercício. Você gostaria de restaurá-lo?",
+            "remote_update": {
+              "merged_title": "Alterações do Assistente combinadas",
+              "merged_description": "As suas edições não guardadas foram preservadas enquanto as alterações do Assistente eram adicionadas.",
+              "conflict_title": "Rever alterações do Assistente",
+              "conflict_description": "O Assistente alterou {count} item(ns) que também editou. A sua versão está preservada por enquanto.",
+              "keep_mine": "Manter as minhas edições",
+              "use_assistant": "Usar alterações do Assistente",
+              "dismiss": "Fechar"
+            },
             "heading": "Todos os exercícios",
             "questions": "Perguntas",
             "submissions": "Envios",
@@ -1916,7 +1890,8 @@
                 "passed": "Aprovado",
                 "not_passed": "Não aprovado",
                 "no_submission_title": "Este usuário não tem nenhuma submissão para este exercício.",
-                "no_submission_description": "As submissões aparecerão aqui assim que este aluno concluir o exercício."
+                "no_submission_description": "As submissões aparecerão aqui assim que este aluno concluir o exercício.",
+                "optional": "Opcional"
               },
               "summary": {
                 "heading": "Resumo",
@@ -2370,21 +2345,11 @@
               "collapse_section": "Recolher seção",
               "expand_section": "Expandir seção"
             },
-            "learner_display": {
-              "label": "Exibição de perguntas",
-              "one_question": "Mostrar uma pergunta",
-              "all_questions": "Mostrar todas as perguntas"
-            },
             "more": "Ações",
             "settings_completion_policy": "Regra de conclusão",
             "settings_completion_submitted": "Enviado – qualquer envio conta",
             "settings_completion_passed": "Aprovado – pontuação mínima exigida",
             "settings_pass_threshold": "Limite de aprovação (%)",
-            "settings_section_display": "Exibição de perguntas da seção",
-            "settings_section_display_helper": "Escolha se os alunos trabalham uma pergunta ou toda a seção de uma vez.",
-            "settings_section_display_one_question": "Uma pergunta por vez",
-            "settings_section_display_all_questions": "Todas as perguntas da seção",
-            "settings_section_display_learner_choice": "Permitir que os alunos escolham",
             "notify": {
               "action": "Notificar os alunos",
               "sending": "Notificando os alunos…",
@@ -2396,21 +2361,6 @@
             "settings_manual_grading_warning": "Envios avaliados manualmente precisam ser avaliados antes de poderem contar como aprovados.",
             "settings_single_attempt_warning": "Com uma tentativa, estudantes reprovados precisam de ação do instrutor antes de continuar.",
             "settings_existing_submissions_warning": "Alterar os critérios de aprovação pode afetar conclusões e progressões existentes.",
-            "settings_assignment": "Atribuir exercício",
-            "settings_assignment_helper": "Escolha se todos os alunos ou apenas os selecionados podem acessar este exercício.",
-            "settings_assignment_all": "Todos os alunos",
-            "settings_assignment_selected": "Alunos selecionados",
-            "settings_assignment_empty": "Não há alunos inscritos neste curso.",
-            "settings_assignment_required": "Selecione pelo menos um aluno.",
-            "settings_assignment_load_failed": "Não foi possível carregar as configurações de atribuição. O salvamento está desativado para proteger a atribuição existente.",
-            "settings_assignment_retry": "Tentar novamente",
-            "settings_save_failed": "Não foi possível salvar as configurações do exercício. Suas alterações continuam disponíveis para nova tentativa.",
-            "settings_assignment_save_failed": "Não foi possível salvar as configurações de atribuição. Suas alterações continuam disponíveis para nova tentativa.",
-            "settings_partial_save_failed": "As configurações do exercício foram salvas, mas as de atribuição não. Tente novamente para salvar as alterações restantes.",
-            "settings_assignment_removal_title": "Remover alunos atribuídos?",
-            "settings_assignment_removal_description": "Isso remove deste exercício {students} alunos que têm {submissions} envios existentes. Os envios serão mantidos.",
-            "settings_assignment_removal_cancel": "Cancelar",
-            "settings_assignment_removal_confirm": "Salvar e remover",
             "question_auto_graded_badge": "Avaliação automática",
             "question_manual_grading_badge": "Avaliação manual",
             "guard": {
@@ -2430,6 +2380,33 @@
               "question_fallback": "Pergunta {number}",
               "zero_points_field": "A conclusão aprovada precisa de pelo menos um ponto disponível."
             },
+            "settings_completion_none": "Nenhum – opcional",
+            "settings_completion_none_helper": "Este exercício não bloqueia a progressão do curso e não é necessário para conclusão do curso ou certificados.",
+            "learner_display": {
+              "label": "Exibição de perguntas",
+              "one_question": "Mostrar uma pergunta",
+              "all_questions": "Mostrar todas as perguntas"
+            },
+            "settings_section_display": "Exibição de perguntas da seção",
+            "settings_section_display_helper": "Escolha se os alunos trabalham uma pergunta ou toda a seção de uma vez.",
+            "settings_section_display_one_question": "Uma pergunta por vez",
+            "settings_section_display_all_questions": "Todas as perguntas da seção",
+            "settings_section_display_learner_choice": "Permitir que os alunos escolham",
+            "settings_assignment": "Atribuir exercício",
+            "settings_assignment_helper": "Escolha se todos os alunos ou apenas os selecionados podem acessar este exercício.",
+            "settings_assignment_all": "Todos os alunos",
+            "settings_assignment_selected": "Alunos selecionados",
+            "settings_assignment_empty": "Não há alunos inscritos neste curso.",
+            "settings_assignment_required": "Selecione pelo menos um aluno.",
+            "settings_assignment_load_failed": "Não foi possível carregar as configurações de atribuição. O salvamento está desativado para proteger a atribuição existente.",
+            "settings_assignment_retry": "Tentar novamente",
+            "settings_save_failed": "Não foi possível salvar as configurações do exercício. Suas alterações continuam disponíveis para nova tentativa.",
+            "settings_assignment_save_failed": "Não foi possível salvar as configurações de atribuição. Suas alterações continuam disponíveis para nova tentativa.",
+            "settings_partial_save_failed": "As configurações do exercício foram salvas, mas as de atribuição não. Tente novamente para salvar as alterações restantes.",
+            "settings_assignment_removal_title": "Remover alunos atribuídos?",
+            "settings_assignment_removal_description": "Isso remove deste exercício {students} alunos que têm {submissions} envios existentes. Os envios serão mantidos.",
+            "settings_assignment_removal_cancel": "Cancelar",
+            "settings_assignment_removal_confirm": "Salvar e remover",
             "assessment_item": {
               "add": "Add advanced question",
               "add_statement": "Adicionar afirmação",
@@ -2542,12 +2519,6 @@
           }
         },
         "materials": {
-          "body_heading": "Nenhuma nota, vídeo ou slide adicionado para esta lição ainda",
-          "body_content": "Compartilhe seu conhecimento com seus alunos criando conteúdo envolvente. Comece clicando em",
-          "get_started": "Comece",
-          "no_content": "Sem conteúdo",
-          "no_translation": "Nenhuma tradução para o idioma selecionado",
-          "button": "botão",
           "show_transcript": "Mostrar transcrição",
           "summarize_lesson": "Resumir lição",
           "summarize_lesson_prompt": {
@@ -2557,63 +2528,38 @@
           },
           "button_done": "Concluído",
           "tabs": {
-            "settings": {
-              "title": "Configurações"
-            },
             "document": {
-              "title": "Documentos",
-              "add_document": "Adicionar documento",
-              "no_document": "Nenhum documento enviado ainda",
-              "view_document": "Ver documento",
-              "download": "Baixar",
-              "upload_document": "Carregar documento",
               "upload_title": "Carregar documento",
-              "upload_description": "Carregue arquivos PDF, DOCX ou DOC. Tamanho máximo: 5MB",
+              "upload_description": "Carregue arquivos PDF, DOCX, DOC, CSV, XLSX, XLS, IPYNB ou PY",
+              "up_to_size_each": "(até {size} cada)",
+              "uploading_progress": "Carregando {percent}%",
+              "queued": "Aguardando",
+              "completed": "Concluído",
+              "failed": "Falhou",
+              "finish": "Concluir",
+              "max_files_error": "Você pode carregar até {count} arquivos por vez.",
+              "size_progress": "{uploaded} de {total}",
               "drag_drop": "Arraste e solte seu documento aqui",
-              "or": "ou",
-              "choose_file": "Escolha arquivo",
-              "cancel": "Cancelar",
-              "uploading": "Fazendo upload...",
-              "upload_success": "Documento enviado com sucesso!",
               "upload_error": "Falha ao carregar o documento",
-              "file_type_error": "Tipo de arquivo não suportado. Faça upload de arquivos PDF, DOCX ou DOC.",
+              "file_type_error": "Tipo de arquivo não suportado. Faça upload de arquivos PDF, DOCX, DOC, CSV, XLSX, XLS, IPYNB ou PY.",
               "file_size_error": "Tamanho do arquivo muito grande. O tamanho máximo é {size}.",
-              "type": "Tipo",
-              "size": "Tamanho",
-              "upload_error_title": "Erro ao carregar",
-              "upload_error_message": "Formato de arquivo incompatível ou falha no upload",
-              "upload_error_try_again": "Tente novamente com um arquivo de documento válido",
-              "try_again": "Tente novamente",
               "upgrade": "Atualize seu plano para fazer upload de documentos",
-              "cancel_upload": "Cancelar upload",
-              "upload_cancelled": "Upload cancelado pelo usuário",
-              "downloading": "Baixando...",
-              "download_success": "Documento baixado com sucesso",
-              "download_error": "Falha ao baixar o documento",
-              "view_pdf": "Ver PDF",
-              "remove_document": "Remover documento",
-              "delete": "Excluir",
-              "page_of": "Página {page} de {total}",
-              "loading_pdf": "Carregando PDF...",
-              "failed_to_load_pdf": "Falha ao carregar o documento PDF",
-              "failed_to_render_pdf": "Falha ao renderizar a página PDF",
-              "use_arrow_keys": "Use as teclas de seta para navegar, +/- para ampliar ou clique nos controles acima. O clique com o botão direito está desativado.",
-              "empty_title": "Ainda não há documentos",
-              "empty_description": "Faça upload de documentos para compartilhar com seus alunos",
-              "attachments_heading": "Anexos",
-              "file_count": "{count, plural, one {# arquivo} other {# arquivos}}",
-              "view_file": "Ver arquivo",
-              "reorder_file": "Reordenar arquivo"
+              "no_library_documents": "Nenhum documento disponível na sua biblioteca de mídia",
+              "selected_count": "{count} selecionados",
+              "clear_selection": "Limpar",
+              "add_one_file": "Adicionar 1 arquivo",
+              "add_files": "Adicionar {count} arquivos",
+              "remove_document": "Remover documento"
             },
             "video": {
-              "title": "Vídeo",
               "embed_link": "Incorporar link",
               "upload": "Enviar",
               "library": "Biblioteca",
-              "button": "Adicionar/editar vídeo(s)",
               "remove_video": "Remover vídeo",
               "add_video": {
                 "title": "Adicionar um vídeo",
+                "single_description": "Este vídeo preenche a aba que você está editando. Adicione um único vídeo.",
+                "single_link_only": "Cole um único link. Cada aba comporta apenas um vídeo.",
                 "add_by": "Adicionar por",
                 "youtube_link": "Link do YouTube",
                 "videos_added": "Vídeos adicionados",
@@ -2636,7 +2582,8 @@
                 "search_library_action": "Pesquisar",
                 "loading_library": "Carregando biblioteca de mídia...",
                 "no_library_videos": "Nenhum vídeo disponível na sua biblioteca de mídia",
-                "add_from_library": "Adicionar da biblioteca",
+                "add_from_library": "Adicionar",
+                "upload_not_finished": "Envio não concluído. Este vídeo ainda não tem arquivo, por isso não pode ser adicionado.",
                 "cancel_upload": "Cancelar upload",
                 "upload_cancelled": "Upload cancelado pelo usuário",
                 "max_files": "{count, plural, one {You can upload # file} other {You can upload # files}}",
@@ -2677,8 +2624,6 @@
                 "vimeo_privacy_error_domain_suffix": "está permitido nas configurações do vídeo)",
                 "vimeo_privacy_error_other_hint": "Outras configurações de privacidade do Vimeo"
               },
-              "empty_title": "Ainda não há vídeos",
-              "empty_description": "Adicione vídeos do YouTube, upload ou sua biblioteca de mídia",
               "google_drive": "Google Drive",
               "generate_transcript": "Gerar transcrição",
               "transcript_in_progress": "Obtendo transcrição…",
@@ -2732,11 +2677,6 @@
               "title": "Slide",
               "slide_link": "Link do slide",
               "helper_message": "Você pode incorporar Apresentações Google ou Apresentação Canva",
-              "button": "Adicionar slide",
-              "remove_slide": "Remover slide",
-              "menu_aria": "Ações do slide",
-              "empty_title": "Ainda não há slides",
-              "empty_description": "Incorpore Google Slides, Canva, PowerPoint, Keynote, Figma, Prezi, Pitch, Gamma, SlideShare ou Beautiful.ai",
               "add_slide": {
                 "title": "Adicionar um slide",
                 "search": "Pesquisar plataformas",
@@ -2747,7 +2687,9 @@
                 "preview": "Pré-visualização",
                 "embed_ready": "Incorporação pronta",
                 "invalid_embed": "Cole o código iframe completo desta plataforma.",
-                "unsupported": "Essa incorporação é de uma plataforma que ainda não suportamos."
+                "unsupported": "Essa incorporação é de uma plataforma que ainda não suportamos.",
+                "platform_mismatch": "Este é um embed do {detected}, não do {selected}.",
+                "preview_in_platform": "Pré-visualizar no {platform}"
               },
               "platforms": {
                 "google-slides": {
@@ -2810,17 +2752,334 @@
                   "step_2": "Click Get Embed Code.",
                   "step_3": "Paste the iframe embed code here."
                 }
-              },
-              "frame_title": "{platform} ({index} de {total})"
+              }
             },
             "note": {
-              "title": "Nota",
-              "placeholder": "Escreva sua nota de aula aqui",
-              "ai": {
-                "outline": "Gerar esboço da lição",
-                "note": "Gerar nota de aula",
-                "activities": "Gerar atividades de aula"
+              "placeholder": "Escreva sua nota de aula aqui"
+            }
+          },
+          "blocks": {
+            "add_content": "Adicionar conteúdo",
+            "ask_ai_instead": "Perguntar à IA",
+            "example": "Exemplo",
+            "change_type": "Alterar {type}",
+            "edit_type": "Editar {type}",
+            "remove": "Remover bloco",
+            "move_up": "Suba",
+            "move_down": "Desça",
+            "actions": "Ações de bloqueio",
+            "drag": "Arraste para reordenar",
+            "drag_hint": "Arraste a alça de um bloco para reordená-lo. Você também pode usar as opções \"Mover para cima\" e \"Mover para baixo\" no menu correspondente.",
+            "dismiss_hint": "Ignorar dica de reordenação",
+            "empty_title": "O que vai nesta aula?",
+            "empty_description": "Escolha um bloco para começar. Você pode adicionar mais a qualquer momento.",
+            "empty_note": "Esta nota está vazia.",
+            "scroll_rail": "Blocos de aula",
+            "save_failed": "Não foi possível salvar esta alteração, então o bloco foi restaurado. {reason}",
+            "go_to_block": "Vá para o bloco {index}",
+            "image": {
+              "upload": "Carregar imagem",
+              "upload_error": "Não foi possível carregar a imagem. Tente novamente.",
+              "change": "Alterar imagem",
+              "settings": "Configurações de imagem",
+              "alt": "Texto alternativo",
+              "alt_placeholder": "Descreva a imagem para alunos que utilizam tecnologia assistiva.",
+              "fit": "Ajustar",
+              "fit_cover": "Preencher",
+              "fit_contain": "Ajustar"
+            },
+            "html": {
+              "dialog_title": "Adicionar HTML",
+              "add_tab": "Adicionar",
+              "code_tab": "Colar código",
+              "upload": "Enviar arquivo HTML",
+              "upload_hint": "Ou arraste e solte aqui",
+              "create_with_ai": "Criar com IA",
+              "describe_placeholder": "Ou descreva sua ideia...",
+              "beta": "Beta",
+              "generate": "Gerar",
+              "generating": "Gerando sua página. Isso pode levar um minuto…",
+              "remove_template": "Remover modelo",
+              "insert": "Inserir",
+              "tip_label": "Dica enquanto você espera",
+              "tip_position": "Dica {current} de {total}",
+              "tips": {
+                "sidebar_drag": "Arraste seções e aulas na barra lateral do curso para reordená-las.",
+                "block_preview": "Passe o mouse sobre um bloco em Todos os blocos para ver uma prévia de como ele funciona.",
+                "more_blocks": "As aulas podem ter mais do que notas. Abra Todos os blocos para abas, flashcards, gráficos, slides e mais.",
+                "ask_ai": "Pressione {modifier}+I em uma aula para pedir à IA que escreva ou altere conteúdo.",
+                "mode_toggle": "Pressione {modifier}+/ para alternar uma aula entre Editar e Pré-visualizar.",
+                "search": "Pressione {modifier}+K para abrir a busca de qualquer lugar.",
+                "add_content": "Pressione {modifier}+Shift+N dentro de um curso para adicionar novo conteúdo.",
+                "arrow_keys": "Use as setas para a esquerda e para a direita para ir à aula anterior ou seguinte.",
+                "block_drag": "Arraste um bloco pela alça para movê-lo dentro da aula.",
+                "version_history": "Abra o histórico de versões no cabeçalho da aula para ver e restaurar versões anteriores.",
+                "submissions_board": "Na página Envios, arraste um envio para outra coluna para mudar o status dele."
+              },
+              "frame_title": "Página HTML incorporada",
+              "interact": "Interagir",
+              "full_screen": "Tela cheia",
+              "more": "Mais ações",
+              "change": "Substituir HTML",
+              "download": "Baixar HTML",
+              "resize_width": "Arraste para redimensionar a largura",
+              "resize_height": "Arraste para redimensionar a altura",
+              "edit_with_ai": "Editar com IA",
+              "ai_edit_placeholder": "Descreva o que mudar, por ex. Use um tema escuro e adicione um botão de reiniciar",
+              "ai_edit_submit": "Aplicar",
+              "generate_error": "Não foi possível gerar a página. Tente novamente.",
+              "save_error": "Não foi possível salvar a página. Tente novamente.",
+              "too_large": "Esta página tem mais de 2 MB. Use uma página menor.",
+              "empty_file": "Este arquivo está vazio.",
+              "templates": {
+                "slides": {
+                  "label": "Slides",
+                  "prompt": "Crie uma apresentação caprichada sobre o tema desta aula, com um slide de título, 5 a 7 slides de conteúdo, navegação por teclado e botões e um contador de slides."
+                },
+                "dashboard": {
+                  "label": "Painel",
+                  "prompt": "Crie um painel interativo com dados de exemplo sobre o tema desta aula, com números principais, dois gráficos desenhados em SVG e filtros que os atualizam."
+                },
+                "report": {
+                  "label": "Relatório",
+                  "prompt": "Crie um relatório de uma página claro e bem estruturado sobre o tema desta aula, com um resumo, principais descobertas, uma tabela comparativa e uma breve conclusão."
+                },
+                "explainer": {
+                  "label": "Explicação",
+                  "prompt": "Crie uma explicação interativa que ensine o tema desta aula passo a passo, com um diagrama para os alunos explorarem e um breve quiz de compreensão."
+                },
+                "prototype": {
+                  "label": "Protótipo",
+                  "prompt": "Crie um protótipo de app clicável relacionado ao tema desta aula, com duas ou três telas, conteúdo de exemplo realista e navegação funcional entre elas."
+                },
+                "game": {
+                  "label": "Jogo",
+                  "prompt": "Crie um jogo caprichado e jogável que ajude os alunos a praticar o tema desta aula. Inclua instruções claras, controles intuitivos, um ciclo de jogo completo, pontuação e uma forma de recomeçar."
+                }
               }
+            },
+            "settings": {
+              "title": "Configurações da aula",
+              "description": "Gerencie esta lição sem sair da tela de conteúdo."
+            },
+            "reading_density": {
+              "title": "Densidade de leitura",
+              "description": "Controla o espaçamento entre os blocos para os alunos. Não altera a tela de edição.",
+              "compact": "Compactar",
+              "comfortable": "Confortável",
+              "spacious": "Espaçoso"
+            },
+            "ai": {
+              "title": "Peça à IA para adicionar conteúdo a esta lição",
+              "prompt_label": "Incitar",
+              "prompt_placeholder": "Exemplo: Uma breve introdução ao ciclo da água para iniciantes"
+            },
+            "types": {
+              "note": "Observação",
+              "video": "Vídeo",
+              "slides": "Slides",
+              "document": "Documento",
+              "image": "Imagem",
+              "chart": "Gráfico",
+              "flashcards": "Flashcards",
+              "tabs": "Abas",
+              "multiple_choice": "Múltipla escolha",
+              "process": "Processo",
+              "html": "HTML"
+            },
+            "empty_learner_title": "Esta lição ainda não está pronta",
+            "empty_learner_description": "Seu instrutor não adicionou nenhum conteúdo a esta lição. Volte em breve.",
+            "document": {
+              "view_file": "Ver arquivo",
+              "download": "Baixar",
+              "download_success": "Documento baixado com sucesso",
+              "download_error": "Falha ao baixar o documento",
+              "try_again": "Tente novamente"
+            },
+            "slides": {
+              "add_slide": "Adicionar slide"
+            },
+            "chart": {
+              "title": "Título do gráfico",
+              "title_placeholder": "Título do gráfico",
+              "chart_type": "Tipo de gráfico",
+              "types": {
+                "bar": "Gráfico de barras",
+                "line": "Gráfico de linhas",
+                "pie": "Gráfico de pizza",
+                "donut": "Gráfico de rosca"
+              },
+              "point_count": "{count, plural, one {# ponto de dados} other {# pontos de dados}}",
+              "highest": "Maior",
+              "total": "Total",
+              "edit_data": "Editar dados",
+              "live_hint": "As alterações atualizam o gráfico em tempo real.",
+              "label": "Rótulo",
+              "value": "Valor",
+              "label_placeholder": "Rótulo",
+              "add_point": "Adicionar ponto de dados",
+              "remove_point": "Remover ponto de dados",
+              "new_point": "Novo",
+              "example": {
+                "title": "Receita trimestral",
+                "label_1": "T1",
+                "label_2": "T2",
+                "label_3": "T3",
+                "label_4": "T4"
+              }
+            },
+            "flashcards": {
+              "edit_hint": "Clique em qualquer texto do cartão para editá-lo · use o botão de virar para editar as respostas",
+              "flip_hint": "Clique no cartão para virá-lo",
+              "question": "Pergunta",
+              "answer": "Resposta",
+              "question_placeholder": "Digite a pergunta",
+              "answer_placeholder": "Digite a resposta",
+              "flip": "Virar cartão",
+              "show_question": "Cartão mostrando a resposta. Pressione Espaço para ver a pergunta.",
+              "show_answer": "Cartão mostrando a pergunta. Pressione Espaço para ver a resposta.",
+              "previous": "Cartão anterior",
+              "next": "Próximo cartão",
+              "progress": "Progresso do baralho",
+              "cards": "Cartões",
+              "add_card": "Adicionar cartão",
+              "remove_card": "Remover cartão",
+              "example": {
+                "question_1": "O que é retenção de clientes?",
+                "answer_1": "A capacidade de uma empresa de manter seus clientes ao longo do tempo.",
+                "question_2": "Por que a retenção importa mais do que a aquisição?",
+                "answer_2": "Manter um cliente existente costuma ser de 5 a 7 vezes mais barato do que conquistar um novo.",
+                "question_3": "Qual é uma forma simples de medi-la?",
+                "answer_3": "Compare quantos clientes você tinha no início de um período com quantos restam no final."
+              }
+            },
+            "tabs": {
+              "tab_list": "Abas",
+              "position": "Posição das abas",
+              "align_left": "Alinhar abas à esquerda",
+              "align_center": "Centralizar abas",
+              "align_right": "Alinhar abas à direita",
+              "tab_name": "Nome da aba",
+              "untitled_tab": "Aba sem título",
+              "note_placeholder": "Escreva uma nota para esta aba…",
+              "add_tab": "Adicionar aba",
+              "remove_tab": "Remover aba",
+              "new_tab": "Nova aba",
+              "add_image": "Adicionar imagem",
+              "add_video": "Adicionar vídeo",
+              "remove_image": "Remover imagem",
+              "remove_video": "Remover vídeo",
+              "example": {
+                "name_1": "Visão geral",
+                "note_1": "Uma visão geral rápida do que esta seção aborda.",
+                "name_2": "Preparação",
+                "note_2": "O que os alunos precisam ter pronto antes de começar.",
+                "name_3": "Avançado",
+                "note_3": "Aprofunde-se quando o básico estiver confortável."
+              }
+            },
+            "multiple_choice": {
+              "edit_hint": "Clique em uma letra para marcar a resposta correta.",
+              "learner_hint": "Escolha uma resposta.",
+              "question_placeholder": "Digite sua pergunta",
+              "option_placeholder": "Digite uma resposta",
+              "mark_correct": "Marcar como resposta correta",
+              "correct_badge": "Resposta correta",
+              "add_option": "Adicionar opção",
+              "new_option": "Nova opção",
+              "remove_option": "Remover opção",
+              "add_media": "Adicionar mídia",
+              "remove_image": "Remover imagem",
+              "check": "Verificar resposta",
+              "try_again": "Tentar novamente",
+              "correct_feedback": "Correto, muito bem!",
+              "wrong_feedback": "Não exatamente. A resposta correta está destacada.",
+              "example": {
+                "question": "Qual é a capital da Itália?",
+                "correct_option": "Roma",
+                "other_option_1": "Atenas",
+                "other_option_2": "Lisboa"
+              }
+            },
+            "process": {
+              "stepper": "Etapas",
+              "go_to_step": "Ir para a etapa {step}",
+              "untitled_step": "Etapa sem título",
+              "heading_placeholder": "Título da etapa",
+              "body_placeholder": "Descreva esta etapa",
+              "add_media": "Adicionar mídia",
+              "image_option": "Imagem",
+              "remove_image": "Remover imagem",
+              "delete_step": "Excluir esta etapa",
+              "add_step": "Adicionar etapa",
+              "back": "Voltar",
+              "next": "Próximo",
+              "start_over": "Recomeçar",
+              "progress": "Progresso do processo",
+              "new_step_heading": "Nova etapa",
+              "new_step_body": "Descreva esta etapa.",
+              "example": {
+                "heading_1": "Introdução",
+                "body_1": "A inteligência artificial, ou IA, tornou-se uma das áreas mais transformadoras e de evolução mais rápida da tecnologia. Ela envolve a criação de máquinas inteligentes capazes de realizar tarefas normalmente associadas à inteligência humana, como aprender, resolver problemas e tomar decisões.",
+                "heading_2": "Como funciona",
+                "body_2": "Descreva o que acontece nesta etapa do processo.",
+                "heading_3": "Colocando em prática",
+                "body_3": "Mostre como os alunos aplicam o que acabaram de ver."
+              }
+            },
+            "all_blocks": "Todos os blocos",
+            "search_blocks": "Pesquisar blocos",
+            "no_blocks_found": "Nenhum bloco corresponde",
+            "new_badge": "Novo",
+            "coming_soon": "Em breve",
+            "upcoming": {
+              "audio": "Áudio",
+              "poll": "Enquete",
+              "timeline": "Linha do tempo",
+              "code": "Código",
+              "embed": "Incorporar"
+            },
+            "groups": {
+              "text": "Texto",
+              "media": "Mídia",
+              "interactive": "Interativo",
+              "advanced": "Avançado"
+            },
+            "descriptions": {
+              "note": "Texto formatado, títulos e listas",
+              "video": "Envie ou vincule um vídeo",
+              "slides": "Incorpore uma apresentação",
+              "document": "Um arquivo para ver ou baixar",
+              "image": "Envie ou escolha uma imagem",
+              "chart": "Um gráfico a partir dos seus dados",
+              "flashcards": "Cartões para praticar a memória",
+              "tabs": "Divida o conteúdo em abas",
+              "multiple_choice": "Uma verificação rápida",
+              "process": "Um passo a passo",
+              "html": "Sua própria página web interativa",
+              "audio": "Podcast ou nota de voz",
+              "poll": "Pergunte à turma e mostre os resultados",
+              "timeline": "Eventos em uma linha do tempo",
+              "code": "Um trecho de código destacado",
+              "embed": "Qualquer link incorporável"
+            },
+            "captions": {
+              "note": "Os alunos leem texto formatado, títulos e listas na lição.",
+              "tabs": "Os alunos alternam entre abas em vez de rolar por cada seção.",
+              "process": "Os alunos avançam por etapas numeradas, uma de cada vez.",
+              "video": "Os alunos reproduzem o vídeo dentro da lição.",
+              "slides": "Os alunos passam pelos slides sem sair da lição.",
+              "document": "Os alunos veem as páginas ou baixam o arquivo.",
+              "image": "Os alunos veem a imagem em largura total na lição.",
+              "audio": "Os alunos ouvem um podcast ou nota de voz na lição.",
+              "chart": "Os alunos veem seus dados como um gráfico.",
+              "flashcards": "Os alunos viram cada cartão para ver a resposta e percorrem o baralho.",
+              "multiple_choice": "Os alunos escolhem uma resposta, clicam em Verificar e veem na hora se está certa.",
+              "poll": "Os alunos votam e depois veem como a turma respondeu.",
+              "timeline": "Os alunos acompanham os eventos em ordem em uma linha do tempo.",
+              "html": "Seu HTML roda como uma página interativa dentro da lição.",
+              "code": "Os alunos leem código destacado e copiam com um clique.",
+              "embed": "Cole um link e os alunos verão a página incorporada."
             }
           }
         },
@@ -2845,9 +3104,11 @@
           "lesson_title": "Título da lição",
           "course_section_title": "Título da seção",
           "click_to": "Clique para",
-          "lock": "Bloquear",
-          "unlock": "Desbloquear",
+          "lock": "Reter",
+          "unlock": "Liberar",
           "all": "Todos",
+          "hold_back_all": "Reter todos",
+          "release_all": "Liberar todos",
           "fullname": "nome completo",
           "save": "Salvar",
           "edit": "Editar",
@@ -2863,35 +3124,25 @@
           "activate": "Ativar",
           "cancel": "Cancelar"
         },
-        "content_locked_title": "Este conteúdo está bloqueado",
-        "content_locked_description": "Seu instrutor ainda não desbloqueou este conteúdo. Conclua o conteúdo anterior ou volte mais tarde.",
+        "content_locked_title": "Ainda não liberado",
+        "content_locked_description": "Seu instrutor ainda não liberou este conteúdo. Volte mais tarde.",
         "content_progression_locked_title": "Conclua o conteúdo anterior primeiro",
         "content_progression_locked_description": "Este conteúdo é desbloqueado depois de concluir o item obrigatório anterior do curso.",
         "content_progression_locked_description_lesson": "Esta lição é desbloqueada depois de concluir o item obrigatório anterior do curso.",
         "content_progression_locked_description_exercise": "Este exercício é desbloqueado depois de concluir o item obrigatório anterior do curso.",
+        "content_progression_locked_description_named_lesson": "Conclua “{title}” para desbloquear esta lição.",
+        "content_progression_locked_description_named_exercise": "Conclua “{title}” para desbloquear este exercício.",
         "completion_policy": {
           "label": "Regra de conclusão",
           "manual_label": "Manual",
           "manual_description": "Os alunos marcam a lição como concluída.",
           "video_watch_label": "Assistir vídeo",
-          "video_watch_description": "A lição é concluída automaticamente depois que os alunos assistem aos vídeos enviados selecionados. As incorporações externas e do YouTube não podem ser rastreadas.",
           "none_label": "Nenhuma",
           "none_description": "Esta lição não bloqueia a progressão do curso.",
-          "watch_threshold": "Limite de visualização (%)"
+          "watch_threshold": "Limite de visualização (%)",
+          "video_watch_description": "A lição é concluída automaticamente depois que os alunos assistem aos vídeos enviados selecionados. As incorporações externas e do YouTube não podem ser rastreadas."
         },
         "settings": {
-          "progression": {
-            "heading": "Progressão",
-            "intro": "Escolha como os alunos concluem esta lição e avançam no curso.",
-            "option_guide_heading": "O que cada opção significa",
-            "watch_videos_heading": "Vídeos a aplicar",
-            "watch_videos_helper": "Apenas vídeos enviados podem ser aplicados. YouTube e incorporações externas não podem ser rastreados.",
-            "watch_videos_empty": "A exibição de vídeo rastreia apenas os vídeos enviados. As incorporações externas e do YouTube não podem ser rastreadas, portanto esta lição não pode ser concluída automaticamente e os alunos não podem marcá-la como concluída. Carregue o vídeo na guia Vídeo ou defina a regra de conclusão como Manual.",
-            "watch_videos_required": "Selecione pelo menos um vídeo para rastreamento de visualização.",
-            "students_only_note": "Estas regras aplicam-se apenas aos alunos. Você pode pré-visualizar e navegar livremente ao ensinar.",
-            "watch_videos_no_uploads_title": "Nenhum vídeo enviado nesta lição",
-            "watch_videos_learn_more": "Saber mais"
-          },
           "comments": {
             "title": "Comentários da aula",
             "description": "Escolha se os alunos podem ver e adicionar comentários nesta aula.",
@@ -2899,6 +3150,24 @@
             "disabled": "Comentários desativados",
             "disabled_by_course": "Os comentários estão desativados para todo o curso, portanto esta configuração da aula não pode ser alterada.",
             "change_course_setting": "Alterar nas configurações do curso"
+          },
+          "progression": {
+            "heading": "Progressão",
+            "intro": "Escolha como os alunos concluem esta lição e avançam no curso.",
+            "option_guide_heading": "O que cada opção significa",
+            "watch_videos_heading": "Vídeos a aplicar",
+            "watch_videos_helper": "Apenas vídeos enviados podem ser aplicados. YouTube e incorporações externas não podem ser rastreados.",
+            "watch_videos_required": "Selecione pelo menos um vídeo para rastreamento de visualização.",
+            "students_only_note": "Estas regras aplicam-se apenas aos alunos. Você pode pré-visualizar e navegar livremente ao ensinar.",
+            "watch_videos_empty": "A exibição de vídeo rastreia apenas os vídeos enviados. As incorporações externas e do YouTube não podem ser rastreadas, portanto esta lição não pode ser concluída automaticamente e os alunos não podem marcá-la como concluída. Carregue o vídeo na guia Vídeo ou defina a regra de conclusão como Manual.",
+            "watch_videos_no_uploads_title": "Nenhum vídeo enviado nesta lição",
+            "watch_videos_learn_more": "Saber mais"
+          },
+          "access": {
+            "title": "Acesso",
+            "description": "Os alunos veem esta lição no índice do curso, mas não podem abri-la até que você a libere.",
+            "released": "Liberado",
+            "not_released": "Ainda não liberado"
           }
         },
         "watch_progress": {
@@ -2909,7 +3178,6 @@
         },
         "saving": "Salvando…",
         "saved": "Salvo",
-        "draft_recovery": "Um rascunho não salvo foi encontrado para esta lição. Você gostaria de restaurá-lo?",
         "stats": {
           "sections": "Seções",
           "lessons": "Lições",
@@ -2971,13 +3239,30 @@
         "add_content_add_to_section": "Adicionar conteúdo",
         "expand_content": "Expandir conteúdo",
         "collapse_content": "Recolher conteúdo",
-        "no_section": "Sem seção"
+        "no_section": "Sem seção",
+        "header": {
+          "mode_label": "Modo de aula",
+          "mode_edit": "Editar",
+          "mode_preview": "Pré-visualização",
+          "mode_shortcut": "Alternar modo"
+        },
+        "requirement": {
+          "required": "Obrigatório",
+          "optional": "Opcional",
+          "make_required": "Tornar obrigatório",
+          "make_optional": "Tornar opcional",
+          "make_all_required": "Tornar tudo obrigatório",
+          "make_all_optional": "Tornar tudo opcional",
+          "make_section_required": "Tornar a seção obrigatória",
+          "make_section_optional": "Tornar a seção opcional",
+          "progress_summary": "{done} de {total} obrigatórios concluídos",
+          "teacher_summary": "{required} obrigatórios · {optional} opcionais"
+        }
       },
       "news_feed": {
         "heading": "Feed de notícias",
         "body_header": "Nenhuma postagem ainda",
         "body_content": "Faça uma postagem para sua turma. Comece clicando no botão Adicionar.",
-        "anonymous": "Anônimo",
         "pinned": "Fixado",
         "snackbar": {
           "comment_deleted": "Comentário excluído",
@@ -2989,8 +3274,8 @@
           "successfully": "Com sucesso",
           "feed_delete_success": "Feed excluído com sucesso",
           "fetch_feed_fail": "Falha ao buscar feeds de notícias",
-          "fetch_replies_fail": "Falha ao buscar respostas",
-          "fetching_error": "Ocorreu um erro ao buscar o feed"
+          "fetching_error": "Ocorreu um erro ao buscar o feed",
+          "fetch_replies_fail": "Falha ao buscar respostas"
         },
         "heading_button": {
           "title": "Adicionar",
@@ -3040,7 +3325,8 @@
           "no": "Não",
           "yes": "Sim"
         },
-        "student_body_content": "Nenhuma publicação foi feita nesta turma ainda."
+        "student_body_content": "Nenhuma publicação foi feita nesta turma ainda.",
+        "anonymous": "Anônimo"
       },
       "compliance": {
         "title": "Conformidade",
@@ -3131,7 +3417,11 @@
       "preview": "Visualizar curso",
       "preview_missing_slug": "Gere e salve um slug do curso antes de visualizar.",
       "view_as_student": "Ver como aluno",
-      "view_course_site": "Ver site do curso"
+      "view_course_site": "Ver site do curso",
+      "assistant_pop_out": "Destacar bate-papo",
+      "assistant_close_floating": "Fechar bate-papo flutuante",
+      "assistant_tip": "Dica: use o ícone pop-out para fazer o assistente flutuar enquanto você trabalha.",
+      "assistant_tip_dismiss": "Ignorar dica"
     },
     "view_course_site": {
       "unpublished_title": "Publique seu curso",
@@ -3208,8 +3498,8 @@
       "email_message_label": "Mensagem de e-mail",
       "email_message_placeholder": "por exemplo Estamos orgulhosos do seu progresso – continue aprendendo!",
       "deadline_required": "É necessário um prazo de certificado quando os certificados podem ser baixados.",
-      "deadline_required_enroll": "Os cursos de conformidade exigem um prazo de certificado antes que os alunos possam ser inscritos.",
-      "deadline_invalid": "O prazo de conclusão do curso é inválido."
+      "deadline_invalid": "O prazo de conclusão do curso é inválido.",
+      "deadline_required_enroll": "Os cursos de conformidade exigem um prazo de certificado antes que os alunos possam ser inscritos."
     },
     "creator": {
       "heading": "Qual curso você deseja criar?",
@@ -3357,7 +3647,9 @@
       "date_created": "Data de criação",
       "last_updated_at": "Última atualização",
       "published": "Publicado",
-      "lessons": "Lições"
+      "lessons": "Lições",
+      "name": "Nome",
+      "price": "Preço"
     },
     "tag_filters": {
       "filter": "Filtrar",
@@ -3494,7 +3786,29 @@
           "paid_plan_note": "Atualize seu plano para personalizar o fundo da tela de login.",
           "preview_alt": "Prévia do fundo da tela de login"
         },
-        "page_subtitle": "Escolha quais guias, banners, ferramentas do curso e extras os alunos verão."
+        "page_subtitle": "Escolha quais guias, banners, ferramentas do curso e extras os alunos verão.",
+        "student_home": {
+          "heading": "Início do aluno",
+          "description": "Escolha para onde vão os alunos inscritos quando abrem a página inicial da sua academia. Os visitantes que não estão logados e sua equipe ainda veem sua página de destino.",
+          "label": "Início do aluno autenticado",
+          "placeholder": "Pesquise páginas e cursos",
+          "option_default": "Página de destino (padrão)",
+          "group_pages": "Portal de aprendizagem",
+          "group_courses": "Cursos",
+          "reason_disabled_toggle": "Ative-o na seção Painel abaixo",
+          "reason_paid_plan": "Disponível em planos pagos",
+          "courses_empty": "Nenhum curso publicado ainda",
+          "load_more": "Carregar mais",
+          "search_empty": "Nenhuma página ou curso corresponde a \"{query}\"",
+          "warning_unavailable": "{destination} não está disponível para os alunos no momento, então eles são enviados para o Painel. Escolha outro destino ou disponibilize-o novamente.",
+          "warning_course_missing": "O curso que você escolheu foi excluído ou não publicado, então os alunos são enviados para o Painel.",
+          "course_hint_open": "Os alunos matriculados vão direto para a próxima aula. Os alunos que não estão matriculados podem ingressar com um clique.",
+          "course_hint_restricted": "Os alunos matriculados vão direto para a próxima aula. Este curso é pago ou somente para convidados, então os alunos que não estão matriculados acessam o Painel.",
+          "unavailable_badge": "Indisponível",
+          "course_type_live": "Ao vivo",
+          "course_type_compliance": "Conformidade",
+          "learn_more": "Saiba mais"
+        }
       },
       "domains": {
         "title": "Domínio personalizado",
@@ -3506,7 +3820,7 @@
         "save": "Salvar",
         "your_domain": "Seu domínio",
         "custom_domain_error": "Você não pode adicionar um domínio de nível superior como domínio personalizado. Em vez disso, use um subdomínio como 'cursos.[seusite].com' ou 'www.[seusite].com'.",
-        "custom_domain_not_classroomhub": "O domínio não pode conter 'classroomhub'",
+        "custom_domain_not_classroomio": "O domínio não pode conter 'classroomhub'",
         "custom_domain_success": "Domínio personalizado adicionado com sucesso",
         "dns_description": "Defina o seguinte registro em seu provedor DNS para continuar:",
         "dns_type": "Tipo",
@@ -3541,7 +3855,13 @@
         "ssl_pending_body": "Seu domínio está apontando para nós. Agora estamos aguardando a emissão e implantação do certificado SSL. Isso geralmente leva alguns minutos depois que todos os registros DNS abaixo estiverem em vigor.",
         "validation_errors_heading": "A emissão do certificado está bloqueada",
         "verified_snackbar": "Domínio personalizado verificado",
-        "custom_domain_not_classroomio": "O domínio não pode conter 'classroomhub'"
+        "custom_domain_not_classroomhub": "O domínio não pode conter 'classroomhub'"
+      },
+      "landing_page": {
+        "student_home_notice": {
+          "notice": "Os alunos inscritos pulam esta página e vão para {destination}.",
+          "change": "Alterar"
+        }
       }
     },
     "quiz": {
@@ -3578,22 +3898,16 @@
     "write": "Escreva",
     "preview": "Visualização"
   },
-  "rich_editor": {
-    "expand": "Expandir",
-    "collapse": "Recolher",
-    "paste_kept_formatting": "Formatação mantida",
-    "paste_as_plain_text": "Colar como texto simples",
-    "dismiss": "Dispensar"
-  },
   "navigation": {
     "goto": "Vá para",
     "courses": "Cursos",
     "home": "Página inicial",
-    "classroomhub_home": "Início do ClassroomHub",
+    "classroomio_home": "Início do ClassroomHub",
     "dashboard": "Painel",
     "discussion": "Discussão",
     "people": "Pessoas",
     "goto_lms": "Acesse o LMS",
+    "join_academy": "Entrar na academia",
     "goto_home": "Vá para a página inicial do ClassroomHub",
     "login": "Entrar",
     "signup": "Inscreva-se",
@@ -3602,8 +3916,7 @@
     "org_loading_state": "Levando você para sua organização...",
     "add_organization": "+ Adicionar organização",
     "goto_dashboard": "Painel",
-    "classroomio_home": "Início do ClassroomHub",
-    "join_academy": "Entrar na academia"
+    "classroomhub_home": "Início do ClassroomHub"
   },
   "add_org": {
     "create_org": "Criar organização",
@@ -3612,6 +3925,26 @@
     "create": "Criar",
     "sitename": "O subdomínio da Academia já existe",
     "error_organization": "Algo deu errado durante a criação desta organização. Atualize e tente novamente"
+  },
+  "org_chooser": {
+    "page_title": "As suas organizações",
+    "title": "Escolha uma academia para continuar",
+    "subtitle": "Tem acesso a {count, plural, one {# academia} other {# academias}}. Escolha onde quer entrar.",
+    "managed_heading": "Organizações que gere",
+    "learning_heading": "Onde aprende",
+    "invites_heading": "Convites pendentes",
+    "open_dashboard": "Abrir o painel de {name}",
+    "open_academy": "Abrir {name} em {host}",
+    "invited_as": "Convidado como {role}",
+    "accept_invite": "Aceitar",
+    "invites_error": "Não foi possível carregar os teus convites. Verifica a tua ligação e tenta novamente.",
+    "invites_retry": "Tentar novamente",
+    "create_heading": "Gerir a sua própria academia",
+    "create_description": "Crie uma organização, publique cursos e convide os seus próprios alunos.",
+    "create_cta": "Criar organização",
+    "for_teams": "Para equipas",
+    "different_account": "Não vê a sua academia?",
+    "different_account_cta": "Tente outro e-mail"
   },
   "setup": {
     "your_checklist": "Sua lista de verificação",
@@ -3700,7 +4033,6 @@
     "tags": "Etiquetas",
     "automation": "Automação",
     "widgets": "Widgets",
-    "stats": "Estatísticas",
     "analytics": "Análises",
     "compliance": "Conformidade",
     "cohorts": "Coortes",
@@ -3714,7 +4046,9 @@
     "back_to_app": "Voltar ao aplicativo",
     "create": "Criar",
     "distribute": "Distribuir",
-    "tools": "Ferramentas"
+    "tools": "Ferramentas",
+    "marketing": "Marketing",
+    "org_analytics": "Academia"
   },
   "media_manager": {
     "page_title": "Gerenciador de mídia - ClassroomHub",
@@ -3743,6 +4077,7 @@
       "slot_type": {
         "lesson_video": "Vídeo da aula",
         "lesson_document": "Documento da lição",
+        "lesson_html": "Página HTML da aula",
         "unknown": "Anexo"
       },
       "refresh": "Atualizar uso"
@@ -3790,7 +4125,8 @@
     "status": {
       "active": "Ativo",
       "archived": "Arquivado",
-      "processing": "Processando"
+      "processing": "Processando",
+      "upload_not_finished": "Envio não concluído"
     },
     "provider": {
       "upload": "Enviar",
@@ -3825,9 +4161,43 @@
       "refresh": "Atualizar"
     },
     "upload": {
-      "videos": "Enviar vídeos",
-      "documents": "Enviar documentos",
-      "more_options": "Mais opções de envio"
+      "files": "Enviar arquivos",
+      "add_video_link": "Adicionar um link de vídeo",
+      "more_options": "Mais opções de envio",
+      "dialog_title": "Enviar arquivos",
+      "drag_drop": "Arraste e solte arquivos aqui, ou clique para procurar",
+      "limits": "Vídeos e documentos. Até {count} arquivos por vez, {size} cada.",
+      "limits_by_kind": "Até {count} arquivos por vez. Vídeos de até {videoSize}, documentos de até {documentSize}.",
+      "add_more": "Adicionar mais arquivos",
+      "minimize": "Minimizar",
+      "maximize": "Abrir a janela de envio",
+      "expand": "Mostrar arquivos",
+      "collapse": "Ocultar arquivos",
+      "close": "Fechar",
+      "done": "Concluir",
+      "keep_in_background": "Continuar em segundo plano",
+      "upgrade": "Faça upgrade para enviar arquivos à sua biblioteca de mídia",
+      "status": {
+        "queued": "Aguardando",
+        "completed": "Concluído",
+        "failed": "Falhou",
+        "retry": "Tentar novamente",
+        "remove": "Remover arquivo",
+        "uploading_progress": "Enviando {percent}%",
+        "size_progress": "{uploaded} de {total}"
+      },
+      "summary": {
+        "uploading": "{done} de {total} arquivos enviados",
+        "completed": "{count} envios concluídos",
+        "failed": "{count} de {total} envios falharam"
+      },
+      "errors": {
+        "unsupported_type": "{name} não é um vídeo ou documento compatível.",
+        "too_large": "{name} é maior que {size}.",
+        "too_many": "Você pode enviar até {count} arquivos por vez.",
+        "generic": "Falha no envio"
+      },
+      "switch_organization_confirm": "Trocar de organização cancela os envios em andamento. Trocar mesmo assim?"
     },
     "storage": {
       "total_bytes": "Armazenamento total",
@@ -3887,7 +4257,13 @@
       "active": "Você não tem nenhum faturamento ativo",
       "provider": "Usamos a Polar para ajudar a gerenciar seu faturamento",
       "open_billing": "Faturamento aberto",
+      "admin_only": "Somente os administradores da organização podem gerenciar o faturamento.",
       "error": "Ocorreu um erro ao abrir o faturamento",
+      "payment_failed": {
+        "warning": "O seu último pagamento falhou. Atualize o método de pagamento antes de {date} para continuar a matricular novos alunos.",
+        "blocked": "O seu último pagamento falhou, por isso novos alunos não conseguem matricular-se. Atualize o método de pagamento para retomar as matrículas.",
+        "action": "Atualizar método de pagamento"
+      },
       "page_subtitle": "Seu plano, portal de cobrança e como você paga pelo ClassroomHub.",
       "ai_credits": "AI credits",
       "ai_tokens_used": "AI credits usados este mês",
@@ -4175,7 +4551,9 @@
           "popover_title": "Selecionar cursos",
           "popover_empty": "Nenhum curso publicado disponível.",
           "search_no_results": "Nenhum curso corresponde à sua pesquisa.",
-          "search_placeholder": "Buscar cursos..."
+          "search_placeholder": "Buscar cursos...",
+          "featured_toggle": "Mostrar curso em destaque",
+          "featured_toggle_desc": "Destaca seu primeiro curso em um bloco grande. Desative para listá-lo junto com seus outros cursos."
         }
       },
       "content": {
@@ -4236,13 +4614,13 @@
       "gallery": {
         "heading": "Temas populares",
         "description": "Feito com recursos básicos que você pode personalizar facilmente – sem necessidade de codificação.",
-        "by_classroomhub": "da ClassroomHub",
+        "by_classroomio": "da ClassroomHub",
         "add": "Adicionar",
         "upgrade": "Atualizar",
         "apply_theme": "Aplicar tema",
         "preview": "Visualização",
         "card_menu_label": "Opções de tema",
-        "by_classroomio": "da ClassroomHub"
+        "by_classroomhub": "da ClassroomHub"
       },
       "current": {
         "title": "Tema atual",
@@ -4262,13 +4640,6 @@
       }
     },
     "organization": {
-      "exam_import_ai": {
-        "heading": "Importação de exames assistida por IA",
-        "description": "Permite enviar regiões não resolvidas do documento através do gateway de IA configurado. A extração determinística é sempre executada primeiro e cada resposta derivada por IA requer revisão.",
-        "toggle": "Usar IA para conteúdo de exame não resolvido",
-        "scan_toggle": "Permitir a transcrição de PDFs digitalizados",
-        "scan_description": "Enviar imagens completas das páginas digitalizadas pelo gateway de IA configurado. Todas as perguntas extraídas devem ser revisadas antes da publicação."
-      },
       "organization_profile": {
         "heading": "Organização",
         "organization_name": "Nome da organização",
@@ -4299,7 +4670,14 @@
           "add_theme": "Adicionar tema"
         }
       },
-      "page_subtitle": "Defina o nome, o logotipo e o tema que os alunos verão para esta organização."
+      "page_subtitle": "Defina o nome, o logotipo e o tema que os alunos verão para esta organização.",
+      "exam_import_ai": {
+        "heading": "Importação de exames assistida por IA",
+        "description": "Permite enviar regiões não resolvidas do documento através do gateway de IA configurado. A extração determinística é sempre executada primeiro e cada resposta derivada por IA requer revisão.",
+        "toggle": "Usar IA para conteúdo de exame não resolvido",
+        "scan_toggle": "Permitir a transcrição de PDFs digitalizados",
+        "scan_description": "Enviar imagens completas das páginas digitalizadas pelo gateway de IA configurado. Todas as perguntas extraídas devem ser revisadas antes da publicação."
+      }
     },
     "profile": {
       "heading": "Perfil",
@@ -4744,10 +5122,14 @@
       "invite_only_message": "A inscrição é apenas para convidados. Use um link de convite para criar uma conta.",
       "go_to_login": "Vá para Entrar"
     },
-    "continue_with": "Ou continue com",
     "reset_password": {
       "heading": "Nova senha",
       "description": "Insira os detalhes da sua nova senha"
+    },
+    "continue_with": "Ou continue com",
+    "existing_account": {
+      "message": "Já existe uma conta com este e-mail.",
+      "cta": "Iniciar sessão"
     }
   },
   "app": {
@@ -4790,8 +5172,6 @@
     "deeply_appreciate": "agradecemos profundamente e estamos ao seu serviço."
   },
   "onboarding": {
-    "sell": "Venda cursos online",
-    "teach": "Ensine meus alunos atuais on-line",
     "expanding": "Em outra plataforma, expandindo aqui",
     "employees": "Treinar meus funcionários",
     "customers": "Criar cursos para meus clientes",
@@ -4910,7 +5290,9 @@
       "headline": "Pare de treinar cada cliente {highlight}.",
       "headline_highlight": "à mão",
       "subtitle": "Configure uma vez e inscreva seus clientes em massa por meio da API. Em seguida, acompanhe seu progresso com análises."
-    }
+    },
+    "sell": "Venda cursos online",
+    "teach": "Ensine meus alunos atuais on-line"
   },
   "new_course_modal": {
     "live_class_label": "Aula ao vivo",
@@ -5077,14 +5459,14 @@
       "go_to_dashboard": "Ir para o painel",
       "messages": {
         "email_mismatch": "Você está conectado com um e-mail diferente deste convite.",
-        "switch_account": "Sair e continuar",
         "expired": "Este link de convite expirou.",
         "revoked": "Este link de convite foi revogado.",
         "accepted": "Este convite já foi usado.",
         "invalid": "Este link de convite não é válido.",
         "joined": "Organização aderida",
         "join_failed": "Falha ao ingressar na organização",
-        "try_again": "Tentar novamente"
+        "try_again": "Tentar novamente",
+        "switch_account": "Sair e continuar"
       },
       "limit_reached": {
         "title": "Esta academia está cheia agora",
@@ -5106,6 +5488,18 @@
       "disabled": "Este link de convite foi desativado pela organização.",
       "join_failed": "Falha ao ingressar na organização",
       "joined": "Organização aderida"
+    },
+    "course": {
+      "modal": {
+        "title": "Você foi convidado para um curso",
+        "description": "Aceite um convite para adicionar o curso ao seu aprendizado.",
+        "accept": "Aceitar",
+        "later": "Mais tarde"
+      },
+      "messages": {
+        "joined": "Você entrou no curso.",
+        "join_failed": "Não foi possível aceitar o convite. Tente novamente."
+      }
     }
   },
   "automation": {
@@ -5114,18 +5508,11 @@
     "coming_soon": "Em breve",
     "read_docs": "Ler a documentação",
     "mcp": {
-      "setup": {
-        "title": "Configuração do cliente",
-        "description": "Use uma chave com escopo organizacional por integração. Se uma chave for rotacionada ou revogada, o cliente para de funcionar até que o novo segredo seja configurado.",
-        "claude_code_description": "Registra `@tedydev/classroom-mcp` com Claude Code usando a chave gerada com escopo organizacional.",
-        "codex_description": "Adiciona o servidor ClassroomHub MCP ao Codex com a mesma chave com escopo organizacional.",
-        "cursor_description": "Cole isso em `~/.cursor/mcp.json` ou na configuração do MCP do seu espaço de trabalho.",
-        "opencode_description": "Adicione isso a `opencode.json` na raiz do projeto ou a `~/.config/opencode/opencode.json`."
-      },
       "keys": {
         "title": "Chaves MCP",
         "description": "Essas chaves autenticam a organização atual quando um cliente MCP chama ClassroomHub por meio de `@tedydev/classroom-mcp`.",
-        "generate": "Gerar chave MCP",
+        "reveal_title": "Sua nova chave MCP",
+        "deprecated_badge": "Obsoleto",
         "modal": {
           "title": "Criar chave MCP",
           "description": "Escolha um nome para esta chave MCP antes de gerá-la.",
@@ -5133,8 +5520,17 @@
           "name_placeholder": "ClassroomHub OpenCode",
           "cancel": "Cancelar",
           "save": "Criar chave"
-        },
-        "reveal_title": "Sua nova chave MCP"
+        }
+      },
+      "page_subtitle": "Conecte ferramentas de IA ao ClassroomHub com chaves da organização que você pode rotacionar a qualquer momento.",
+      "connections_tab": "Conexões",
+      "setup": {
+        "title": "Configuração do cliente",
+        "description": "Use uma chave com escopo organizacional por integração. Se uma chave for rotacionada ou revogada, o cliente para de funcionar até que o novo segredo seja configurado.",
+        "claude_code_description": "Registra `@tedydev/classroom-mcp` com Claude Code usando a chave gerada com escopo organizacional.",
+        "codex_description": "Adiciona o servidor ClassroomHub MCP ao Codex com a mesma chave com escopo organizacional.",
+        "cursor_description": "Cole isso em `~/.cursor/mcp.json` ou na configuração do MCP do seu espaço de trabalho.",
+        "opencode_description": "Adicione isso a `opencode.json` na raiz do projeto ou a `~/.config/opencode/opencode.json`."
       },
       "usage": {
         "title": "Uso e limites",
@@ -5146,8 +5542,7 @@
         "rate_limits_title": "Limites de taxa",
         "rate_limits_description": "Solicitações de leitura/gravação/publicação permitidas por minuto.",
         "used_label": "Usado:"
-      },
-      "page_subtitle": "Conecte ferramentas de IA ao ClassroomHub com chaves da organização que você pode rotacionar a qualquer momento."
+      }
     },
     "api": {
       "subtitle": "Gerencie chaves de API para integrar com a API pública do ClassroomHub.",
@@ -5177,8 +5572,6 @@
       "revoked": "Revogado",
       "rotate": "Girar",
       "revoke": "Revogar",
-      "empty_title": "Nenhuma chave MCP ainda",
-      "empty_description": "Crie a primeira chave MCP com escopo organizacional para conectar Claude Code, Codex, Cursor ou OpenCode.",
       "created_at_label": "Criado:",
       "last_used_label": "Usado pela última vez:",
       "never_used": "Nunca",
@@ -5216,10 +5609,639 @@
     },
     "permissions": {
       "disabled_title": "Acesso somente leitura",
-      "disabled_description": "Somente administradores da organização podem criar, alternar ou revogar chaves de automação. Os professores podem revisar as instruções de configuração aqui."
+      "disabled_description": "Somente administradores da organização podem gerenciar a automação, incluindo apps conectados e chaves."
     },
     "zapier": {
-      "page_subtitle": "Automatize o ClassroomHub com milhares de aplicativos pelo Zapier. Em breve."
+      "page_subtitle": "Automatize o ClassroomHub com milhares de aplicativos pelo Zapier.",
+      "permissions_description": "Apenas administradores da organização podem conectar o Zapier e gerenciar suas conexões.",
+      "create_zap": "Criar um Zap",
+      "upgrade": {
+        "title": "Atualize o plano para conectar o Zapier",
+        "description": "Conectar o ClassroomHub ao Zapier requer o plano Early Adopter ou Enterprise.",
+        "cta": "Atualizar plano"
+      },
+      "error": {
+        "title": "Não foi possível carregar as conexões do Zapier",
+        "description": "Não foi possível acessar o servidor. Verifique sua conexão e tente novamente.",
+        "retry": "Tentar novamente"
+      },
+      "paused": {
+        "title": "O Zapier está pausado",
+        "description": "Seu plano não inclui mais o Zapier. Os Zaps falharão até você fazer upgrade; suas conexões permanecem no lugar."
+      },
+      "selfhosted": {
+        "title": "O Zapier está disponível no ClassroomHub Cloud",
+        "description": "Em uma instalação auto-hospedada, use Webhooks com o gatilho Webhooks by Zapier e chaves de API para ações."
+      },
+      "catalog": {
+        "categories": {
+          "all": "Todos",
+          "crm": "CRM",
+          "marketing": "Marketing",
+          "communication": "Comunicação",
+          "customer-support": "Suporte ao cliente",
+          "sales": "Vendas",
+          "productivity": "Produtividade",
+          "forms": "Formulários e pesquisas",
+          "analytics": "Analítica",
+          "community": "Comunidade"
+        }
+      },
+      "app_sheet": {
+        "title": "ClassroomHub + {app}",
+        "create_zap": "Criar um Zap do {app}"
+      },
+      "catalog_triggers": {
+        "new_course_enrollment": {
+          "label": "Nova matrícula em curso"
+        },
+        "course_member_removed": {
+          "label": "Aluno removido do curso"
+        },
+        "course_completed": {
+          "label": "Curso concluído"
+        },
+        "new_certificate": {
+          "label": "Novo certificado"
+        },
+        "new_submission": {
+          "label": "Novo envio de exercício"
+        },
+        "submission_status_changed": {
+          "label": "Status do envio alterado"
+        },
+        "lesson_completed": {
+          "label": "Lição concluída"
+        },
+        "course_invite_accepted": {
+          "label": "Convite para curso aceito"
+        },
+        "new_payment_request": {
+          "label": "Nova solicitação de pagamento"
+        },
+        "new_organization_member": {
+          "label": "Novo membro da organização"
+        },
+        "compliance_status_changed": {
+          "label": "Status de conformidade alterado"
+        },
+        "course_published": {
+          "label": "Curso publicado"
+        },
+        "live_session_scheduled": {
+          "label": "Sessão ao vivo agendada"
+        },
+        "new_cohort_member": {
+          "label": "Novo membro da turma"
+        }
+      },
+      "catalog_actions": {
+        "enroll_student": {
+          "label": "Matricular aluno no curso"
+        },
+        "add_student": {
+          "label": "Adicionar aluno à organização"
+        },
+        "update_student": {
+          "label": "Atualizar aluno"
+        },
+        "remove_student": {
+          "label": "Remover aluno da organização"
+        },
+        "remove_course_member": {
+          "label": "Remover aluno do curso"
+        },
+        "send_course_invite": {
+          "label": "Enviar convite para o curso"
+        },
+        "revoke_course_invite": {
+          "label": "Revogar convite para o curso"
+        },
+        "reset_course_progress": {
+          "label": "Redefinir progresso do aluno no curso"
+        },
+        "mark_lesson_complete": {
+          "label": "Marcar lição como concluída"
+        },
+        "add_cohort_member": {
+          "label": "Adicionar aluno à turma"
+        },
+        "post_cohort_announcement": {
+          "label": "Publicar no feed da turma"
+        }
+      },
+      "apps": {
+        "hubspot": {
+          "description": "Plataforma de CRM e clientes"
+        },
+        "salesforce": {
+          "description": "CRM para equipes de vendas e atendimento"
+        },
+        "mailchimp": {
+          "description": "E-mail marketing e públicos"
+        },
+        "customerio": {
+          "description": "Campanhas de mensagens e ciclo de vida"
+        },
+        "slack": {
+          "description": "Comunicação e colaboração em equipe"
+        },
+        "teams": {
+          "description": "Chat e canais para sua organização"
+        },
+        "google_meet": {
+          "description": "Reuniões por vídeo no Google Workspace"
+        },
+        "zoom": {
+          "description": "Reuniões por vídeo e webinars"
+        },
+        "zendesk": {
+          "description": "Suporte ao cliente e tickets"
+        },
+        "intercom": {
+          "description": "Plataforma de mensagens com clientes"
+        },
+        "calendly": {
+          "description": "Links de agendamento e reserva"
+        },
+        "calcom": {
+          "description": "Links de agendamento e reserva de código aberto"
+        },
+        "sheets": {
+          "description": "Planilhas e gerenciamento de dados"
+        },
+        "notion": {
+          "description": "Documentos, wikis e notas de projeto"
+        },
+        "confluence": {
+          "description": "Documentos e wikis para equipes técnicas"
+        },
+        "typeform": {
+          "description": "Formulários e pesquisas"
+        },
+        "jotform": {
+          "description": "Formulários e pesquisas"
+        },
+        "pendo": {
+          "description": "Adoção digital e uso do produto"
+        },
+        "mixpanel": {
+          "description": "Analítica de produto e funis"
+        },
+        "circle": {
+          "description": "Espaços comunitários e discussão"
+        }
+      },
+      "directory": {
+        "title": "Diretório de aplicativos",
+        "subtitle": "Navegue pelos aplicativos que você pode conectar ao ClassroomHub por meio do Zapier.",
+        "create_zap": "Crie um Zap no Zapier",
+        "back": "De volta ao Zaps",
+        "search_placeholder": "Pesquisar aplicativos…",
+        "filters_title": "Filtros",
+        "categories": "Categorias",
+        "all_apps": "Todos os aplicativos",
+        "count": {
+          "all": "{count} aplicativos",
+          "one": "1 aplicativo",
+          "all_matching": "{count} aplicativos correspondentes a “{query}”",
+          "one_matching": "1 aplicativo correspondente a “{query}”"
+        },
+        "empty": {
+          "title": "Nenhum aplicativo corresponde à sua pesquisa",
+          "description": "Experimente um nome diferente ou navegue em todos os aplicativos aos quais Zapier conecta o ClassroomHub.",
+          "search_zapier": "Pesquisar em Zapier"
+        },
+        "end": {
+          "title": "Esses são todos os aplicativos que escolhemos",
+          "description": "Zapier conecta ClassroomHub a milhares de outros.",
+          "cta": "Continuar no Zapier"
+        }
+      },
+      "page_title": "Zaps",
+      "zaps_empty": {
+        "title": "O Zapier ainda não está conectado"
+      },
+      "invite": {
+        "title": "Conecte o ClassroomHub ao Zapier",
+        "description": "Zapier precisa que você aceite o convite do ClassroomHub uma vez antes de poder criar Zaps.",
+        "step_1_title": "Aceite o convite do ClassroomHub no Zapier",
+        "step_1_description": "Zapier pede que você aceite uma vez. Depois disso, ClassroomHub aparece na sua conta Zapier.",
+        "step_1_button": "Abra o convite no Zapier",
+        "step_2_title": "Continue para o seu Zap",
+        "step_2_description": "Seu Zap abre em uma nova aba. Nada funciona até você ligá-lo.",
+        "step_2_button": "Continuar para Zapier",
+        "already_accepted": "eu já aceitei",
+        "note": "ClassroomHub é apenas para convidados no Zapier por enquanto. Aceite o convite uma vez antes de criar seu primeiro Zap.",
+        "step_done": "Concluído"
+      },
+      "recipes": {
+        "tabs_out": "Do ClassroomHub",
+        "tabs_in": "Na ClassroomHub",
+        "sentence_out": "Quando {trigger} em ClassroomHub, {action} em {app}.",
+        "sentence_in": "Quando {trigger} em {app}, {action} em ClassroomHub.",
+        "hubspot_deal_stage_enroll": {
+          "title": "Inscreva novos clientes na integração quando um negócio chega a um estágio"
+        },
+        "hubspot_list_enroll": {
+          "title": "Inscrever contatos quando eles ingressarem em uma lista do HubSpot"
+        },
+        "hubspot_form_invite": {
+          "title": "Convidar inscrições de formulário para um curso"
+        },
+        "hubspot_completed_contact": {
+          "title": "Atualize o contato quando ele concluir um curso"
+        },
+        "hubspot_certificate_list": {
+          "title": "Adicione alunos certificados a uma lista do HubSpot"
+        },
+        "hubspot_compliance_task": {
+          "title": "Crie uma tarefa de acompanhamento quando o treinamento estiver atrasado"
+        },
+        "salesforce_certificate_record": {
+          "title": "Registre cada certificado no Salesforce"
+        },
+        "salesforce_completed_contact": {
+          "title": "Atualize o contato quando ele concluir um curso"
+        },
+        "salesforce_payment_lead": {
+          "title": "Crie um lead para cada solicitação de pagamento"
+        },
+        "salesforce_contact_enroll": {
+          "title": "Inscrever novos contatos na integração"
+        },
+        "salesforce_opportunity_enroll": {
+          "title": "Cadastre clientes quando uma oportunidade for fechada"
+        },
+        "mailchimp_enrollment_subscriber": {
+          "title": "Adicionar novas inscrições a um público"
+        },
+        "mailchimp_completed_tag": {
+          "title": "Marque os assinantes que concluíram um curso"
+        },
+        "mailchimp_removed_untag": {
+          "title": "Remover a etiqueta do curso quando um aluno sai"
+        },
+        "mailchimp_subscriber_student": {
+          "title": "Adicione novos assinantes como alunos"
+        },
+        "mailchimp_tag_enroll": {
+          "title": "Inscreva assinantes quando eles receberem uma tag"
+        },
+        "customerio_completed_event": {
+          "title": "Envie conclusões de cursos como eventos"
+        },
+        "customerio_enrollment_person": {
+          "title": "Crie ou atualize a pessoa quando ela se inscrever"
+        },
+        "customerio_certificate_event": {
+          "title": "Envie certificados como eventos"
+        },
+        "customerio_compliance_event": {
+          "title": "Inicie campanhas de lembrete quando o treinamento estiver atrasado"
+        },
+        "customerio_lesson_event": {
+          "title": "Envie o progresso da lição como eventos"
+        },
+        "slack_completed_channel": {
+          "title": "Postar em um canal quando um curso for concluído"
+        },
+        "slack_submission_dm": {
+          "title": "Envie uma mensagem ao tutor quando um aluno enviar um exercício"
+        },
+        "slack_payment_channel": {
+          "title": "Alertar a equipe sobre solicitações de pagamento"
+        },
+        "slack_compliance_channel": {
+          "title": "Sinalizar treinamento atrasado em um canal"
+        },
+        "slack_certificate_channel": {
+          "title": "Comemore novos certificados"
+        },
+        "slack_member_enroll": {
+          "title": "Inscrever novos membros do espaço de trabalho na integração"
+        },
+        "teams_completed_channel": {
+          "title": "Postar em um canal quando um curso for concluído"
+        },
+        "teams_submission_chat": {
+          "title": "Envie uma mensagem ao tutor quando um aluno enviar um exercício"
+        },
+        "teams_compliance_channel": {
+          "title": "Sinalizar treinamento atrasado em um canal"
+        },
+        "teams_session_channel": {
+          "title": "Anuncie sessões ao vivo em um canal"
+        },
+        "teams_member_enroll": {
+          "title": "Inscrever novos membros da equipe na integração"
+        },
+        "meet_session_meeting": {
+          "title": "Crie um Meet para cada sessão ao vivo"
+        },
+        "meet_completed_meeting": {
+          "title": "Agende uma chamada de revisão quando um curso for concluído"
+        },
+        "zoom_enrollment_registrant": {
+          "title": "Registre novos alunos para um webinar"
+        },
+        "zoom_cohort_registrant": {
+          "title": "Registre os membros do grupo para a reunião inicial"
+        },
+        "zoom_session_meeting": {
+          "title": "Crie uma reunião Zoom para cada sessão ao vivo"
+        },
+        "zoom_registrant_enroll": {
+          "title": "Inscrever inscritos no webinar em material de preparação"
+        },
+        "zoom_joiner_lesson": {
+          "title": "Marcar a aula ao vivo como concluída quando um aluno ingressar"
+        },
+        "zendesk_tag_enroll": {
+          "title": "Inscrever um cliente quando um agente marca seu ticket"
+        },
+        "zendesk_compliance_ticket": {
+          "title": "Abra um ticket quando o treinamento estiver atrasado"
+        },
+        "zendesk_payment_ticket": {
+          "title": "Abra um ticket para cada solicitação de pagamento"
+        },
+        "zendesk_completed_user": {
+          "title": "Registrar o treinamento concluído no usuário Zendesk"
+        },
+        "zendesk_user_enroll": {
+          "title": "Inscreva novos usuários do Zendesk em um curso de introdução"
+        },
+        "intercom_completed_message": {
+          "title": "Enviar mensagens aos usuários quando eles concluírem um curso"
+        },
+        "intercom_completed_tag": {
+          "title": "Marque os usuários que concluem a integração"
+        },
+        "intercom_lesson_event": {
+          "title": "Envie o progresso da lição como eventos"
+        },
+        "intercom_user_enroll": {
+          "title": "Inscrever novos usuários na integração"
+        },
+        "intercom_tag_enroll": {
+          "title": "Inscrever usuários quando eles estiverem marcados"
+        },
+        "calendly_booking_enroll": {
+          "title": "Inscreva os convidados no material de preparação quando eles fizerem a reserva"
+        },
+        "calendly_noshow_invite": {
+          "title": "Envie um curso individualizado para quem não compareceu"
+        },
+        "calendly_form_student": {
+          "title": "Adicionar leads de formulário de roteamento como alunos"
+        },
+        "calendly_cancel_remove": {
+          "title": "Remover o curso preparatório quando uma reserva for cancelada"
+        },
+        "calcom_booking_enroll": {
+          "title": "Inscreva os participantes no material de preparação quando eles fizerem a reserva"
+        },
+        "calcom_cancel_remove": {
+          "title": "Remover o curso preparatório quando uma reserva for cancelada"
+        },
+        "calcom_meeting_invite": {
+          "title": "Envie o curso de acompanhamento após a ligação"
+        },
+        "sheets_completed_row": {
+          "title": "Registrar conclusões em uma planilha"
+        },
+        "sheets_certificate_row": {
+          "title": "Mantenha um registro de certificado"
+        },
+        "sheets_compliance_row": {
+          "title": "Registrar alterações de conformidade"
+        },
+        "sheets_payment_row": {
+          "title": "Rastrear solicitações de pagamento"
+        },
+        "sheets_row_enroll": {
+          "title": "Inscrever todos os que foram adicionados a uma planilha"
+        },
+        "sheets_row_cohort": {
+          "title": "Adicionar todos em uma planilha a um coorte"
+        },
+        "notion_completed_item": {
+          "title": "Acompanhe as conclusões em um banco de dados"
+        },
+        "notion_submission_item": {
+          "title": "Enfileirar envios para revisão"
+        },
+        "notion_course_page": {
+          "title": "Adicione uma página para cada novo curso"
+        },
+        "notion_item_enroll": {
+          "title": "Inscrever pessoas adicionadas a um banco de dados"
+        },
+        "confluence_course_page": {
+          "title": "Crie uma página quando um curso for publicado"
+        },
+        "confluence_session_page": {
+          "title": "Crie uma página de agenda para cada sessão ao vivo"
+        },
+        "confluence_page_announce": {
+          "title": "Anuncie novos documentos para um grupo"
+        },
+        "typeform_entry_enroll": {
+          "title": "Inscrever os entrevistados em um curso"
+        },
+        "typeform_entry_cohort": {
+          "title": "Adicionar candidatos a um grupo"
+        },
+        "typeform_entry_student": {
+          "title": "Adicionar entrevistados como alunos"
+        },
+        "jotform_submission_enroll": {
+          "title": "Inscrever pessoas que enviam um formulário"
+        },
+        "jotform_completed_form": {
+          "title": "Envie um formulário de feedback quando um curso for concluído"
+        },
+        "jotform_submission_student": {
+          "title": "Adicione pessoas que enviam um formulário como estudantes"
+        },
+        "pendo_status_enroll": {
+          "title": "Inscrever solicitantes em um curso quando sua solicitação for enviada"
+        },
+        "pendo_status_announce": {
+          "title": "Anuncie solicitações enviadas para um grupo"
+        },
+        "mixpanel_completed_event": {
+          "title": "Acompanhe as conclusões do curso"
+        },
+        "mixpanel_enrollment_event": {
+          "title": "Acompanhar inscrições"
+        },
+        "mixpanel_lesson_event": {
+          "title": "Acompanhe o progresso da aula"
+        },
+        "mixpanel_certificate_profile": {
+          "title": "Marcar usuários certificados em seus perfis"
+        },
+        "circle_member_enroll": {
+          "title": "Inscreva novos membros da comunidade em um curso de boas-vindas"
+        },
+        "circle_certificate_space": {
+          "title": "Desbloqueie um espaço quando um aluno obtiver um certificado"
+        },
+        "circle_completed_tag": {
+          "title": "Marque os membros que concluíram um curso"
+        },
+        "circle_cohort_group": {
+          "title": "Conceda aos membros da coorte acesso a um grupo espacial"
+        },
+        "circle_removed_student": {
+          "title": "Remover alunos que saem da comunidade"
+        },
+        "use_zap": "Usar Zap",
+        "ways_to_use": "{count} maneiras de usar"
+      },
+      "partner_steps": {
+        "hubspot": {
+          "add_to_list_v3": "Adicionar contato à lista",
+          "create_engagement": "Crie engajamento",
+          "form_submission_resthook_v3": "Envio de novo formulário",
+          "new_contact_in_list_resthook_v3": "Novo contato na lista",
+          "updated_deal_stage": "Estágio de negociação atualizado",
+          "upsert_contact": "Criar ou atualizar contato"
+        },
+        "salesforce": {
+          "create_lead": "Criar lead",
+          "create_record": "Criar registro",
+          "new_contact": "Novo contato",
+          "update_contact": "Atualizar contato",
+          "updated_field_on_record": "Campo atualizado no registro"
+        },
+        "mailchimp": {
+          "memberCreate": "Adicionar/atualizar assinante",
+          "new_member": "Novo assinante",
+          "remove_tag": "Remover assinante da tag",
+          "subscriber_segment": "Adicionar assinante à tag",
+          "subscriber_tag": "Novo assinante no segmento ou tag"
+        },
+        "customerio": {
+          "create_customer": "Criar ou atualizar uma pessoa",
+          "track_event": "Criar Evento"
+        },
+        "slack": {
+          "channel_message": "Enviar mensagem do canal",
+          "direct_message": "Enviar mensagem direta",
+          "team_join": "Novo usuário"
+        },
+        "teams": {
+          "member": "Novo membro da equipe",
+          "send_channel_message_from_user": "Enviar mensagem do canal",
+          "send_chat_message": "Enviar mensagem de bate-papo"
+        },
+        "google_meet": {
+          "schedule_meeting": "Agende uma reunião"
+        },
+        "zoom": {
+          "create_meeting": "Criar reunião",
+          "create_meeting_registrant": "Criar inscrito na reunião",
+          "create_registrant": "Criar inscrito no webinar",
+          "new_joiner": "Novo participante ingressou no webinar ou reunião",
+          "new_registrant": "Novo inscrito no webinar"
+        },
+        "zendesk": {
+          "new_tag_ticket": "Nova tag adicionada ao ticket",
+          "ticket": "Criar ingresso",
+          "update_user": "Atualizar usuário",
+          "user_v2": "Novo usuário"
+        },
+        "intercom": {
+          "add_tag_to_contact": "Adicionar tag ao contato",
+          "create_data_event": "Criar evento de dados",
+          "new_user_created": "Novo usuário",
+          "send_message_to_contact": "Enviar mensagem para contato",
+          "user_tag": "Tag adicionada ao usuário"
+        },
+        "calendly": {
+          "invitee_canceled": "Convidado cancelado",
+          "invitee_created": "Convidado criado ou reprogramado",
+          "invitee_no_show_created": "Convidado sem comparecimento criado",
+          "routing_form_submission": "Envio de novo formulário de roteamento"
+        },
+        "calcom": {
+          "booking_cancelled": "Reserva cancelada",
+          "booking_created": "Reserva criada",
+          "meeting_ended": "Reunião encerrada"
+        },
+        "sheets": {
+          "add_row": "Criar linha de planilha",
+          "new_row_notify_hook": "Nova linha da planilha"
+        },
+        "notion": {
+          "create_database_item": "Criar item de fonte de dados",
+          "create_page": "Criar página",
+          "new_data_source_item": "Novo item de fonte de dados"
+        },
+        "confluence": {
+          "pageCreate": "Criar página ou postagem no blog",
+          "pageList": "Nova página ou postagem no blog"
+        },
+        "typeform": {
+          "entries_resthook_v2": "Nova entrada"
+        },
+        "jotform": {
+          "assign_prefilled_form": "Atribuir formulário pré-preenchido",
+          "new_submission": "Novo envio"
+        },
+        "pendo": {
+          "feature_status_changed": "Status da solicitação alterado"
+        },
+        "mixpanel": {
+          "engage": "Criar ou atualizar perfil",
+          "track": "Rastrear Evento"
+        },
+        "circle": {
+          "add_space_group_member": "Adicionar membro ao grupo espacial",
+          "add_space_member": "Adicionar membro ao espaço",
+          "community_member_removed": "Membro removido",
+          "new_member": "Novo membro adicionado",
+          "tag_members": "Marcar membro"
+        }
+      },
+      "explore_apps": "Explorar aplicativos",
+      "my_zaps": "Meus Zaps",
+      "see_all_apps": "Ver todos os aplicativos",
+      "popular_zaps": "Zaps populares",
+      "view_all": "Ver tudo",
+      "app_page": {
+        "connected": "{organization} está conectada ao Zapier · {access}.",
+        "manage": "Gerenciar",
+        "related_apps": "Aplicativos relacionados"
+      },
+      "connection": {
+        "title": "Conexão",
+        "name": "Zapier",
+        "connected_by": "Conectado por {name} em {date}",
+        "unknown_admin": "um ex-administrador",
+        "disconnect": "Desconectar",
+        "access_read_write": "Ler e escrever",
+        "access_read_only": "Somente leitura"
+      },
+      "failed_events": {
+        "title": "Alguns eventos não chegaram ao Zapier",
+        "description": "Zapier perdeu eventos das últimas 24 horas. Reenvie-os para executar os Zaps que deveriam ter iniciado.",
+        "resend": "Reenviar eventos com falha"
+      },
+      "disabled_triggers": {
+        "title": "Alguns gatilhos estão desativados",
+        "description": "Esses gatilhos foram desativados após falhas repetidas de entrega. Corrija o destino no Zapier e ligue o Zap novamente para reassinar."
+      },
+      "remove": {
+        "title": "Desconectar Zapier?",
+        "description": "Zaps que usam esta conexão param imediatamente e seus {count} gatilhos ativos são removidos. Reconecte-se do Zapier para usá-los novamente.",
+        "confirm": "Desconectar",
+        "zapier_side": "ClassroomHub não pode remover a conexão da sua conta Zapier, então exclua-a também.",
+        "open_zapier_connections": "Abrir conexões do Zapier"
+      }
     },
     "webhooks": {
       "page_subtitle": "Envie eventos do ClassroomHub em tempo real para o Slack, seu CRM ou seu próprio backend.",
@@ -5429,7 +6451,27 @@
         "fetch_documentation_url_with_url": "Lendo {url}",
         "list_youtube_playlist_videos": "Listando vídeos da lista de reprodução",
         "get_lesson_transcript": "Lendo a transcrição do vídeo",
-        "add_youtube_video_to_lesson": "Incorporando vídeo do YouTube"
+        "add_youtube_video_to_lesson": "Incorporando vídeo do YouTube",
+        "add_lesson_note_block": "Adicionando um bloco de texto",
+        "remove_lesson_block": "Removendo um bloco de texto",
+        "move_lesson_block": "Movendo um bloco",
+        "add_lesson_slides_block": "Adicionando slides",
+        "add_lesson_image_block": "Adicionando uma imagem",
+        "write_lesson_chart_block": "Salvando um gráfico",
+        "write_lesson_flashcards_block": "Salvando flashcards",
+        "write_lesson_tabs_block": "Salvando abas",
+        "write_lesson_multiple_choice_block": "Salvando uma pergunta de múltipla escolha",
+        "write_lesson_process_block": "Salvando um processo",
+        "update_lesson_block_settings": "Atualizando configurações de bloqueio",
+        "update_lesson_block_requirements": "Atualizando regras de conclusão",
+        "detach_lesson_block": "Desanexando um bloco compartilhado",
+        "list_block_library": "Pesquisando na biblioteca de blocos",
+        "attach_library_block": "Adicionando um bloco de biblioteca",
+        "move_lesson_block_to_lesson": "Movendo um bloco para outra lição",
+        "attach_document_to_lesson": "Adicionando um documento",
+        "get_lesson_history": "Lendo o histórico da aula",
+        "restore_lesson_version": "Restaurando uma versão anterior",
+        "undo_lesson_change": "Desfazendo uma alteração"
       },
       "meta": {
         "lesson_char_count": "({count, plural, one {# caractere} other {# caracteres}})",
@@ -5469,7 +6511,26 @@
         "get_lesson_transcript_plan_gated": "As transcrições exigem um plano pago",
         "get_lesson_transcript_no_credits": "Sem créditos de IA para obter transcrições",
         "get_lesson_transcript_unavailable": "Nenhuma transcrição disponível para {title}",
-        "add_youtube_video_to_lesson": "Vídeo incorporado: {title}"
+        "add_youtube_video_to_lesson": "Vídeo incorporado: {title}",
+        "remove_lesson_block": "Um bloco de texto removido de {title}",
+        "move_lesson_block": "Movido um bloco em {title}",
+        "add_lesson_slides_block": "Slides adicionados a {title}",
+        "add_lesson_image_block": "Adicionada uma imagem a {title}",
+        "write_lesson_chart_block": "Gráfico salvo em {title}",
+        "write_lesson_flashcards_block": "Flashcards salvos em {title}",
+        "write_lesson_tabs_block": "Abas salvas em {title}",
+        "write_lesson_multiple_choice_block": "Pergunta de múltipla escolha salva em {title}",
+        "write_lesson_process_block": "Processo salvo em {title}",
+        "update_lesson_block_settings": "Atualizado um bloco em {title}",
+        "update_lesson_block_requirements": "Regras de conclusão atualizadas em {title}",
+        "detach_lesson_block": "Deu a {title} sua própria cópia de um bloco compartilhado",
+        "list_block_library": "Pesquisei na biblioteca de blocos",
+        "attach_library_block": "Adicionado um bloco de biblioteca a {title}",
+        "move_lesson_block_to_lesson": "Movido um bloco para {title}",
+        "attach_document_to_lesson": "Documento adicionado: {title}",
+        "get_lesson_history": "Histórico de aulas carregado",
+        "restore_lesson_version": "Restaurou uma versão anterior da lição",
+        "undo_lesson_change": "Desfez uma alteração"
       }
     },
     "student_empty_state": "Pergunte-me qualquer coisa sobre este curso - obtenha explicações, faça testes ou resuma o que está lendo.",
@@ -5545,16 +6606,13 @@
     },
     "run_monitor": {
       "cancel": "Cancelar geração",
-      "dismiss": "Dispensar",
       "now_doing": "Agora",
       "input_disabled_hint": "O chat é pausado enquanto o agente termina de criar o curso. Cancele ou aguarde a conclusão.",
-      "dismiss_confirm": "Vá embora",
-      "dismiss_cancel": "Ficar aqui",
-      "dismiss_confirm_body": "Sair desta geração cancelada? O botão Retomar desaparecerá — qualquer conversa adicional começará do zero e não continuará o plano.",
       "stuck_queued": {
         "title": "O trabalhador não responde",
         "body": "A geração do curso está esperando há mais de 30 segundos sem que nenhum processo em segundo plano a tenha assumido. O processo em segundo plano pode estar parado ou reiniciando."
-      }
+      },
+      "pause": "Pausar geração"
     },
     "ask_ai": "Pergunte à IA",
     "content_input_placeholder": "Pergunte sobre este conteúdo…",
@@ -5564,7 +6622,12 @@
     "upload_error_unsupported_type": "Tipo de arquivo não suportado. Faça upload de um arquivo PDF, DOCX, PPTX ou ODT.",
     "upload_error_generic": "Falha ao carregar o documento. Por favor, tente novamente.",
     "capacity_label": "capacidade de IA",
-    "capacity_hint": "A parcela de capacidade de IA do seu espaço de trabalho nos últimos {days} dias. Ela se recupera continuamente conforme o uso antigo expira."
+    "capacity_hint": "A parcela de capacidade de IA do seu espaço de trabalho nos últimos {days} dias. Ela se recupera continuamente conforme o uso antigo expira.",
+    "run_paused": "Geração do curso pausada",
+    "resume_failed": "Não foi possível continuar a geração do curso. Tente novamente.",
+    "pause_failed": "Não foi possível pausar a geração do curso. Tente novamente.",
+    "cancel_failed": "Não foi possível cancelar a geração do curso. Tente novamente.",
+    "retry_failed": "Não foi possível tentar novamente a geração do curso. Tente novamente."
   },
   "widgets": {
     "heading": "Widgets",
@@ -5821,6 +6884,11 @@
     "titles": {
       "ai_assistant": "Assistente de IA",
       "transcript": "Transcrição"
+    },
+    "floating": {
+      "resize_aria": "Redimensionar janela do assistente",
+      "expand_aria": "Expandir para o painel lateral",
+      "dock_hint": "Solte para encaixar na lateral"
     }
   },
   "compliance": {
@@ -5919,6 +6987,10 @@
       "x": "X",
       "instagram": "Instagram",
       "instagram_copied": "Ligação copiada. Cole-a no Instagram."
+    },
+    "not_released": {
+      "title": "Ainda não liberado",
+      "description": "O criador ainda não liberou este conteúdo. Volte mais tarde."
     }
   },
   "account": {
@@ -5946,7 +7018,10 @@
     },
     "switcher": {
       "your_account": "Sua conta",
-      "other_organizations": "Outras organizações"
+      "other_organizations": "Outras organizações",
+      "learning": "Aprendizagem",
+      "add_organization": "Adicionar organização",
+      "current": "Organização atual"
     }
   },
   "aiTutor": {
@@ -6098,6 +7173,8 @@
     "course_removed": "Curso removido",
     "empty_title": "Ainda não há coortes",
     "empty_description": "Crie sua primeira coorte de certificação ou conformidade.",
+    "no_access_title": "Você não tem acesso a esta coorte",
+    "no_access_description": "Talvez você não seja membro desta coorte ou seu acesso tenha sido arquivado. Entre em contato com o administrador da sua organização se achar que isso é um erro.",
     "settings": {
       "general": "Geral",
       "name_label": "Nome",
@@ -6195,7 +7272,8 @@
       "newsfeed": "Feed de notícias",
       "courses": "Cursos",
       "people": "Pessoas",
-      "settings": "Configurações"
+      "settings": "Configurações",
+      "analytics": "Análises"
     },
     "status": {
       "active": "Ativo",
@@ -6301,6 +7379,1162 @@
         "cancel": "Cancelar"
       }
     }
+  },
+  "invite_link": {
+    "tab_label": "Link de convite",
+    "title": "Link de convite",
+    "description": "Qualquer pessoa com este link pode participar. Compartilhe-o em vez de inserir e-mails um por um.",
+    "course_description": "Qualquer pessoa com este link pode participar deste curso como aluno. Compartilhe-o em vez de inserir e-mails um por um.",
+    "cohort_description": "Qualquer pessoa com este link pode participar desta turma e de todos os cursos nela contidos. Compartilhe-o em vez de inserir e-mails um por um.",
+    "generate": "Criar link de convite",
+    "copy": "Copiar link de convite",
+    "copied": "Link de convite copiado",
+    "copy_failed": "Não foi possível copiar o link de convite",
+    "toggle_label": "Link ativo",
+    "disabled_notice": "Este link está desativado. Ninguém poderá participar com ele até que você o ative novamente.",
+    "join_count": "{count} pessoas se inscreveram por meio deste link",
+    "snackbar": {
+      "enabled": "Link de convite ativado",
+      "disabled": "Link de convite desativado"
+    },
+    "join": {
+      "page_title": "Inscreva-se no {resourceName} no ClassroomHub",
+      "invitation": "Você foi convidado(a) a se inscrever no {resourceName} na {orgName}.",
+      "course_button": "Inscreva-se no curso",
+      "cohort_button": "Inscreva-se na turma",
+      "disabled": "Este link de convite foi desativado.",
+      "closed": "Não estamos mais aceitando novos membros.",
+      "succeeded": "Você se inscreveu",
+      "failed": "Não foi possível se inscrever. Tente novamente."
+    },
+    "load_failed": "Não foi possível carregar o link de convite",
+    "generate_failed": "Não foi possível criar o link de convite",
+    "toggle_failed": "Não foi possível atualizar o link de convite"
+  },
+  "lms": {
+    "view_landing_page": "Início"
+  },
+  "notifications": {
+    "title": "Notificações",
+    "empty_title": "Nenhuma notificação",
+    "empty_description": "Você está atualizado. Novas notificações aparecerão aqui.",
+    "refresh": "Atualizar",
+    "pending_invite": {
+      "heading": "Convite da organização",
+      "body": "A {orgName} convidou você para participar como {role}.",
+      "action": "Ver convite"
+    },
+    "latest": "Mais recentes",
+    "only_show_unread": "Mostrar apenas itens não lidos",
+    "unread": "Não lidos",
+    "more_options": "Mais opções",
+    "give_feedback": "Deixe seu feedback",
+    "watching_empty_title": "Ainda não há nada para assistir",
+    "watching_empty_description": "As atualizações dos itens que você segue serão exibidas aqui.",
+    "tabs": {
+      "direct": "Direto",
+      "watching": "Assistindo"
+    },
+    "pending_course_invite": {
+      "heading": "Convite para um curso",
+      "body": "{orgName} convidou você para o curso {courseTitle}."
+    }
+  },
+  "export": {
+    "as_csv": "Exportar como CSV",
+    "as_excel": "Exportar como Excel",
+    "as_pdf": "Exportar como PDF",
+    "as_html": "Exportar como HTML",
+    "more_formats": "Mais formatos de exportação",
+    "pdf_too_many_rows": "Muitas linhas — use CSV ou Excel acima de {limit}",
+    "nothing_to_export": "Não há nada para exportar.",
+    "failed": "A exportação falhou",
+    "label": "Exportar",
+    "copy": "Copiar",
+    "format_csv": "CSV",
+    "format_excel": "Excel",
+    "format_pdf": "PDF",
+    "format_html": "HTML",
+    "format_json": "JSON",
+    "copied": "Copiado para a área de transferência",
+    "copy_failed": "Não foi possível copiar para a área de transferência"
+  },
+  "report": {
+    "menu": "Denunciar",
+    "title": "Denunciar conteúdo",
+    "description": "Diga-nos o que está errado. A nossa equipa irá analisar esta denúncia.",
+    "reason_label": "Motivo",
+    "reason_placeholder": "Selecione um motivo",
+    "reason_required": "Escolha um motivo",
+    "details_label": "Detalhes adicionais",
+    "details_placeholder": "Adicione qualquer contexto que nos ajude a analisar isto (opcional)",
+    "submit": "Enviar denúncia",
+    "cancel": "Cancelar",
+    "reasons": {
+      "spam": "Spam",
+      "harassment": "Assédio ou intimidação",
+      "hate_speech": "Discurso de ódio",
+      "sexual_content": "Conteúdo sexual",
+      "violence": "Violência ou ameaças",
+      "misinformation": "Desinformação",
+      "privacy": "Violação de privacidade",
+      "other": "Outro"
+    }
+  },
+  "landing": {
+    "learner_menu": {
+      "trigger_label": "Menu da conta, conectado como {email}",
+      "trigger_label_anonymous": "Menu da conta",
+      "my_courses": "Meus cursos",
+      "my_certificates": "Meus certificados",
+      "account_settings": "Configurações da conta",
+      "theme": "Tema",
+      "continue_learning": "Continuar aprendendo",
+      "not_enrolled_note": "Ainda não está matriculado nesta academia? Os destinos de aprendizagem aparecem após a inscrição.",
+      "theme_light": "Luz",
+      "theme_dark": "Escuro",
+      "theme_system": "Sistema"
+    }
+  },
+  "course_templates": {
+    "row": {
+      "heading": "Crie um novo curso",
+      "gallery": "Galeria de modelos",
+      "yours": "Seus cursos",
+      "blank": "Curso em branco",
+      "blank_subtitle": "Comece do zero"
+    },
+    "card": {
+      "yours": "Seu modelo",
+      "used": "Seu modelo · Usado em {date}",
+      "curated": "Modelo selecionado"
+    },
+    "gallery": {
+      "title": "Galeria de modelos",
+      "subtitle": "Inicie um curso a partir de um de seus modelos ou de um desenvolvido pela ClassroomHub.",
+      "search": "Encontrar modelo",
+      "scope_all": "Todos os modelos",
+      "scope_org": "Meus modelos",
+      "scope_global": "Sala de aulaIO",
+      "empty_org": "Você ainda não criou nenhum modelo. Salve qualquer curso como modelo no menu ⋯.",
+      "no_match": "Nenhum modelo corresponde a “{query}”.",
+      "empty_global": "Ainda não há modelos da ClassroomHub.",
+      "back": "Todos os cursos"
+    },
+    "preview": {
+      "course_name": "Nome do curso",
+      "use": "Usar modelo",
+      "open": "Abrir modelo",
+      "cancel": "Cancelar",
+      "copying": "A copiar {sections, plural, one {# secção} other {# secções}}, {lessons, plural, one {# lição} other {# lições}}…",
+      "created": "Curso criado a partir de {title}",
+      "shows_off": "Mostra",
+      "counts": "{sections} seções · {lessons} lições · {exercises} exercícios",
+      "questions": "{count, plural, one {# pergunta} other {# perguntas}}",
+      "loading": "Carregando modelo…",
+      "settings": "Configurações",
+      "certificate": "Certificado ativado",
+      "deadline": "Prazo {date}",
+      "sequential": "Lições desbloqueadas em ordem",
+      "grading": "Um tutor avalia os envios",
+      "comments_off": "Os comentários da lição estão desativados",
+      "lesson_download": "Os alunos podem baixar lições",
+      "self_enrollment": "Os alunos podem se juntar",
+      "ai_tutor": "O tutor de IA está ativado",
+      "compliance_retake": "Refaça a cada {months, plural, one {# mês} other {# meses}}",
+      "compliance_mandatory": "Obrigatório"
+    },
+    "menu": {
+      "open": "Abrir",
+      "duplicate": "Duplicar",
+      "delete": "Excluir",
+      "save": "Salvar como modelo…",
+      "create_course": "Criar curso a partir de modelo",
+      "duplicated": "Modelo duplicado",
+      "deleted": "Modelo excluído"
+    },
+    "save": {
+      "title": "Salvar como modelo",
+      "copy": "Salvar uma cópia como modelo",
+      "copy_description": "O curso permanece como está.",
+      "convert": "Converter este curso",
+      "convert_description": "O curso se torna um modelo. Não pode ser publicado nem ter alunos.",
+      "has_students": "Tem {count, plural, one {# aluno} other {# alunos}}. Em vez disso, salve uma cópia.",
+      "unpublish": "A conversão cancela a publicação deste curso.",
+      "name": "Nome do modelo",
+      "save_button": "Salvar modelo",
+      "convert_button": "Converter em modelo",
+      "saved": "Modelo salvo",
+      "converted": "Curso convertido em modelo",
+      "limit_title": "Seu plano inclui {count, plural, one {# modelo} other {# modelos}}",
+      "limit_body": "Você já tem {used, plural, one {{title}} other {# modelos}}. Atualize para obter mais modelos ou exclua um que você tenha.",
+      "upgrade": "Atualizar",
+      "manage": "Gerenciar modelos",
+      "view_templates": "Ver modelos"
+    },
+    "empty": {
+      "title": "Ainda não há cursos",
+      "description": "Escolha um modelo para ver a aparência de um ótimo curso ClassroomHub ou comece com um curso em branco.",
+      "enrolled": "Matriculado"
+    },
+    "editor": {
+      "badge": "Modelo"
+    },
+    "sync": {
+      "alert_title": "O modelo tem {count, plural, one {# atualização} other {# atualizações}}",
+      "alert_body": "{title} mudou desde a última vez que você acessou em {date}.",
+      "review_in_settings": "Revise nas configurações",
+      "section_title": "Modelo",
+      "last_pulled": "Última extração em {date}",
+      "review": "Revise as atualizações",
+      "up_to_date": "Atualizado com o modelo.",
+      "deleted": "{title} foi excluído. Este curso mantém todo o seu conteúdo; não há mais nada para puxar.",
+      "deleted_unknown": "Este modelo foi excluído. Este curso mantém todo o seu conteúdo; não há mais nada para puxar.",
+      "available_detail": "{count, plural, one {# atualização disponível} other {# atualizações disponíveis}} — {list}.",
+      "join": "{rest} e {last}",
+      "sections_count": "{count, plural, one {# seção} other {# seções}}",
+      "settings_count": "{count, plural, one {# configuração} other {# configurações}}",
+      "content": "Conteúdo",
+      "settings": "Configurações",
+      "select_all": "Selecionar tudo",
+      "new": "Novo",
+      "updated": "Atualizado",
+      "locked": "{count, plural, one {# envio — não pode ser atualizado} other {# envios — não podem ser atualizados}}",
+      "edited_locally": "Você editou isso em {date}. A extração substitui suas alterações.",
+      "removed_locally": "Você excluiu isso do seu curso.",
+      "also_adds": "Também adiciona {kind}: {title}",
+      "template_value": "Modelo: {value}",
+      "yours_value": "Seu: {value}",
+      "yes": "Sim",
+      "no": "Não",
+      "empty_value": "Nenhum",
+      "custom_value": "Personalizado",
+      "selected": "{count, plural, one {# selecionado} other {# selecionado}}",
+      "pull": "Puxar {count, plural, one {# alteração} other {# alterações}}",
+      "pulled": "Extraído {count, plural, one {# alteração} other {# alterações}} de {title}",
+      "kind": {
+        "section": "Seção",
+        "lesson": "Lição",
+        "exercise": "Exercício"
+      },
+      "detail": {
+        "title": "Título",
+        "content": "Conteúdo",
+        "locales": "{locales} adicionadas"
+      },
+      "setting": {
+        "description": "Descrição",
+        "bannerImage": "Imagem da capa",
+        "welcomeEmail": "E-mail de boas-vindas",
+        "completionDeadline": "Prazo de conclusão",
+        "contentGrouping": "Agrupamento de conteúdo",
+        "progression": "Progressão",
+        "comments": "Comentários da lição",
+        "selfEnrollment": "Autoinscrição",
+        "markdownExport": "Exportação de redução",
+        "lessonDownload": "Baixar lição",
+        "landingRequirements": "Requisitos de pouso",
+        "landingDescription": "Descrição do pouso",
+        "landingGoals": "Metas de pouso",
+        "landingSkills": "Habilidades",
+        "landingTools": "Ferramentas",
+        "landingInstructor": "Instrutor",
+        "pricing": "Preços",
+        "certificateDesign": "Projeto de certificado",
+        "certificateRules": "Regras de certificado",
+        "aiTutor": "Tutor de IA"
+      },
+      "section_description": "Este curso foi criado a partir de um modelo. Puxe as alterações quando quiser — nada muda sozinho.",
+      "updates_title": "{count, plural, one {# atualização disponível} other {# atualizações disponíveis}}",
+      "deleted_title": "Modelo eliminado",
+      "sheet_title": "Atualizações do modelo",
+      "sheet_description": "De {title}, desde {date}. Escolha o que puxar — nada é removido do seu curso.",
+      "nothing_selected": "Nada selecionado",
+      "loading": "A carregar atualizações…",
+      "value": {
+        "free": "Livre",
+        "sequential": "Sequencial",
+        "no_price": "Grátis"
+      },
+      "template_label": "Modelo",
+      "yours_label": "Seu"
+    },
+    "home": {
+      "heading": "Ou comece a partir de um modelo",
+      "description": "Um curso completo com lições, exercícios e configurações. Copie-o e torne-o seu.",
+      "browse": "Navegue por todos os modelos"
+    }
+  },
+  "early_adopter_claim": {
+    "page": {
+      "title": "Pagamento recebido. Falta um passo.",
+      "body": "Crie a sua conta ou inicie sessão e ligamos o seu plano Early Adopter à sua academia automaticamente.",
+      "sign_up": "Criar a minha conta",
+      "log_in": "Iniciar sessão",
+      "continue": "Continuar para a minha academia"
+    },
+    "success": {
+      "title": "O seu plano Early Adopter está ativo",
+      "body": "O seu preço está garantido e todas as funcionalidades Early Adopter já estão desbloqueadas para a sua academia.",
+      "continue": "Começar a criar"
+    },
+    "errors": {
+      "invalid": "Este link não é válido. Verifique o e-mail que lhe enviámos ou contacte o suporte.",
+      "expired": "Este link expirou. Contacte o suporte e ajudamos a ligar o seu plano.",
+      "unavailable": "Este link de plano já foi usado ou já não está ativo. Contacte o suporte se for um engano.",
+      "conflict": "Esta academia já tem um plano pago, por isso não foi possível ligar este. Contacte o suporte e ajudamos."
+    }
+  },
+  "whats_new": {
+    "new_badge": "Novo",
+    "read_full": "Ler o changelog completo",
+    "close": "Fechar"
+  },
+  "marketing": {
+    "title": "Marketing",
+    "subtitle": "Entenda como os visitantes descobrem seus cursos e se tornam alunos.",
+    "popularTypes": {
+      "heading": "Tipos de cursos populares",
+      "description": "Matrículas agrupadas por tipo de curso",
+      "subtitle": "{total} matrículas em todos os tipos",
+      "empty": "Ainda não há dados de inscrição",
+      "course_count": "{count, plural, one {# curso} other {# cursos}}",
+      "views_short": "visualizações",
+      "types": {
+        "SELF_PACED": "Individualizado",
+        "LIVE_CLASS": "Aula ao vivo",
+        "COMPLIANCE": "Conformidade",
+        "PUBLIC": "Público"
+      }
+    },
+    "topCourses": {
+      "heading": "Principais cursos por visualizações",
+      "description": "Cursos classificados por visualizações de página",
+      "subtitle": "Classificados por visualizações de página neste intervalo",
+      "empty": "Ainda não há visualizações de páginas de cursos",
+      "course": "Curso",
+      "views": "Visualizações"
+    },
+    "countries": {
+      "heading": "Principais países",
+      "subtitle": "Total de {total} visitantes",
+      "empty": "Ainda não há dados de localização",
+      "country": "País",
+      "visitors": "Visitantes",
+      "enrollments_short": "matriculado"
+    },
+    "funnel": {
+      "heading": "Funil de conversão",
+      "description": "Desde a primeira visita até a conclusão do curso",
+      "empty": "Ainda não há dados de funil",
+      "step": {
+        "landing_view": "Visualizações de destino",
+        "course_page_view": "Visualizações de páginas do curso",
+        "enrollment_completed": "Inscrições",
+        "course_completed": "Conclusões"
+      }
+    },
+    "trend": {
+      "heading": "Tráfego ao longo do tempo",
+      "description": "Visualizações de página e inscrições por dia",
+      "empty": "Nenhum tráfego no intervalo selecionado",
+      "views": "Visualizações",
+      "enrollments": "Inscrições"
+    },
+    "kpi": {
+      "landing_views": "Visualizações de destino",
+      "unique_visitors": "Visitantes únicos",
+      "course_page_views": "Visualizações de páginas do curso",
+      "enrollments": "Inscrições",
+      "range_description": "No intervalo selecionado"
+    },
+    "tabs": {
+      "overview": "Visão geral",
+      "funnel": "Funil",
+      "geography": "Geografia",
+      "course_types": "Tipos de curso"
+    }
+  },
+  "analytics": {
+    "title": "Análise",
+    "updated_seconds_ago": "atualizado há {count}s",
+    "updated_minutes_ago": "{count, plural, one {atualizado há # minuto} other {atualizado há # minutos}}",
+    "retry": "Tente novamente",
+    "all_courses": "Todos os cursos",
+    "course_picker": "Curso",
+    "exercise_picker": "Exercício",
+    "not_in_section": "Não em uma seção",
+    "section_number": "Seção {number}",
+    "section_with_title": "Seção {number} · {title}",
+    "finished": "Finalizado",
+    "awaiting_grade": "Aguardando nota",
+    "awaiting_grade_short": "Pendente",
+    "pass_mark_tag": "Nota de aprovação {mark}%",
+    "of_total": "{count} de {total}",
+    "never": "Nunca",
+    "invited": "{count} convidado",
+    "no_students": "Sem alunos",
+    "no_students_yet": "Ainda sem alunos",
+    "no_graded_attempts": "Sem tentativas avaliadas",
+    "names_and_more": "{names} e mais {count}",
+    "certificate_issued": "{count, plural, one {Publicado} other {# publicado}}",
+    "question_hint": {
+      "context_and_answer": "{context} · resposta errada mais comum: {answer}",
+      "answer": "Resposta errada mais comum: {answer}"
+    },
+    "chips": {
+      "label": "Sobre este painel",
+      "live": "Ao vivo · {updated}",
+      "live_every": "Ao vivo · {updated} · atualiza a cada {seconds}s",
+      "students": "{count, plural, one {# aluno} other {# alunos}}",
+      "courses": "Cursos: {count}",
+      "cohorts": "Coortes: {count}",
+      "active_cohorts": "{count, plural, one {# coorte ativa} other {# coortes ativas}}",
+      "seats": "Assentos: {used} de {limit}",
+      "seats_not_joined": "{count} ainda não entraram"
+    },
+    "now_tag": {
+      "label": "Agora",
+      "hint": "Mostra onde os alunos estão agora. O alcance não altera esta carta."
+    },
+    "student_chips": {
+      "latest": "Mais recente",
+      "progress": "Progresso",
+      "now_at": "agora às {place}"
+    },
+    "donut": {
+      "students": "{count, plural, one {aluno} other {alunos}}"
+    },
+    "status": {
+      "at_risk": "Em risco",
+      "lagging": "Atrasado",
+      "on_track": "No caminho certo",
+      "completed": "Concluído"
+    },
+    "flags": {
+      "overdue": "Atrasado"
+    },
+    "legend": {
+      "middle_half": "50% intermediários dos alunos",
+      "cohort_average": "Média da coorte",
+      "student": "Aluno",
+      "all_students": "Todos os alunos",
+      "in_progress": "{name} (em andamento)",
+      "enrolled_students": "Alunos matriculados",
+      "target": "Alvo",
+      "logins": "Acessos",
+      "direct_students": "Alunos diretos"
+    },
+    "notes": {
+      "score_distribution": "Alunos por faixa de pontuação.",
+      "course_details": "Escolha um curso acima para ver as pontuações por exercício, o scorecard seção por seção e as perguntas mais difíceis.",
+      "section_scorecard": "Uma linha por seção do curso. A participação em vídeo é a parcela de vídeos de aulas assistidos. A assiduidade às aulas é assinalada pelo tutor.",
+      "needs_attention": "Um aluno pode aparecer por mais de um motivo.",
+      "overdue": "Os alunos já recebem e-mails de lembrete programados antes do prazo. \"Enviar lembrete\" envia um agora mesmo.",
+      "hardest_questions": "As perguntas que os alunos mais erram, com a resposta errada mais comum.",
+      "logins_per_day": "Alunos que se inscreveram todos os dias.",
+      "students": {
+        "all_courses": "Clique em um aluno para ver seus cursos.",
+        "one_course": "Clique em um aluno para traçar suas pontuações. Pesquisa, filtros e classificação também se aplicam à exportação.",
+        "course_scope": "Selecione um aluno para abrir seu progresso neste curso. Pesquisa, filtros e classificação também se aplicam à exportação."
+      },
+      "showing_first": "Mostrando os primeiros {shown} de {total}.",
+      "cohorts_select": "Selecione uma coorte para abrir seu painel.",
+      "cohorts_in_table": "{count, plural, one {A coorte} other {As # coortes}} na tabela acima.",
+      "courses_in_table": "{count, plural, one {O curso} other {Os # cursos}} na tabela acima.",
+      "not_counted_empty": "Não contabilizados: {names} (ainda sem alunos).",
+      "not_charted_empty": "Não incluídos no gráfico: {names} (ainda sem alunos).",
+      "lesson_dropoff": "A queda mais acentuada ocorre entre {from} e {to}.",
+      "no_pass_mark": "Nenhum exercício aqui tem nota de aprovação ainda, portanto não há taxa de aprovação. Defina uma nota de aprovação em um exercício para vê-la.",
+      "bucketed_total": "Cada barra soma os logins ao longo de {days} dias. Um aluno conta uma vez por dia.",
+      "student_sheet_pick_course": "Clique em um curso para traçar suas pontuações por exercício.",
+      "direct_students_charted": "Os alunos diretos não estão numa coorte; aparecem como uma linha própria.",
+      "courses_select": "Selecione um curso para abrir seu painel."
+    },
+    "buckets": {
+      "progress": {
+        "0": "0–25",
+        "1": "25–50",
+        "2": "50–75",
+        "3": "75–99",
+        "4": "Feito"
+      },
+      "score": {
+        "4": "<50",
+        "5": "50–59",
+        "6": "60–69",
+        "7": "70–79",
+        "8": "80–89",
+        "9": "90+",
+        "null": "Sem pontuação"
+      }
+    },
+    "kpi": {
+      "share_of_cohort": "{percent} da coorte",
+      "share_of_enrolled": "{percent} dos inscritos",
+      "share_of_completions": "{percent} de conclusões",
+      "avg_progress_hint": "lições e exercícios obrigatórios concluídos / total",
+      "avg_score_hint": "entre exercícios realizados",
+      "overdue_hint": "passou do prazo, não foi feito",
+      "completed_certified": "{percent} da coorte · Certificado {count}",
+      "enrolled_this_week": "{count, plural, =0 {Não há novos alunos esta semana} other {+# esta semana}}",
+      "enrolled_in_days": "{count, plural, =0 {Nenhum novo aluno nos últimos {days} dias} other {+# nos últimos {days} dias}}",
+      "added_in_days": "{count, plural, =0 {Nenhum nos últimos {days} dias} other {+# nos últimos {days} dias}}",
+      "completed_in_days": "{percent} da coorte{count, plural, =0 {} other { · +# nos últimos {days} dias}}",
+      "logged_in_days": "Conectado, últimos {days} dias",
+      "avg_score_in_days": "tentativas nos últimos {days} dias",
+      "first_try_in_days": "de {took} avaliados nos últimos {days} dias{still, plural, =0 {} other { · # ainda falta passar}}",
+      "median_days_in_days": "para conclusões nos últimos {days} dias",
+      "first_try_context": "de {took} que fez um exercício de aprovação{still, plural, =0 {} other { · # ainda falta passar}}",
+      "median_days_hint": "inscrição até a conclusão",
+      "needs_attention_hint": "inativo, pontuação baixa ou atrasado",
+      "delta": {
+        "this_week": {
+          "up": "+{count} pontos esta semana",
+          "down": "−{count} pontos esta semana",
+          "flat": "Nenhuma mudança esta semana"
+        },
+        "vs_last_week": {
+          "up": "+{count} pontos vs semana passada",
+          "down": "−{count} pontos vs semana passada",
+          "flat": "Sem alterações em relação à semana passada"
+        },
+        "in_days": {
+          "up": "+{count} pontos nos últimos {days} dias",
+          "down": "−{count} pontos nos últimos {days} dias",
+          "flat": "Nenhuma alteração nos últimos {days} dias"
+        },
+        "vs_days_ago": {
+          "up": "+{count} pontos vs {days} dias atrás",
+          "down": "−{count} pontos vs {days} dias atrás",
+          "flat": "Sem alterações em relação a {days} dias atrás"
+        }
+      },
+      "no_data": {
+        "students": "ainda sem alunos",
+        "graded": "ainda sem tentativas avaliadas",
+        "first_try": "ainda sem tentativas avaliadas num exercício com nota mínima",
+        "completions": "ainda sem conclusões",
+        "enrolments": "ainda sem inscrições",
+        "in_days": "nenhum nos últimos {days} dias"
+      }
+    },
+    "widgets": {
+      "kpi_logged_in_today": {
+        "title": "Conectado hoje"
+      },
+      "kpi_logged_in_week": {
+        "title": "Conectado, últimos 7 dias"
+      },
+      "kpi_avg_progress": {
+        "title": "Progresso médio"
+      },
+      "kpi_avg_score": {
+        "title": "Pontuação média"
+      },
+      "kpi_avg_grade": {
+        "title": "Nota média"
+      },
+      "kpi_overdue": {
+        "title": "Atrasado"
+      },
+      "kpi_completed": {
+        "title": "Concluído"
+      },
+      "kpi_enrolled": {
+        "title": "Inscrito"
+      },
+      "kpi_completion_rate": {
+        "title": "Taxa de conclusão"
+      },
+      "kpi_first_try_pass": {
+        "title": "Taxa de aprovação"
+      },
+      "kpi_median_days": {
+        "title": "Mediana de dias para terminar"
+      },
+      "kpi_completions": {
+        "title": "Conclusões"
+      },
+      "kpi_certificates": {
+        "title": "Certificados emitidos"
+      },
+      "kpi_needs_attention": {
+        "title": "Precisa de atenção"
+      },
+      "courses_summary": {
+        "title": "Cursos nesta coorte"
+      },
+      "students_by_status": {
+        "title": "Alunos por status"
+      },
+      "course_details": {
+        "title": "Detalhes do curso"
+      },
+      "scores_by_exercise": {
+        "title": "Pontuações por exercício, {course}"
+      },
+      "progress_distribution": {
+        "title": "Distribuição de progresso"
+      },
+      "section_scores": {
+        "title": "Pontuações e presença por seção"
+      },
+      "score_distribution": {
+        "title": "Distribuição de pontuação média"
+      },
+      "section_scorecard": {
+        "title": "Scorecard seção por seção"
+      },
+      "needs_attention": {
+        "title": "Precisa de atenção, por motivo"
+      },
+      "overdue": {
+        "title": "Atrasado, com lembretes"
+      },
+      "hardest_questions": {
+        "title": "Perguntas mais difíceis"
+      },
+      "students": {
+        "title": "Alunos"
+      },
+      "logins_per_day": {
+        "title": "Alunos logados por dia"
+      },
+      "scores_by_exercise_by_cohort": {
+        "title": "Pontuações por exercício, por coorte"
+      },
+      "exercise_score_distribution": {
+        "title": "Distribuição de pontuação, {exercise}"
+      },
+      "lesson_dropoff": {
+        "title": "Desistência da conclusão da aula"
+      },
+      "hardest_exercises": {
+        "title": "Exercícios mais difíceis"
+      },
+      "cohorts_in_course": {
+        "title": "Coortes que fazem este curso"
+      },
+      "cohort_details": {
+        "title": "Detalhes da coorte"
+      },
+      "cohorts_at_a_glance": {
+        "title": "Visão geral das coortes"
+      },
+      "cohort_health": {
+        "title": "Alunos por coorte de saúde"
+      },
+      "hiring_ramp": {
+        "title": "Alunos matriculados versus alvo"
+      },
+      "avg_score_by_cohort": {
+        "title": "Pontuação média, por coorte"
+      },
+      "courses_by_completion": {
+        "title": "Cursos por conclusão"
+      },
+      "courses_at_a_glance": {
+        "title": "Cursos em resumo"
+      },
+      "scores_by_exercise_course": {
+        "title": "Pontuações por exercício"
+      },
+      "avg_score_by_course": {
+        "title": "Pontuação média, por curso"
+      },
+      "cohort_empty": {
+        "title": "Coortes sem alunos"
+      }
+    },
+    "measures": {
+      "rows__count": "Alunos",
+      "progress_pct__avg": "Progresso médio",
+      "avg_score_pct__avg": "Pontuação média",
+      "avg_progress_pct__value": "Progresso médio",
+      "avg_score_pct__value": "Pontuação média",
+      "first_try_pass__pooled": "Taxa de aprovação",
+      "is_completed__count_if": "Concluído",
+      "is_completed__rate": "Taxa de conclusão",
+      "is_inactive__count_if": "Sem login, mais de 2 dias",
+      "is_low_score__count_if": "Pontuação média abaixo de 50%",
+      "is_overdue__count_if": "Atrasado",
+      "is_low_video__count_if": "Participação de vídeo abaixo de 60%",
+      "logged_in__count_if": "Alunos logados",
+      "section_score_pct__avg": "Pontuação média",
+      "video_pct__avg": "Atendimento por vídeo",
+      "attendance__pooled": "Presença em sala de aula",
+      "best_score_pct__avg": "Pontuação média",
+      "is_complete__rate": "Concluído",
+      "members_total__value": "Alunos matriculados"
+    },
+    "columns": {
+      "student": "Aluno",
+      "email": "E-mail",
+      "course": "Curso",
+      "students": "Alunos",
+      "progress": "Progresso",
+      "avg_progress": "Progresso médio",
+      "avg_score": "Pontuação média",
+      "average_score": "Pontuação média",
+      "completed": "Concluído",
+      "took_pass_mark": "Fiz um exercício de aprovação",
+      "passed_first_try": "Taxa de aprovação",
+      "exercises_passed": "Exercícios aprovados",
+      "now_at": "Agora em",
+      "courses_completed": "Cursos concluídos",
+      "video": "Vídeo",
+      "classroom": "Sala de aula",
+      "video_attendance": "Atendimento por vídeo",
+      "classroom_attendance": "Presença em sala de aula",
+      "certificate": "Certificado",
+      "certificates": "Certificados",
+      "last_login": "Último login",
+      "status": "Status",
+      "trend": "Tendência",
+      "cohort": "Coorte",
+      "created": "Criado",
+      "overdue": "Atrasado",
+      "health": "Saúde",
+      "section": "Seção do curso",
+      "exercises_taken": "Exercícios realizados",
+      "actions": "Ações"
+    },
+    "column_hints": {
+      "passed_first_try": "Alunos que atingiram a nota de aprovação na primeira tentativa avaliada, em exercícios que obtiveram nota de aprovação.",
+      "section_passed_first_try": "Alunos que atingiram a nota de aprovação em sua primeira tentativa avaliada em todos os exercícios com nota de aprovação nesta seção.",
+      "took_pass_mark": "Os alunos avaliaram pelo menos um exercício que obteve nota mínima.",
+      "exercises_passed": "Exercícios com nota de aprovação em que este aluno atingiu a nota, de todos os exercícios com nota de aprovação no curso."
+    },
+    "actions": {
+      "send_reminder": "Enviar lembrete",
+      "queued": "Na fila",
+      "remind_all_overdue": "Lembre a todos {count, plural, one {# aluno atrasado} other {# alunos atrasados}}",
+      "reminders_queued": "Lembretes na fila"
+    },
+    "target": {
+      "set": "Definir meta",
+      "edit": "Editar meta",
+      "label": "Meta de estudantes",
+      "helper": "Quantos alunos matriculados você deseja. Ele aparece como uma linha tracejada.",
+      "clear": "Remover alvo",
+      "save": "Salvar meta"
+    },
+    "hints": {
+      "exercise_score_distribution": "Escolha um exercício para ver suas pontuações"
+    },
+    "students": {
+      "search": "Pesquise por nome ou e-mail",
+      "empty": "Nenhum aluno corresponde a esses filtros",
+      "showing": {
+        "cohort": "Mostrando {from}–{to} de correspondência de {total} · {count, plural, one {# aluno} other {# alunos}} na coorte",
+        "course": "Mostrando {from}–{to} de correspondência de {total} · {count, plural, one {# aluno} other {# alunos}} em curso",
+        "org": "Mostrando {from}–{to} de correspondência de {total} · {count, plural, one {# aluno} other {# alunos}} na organização"
+      },
+      "clear_filters": "{count, plural, one {Limpar # filtro} other {Limpar # filtros}}",
+      "sort": {
+        "status": "Classificar: atrasado primeiro",
+        "progress": "Classificar: menor progresso",
+        "name": "Classificar: nomear de A a Z",
+        "low_score": "Classificar: pontuação média mais baixa"
+      },
+      "filters": {
+        "status": {
+          "label": "Status",
+          "any": "Todos os status",
+          "at_risk": "Em risco",
+          "lagging": "Atrasado",
+          "on_track": "No caminho certo",
+          "completed": "Concluído"
+        },
+        "activity": {
+          "label": "Último login",
+          "any": "Qualquer login",
+          "today": "Conectado hoje",
+          "idle": "Sem login há mais de 2 dias"
+        },
+        "score": {
+          "label": "Pontuação média",
+          "any": "Qualquer pontuação média",
+          "lt50": "Menos de 50%",
+          "mid": "50% a 69%",
+          "gte70": "70% e acima"
+        },
+        "flag": {
+          "label": "Bandeiras",
+          "any": "Qualquer bandeira",
+          "overdue": "Atrasado",
+          "certified": "Certificado emitido",
+          "not_certified": "Sem certificado"
+        },
+        "completion": {
+          "label": "Conclusão",
+          "any": "Qualquer conclusão",
+          "incomplete": "Não concluído"
+        },
+        "video": {
+          "label": "Vídeo",
+          "any": "Qualquer vídeo",
+          "low": "Vídeo abaixo de 60%"
+        },
+        "cohort_chip": "{count, plural, one {# turma} other {# turmas}}"
+      },
+      "showing_paged": {
+        "cohort": "Mostrando {from}–{to} de {count, plural, one {# aluno} other {# alunos}} na coorte",
+        "course": "Mostrando {from}–{to} de {count, plural, one {# aluno} other {# alunos}} em curso",
+        "org": "Mostrando {from}–{to} de {count, plural, one {# aluno} other {# alunos}} na organização"
+      },
+      "showing_filtered": {
+        "cohort": "{total, plural, one {# aluno correspondente} other {# alunos correspondentes}} · {count, plural, one {# aluno} other {# alunos}} na coorte",
+        "course": "{total, plural, one {# aluno correspondente} other {# alunos correspondentes}} · {count, plural, one {# aluno} other {# alunos}} em curso",
+        "org": "{total, plural, one {# aluno correspondente} other {# alunos correspondentes}} · {count, plural, one {# aluno} other {# alunos}} na organização"
+      },
+      "showing_all": {
+        "cohort": "{count, plural, one {# aluno} other {# alunos}} na coorte",
+        "course": "{count, plural, one {# aluno} other {# alunos}} em curso",
+        "org": "{count, plural, one {# aluno} other {# alunos}} na organização"
+      },
+      "failed": "Não foi possível carregar os alunos",
+      "cells_failed": "Não foi possível carregar as pontuações dos exercícios",
+      "attempts_unavailable": "Não foi possível verificar quais exercícios têm tentativas, então alguns exercícios não liberados podem estar ocultos."
+    },
+    "empty": {
+      "failed": "Não foi possível carregar este gráfico",
+      "dashboard_failed": "Não foi possível carregar as análises",
+      "not_permitted": "Você não tem acesso a essas análises",
+      "no_exercises": "Nenhum exercício neste curso",
+      "no_exercises_description": "As pontuações aparecem quando os exercícios são adicionados e os alunos enviam tentativas."
+    },
+    "scope_empty": {
+      "title": {
+        "cohort": "Ainda não há alunos nesta coorte",
+        "course": "Ainda não há alunos neste curso",
+        "org": "Ainda não há alunos na sua organização"
+      },
+      "description": {
+        "cohort": "As análises são preenchidas à medida que os alunos abrem lições e enviam exercícios.",
+        "cohort_no_courses": "Adicione cursos e depois convide alunos. As análises são preenchidas à medida que eles abrem lições e enviam exercícios.",
+        "course": "As análises são preenchidas à medida que os alunos abrem lições e enviam exercícios.",
+        "org": "Adicione alunos à sua academia e depois inscreva-os em cursos ou coortes."
+      },
+      "pending": "{count, plural, one {# convite está aguardando aceitação} other {# convites estão aguardando aceitação}}. As análises são preenchidas quando os alunos entrarem.",
+      "invite_students": "Convidar alunos",
+      "add_courses": "Adicionar cursos",
+      "add_students": "Adicionar alunos"
+    },
+    "student_sheet": {
+      "last_login": "Último login: {when}",
+      "courses_heading": "Cursos",
+      "scores_heading": "Pontuações por exercício, {course}",
+      "open_profile": "Abrir perfil do curso",
+      "all_courses": "Todos os cursos"
+    },
+    "pagination": {
+      "showing": "A mostrar {from}–{to} de {total}",
+      "cohorts_org": "A mostrar {from}–{to} de {total, plural, one {# turma} other {# turmas}} na organização",
+      "cohorts_course": "A mostrar {from}–{to} de {total, plural, one {# turma} other {# turmas}} a frequentar este curso",
+      "courses_cohort": "A mostrar {from}–{to} de {total, plural, one {# curso} other {# cursos}} na turma",
+      "courses_org": "A mostrar {from}–{to} de {total, plural, one {# curso} other {# cursos}} na organização",
+      "sections_course": "A mostrar {from}–{to} de {total, plural, one {# secção} other {# secções}} no curso",
+      "overdue_cohort": "A mostrar {from}–{to} de {total, plural, one {# aluno em atraso} other {# alunos em atraso}} na turma"
+    },
+    "breakdown": {
+      "label": "Detalhe",
+      "courses": "Cursos ({count})",
+      "cohorts": "Coortes ({count})",
+      "all_students": "Todos os alunos",
+      "by_cohort": "Por coorte ({count})"
+    },
+    "cohorts": {
+      "picker": "Coortes: {selected} de {total}",
+      "search": "Pesquisar coortes",
+      "empty": "Nenhuma coorte corresponde",
+      "newest": "Mais recentes {count}",
+      "none": "Limpar",
+      "students": "{count, plural, one {# aluno} other {# alunos}}",
+      "no_students": "Ainda não há alunos",
+      "direct_included": "Alunos diretos são sempre incluídos.",
+      "select_all": "Selecionar todos",
+      "select_shown": "Selecionar exibidos",
+      "load_more": "Carregar mais",
+      "showing_matches": "Mostrando {shown} de {total}",
+      "loading": "Carregando coortes…",
+      "load_failed": "Não foi possível carregar as coortes."
+    },
+    "course_search": "Pesquisar cursos",
+    "course_search_empty": "Nenhum curso corresponde",
+    "empty_states": {
+      "show_all_time": "Mostrar todo o período",
+      "create_cohort": "Criar uma coorte",
+      "range": {
+        "title": "Sem atividade nos últimos {days} dias",
+        "description": "Este cartão conta apenas o que aconteceu no período selecionado."
+      },
+      "needs_attention": {
+        "title": "Ninguém precisa de atenção",
+        "description": "Nenhum aluno está inativo, com nota abaixo de 50%, atrasado ou pendente nos vídeos."
+      },
+      "overdue": {
+        "title": "Ninguém está atrasado",
+        "description": "Todos os alunos estão dentro dos prazos."
+      },
+      "scores": {
+        "title": "Ainda sem tentativas avaliadas",
+        "description": "As pontuações aparecem quando os alunos enviam exercícios e as tentativas são avaliadas."
+      },
+      "student_scores": {
+        "title": "Ainda sem tentativas avaliadas",
+        "description": "As pontuações deste aluno aparecem quando as suas tentativas são avaliadas."
+      },
+      "hardest_exercises": {
+        "title": "Ainda sem tentativas avaliadas suficientes",
+        "description": "Um exercício aparece quando pelo menos 3 alunos têm uma tentativa avaliada."
+      },
+      "questions": {
+        "title": "Ainda sem respostas suficientes",
+        "description": "Uma pergunta aparece quando pelo menos 5 alunos a responderam numa tentativa avaliada."
+      },
+      "logins": {
+        "title": "Ainda sem inícios de sessão",
+        "description": "Os alunos aparecem aqui nos dias em que iniciam sessão."
+      },
+      "lessons": {
+        "title": "Ainda sem lições concluídas",
+        "description": "A barra de cada lição enche-se à medida que os alunos a concluem."
+      },
+      "growth": {
+        "title": "Ainda sem alunos adicionados",
+        "description": "A linha começa com o primeiro aluno adicionado à sua organização."
+      },
+      "courses_org": {
+        "title": "Ainda sem cursos concluídos",
+        "description": "Os cursos aparecem aqui à medida que os alunos se inscrevem e os concluem."
+      },
+      "courses_cohort": {
+        "title": "Ainda sem atividade no curso",
+        "description": "Barras e linhas enchem-se quando os alunos começam lições ou exercícios."
+      },
+      "cohorts_org": {
+        "title": "Ainda sem coortes",
+        "description": "Crie uma coorte para agrupar alunos e comparar o progresso."
+      },
+      "cohorts_org_no_students": {
+        "title": "Ainda sem alunos nestas coortes",
+        "description": "Adicione alunos à sua organização para começar a comparar o progresso entre coortes."
+      },
+      "cohorts_course": {
+        "title": "Nenhuma coorte inclui este curso",
+        "description": "Adicione este curso a uma coorte para comparar coortes aqui."
+      },
+      "cohorts_course_no_students": {
+        "title": "Ainda sem alunos nestas coortes",
+        "description": "Convide alunos para este curso para começar a comparar o progresso entre coortes."
+      },
+      "default": {
+        "title": "Ainda sem dados",
+        "description": "Este cartão enche-se à medida que os alunos usam o curso."
+      }
+    },
+    "export": {
+      "students_capped": "A lista de alunos está limitada às primeiras {limit} linhas.",
+      "exercises_capped": "As pontuações dos exercícios estão limitadas aos primeiros {limit} resultados.",
+      "yes": "Sim",
+      "no": "Não",
+      "columns": {
+        "segment": "Grupo"
+      },
+      "dimensions": {
+        "student": "Aluno",
+        "course": "Curso",
+        "cohort": "Turma",
+        "exercise": "Exercício",
+        "section": "Seção",
+        "lesson": "Aula",
+        "question": "Pergunta",
+        "item": "Item",
+        "day": "Dia",
+        "period": "Período",
+        "status": "Status",
+        "overdue_kind": "Tipo de atraso",
+        "progress_bucket_25": "Progresso",
+        "score_bucket_10": "Pontuação média"
+      }
+    },
+    "org_page_title": "Academia",
+    "widget_toolbar": {
+      "label": "Ações para {title}",
+      "expand": "Expandir",
+      "download": "Baixar CSV"
+    },
+    "drilldown": {
+      "count": "{count, plural, one {# aluno} other {# alunos}}",
+      "description": "Os alunos por trás deste número.",
+      "cohort_health": {
+        "any": "Em turmas com alunos",
+        "at_risk": "Em turmas em risco",
+        "lagging": "Em turmas atrasadas",
+        "on_track": "Em turmas no caminho certo",
+        "completed": "Em turmas concluídas"
+      },
+      "cohort_health_note": "O gráfico conta alunos em turmas com esta classificação, não alunos com este status.",
+      "count_differs": "O gráfico conta {expected} porque conta um aluno uma vez para cada turma em que ele está. Esta lista mostra {total}.",
+      "lesson_incomplete": "Não concluído: {lesson}",
+      "lesson_fallback": "esta aula",
+      "score_bucket": "Pontuação média {range}",
+      "scored": "Com uma pontuação média",
+      "open_in_students": "Abrir na aba Alunos",
+      "kpi_label": "Ver alunos: {title}",
+      "segment_label": "Segmento"
+    }
+  },
+  "oauth": {
+    "consent": {
+      "page_title": "Conecte um app ao ClassroomHub",
+      "title": "Conectar {client} ao ClassroomHub",
+      "subtitle": "Escolha o espaço de trabalho ao qual {client} pode ter acesso.",
+      "workspace_label": "Espaço de trabalho",
+      "no_workspaces_title": "Nenhum espaço de trabalho disponível",
+      "no_workspaces_description": "Somente administradores do espaço de trabalho podem conectar apps. Peça a um administrador ou entre com uma conta de administrador.",
+      "permissions_heading": "{client} poderá:",
+      "stay_connected": "Manter conectado até você remover o acesso",
+      "admin_note": "Somente administradores do espaço de trabalho podem conectar apps. O acesso segue suas permissões de administrador e termina se você as perder.",
+      "redirect_note": "Após aprovar, você será enviado para {host}.",
+      "allow": "Permitir acesso",
+      "deny": "Negar",
+      "unknown_client": "Este app",
+      "error_title": "Esta solicitação de conexão não é válida",
+      "error_description": "Volte ao app que você estava conectando e comece de novo.",
+      "verified": "Verificado",
+      "allow_changes": {
+        "label": "Permitir que {client} faça alterações",
+        "description": "Desligue isso para acesso somente leitura. {client} ainda pode ler dados e executar gatilhos, mas não pode adicionar, alterar ou remover nada."
+      },
+      "plan_required": "Faça upgrade para o Early Adopter para conectar este app",
+      "no_eligible_title": "Nenhum espaço de trabalho elegível",
+      "no_eligible_description": "Nenhum dos seus espaços de trabalho tem um plano que inclua este app. Atualize um para Early Adopter ou Enterprise e tente novamente."
+    },
+    "error": {
+      "generic": "Algo deu errado. Tente novamente.",
+      "retry": "Tentar novamente"
+    },
+    "scope_group": {
+      "courses": {
+        "read": "Ver cursos e seu conteúdo",
+        "write": "Criar, editar e publicar cursos e seu conteúdo"
+      },
+      "exercises": {
+        "read": "Ver exercícios e perguntas",
+        "write": "Criar e editar exercícios e perguntas"
+      },
+      "course_members": {
+        "read": "Ver membros do curso",
+        "write": "Adicionar e gerenciar membros do curso e seu progresso"
+      },
+      "certificates": {
+        "read": "Ver certificados do curso",
+        "write": "Gerenciar certificados do curso"
+      },
+      "submissions": {
+        "read": "Ver envios e notas",
+        "write": "Avaliar envios e gerenciar notas"
+      },
+      "cohorts": {
+        "read": "Ver turmas",
+        "write": "Criar e gerenciar turmas"
+      },
+      "audience": {
+        "read": "Ver seu público",
+        "write": "Adicionar e gerenciar seu público"
+      },
+      "team": {
+        "read": "Ver membros da equipe",
+        "write": "Gerenciar membros da equipe"
+      },
+      "organization": {
+        "read": "Ver as configurações do espaço de trabalho",
+        "write": "Editar configurações, página inicial e modelos de e-mail"
+      },
+      "analytics": {
+        "read": "Ver análises",
+        "write": "Ver análises"
+      },
+      "media": {
+        "read": "Enviar mídia",
+        "write": "Enviar mídia"
+      },
+      "webhooks": {
+        "read": "Ver eventos recentes no seu espaço de trabalho",
+        "write": "Receber eventos em tempo real no seu espaço de trabalho"
+      }
+    },
+    "connect": {
+      "title": "Conectar pelo Claude ou ChatGPT",
+      "description": "Adicione o ClassroomHub como conector personalizado no seu app de IA usando este URL, depois entre e aprove o acesso.",
+      "step_1": "No seu app de IA, abra as configurações de conectores ou integrações e adicione um conector personalizado.",
+      "step_2": "Cole o URL acima e inicie a conexão.",
+      "step_3": "Entre no ClassroomHub, escolha este espaço de trabalho e aprove as permissões."
+    },
+    "connected_apps": {
+      "title": "Apps conectados",
+      "description": "Apps que você aprovou para atuar neste espaço de trabalho. Remova um app para cortar o acesso dele imediatamente.",
+      "table_app": "App",
+      "table_authorized_by": "Autorizado por",
+      "table_permissions": "Permissões",
+      "permissions_count": "{count} áreas",
+      "revoke": "Remover acesso",
+      "revoke_confirm": "Remover o acesso deste app? Ele deixará de funcionar imediatamente."
+    }
+  },
+  "video_guide": {
+    "watch_video": "Assista ao vídeo",
+    "new_badge": "Novo",
+    "connect_claude": {
+      "title": "Conecte o ClassroomHub ao Claude",
+      "description": "Veja como conectar o ClassroomHub ao Claude e o que você pode perguntar. 4 minutos."
+    },
+    "lesson_blocks": {
+      "title": "Apresentando blocos de aula",
+      "description": "As aulas agora são construídas a partir de blocos. Veja como funciona em 5 minutos.",
+      "coach_description": "Crie cada lição com blocos como notas, vídeos, gráficos, flashcards e perguntas de múltipla escolha, em qualquer ordem. Selecione Editar para experimentar.",
+      "coach_title": "🎉 Novidade! As aulas agora são flexíveis."
+    },
+    "close": "Fechar",
+    "dismiss": "Entendi"
+  },
+  "scorm": {
+    "title": "SCORM",
+    "subtitle": "Import SCORM packages, attach learning content, and review learner results.",
+    "packages": {
+      "heading": "Packages",
+      "description": "Upload a SCORM 1.2 or SCORM 2004 ZIP package.",
+      "drop_label": "Drop a SCORM ZIP here",
+      "drop_help": "One ZIP package",
+      "drop_size": "Up to {size}",
+      "title_label": "Package title",
+      "upload": "Import package",
+      "empty": "No SCORM packages yet.",
+      "delete": "Delete package"
+    },
+    "reports": {
+      "heading": "Learner reports",
+      "description": "Completion, success, scores, and time reported by SCORM content.",
+      "learner": "Learner",
+      "content": "Course / lesson",
+      "status": "Status",
+      "score": "Score",
+      "time": "Time",
+      "empty": "No learner reports yet.",
+      "page": "Page {page} of {totalPages}",
+      "previous": "Previous page",
+      "next": "Next page"
+    }
+  },
+  "rich_editor": {
+    "expand": "Expandir",
+    "collapse": "Recolher",
+    "paste_kept_formatting": "Formatação mantida",
+    "paste_as_plain_text": "Colar como texto simples",
+    "dismiss": "Dispensar"
   },
   "exam_import": {
     "upload": {
@@ -6520,312 +8754,5 @@
       "option_ownership_ambiguous": "An option could belong to more than one question.",
       "option_continuation_attached": "A continuation line was attached to an option and should be verified."
     }
-  },
-  "invite_link": {
-    "tab_label": "Link de convite",
-    "title": "Link de convite",
-    "description": "Qualquer pessoa com este link pode participar. Compartilhe-o em vez de inserir e-mails um por um.",
-    "course_description": "Qualquer pessoa com este link pode participar deste curso como aluno. Compartilhe-o em vez de inserir e-mails um por um.",
-    "cohort_description": "Qualquer pessoa com este link pode participar desta turma e de todos os cursos nela contidos. Compartilhe-o em vez de inserir e-mails um por um.",
-    "generate": "Criar link de convite",
-    "copy": "Copiar link de convite",
-    "copied": "Link de convite copiado",
-    "copy_failed": "Não foi possível copiar o link de convite",
-    "toggle_label": "Link ativo",
-    "disabled_notice": "Este link está desativado. Ninguém poderá participar com ele até que você o ative novamente.",
-    "join_count": "{count} pessoas se inscreveram por meio deste link",
-    "snackbar": {
-      "enabled": "Link de convite ativado",
-      "disabled": "Link de convite desativado"
-    },
-    "join": {
-      "page_title": "Inscreva-se no {resourceName} no ClassroomHub",
-      "invitation": "Você foi convidado(a) a se inscrever no {resourceName} na {orgName}.",
-      "course_button": "Inscreva-se no curso",
-      "cohort_button": "Inscreva-se na turma",
-      "disabled": "Este link de convite foi desativado.",
-      "closed": "Não estamos mais aceitando novos membros.",
-      "succeeded": "Você se inscreveu",
-      "failed": "Não foi possível se inscrever. Tente novamente."
-    },
-    "load_failed": "Não foi possível carregar o link de convite",
-    "generate_failed": "Não foi possível criar o link de convite",
-    "toggle_failed": "Não foi possível atualizar o link de convite"
-  },
-  "lms": {
-    "view_landing_page": "Início"
-  },
-  "notifications": {
-    "title": "Notificações",
-    "empty_title": "Nenhuma notificação",
-    "empty_description": "Você está atualizado. Novas notificações aparecerão aqui.",
-    "refresh": "Atualizar",
-    "pending_invite": {
-      "heading": "Convite da organização",
-      "body": "A {orgName} convidou você para participar como {role}.",
-      "action": "Ver convite"
-    },
-    "latest": "Mais recentes",
-    "only_show_unread": "Mostrar apenas itens não lidos",
-    "unread": "Não lidos",
-    "more_options": "Mais opções",
-    "give_feedback": "Deixe seu feedback",
-    "watching_empty_title": "Ainda não há nada para assistir",
-    "watching_empty_description": "As atualizações dos itens que você segue serão exibidas aqui.",
-    "tabs": {
-      "direct": "Direto",
-      "watching": "Assistindo"
-    }
-  },
-  "export": {
-    "as_csv": "Exportar como CSV",
-    "as_excel": "Exportar como Excel",
-    "as_pdf": "Exportar como PDF",
-    "as_html": "Exportar como HTML",
-    "more_formats": "Mais formatos de exportação",
-    "pdf_too_many_rows": "Muitas linhas — use CSV ou Excel acima de {limit}",
-    "nothing_to_export": "Não há nada para exportar.",
-    "failed": "A exportação falhou",
-    "label": "Exportar",
-    "copy": "Copiar",
-    "format_csv": "CSV",
-    "format_excel": "Excel",
-    "format_pdf": "PDF",
-    "format_html": "HTML",
-    "format_json": "JSON",
-    "copied": "Copiado para a área de transferência",
-    "copy_failed": "Não foi possível copiar para a área de transferência"
-  },
-  "report": {
-    "menu": "Denunciar",
-    "title": "Denunciar conteúdo",
-    "description": "Diga-nos o que está errado. A nossa equipa irá analisar esta denúncia.",
-    "reason_label": "Motivo",
-    "reason_placeholder": "Selecione um motivo",
-    "reason_required": "Escolha um motivo",
-    "details_label": "Detalhes adicionais",
-    "details_placeholder": "Adicione qualquer contexto que nos ajude a analisar isto (opcional)",
-    "submit": "Enviar denúncia",
-    "cancel": "Cancelar",
-    "reasons": {
-      "spam": "Spam",
-      "harassment": "Assédio ou intimidação",
-      "hate_speech": "Discurso de ódio",
-      "sexual_content": "Conteúdo sexual",
-      "violence": "Violência ou ameaças",
-      "misinformation": "Desinformação",
-      "privacy": "Violação de privacidade",
-      "other": "Outro"
-    }
-  },
-  "landing": {
-    "learner_menu": {
-      "trigger_label": "Menu da conta, conectado como {email}",
-      "trigger_label_anonymous": "Menu da conta",
-      "my_courses": "Meus cursos",
-      "my_certificates": "Meus certificados",
-      "account_settings": "Configurações da conta",
-      "theme": "Tema",
-      "continue_learning": "Continuar aprendendo",
-      "not_enrolled_note": "Ainda não está matriculado nesta academia? Os destinos de aprendizagem aparecem após a inscrição.",
-      "theme_light": "Luz",
-      "theme_dark": "Escuro",
-      "theme_system": "Sistema"
-    }
-  },
-  "course_templates": {
-    "row": {
-      "heading": "Crie um novo curso",
-      "gallery": "Galeria de modelos",
-      "yours": "Seus cursos",
-      "blank": "Curso em branco",
-      "blank_subtitle": "Comece do zero"
-    },
-    "card": {
-      "yours": "Seu modelo",
-      "used": "Seu modelo · Usado em {date}",
-      "curated": "Modelo selecionado"
-    },
-    "gallery": {
-      "title": "Galeria de modelos",
-      "subtitle": "Inicie um curso a partir de um de seus modelos ou de um desenvolvido pela ClassroomHub.",
-      "search": "Encontrar modelo",
-      "scope_all": "Todos os modelos",
-      "scope_org": "Meus modelos",
-      "scope_global": "Sala de aulaIO",
-      "empty_org": "Você ainda não criou nenhum modelo. Salve qualquer curso como modelo no menu ⋯.",
-      "no_match": "Nenhum modelo corresponde a “{query}”.",
-      "empty_global": "Ainda não há modelos da ClassroomHub.",
-      "back": "Todos os cursos"
-    },
-    "preview": {
-      "course_name": "Nome do curso",
-      "use": "Usar modelo",
-      "open": "Abrir modelo",
-      "cancel": "Cancelar",
-      "copying": "A copiar {sections, plural, one {# secção} other {# secções}}, {lessons, plural, one {# lição} other {# lições}}…",
-      "created": "Curso criado a partir de {title}",
-      "shows_off": "Mostra",
-      "counts": "{sections} seções · {lessons} lições · {exercises} exercícios",
-      "questions": "{count, plural, one {# pergunta} other {# perguntas}}",
-      "loading": "Carregando modelo…",
-      "settings": "Configurações",
-      "certificate": "Certificado ativado",
-      "deadline": "Prazo {date}",
-      "sequential": "Lições desbloqueadas em ordem",
-      "grading": "Um tutor avalia os envios",
-      "comments_off": "Os comentários da lição estão desativados",
-      "lesson_download": "Os alunos podem baixar lições",
-      "self_enrollment": "Os alunos podem se juntar",
-      "ai_tutor": "O tutor de IA está ativado",
-      "compliance_retake": "Refaça a cada {months, plural, one {# mês} other {# meses}}",
-      "compliance_mandatory": "Obrigatório"
-    },
-    "menu": {
-      "open": "Abrir",
-      "duplicate": "Duplicar",
-      "delete": "Excluir",
-      "save": "Salvar como modelo…",
-      "create_course": "Criar curso a partir de modelo",
-      "duplicated": "Modelo duplicado",
-      "deleted": "Modelo excluído"
-    },
-    "save": {
-      "title": "Salvar como modelo",
-      "copy": "Salvar uma cópia como modelo",
-      "copy_description": "O curso permanece como está.",
-      "convert": "Converter este curso",
-      "convert_description": "O curso se torna um modelo. Não pode ser publicado nem ter alunos.",
-      "has_students": "Tem {count, plural, one {# aluno} other {# alunos}}. Em vez disso, salve uma cópia.",
-      "unpublish": "A conversão cancela a publicação deste curso.",
-      "name": "Nome do modelo",
-      "save_button": "Salvar modelo",
-      "convert_button": "Converter em modelo",
-      "saved": "Modelo salvo",
-      "converted": "Curso convertido em modelo",
-      "limit_title": "Seu plano inclui {count, plural, one {# modelo} other {# modelos}}",
-      "limit_body": "Você já tem {used, plural, one {{title}} other {# modelos}}. Atualize para obter mais modelos ou exclua um que você tenha.",
-      "upgrade": "Atualizar",
-      "manage": "Gerenciar modelos",
-      "view_templates": "Ver modelos"
-    },
-    "empty": {
-      "title": "Ainda não há cursos",
-      "description": "Escolha um modelo para ver a aparência de um ótimo curso ClassroomHub ou comece com um curso em branco.",
-      "browse": "Procure modelos"
-    },
-    "editor": {
-      "badge": "Modelo"
-    },
-    "sync": {
-      "alert_title": "O modelo tem {count, plural, one {# atualização} other {# atualizações}}",
-      "alert_body": "{title} mudou desde a última vez que você acessou em {date}.",
-      "review_in_settings": "Revise nas configurações",
-      "section_title": "Modelo",
-      "last_pulled": "Última extração em {date}",
-      "review": "Revise as atualizações",
-      "up_to_date": "Atualizado com o modelo.",
-      "deleted": "{title} foi excluído. Este curso mantém todo o seu conteúdo; não há mais nada para puxar.",
-      "deleted_unknown": "Este modelo foi excluído. Este curso mantém todo o seu conteúdo; não há mais nada para puxar.",
-      "available_detail": "{count, plural, one {# atualização disponível} other {# atualizações disponíveis}} — {list}.",
-      "join": "{rest} e {last}",
-      "sections_count": "{count, plural, one {# seção} other {# seções}}",
-      "settings_count": "{count, plural, one {# configuração} other {# configurações}}",
-      "content": "Conteúdo",
-      "settings": "Configurações",
-      "select_all": "Selecionar tudo",
-      "new": "Novo",
-      "updated": "Atualizado",
-      "locked": "{count, plural, one {# envio — não pode ser atualizado} other {# envios — não podem ser atualizados}}",
-      "edited_locally": "Você editou isso em {date}. A extração substitui suas alterações.",
-      "removed_locally": "Você excluiu isso do seu curso.",
-      "also_adds": "Também adiciona {kind}: {title}",
-      "template_value": "Modelo: {value}",
-      "yours_value": "Seu: {value}",
-      "yes": "Sim",
-      "no": "Não",
-      "empty_value": "Nenhum",
-      "custom_value": "Personalizado",
-      "selected": "{count, plural, one {# selecionado} other {# selecionado}}",
-      "pull": "Puxar {count, plural, one {# alteração} other {# alterações}}",
-      "pulled": "Extraído {count, plural, one {# alteração} other {# alterações}} de {title}",
-      "kind": {
-        "section": "Seção",
-        "lesson": "Lição",
-        "exercise": "Exercício"
-      },
-      "detail": {
-        "title": "Título",
-        "content": "Conteúdo",
-        "locales": "{locales} adicionadas"
-      },
-      "setting": {
-        "description": "Descrição",
-        "bannerImage": "Imagem da capa",
-        "welcomeEmail": "E-mail de boas-vindas",
-        "completionDeadline": "Prazo de conclusão",
-        "lessonTabsOrder": "Guias de aula",
-        "contentGrouping": "Agrupamento de conteúdo",
-        "progression": "Progressão",
-        "comments": "Comentários da lição",
-        "selfEnrollment": "Autoinscrição",
-        "markdownExport": "Exportação de redução",
-        "lessonDownload": "Baixar lição",
-        "landingRequirements": "Requisitos de pouso",
-        "landingDescription": "Descrição do pouso",
-        "landingGoals": "Metas de pouso",
-        "landingSkills": "Habilidades",
-        "landingTools": "Ferramentas",
-        "landingInstructor": "Instrutor",
-        "pricing": "Preços",
-        "certificateDesign": "Projeto de certificado",
-        "certificateRules": "Regras de certificado",
-        "aiTutor": "Tutor de IA"
-      },
-      "section_description": "Este curso foi criado a partir de um modelo. Puxe as alterações quando quiser — nada muda sozinho.",
-      "updates_title": "{count, plural, one {# atualização disponível} other {# atualizações disponíveis}}",
-      "deleted_title": "Modelo eliminado",
-      "sheet_title": "Atualizações do modelo",
-      "sheet_description": "De {title}, desde {date}. Escolha o que puxar — nada é removido do seu curso.",
-      "nothing_selected": "Nada selecionado",
-      "loading": "A carregar atualizações…",
-      "value": {
-        "free": "Livre",
-        "sequential": "Sequencial",
-        "no_price": "Grátis"
-      },
-      "template_label": "Modelo",
-      "yours_label": "Seu"
-    },
-    "home": {
-      "heading": "Ou comece a partir de um modelo",
-      "description": "Um curso completo com lições, exercícios e configurações. Copie-o e torne-o seu.",
-      "browse": "Navegue por todos os modelos"
-    }
-  },
-  "early_adopter_claim": {
-    "page": {
-      "title": "Pagamento recebido. Falta um passo.",
-      "body": "Crie a sua conta ou inicie sessão e ligamos o seu plano Early Adopter à sua academia automaticamente.",
-      "sign_up": "Criar a minha conta",
-      "log_in": "Iniciar sessão",
-      "continue": "Continuar para a minha academia"
-    },
-    "success": {
-      "title": "O seu plano Early Adopter está ativo",
-      "body": "O seu preço está garantido e todas as funcionalidades Early Adopter já estão desbloqueadas para a sua academia.",
-      "continue": "Começar a criar"
-    },
-    "errors": {
-      "invalid": "Este link não é válido. Verifique o e-mail que lhe enviámos ou contacte o suporte.",
-      "expired": "Este link expirou. Contacte o suporte e ajudamos a ligar o seu plano.",
-      "unavailable": "Este link de plano já foi usado ou já não está ativo. Contacte o suporte se for um engano.",
-      "conflict": "Esta academia já tem um plano pago, por isso não foi possível ligar este. Contacte o suporte e ajudamos."
-    }
-  },
-  "whats_new": {
-    "new_badge": "Novo",
-    "read_full": "Ler o changelog completo",
-    "close": "Fechar"
   }
 }

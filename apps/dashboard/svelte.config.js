@@ -49,7 +49,7 @@ const config = {
       '@cio/ui': path.resolve('./node_modules/@cio/ui/src'),
       '@cio/ui/*': path.resolve('./node_modules/@cio/ui/src'),
       '@cio/api': path.resolve('./node_modules/@cio/api/dist'),
-      '@cio/api/*': path.resolve('./node_modules/@cio/api/dist'),
+      '@cio/api/*': path.resolve('./node_modules/@cio/api/dist/*'),
       '@cio/utils': utilsPackagePath,
       '@cio/utils/*': utilsPackagePath,
       '@cio/question-types': questionTypesPackagePath,

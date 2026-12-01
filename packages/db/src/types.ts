@@ -157,6 +157,19 @@ export type TNewLessonLanguageHistory = typeof schema.lessonLanguageHistory.$inf
 
 export type TLessonVersion = typeof schema.lessonVersions.$inferSelect;
 
+export type TBlock = typeof schema.block.$inferSelect;
+export type TNewBlock = typeof schema.block.$inferInsert;
+export type TBlockPlacement = typeof schema.blockPlacement.$inferSelect;
+export type TNewBlockPlacement = typeof schema.blockPlacement.$inferInsert;
+export type TBlockLocale = typeof schema.blockLocale.$inferSelect;
+export type TNewBlockLocale = typeof schema.blockLocale.$inferInsert;
+export type TBlockLocaleHistory = typeof schema.blockLocaleHistory.$inferSelect;
+export type TNewBlockLocaleHistory = typeof schema.blockLocaleHistory.$inferInsert;
+export type TBlockVersion = typeof schema.blockVersions.$inferSelect;
+export type TLessonRevision = typeof schema.lessonRevision.$inferSelect;
+export type TNewLessonRevision = typeof schema.lessonRevision.$inferInsert;
+export type { TLessonRevisionPlacement } from './schema';
+
 export type TOrganizationmember = typeof schema.organizationmember.$inferSelect;
 export type TNewOrganizationmember = typeof schema.organizationmember.$inferInsert;
 export type TOrganizationmemberEmailNotifications = typeof schema.organizationmemberEmailNotifications.$inferSelect;
@@ -214,6 +227,8 @@ export type TOrganizationApiKey = typeof schema.organizationApiKey.$inferSelect;
 export type TNewOrganizationApiKey = typeof schema.organizationApiKey.$inferInsert;
 export type TOrganizationAutomationUsage = typeof schema.organizationAutomationUsage.$inferSelect;
 export type TNewOrganizationAutomationUsage = typeof schema.organizationAutomationUsage.$inferInsert;
+export type TAutomationChangeLog = typeof schema.automationChangeLog.$inferSelect;
+export type TNewAutomationChangeLog = typeof schema.automationChangeLog.$inferInsert;
 
 export type TCourseImportDraft = typeof schema.courseImportDraft.$inferSelect;
 export type TNewCourseImportDraft = typeof schema.courseImportDraft.$inferInsert;

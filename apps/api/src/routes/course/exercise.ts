@@ -1,4 +1,5 @@
 import { AppError, ErrorCodes, handleError } from '@api/utils/errors';
+import { getEventSource } from '@api/utils/event-source';
 import {
   ZExerciseCreate,
   ZExerciseAssignmentUpdate,
@@ -390,7 +391,7 @@ export const exerciseRouter = new Hono()
           await assertMcpAutomationUsageAllowed(automationKey, 'create_course_exercise');
         }
 
-        const exercise = await createExerciseForCourseService(courseId, data);
+        const exercise = await createExerciseForCourseService(courseId, data, getEventSource(c));
 
         if (automationKey?.type === 'mcp') {
           await recordMcpAutomationUsage(automationKey, 'create_course_exercise', {
@@ -435,7 +436,14 @@ export const exerciseRouter = new Hono()
           return c.json({ success: false, error: 'Template is missing questionnaire data' }, 400);
         }
 
-        const exercise = await createExerciseFromTemplate(courseId, lessonId, sectionId, order, template);
+        const exercise = await createExerciseFromTemplate(
+          courseId,
+          lessonId,
+          sectionId,
+          order,
+          template,
+          getEventSource(c)
+        );
 
         if (automationKey?.type === 'mcp') {
           await recordMcpAutomationUsage(automationKey, 'create_course_exercise_from_template', {
@@ -485,7 +493,13 @@ export const exerciseRouter = new Hono()
         }
 
         const viewerProfileId = automationKey ? undefined : user?.id;
-        const exercise = await updateExerciseForCourseService(courseId, exerciseId, data, viewerProfileId);
+        const exercise = await updateExerciseForCourseService(
+          courseId,
+          exerciseId,
+          data,
+          viewerProfileId,
+          getEventSource(c)
+        );
 
         if (automationKey?.type === 'mcp') {
           await recordMcpAutomationUsage(automationKey, 'update_course_exercise', { courseId, exerciseId });

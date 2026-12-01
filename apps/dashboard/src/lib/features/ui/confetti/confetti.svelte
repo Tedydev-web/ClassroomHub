@@ -48,12 +48,14 @@
   }
 
   onMount(() => {
-    fire = confetti.create(canvas, { resize: true, useWorker: true });
+    // Firefox throws InvalidStateError when a worker-transferred canvas is re-used across remounts.
+    fire = confetti.create(canvas, { resize: true, useWorker: false });
   });
 
   onDestroy(() => {
     for (const timer of timers) clearInterval(timer);
     timers = [];
+    fire?.reset();
   });
 
   // Zero is the initial value, not a celebration; every increment after it is one.

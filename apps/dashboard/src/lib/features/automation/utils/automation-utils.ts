@@ -4,9 +4,11 @@ import { PUBLIC_API_BASE_URL } from '@cio/utils/openapi/public-api';
 
 const PUBLIC_API_SETUP_SECRET_PLACEHOLDER = '<paste-your-api-key>';
 
-function getServerPath() {
-  return 'npx -y @tedydev/classroom-mcp';
-}
+export const MCP_DOCS_URL = `${PRODUCT_URLS.marketing}/docs/developers/mcp`;
+export const PUBLIC_API_DOCS_URL = `${PRODUCT_URLS.marketing}/docs/api`;
+export const WEBHOOKS_DOCS_URL = `${PRODUCT_URLS.marketing}/docs/developers/webhooks`;
+export const WEBHOOKS_VERIFY_SIGNATURE_DOCS_URL = `${WEBHOOKS_DOCS_URL}#verify-the-signature`;
+export const ZAPIER_HELP_URL = `${PRODUCT_URLS.help}/integrations-and-automation/connect-classroomio-to-zapier`;
 
 export function getPublicApiSetupSecret(secret: string | null) {
   return secret ?? PUBLIC_API_SETUP_SECRET_PLACEHOLDER;
@@ -93,69 +95,6 @@ func main() {
 }`;
 }
 
-export function getAutomationSetupSecret(secret: string | null) {
-  return secret ?? '<paste-your-mcp-key>';
-}
-
-export function getClaudeCodeSnippet(secret: string | null) {
-  const apiKey = getAutomationSetupSecret(secret);
-
-  return `claude mcp add-json classroomhub '{
-  "command": "npx",
-  "args": ["-y", "@tedydev/classroom-mcp"],
-  "env": {
-    "CLASSROOM_API_URL": "${PRODUCT_URLS.api}",
-    "CLASSROOM_API_KEY": "${apiKey}"
-  }
-}'`;
-}
-
-export function getCodexSnippet(secret: string | null) {
-  const apiKey = getAutomationSetupSecret(secret);
-
-  return `codex mcp add classroomhub \\
-  --env CLASSROOM_API_URL=${PRODUCT_URLS.api} \\
-  --env CLASSROOM_API_KEY=${apiKey} \\
-  -- npx -y @tedydev/classroom-mcp`;
-}
-
-export function getOpenCodeSnippet(secret: string | null) {
-  const apiKey = getAutomationSetupSecret(secret);
-
-  return `{
-  "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "servers": {
-      "classroomhub": {
-        "type": "local",
-        "command": ["npx", "-y", "@tedydev/classroom-mcp"],
-        "environment": {
-          "CLASSROOM_API_URL": "${PRODUCT_URLS.api}",
-          "CLASSROOM_API_KEY": "${apiKey}"
-        }
-      }
-    }
-  }
-}`;
-}
-
-export function getCursorSnippet(secret: string | null) {
-  const apiKey = getAutomationSetupSecret(secret);
-
-  return `{
-  "mcpServers": {
-    "classroomhub": {
-      "command": "npx",
-      "args": ["-y", "@tedydev/classroom-mcp"],
-      "env": {
-        "CLASSROOM_API_URL": "${PRODUCT_URLS.api}",
-        "CLASSROOM_API_KEY": "${apiKey}"
-      }
-    }
-  }
-}`;
-}
-
 export function getDefaultAutomationKeyLabel(type: AutomationKeyType) {
   switch (type) {
     case 'mcp':
@@ -180,8 +119,4 @@ export function getAutomationKeyTypeLabel(type: AutomationKeyType) {
 
 export function getMaskedAutomationSecret(prefix: string) {
   return `${prefix}...`;
-}
-
-export function getCopyableServerCommand() {
-  return getServerPath();
 }

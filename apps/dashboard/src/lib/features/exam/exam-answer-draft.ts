@@ -66,6 +66,14 @@ function canonical(value: unknown): string {
   return JSON.stringify(value) ?? 'null';
 }
 
+export function savedAnswersFromServer(value: unknown): PendingAnswer[] {
+  if (!Array.isArray(value)) return [];
+
+  return value.filter(
+    (entry): entry is PendingAnswer => !!entry && typeof entry === 'object' && typeof entry.questionId === 'number'
+  );
+}
+
 export function answersMissingFromServer(saved: PendingAnswer[], draft: ExamAnswerDraft): PendingAnswer[] {
   const onServer = new Map(saved.map((answer) => [answer.questionId, canonical(answer.answerData)]));
 

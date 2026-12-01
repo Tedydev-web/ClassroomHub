@@ -6,6 +6,7 @@ Cloudflare Worker that fronts every browser-facing ClassroomHub host:
 - `classroom.io.vn/*` — apex (301 → `classroom.io.vn`)
 - `hub.classroom.io.vn/*` — admin dashboard
 - `embed.classroom.io.vn/*` — public embed widget scripts (R2 `assets` bucket, path-for-path)
+- `mcp.classroom.io.vn/*` — remote MCP endpoint (`/` is served by the API's `/mcp`, and `/mcp` still works) and its OAuth discovery documents
 - BYOD customer domains via Approximated (their proxy forwards to `cio-api.onrender.com` directly, not through this Worker)
 
 The Worker forwards each request to one of two Render services based on path:
@@ -13,6 +14,8 @@ The Worker forwards each request to one of two Render services based on path:
 | Host / path   | Upstream                                                                       |
 | ------------- | ------------------------------------------------------------------------------ |
 | `embed.*`     | R2 `assets` bucket — `/{widget}` maps to internal keys (`src/embed-assets.ts`) |
+| `mcp.*`       | API service — `/mcp` and `/.well-known/*` only, any other path is a 404       |
+| `/.well-known/*` on `ADMIN_HOST` | API service — OAuth and OpenID discovery metadata       |
 | `/proxy/*`    | API service (`/proxy` prefix stripped, rest forwarded as-is)                   |
 | anything else | Dashboard service                                                              |
 
@@ -47,6 +50,8 @@ pnpm --filter @cio/tenant-router tail
 | `API_UPSTREAM_HOST`       | `.onrender.com` host of the API service                                         |
 | `APEX_REDIRECT_TARGET`    | URL to redirect `classroom.io.vn` apex to (default `https://classroom.io.vn`) |
 | `EMBED_HOST`              | Hostname for public embed widgets (default `embed.classroom.io.vn`)             |
+| `ADMIN_HOST`              | Admin dashboard hostname that serves OAuth discovery documents                  |
+| `MCP_HOST`                | Hostname that fronts the remote MCP endpoint (default `mcp.classroom.io.vn`)    |
 | `API_URL`                 | API origin injected into embed scripts as `window.CIO.apiBaseUrl`               |
 
 Update the values in `wrangler.toml` after looking them up in the Render dashboard.

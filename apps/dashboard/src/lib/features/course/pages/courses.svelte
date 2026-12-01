@@ -27,6 +27,7 @@
   import { browser } from '$app/environment';
   import { invalidateAll } from '$app/navigation';
   import type { OrgCourses, UserEnrolledCourses } from '$features/course/types';
+  import type { OrgPublicCourses } from '$features/org/utils/types';
   import type { Snippet } from 'svelte';
   import { Button } from '@cio/ui/base/button';
 
@@ -41,8 +42,9 @@
     isLoading?: boolean;
     showSortSelect?: boolean;
     filterControls?: Snippet;
-    onCardClick?: (course: (OrgCourses | UserEnrolledCourses)[number]) => void;
+    onCardClick?: (course: (OrgCourses | UserEnrolledCourses | OrgPublicCourses)[number]) => void;
     emptyAction?: Snippet;
+    emptyMedia?: Snippet;
     hasMore?: boolean;
     isLoadingMore?: boolean;
     onLoadMore?: () => void | Promise<void>;
@@ -62,6 +64,7 @@
     filterControls,
     onCardClick,
     emptyAction,
+    emptyMedia,
     hasMore = false,
     isLoadingMore = false,
     onLoadMore,
@@ -154,7 +157,14 @@
       <CourseCardLoader />
     </section>
   {:else if !courses.length}
-    <Empty title={resolvedEmptyTitle} description={resolvedEmptyDescription} icon={LibraryBigIcon} variant="page">
+    <Empty
+      title={resolvedEmptyTitle}
+      description={resolvedEmptyDescription}
+      icon={emptyMedia ? undefined : LibraryBigIcon}
+      media={emptyMedia}
+      variant="page"
+      class={emptyMedia ? 'ui:text-center' : undefined}
+    >
       {#if emptyAction}
         {@render emptyAction()}
       {:else if !isLMS && !$isStudentExperience}

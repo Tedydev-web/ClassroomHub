@@ -1,0 +1,234 @@
+import * as z from 'zod';
+
+import {
+  HTML_BLOCK_MAX_HEIGHT,
+  HTML_BLOCK_MAX_WIDTH,
+  HTML_BLOCK_MIN_HEIGHT,
+  HTML_BLOCK_MIN_WIDTH,
+  HTML_BLOCK_NAME_MAX_LENGTH,
+  ZBlockLocale,
+  ZBlockType,
+  ZChartBlockData,
+  ZFlashcardsBlockData,
+  ZImageBlockData,
+  ZMultipleChoiceAgentInput,
+  ZProcessAgentInput,
+  ZSlidesBlockData,
+  ZTabsAgentInput
+} from '../block';
+import { ZPublicApiCourseLessonParam } from './course-lesson';
+import { ZPublicApiLessonVideo } from './lesson';
+
+export const ZPublicApiLessonBlockParam = ZPublicApiCourseLessonParam.extend({
+  blockId: z.string().uuid()
+});
+export type TPublicApiLessonBlockParam = z.infer<typeof ZPublicApiLessonBlockParam>;
+
+export const ZPublicApiLessonBlockLocaleParam = ZPublicApiLessonBlockParam.extend({
+  locale: ZBlockLocale
+});
+export type TPublicApiLessonBlockLocaleParam = z.infer<typeof ZPublicApiLessonBlockLocaleParam>;
+
+export const ZPublicApiLessonPlacementParam = ZPublicApiCourseLessonParam.extend({
+  placementId: z.string().uuid()
+});
+export type TPublicApiLessonPlacementParam = z.infer<typeof ZPublicApiLessonPlacementParam>;
+
+const placementAnchor = {
+  beforePlacementId: z
+    .string()
+    .uuid()
+    .optional()
+    .describe('Insert before this placement. Omit both anchors to append at the end of the lesson.'),
+  afterPlacementId: z
+    .string()
+    .uuid()
+    .optional()
+    .describe('Insert after this placement. Not allowed with beforePlacementId.')
+};
+
+const placementSettings = {
+  required: z
+    .boolean()
+    .optional()
+    .describe('For a video block: learners must watch it to complete the lesson. Applies to this lesson only.'),
+  watchThreshold: z
+    .number()
+    .int()
+    .min(1)
+    .max(100)
+    .nullable()
+    .optional()
+    .describe('Percent of the video that counts as watched in this lesson; null uses the lesson default.')
+};
+
+const ZPublicApiImageBlockData = ZImageBlockData.extend({
+  url: z.url({ protocol: /^https?$/ }).describe('Public http(s) URL of the image.')
+});
+
+const ZPublicApiDocumentBlockSource = z.object({
+  assetId: z.string().uuid().describe('A document reserved with POST /assets/documents, after its file was uploaded.')
+});
+
+const ZPublicApiHtmlPage = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1)
+    .max(HTML_BLOCK_NAME_MAX_LENGTH)
+    .describe('File name shown above the page, such as quiz.html.'),
+  html: z
+    .string()
+    .min(1)
+    .describe(
+      'A complete self-contained HTML document of up to 2 MB. Inline scripts and styles only; it runs sandboxed with no network.'
+    ),
+  width: z
+    .number()
+    .int()
+    .min(HTML_BLOCK_MIN_WIDTH)
+    .max(HTML_BLOCK_MAX_WIDTH)
+    .optional()
+    .describe('Width as a percent of the lesson column; full width when unset.'),
+  height: z
+    .number()
+    .int()
+    .min(HTML_BLOCK_MIN_HEIGHT)
+    .max(HTML_BLOCK_MAX_HEIGHT)
+    .optional()
+    .describe('Height in pixels; a default height when unset.')
+});
+export type TPublicApiHtmlPage = z.infer<typeof ZPublicApiHtmlPage>;
+
+const authoredBlockSource = {
+  chart: ZChartBlockData.describe('The chart title, chart type and data points.'),
+  flashcards: ZFlashcardsBlockData.describe('The cards.'),
+  tabs: ZTabsAgentInput.describe('How the tab row is aligned, and the tabs with their names, notes and images.'),
+  multiple_choice: ZMultipleChoiceAgentInput.describe('The question, its options and the id of the correct one.'),
+  process: ZProcessAgentInput.describe('The ordered steps of the process.')
+};
+
+/** Block types whose whole content the caller writes, under a key named after the type. */
+export const PUBLIC_API_AUTHORED_BLOCK_TYPES = ['chart', 'flashcards', 'tabs', 'multiple_choice', 'process'] as const;
+export type TPublicApiAuthoredBlockType = (typeof PUBLIC_API_AUTHORED_BLOCK_TYPES)[number];
+
+export const ZPublicApiCreateLessonBlock = z.discriminatedUnion('type', [
+  z.object({
+    type: z.literal('note'),
+    content: z.string().optional().describe('Note HTML; sanitized on save.'),
+    locale: ZBlockLocale.optional().describe('Language of content; defaults to en.'),
+    ...placementAnchor
+  }),
+  z.object({
+    type: z.literal('video'),
+    video: ZPublicApiLessonVideo,
+    ...placementAnchor,
+    ...placementSettings
+  }),
+  z.object({
+    type: z.literal('slides'),
+    slides: ZSlidesBlockData.describe('A supported slide embed URL and its platform.'),
+    ...placementAnchor
+  }),
+  z.object({
+    type: z.literal('image'),
+    image: ZPublicApiImageBlockData.describe('The image URL, optional alt text and how it fits the frame.'),
+    ...placementAnchor
+  }),
+  z.object({
+    type: z.literal('document'),
+    document: ZPublicApiDocumentBlockSource,
+    ...placementAnchor
+  }),
+  z.object({
+    type: z.literal('html'),
+    html: ZPublicApiHtmlPage.describe('The page to embed.'),
+    ...placementAnchor
+  }),
+  z.object({ type: z.literal('chart'), chart: authoredBlockSource.chart, ...placementAnchor }),
+  z.object({ type: z.literal('flashcards'), flashcards: authoredBlockSource.flashcards, ...placementAnchor }),
+  z.object({ type: z.literal('tabs'), tabs: authoredBlockSource.tabs, ...placementAnchor }),
+  z.object({
+    type: z.literal('multiple_choice'),
+    multiple_choice: authoredBlockSource.multiple_choice,
+    ...placementAnchor
+  }),
+  z.object({ type: z.literal('process'), process: authoredBlockSource.process, ...placementAnchor })
+]);
+export type TPublicApiCreateLessonBlock = z.infer<typeof ZPublicApiCreateLessonBlock>;
+
+export const ZPublicApiAttachLessonBlock = z.object({
+  blockId: z.string().uuid().describe('A block already used elsewhere in the organization.'),
+  ...placementAnchor,
+  ...placementSettings
+});
+export type TPublicApiAttachLessonBlock = z.infer<typeof ZPublicApiAttachLessonBlock>;
+
+export const ZPublicApiUpdateLessonBlock = z
+  .object({
+    expectedVersion: z.number().int().min(1).describe('The block version you last read; a stale value returns 409.'),
+    video: ZPublicApiLessonVideo.optional().describe('New video source, for a video block.'),
+    slides: ZSlidesBlockData.optional().describe('New slide embed, for a slides block.'),
+    image: ZPublicApiImageBlockData.optional().describe('New image, for an image block.'),
+    document: ZPublicApiDocumentBlockSource.optional().describe('New document, for a document block.'),
+    html: ZPublicApiHtmlPage.optional().describe('New page, for an HTML block; replaces the page and its size.'),
+    chart: authoredBlockSource.chart.optional().describe('New content, for a chart block.'),
+    flashcards: authoredBlockSource.flashcards.optional().describe('New cards, for a flashcards block.'),
+    tabs: authoredBlockSource.tabs.optional().describe('New tabs, for a tabs block.'),
+    multiple_choice: authoredBlockSource.multiple_choice
+      .optional()
+      .describe('New question, for a multiple_choice block.'),
+    process: authoredBlockSource.process.optional().describe('New steps, for a process block.')
+  })
+  .describe('Updates a block everywhere it is used. Notes are saved per language with the locale endpoint.');
+export type TPublicApiUpdateLessonBlock = z.infer<typeof ZPublicApiUpdateLessonBlock>;
+
+export const ZPublicApiSetLessonBlockLocale = z.object({
+  content: z.string().describe('Note HTML; sanitized on save.'),
+  expectedVersion: z.number().int().min(1).describe('The block version you last read; a stale value returns 409.')
+});
+export type TPublicApiSetLessonBlockLocale = z.infer<typeof ZPublicApiSetLessonBlockLocale>;
+
+export const ZPublicApiUpdateLessonPlacement = z.object(placementSettings);
+export type TPublicApiUpdateLessonPlacement = z.infer<typeof ZPublicApiUpdateLessonPlacement>;
+
+export const ZPublicApiMoveLessonPlacement = z.object({
+  beforePlacementId: placementAnchor.beforePlacementId,
+  afterPlacementId: placementAnchor.afterPlacementId
+});
+export type TPublicApiMoveLessonPlacement = z.infer<typeof ZPublicApiMoveLessonPlacement>;
+
+export const ZPublicApiDuplicateLessonBlock = z.object({
+  replacePlacementId: z
+    .string()
+    .uuid()
+    .optional()
+    .describe('Make this lesson use the copy instead of the shared block, leaving other lessons on the original.')
+});
+export type TPublicApiDuplicateLessonBlock = z.infer<typeof ZPublicApiDuplicateLessonBlock>;
+
+export const ZPublicApiLessonBlockResponse = z.object({
+  id: z.string().uuid().describe('Block id; shared by every lesson that reuses the block'),
+  placementId: z.string().uuid().describe('This lesson’s use of the block'),
+  lessonId: z.string().uuid(),
+  type: ZBlockType,
+  position: z.string().describe('Sort key; blocks are returned in order'),
+  required: z.boolean(),
+  watchThreshold: z.number().nullable(),
+  version: z.number(),
+  data: z.record(z.string(), z.unknown()).describe('Type-specific content. For notes, content is in `contents`.'),
+  contents: z.record(z.string(), z.string().nullable()).describe('Note HTML by locale'),
+  usageCount: z.number().describe('How many lessons use this block'),
+  createdAt: z.string(),
+  updatedAt: z.string()
+});
+
+export const ZPublicApiHtmlPageResponse = z.object({
+  name: z.string().describe('File name shown above the page'),
+  html: z.string().describe('The page source')
+});
+
+export const ZPublicApiLessonBlockRemovedResponse = z.object({
+  blockId: z.string().uuid(),
+  blockDeleted: z.boolean().describe('False when other lessons still use the block')
+});

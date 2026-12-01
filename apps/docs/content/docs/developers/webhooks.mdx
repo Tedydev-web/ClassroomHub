@@ -120,8 +120,9 @@ A team invite is sent.
   "expiresAt": "2026-11-01T00:00:00.000Z",
   "acceptedBy": null,
   "links": {
-    "dashboard": "https://app.classroomio.com/org/acme/settings/teams",
-    "student": null
+    "dashboard": "https://hub.classroom.io.vn/org/acme/settings/teams",
+    "student": null,
+    "landing": null
   }
 }
 ```
@@ -154,8 +155,9 @@ A team invite is accepted.
     "externalId": null
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/org/acme/settings/teams",
-    "student": null
+    "dashboard": "https://hub.classroom.io.vn/org/acme/settings/teams",
+    "student": null,
+    "landing": null
   }
 }
 ```
@@ -181,8 +183,9 @@ A team invite is revoked or replaced.
   "expiresAt": "2026-11-01T00:00:00.000Z",
   "acceptedBy": null,
   "links": {
-    "dashboard": "https://app.classroomio.com/org/acme/settings/teams",
-    "student": null
+    "dashboard": "https://hub.classroom.io.vn/org/acme/settings/teams",
+    "student": null,
+    "landing": null
   }
 }
 ```
@@ -197,6 +200,7 @@ A student invite is created.
 {
   "courseId": "000000c1-0000-4000-8000-0000000000c1",
   "inviteId": "000000e1-0000-4000-8000-0000000000e1",
+  "inviteLinkId": null,
   "email": "student@example.com",
   "actorProfileId": "000000b1-0000-4000-8000-0000000000b1",
   "course": {
@@ -226,8 +230,9 @@ A student invite is created.
     "example.com"
   ],
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -242,6 +247,7 @@ A student accepts an invite and enrolls.
 {
   "courseId": "000000c1-0000-4000-8000-0000000000c1",
   "inviteId": "000000e1-0000-4000-8000-0000000000e1",
+  "inviteLinkId": null,
   "email": "student@example.com",
   "actorProfileId": "000000b1-0000-4000-8000-0000000000b1",
   "course": {
@@ -271,8 +277,9 @@ A student accepts an invite and enrolls.
     "example.com"
   ],
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -287,6 +294,7 @@ A student invite is revoked.
 {
   "courseId": "000000c1-0000-4000-8000-0000000000c1",
   "inviteId": "000000e1-0000-4000-8000-0000000000e1",
+  "inviteLinkId": null,
   "email": "student@example.com",
   "actorProfileId": "000000b1-0000-4000-8000-0000000000b1",
   "course": {
@@ -316,8 +324,9 @@ A student invite is revoked.
     "example.com"
   ],
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -361,13 +370,15 @@ A member is added to a course, by an admin or by accepting an invite.
     "inviteLinkId": null,
     "cohortId": null,
     "programId": null,
-    "apiKeyId": null
+    "apiKeyId": null,
+    "oauthClientId": null
   },
   "actorProfileId": null,
   "actor": null,
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/people",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/people",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -419,8 +430,9 @@ A member is removed from a course. `progressAtRemoval` is the student's progress
     "externalId": null
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/people",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/people",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -469,8 +481,9 @@ A student completes a course, including after any certificate deadline has passe
   },
   "compliance": null,
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/people",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/people",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -525,11 +538,12 @@ A certificate is earned. Sent right after `course.completed`, and only when cert
     "expiresAt": null,
     "cycleNumber": null,
     "status": "valid",
-    "downloadUrl": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/certificates"
+    "downloadUrl": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/certificates"
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/people",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/people",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -587,8 +601,9 @@ An exercise submission is created.
   "gradedAt": null,
   "isLate": false,
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/submissions?id=000000f1-0000-4000-8000-0000000000f1",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/submissions?id=000000f1-0000-4000-8000-0000000000f1",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   },
   "reviewer": null
 }
@@ -648,8 +663,9 @@ A submission status or grading state changes, for example when it is graded.
   "gradedAt": "2026-10-13T12:10:44.000Z",
   "isLate": false,
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/submissions?id=000000f1-0000-4000-8000-0000000000f1",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/submissions?id=000000f1-0000-4000-8000-0000000000f1",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   },
   "actorProfileId": "000000b2-0000-4000-8000-0000000000b2",
   "actor": {
@@ -716,8 +732,9 @@ A lesson is marked complete, or reset when an admin resets a student's progress.
     "percent": 83
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -769,8 +786,9 @@ An exercise is completed, meeting any passing grade it requires, or reset by an 
     "percent": 83
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -816,8 +834,9 @@ A student's compliance status for a course cycle changes. States are `not_starte
   },
   "actor": null,
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/compliance",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/compliance",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -864,8 +883,9 @@ A compliance requirement is waived for a student.
     "externalId": null
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/compliance",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/compliance",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -898,8 +918,9 @@ A person joins the organization, by accepting an invite, signing up to an open a
     "externalId": null
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/org/acme/settings/teams",
-    "student": null
+    "dashboard": "https://hub.classroom.io.vn/org/acme/settings/teams",
+    "student": null,
+    "landing": null
   }
 }
 ```
@@ -933,8 +954,9 @@ A person is removed from the organization.
     "externalId": null
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/org/acme/settings/teams",
-    "student": null
+    "dashboard": "https://hub.classroom.io.vn/org/acme/settings/teams",
+    "student": null,
+    "landing": null
   }
 }
 ```
@@ -949,7 +971,7 @@ A person's role or status changes.
   "profileId": "000000b1-0000-4000-8000-0000000000b1",
   "email": "tutor@example.com",
   "roleId": 2,
-  "status": "ACTIVE",
+  "status": null,
   "actorProfileId": "000000b2-0000-4000-8000-0000000000b2",
   "changes": {
     "roleId": {
@@ -971,8 +993,9 @@ A person's role or status changes.
     "externalId": null
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/org/acme/settings/teams",
-    "student": null
+    "dashboard": "https://hub.classroom.io.vn/org/acme/settings/teams",
+    "student": null,
+    "landing": null
   }
 }
 ```
@@ -1009,8 +1032,9 @@ A course is published.
     "externalId": null
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -1042,8 +1066,9 @@ A course is unpublished.
     "externalId": null
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": null
   }
 }
 ```
@@ -1077,8 +1102,9 @@ A student asks to pay for a paid course. `student.id` is set only when the reque
     "externalId": null
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/people",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/people",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -1115,8 +1141,9 @@ A person is added to a cohort.
     "externalId": null
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/cohorts/000000a5-0000-4000-8000-0000000000a5",
-    "student": "https://acme.myclassroomio.com/cohorts/000000a5-0000-4000-8000-0000000000a5"
+    "dashboard": "https://hub.classroom.io.vn/cohorts/000000a5-0000-4000-8000-0000000000a5",
+    "student": "https://acme.classroom.io.vn/cohorts/000000a5-0000-4000-8000-0000000000a5",
+    "landing": null
   }
 }
 ```
@@ -1154,8 +1181,9 @@ A person is removed from a cohort.
     "externalId": null
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/cohorts/000000a5-0000-4000-8000-0000000000a5",
-    "student": "https://acme.myclassroomio.com/cohorts/000000a5-0000-4000-8000-0000000000a5"
+    "dashboard": "https://hub.classroom.io.vn/cohorts/000000a5-0000-4000-8000-0000000000a5",
+    "student": "https://acme.classroom.io.vn/cohorts/000000a5-0000-4000-8000-0000000000a5",
+    "landing": null
   }
 }
 ```
@@ -1197,8 +1225,9 @@ A live session is scheduled or moved, or its call link changes.
     "externalId": null
   },
   "links": {
-    "dashboard": "https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1",
-    "student": "https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1"
+    "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -1214,15 +1243,15 @@ A course member posts to the course newsfeed. `authorId` is the author's course 
 ```json
 {
   "courseId": "000000c1-0000-4000-8000-0000000000c1",
-  "feedId": "000000a2-0000-4000-8000-0000000000a2",
-  "authorId": "000000d1-0000-4000-8000-0000000000d1",
+  "feedId": "000000d4-0000-4000-8000-0000000000d4",
+  "authorId": "000000b2-0000-4000-8000-0000000000b2",
   "course": {
     "id": "000000c1-0000-4000-8000-0000000000c1",
     "title": "Intro to Data Science",
     "slug": "intro-to-data-science",
     "type": "SELF_PACED",
     "isPublished": true,
-    "cost": 49,
+    "cost": 0,
     "currency": "USD",
     "tags": [
       "data"
@@ -1230,7 +1259,8 @@ A course member posts to the course newsfeed. `authorId` is the author's course 
   },
   "links": {
     "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
-    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1"
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -1242,8 +1272,8 @@ A course member comments on a newsfeed post.
 ```json
 {
   "courseId": "000000c1-0000-4000-8000-0000000000c1",
-  "feedId": "000000a2-0000-4000-8000-0000000000a2",
-  "authorId": "000000d1-0000-4000-8000-0000000000d1",
+  "feedId": "000000d4-0000-4000-8000-0000000000d4",
+  "authorId": "000000b1-0000-4000-8000-0000000000b1",
   "commentId": 42,
   "course": {
     "id": "000000c1-0000-4000-8000-0000000000c1",
@@ -1251,7 +1281,7 @@ A course member comments on a newsfeed post.
     "slug": "intro-to-data-science",
     "type": "SELF_PACED",
     "isPublished": true,
-    "cost": 49,
+    "cost": 0,
     "currency": "USD",
     "tags": [
       "data"
@@ -1259,7 +1289,8 @@ A course member comments on a newsfeed post.
   },
   "links": {
     "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
-    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1"
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -1272,7 +1303,7 @@ A student asks a question in the community.
 {
   "courseId": "000000c1-0000-4000-8000-0000000000c1",
   "questionId": 17,
-  "slug": "how-do-i-load-a-csv",
+  "slug": "how-do-i-submit-the-final-project",
   "authorProfileId": "000000b1-0000-4000-8000-0000000000b1",
   "course": {
     "id": "000000c1-0000-4000-8000-0000000000c1",
@@ -1280,7 +1311,7 @@ A student asks a question in the community.
     "slug": "intro-to-data-science",
     "type": "SELF_PACED",
     "isPublished": true,
-    "cost": 49,
+    "cost": 0,
     "currency": "USD",
     "tags": [
       "data"
@@ -1288,7 +1319,8 @@ A student asks a question in the community.
   },
   "links": {
     "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
-    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1"
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```
@@ -1301,15 +1333,15 @@ Someone answers a community question.
 {
   "courseId": "000000c1-0000-4000-8000-0000000000c1",
   "questionId": 17,
-  "answerId": "000000a3-0000-4000-8000-0000000000a3",
-  "authorProfileId": "000000b1-0000-4000-8000-0000000000b1",
+  "answerId": "000000d5-0000-4000-8000-0000000000d5",
+  "authorProfileId": "000000b2-0000-4000-8000-0000000000b2",
   "course": {
     "id": "000000c1-0000-4000-8000-0000000000c1",
     "title": "Intro to Data Science",
     "slug": "intro-to-data-science",
     "type": "SELF_PACED",
     "isPublished": true,
-    "cost": 49,
+    "cost": 0,
     "currency": "USD",
     "tags": [
       "data"
@@ -1317,7 +1349,8 @@ Someone answers a community question.
   },
   "links": {
     "dashboard": "https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
-    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1"
+    "student": "https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1",
+    "landing": "https://acme.classroom.io.vn/course/intro-to-data-science"
   }
 }
 ```

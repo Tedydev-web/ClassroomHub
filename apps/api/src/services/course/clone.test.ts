@@ -37,6 +37,8 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@db/queries', () => ({ ...mocks }));
 vi.mock('@db/drizzle', () => ({ db: { transaction: mocks.transaction } }));
 vi.mock('@cio/core/utils/redis/org-stats-cache', () => ({ invalidateOrgStats: vi.fn() }));
+vi.mock('@cio/core/services/block/copy', () => ({ copyLessonBlocks: vi.fn() }));
+vi.mock('@db/queries/block/placement', () => ({ listBlockRowsForLessons: vi.fn(async () => []) }));
 vi.mock('@cio/core/services/assets/asset-transfer', () => ({
   transferUploadedAsset: vi.fn(),
   withAssetStorageRollback: (run: () => Promise<unknown>) => run()

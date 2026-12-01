@@ -14,7 +14,9 @@ import {
   WidgetsIcon
 } from '@cio/ui/custom/moving-icons';
 
+import { env } from '$env/dynamic/public';
 import type { AccountOrg } from '$features/app/types';
+import { ORG_ANALYTICS_PAGE } from '@cio/utils/constants/analytics-pages';
 import BotIcon from '@lucide/svelte/icons/bot';
 import PackageOpenIcon from '@lucide/svelte/icons/package-open';
 import type { Component } from 'svelte';
@@ -124,23 +126,29 @@ export const baseNavConfig: NavItemConfig[] = [
   },
   {
     group: null,
-    titleKey: 'org_navigation.stats',
+    titleKey: 'org_navigation.analytics',
     featureKey: 'stats',
-    path: '/stats',
+    path: '/analytics',
     icon: ChartColumnIcon,
     useHashUrl: true,
-    matchPattern: '^/org/[^/]+/(analytics|compliance)(/.*)?$',
+    matchPattern: '^/org/[^/]+/analytics(/.*)?$',
     items: [
       {
-        titleKey: 'org_navigation.analytics',
-        path: '/analytics',
-        matchPattern: '^/org/[^/]+/analytics(/.*)?$'
+        titleKey: 'org_navigation.org_analytics',
+        path: `/analytics/${ORG_ANALYTICS_PAGE.slug}`,
+        requiresAdmin: true,
+        matchPattern: `^/org/[^/]+/analytics/${ORG_ANALYTICS_PAGE.slug}(/.*)?$`
+      },
+      {
+        titleKey: 'org_navigation.marketing',
+        path: '/analytics/marketing',
+        matchPattern: '^/org/[^/]+/analytics/marketing(/.*)?$'
       },
       {
         titleKey: 'org_navigation.compliance',
-        path: '/compliance',
+        path: '/analytics/compliance',
         requiresAdmin: true,
-        matchPattern: '^/org/[^/]+/compliance(/.*)?$'
+        matchPattern: '^/org/[^/]+/analytics/compliance(/.*)?$'
       }
     ]
   },
@@ -411,7 +419,8 @@ const GROUP_ORDER: Array<{ key: string | null; labelKey: string | null }> = [
 
 /** Reads an org's feature switches out of its settings blob. */
 export function getOrgFeatureFlags(currentOrg: AccountOrg | null | undefined): OrgFeatureFlags {
-  return (currentOrg?.settings?.features ?? {}) as OrgFeatureFlags;
+  const features = (currentOrg?.settings?.features ?? {}) as OrgFeatureFlags;
+  return env.PUBLIC_ZAPIER_APP_KEY ? features : { ...features, zapier: false };
 }
 
 /**

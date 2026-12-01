@@ -20,6 +20,8 @@ import {
 import { formatLessonMarkdownDocument } from '@api/utils/html-to-markdown';
 import { getExerciseWithRelationsOptimized } from '@cio/db/queries/exercise';
 import { getExerciseSectionsByExerciseId } from '@cio/db/queries/exercise/exercise-section';
+import { listBlockMedia, withBlockMedia } from '@cio/utils/validation/block';
+import { withHtmlContentUrl } from '@cio/core/services/block/block-view';
 
 /**
  * Anonymous-safe: fetch the full tree for a published public course by slug.
@@ -83,19 +85,25 @@ export interface PublicExerciseQuestion {
  * UUID cannot mint a cookie. They have to know a public course slug +
  * lesson slug whose video actually exposes the asset.
  */
-export async function issuePublicHlsCookieService(courseSlug: string, itemSlug: string) {
+export async function issuePublicHlsCookieService(courseSlug: string, itemSlug: string, requestedAssetId?: string) {
   try {
     const item = await getPublicCourseItemQuery(courseSlug, itemSlug);
     if (!item || item.kind !== 'lesson') {
       throw new AppError('Public lesson not found', ErrorCodes.NOT_FOUND, 404);
     }
 
-    const video = item.video;
-    if (video?.type !== 'upload' || !video.assetId) {
+    const lessonAssetIds = item.blocks.flatMap((block) =>
+      listBlockMedia(block.type, block.data).flatMap((item) => {
+        const video = item.media === 'video' ? (item.data as NonNullable<PublicLessonVideoPayload>) : null;
+
+        return video?.type === 'upload' && video.assetId ? [video.assetId] : [];
+      })
+    );
+    const assetId = requestedAssetId ?? lessonAssetIds[0];
+    if (!assetId || !lessonAssetIds.includes(assetId)) {
       throw new AppError('Lesson has no playable HLS asset', ErrorCodes.VALIDATION_ERROR, 400);
     }
 
-    const assetId = video.assetId;
     const assets = await getAssetsByIds([assetId], item.courseOrganizationId ?? undefined);
     const asset = assets[0];
     if (!asset?.hlsManifestKey) {
@@ -113,6 +121,87 @@ export async function issuePublicHlsCookieService(courseSlug: string, itemSlug: 
   }
 }
 
+type PublicLessonVideoPayload = Extract<PublicCourseItemContent, { kind: 'lesson' }>['video'];
+
+/**
+ * Turns a stored lesson video into what an anonymous viewer can play: HLS or presigned links,
+ * transcript URLs, and no storage keys.
+ */
+async function resolvePublicVideo(
+  source: PublicLessonVideoPayload,
+  courseOrganizationId: string | null | undefined
+): Promise<PublicLessonVideoPayload> {
+  let video = source;
+
+  if (video?.type === 'upload') {
+    let storageKey: string | undefined;
+    let hlsManifestKey: string | null = null;
+
+    if (video.assetId) {
+      const assets = await getAssetsByIds([video.assetId], courseOrganizationId ?? undefined);
+      storageKey = assets[0]?.storageKey ?? undefined;
+      hlsManifestKey = assets[0]?.hlsManifestKey ?? null;
+
+      const assetThumbnail = assets[0]?.thumbnailUrl;
+      if (assetThumbnail && !video.metadata?.thumbnailUrl) {
+        video = { ...video, metadata: { ...(video.metadata ?? {}), thumbnailUrl: assetThumbnail } };
+      }
+    }
+
+    if (!storageKey && video.key) {
+      storageKey = video.key;
+    }
+
+    // HLS assets: serve the manifest URL via the api route (auth'd by
+    // the cio_hls cookie that the public-cookie endpoint mints when the
+    // learner loads the lesson). Don't presign storageKey — for HLS
+    // it's null anyway.
+    if (hlsManifestKey) {
+      const { key: _omitKey, ...rest } = video;
+      video = {
+        ...rest,
+        link: `/hls/${hlsManifestKey}`.replace(/\/{2,}/g, '/'),
+        hls: true
+      };
+    } else if (storageKey) {
+      const urls = await generateVideoDownloadPresignedUrls([storageKey]);
+      const signedLink = urls[storageKey];
+
+      if (signedLink) {
+        const { key: _omitKey, ...rest } = video;
+        video = { ...rest, link: signedLink };
+      }
+    }
+  }
+
+  if (video?.assetId && courseOrganizationId) {
+    const transcriptRow = await getMediaTranscriptByAsset(video.assetId, courseOrganizationId);
+    let transcript: {
+      vttUrl: string;
+      vttUrlExpiresAt: string;
+      language: string;
+    } | null = null;
+
+    if (transcriptRow) {
+      const vttUrl = await generateTranscriptVttPresignedUrl(transcriptRow.vttStorageKey, transcriptRow.vttBucket);
+      transcript = {
+        vttUrl,
+        vttUrlExpiresAt: new Date(Date.now() + TRANSCRIPT_VTT_PRESIGN_SECONDS * 1000).toISOString(),
+        language: transcriptRow.language
+      };
+    }
+
+    video = { ...video, transcript };
+  }
+
+  if (video?.key !== undefined) {
+    const { key: _omitS3Key, ...withoutKey } = video;
+    video = withoutKey;
+  }
+
+  return video;
+}
+
 export async function getPublicCourseItemService(
   courseSlug: string,
   itemSlug: string
@@ -123,71 +212,28 @@ export async function getPublicCourseItemService(
 
     if (baseItem.kind === 'lesson') {
       const { courseOrganizationId, ...lesson } = baseItem;
+      const video = await resolvePublicVideo(lesson.video, courseOrganizationId);
+      const blocks = await Promise.all(
+        lesson.blocks.map(async (block) => {
+          const media = listBlockMedia(block.type, block.data);
+          if (!media.some((item) => item.media === 'video' || item.media === 'html')) return block;
 
-      let video = lesson.video;
+          const resolved = await Promise.all(
+            media.map(async (item) => {
+              if (item.media === 'html') return withHtmlContentUrl(item.data);
+              if (item.media !== 'video') return item.data;
 
-      if (video?.type === 'upload') {
-        let storageKey: string | undefined;
-        let hlsManifestKey: string | null = null;
+              const video = await resolvePublicVideo(item.data as PublicLessonVideoPayload, courseOrganizationId);
 
-        if (video.assetId) {
-          const assets = await getAssetsByIds([video.assetId], courseOrganizationId ?? undefined);
-          storageKey = assets[0]?.storageKey ?? undefined;
-          hlsManifestKey = assets[0]?.hlsManifestKey ?? null;
-        }
+              return (video ?? item.data) as Record<string, unknown>;
+            })
+          );
 
-        if (!storageKey && video.key) {
-          storageKey = video.key;
-        }
+          return { ...block, data: withBlockMedia(block.type, block.data, resolved) };
+        })
+      );
 
-        // HLS assets: serve the manifest URL via the api route (auth'd by
-        // the cio_hls cookie that the public-cookie endpoint mints when the
-        // learner loads the lesson). Don't presign storageKey — for HLS
-        // it's null anyway.
-        if (hlsManifestKey) {
-          const { key: _omitKey, ...rest } = video;
-          video = {
-            ...rest,
-            link: `/hls/${hlsManifestKey}`.replace(/\/{2,}/g, '/'),
-            hls: true
-          };
-        } else if (storageKey) {
-          const urls = await generateVideoDownloadPresignedUrls([storageKey]);
-          const signedLink = urls[storageKey];
-
-          if (signedLink) {
-            const { key: _omitKey, ...rest } = video;
-            video = { ...rest, link: signedLink };
-          }
-        }
-      }
-
-      if (video?.assetId && courseOrganizationId) {
-        const transcriptRow = await getMediaTranscriptByAsset(video.assetId, courseOrganizationId);
-        let transcript: {
-          vttUrl: string;
-          vttUrlExpiresAt: string;
-          language: string;
-        } | null = null;
-
-        if (transcriptRow) {
-          const vttUrl = await generateTranscriptVttPresignedUrl(transcriptRow.vttStorageKey, transcriptRow.vttBucket);
-          transcript = {
-            vttUrl,
-            vttUrlExpiresAt: new Date(Date.now() + TRANSCRIPT_VTT_PRESIGN_SECONDS * 1000).toISOString(),
-            language: transcriptRow.language
-          };
-        }
-
-        video = { ...video, transcript };
-      }
-
-      if (video?.key !== undefined) {
-        const { key: _omitS3Key, ...withoutKey } = video;
-        video = withoutKey;
-      }
-
-      return { ...lesson, video };
+      return { ...lesson, blocks, video };
     }
 
     if (!baseItem.isUnlocked) {

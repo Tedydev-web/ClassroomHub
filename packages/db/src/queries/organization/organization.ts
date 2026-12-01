@@ -1,5 +1,6 @@
 import * as schema from '@db/schema';
 
+import { inviteHoldsSeatSql } from './invite-status';
 import type { OrganizationPlan, OrganizationWithMemberAndPlans, OrganizationWithPlans } from './types';
 import type {
   TNewOrganization,
@@ -20,6 +21,7 @@ import {
   ilike,
   inArray,
   isNotNull,
+  isNull,
   ne,
   not,
   notInArray,
@@ -30,6 +32,7 @@ import {
 import { PLAN } from '@cio/utils/plans';
 import { ROLE } from '@cio/utils/constants';
 import { db, type DbOrTxClient } from '@db/drizzle';
+import type { OrganizationMemberStatus } from './member-lifecycle';
 import type { TAudienceSortBy, TAudienceSortOrder } from '@cio/utils/validation/organization';
 
 export function getOrgIdBySiteName(siteName: string) {
@@ -56,6 +59,27 @@ export async function getVerifiedCustomDomainHostnames(): Promise<string[]> {
   }
 }
 
+export async function isVerifiedCustomDomainHostname(hostname: string): Promise<boolean> {
+  try {
+    const normalizedHostname = hostname.trim().toLowerCase();
+    const rows = await db
+      .select({ id: schema.organization.id })
+      .from(schema.organization)
+      .where(
+        and(
+          eq(schema.organization.isCustomDomainVerified, true),
+          sql`lower(${schema.organization.customDomain}) = ${normalizedHostname}`
+        )
+      )
+      .limit(1);
+
+    return rows.length > 0;
+  } catch (error) {
+    console.error('isVerifiedCustomDomainHostname error:', error);
+    throw new Error(`Failed to check custom domain: ${error instanceof Error ? error.message : 'Unknown error'}`);
+  }
+}
+
 export const getOrganizationByProfileId = async (
   profileId: string,
   dbClient: DbOrTxClient = db
@@ -70,7 +94,10 @@ export const getOrganizationByProfileId = async (
         isActive: schema.organizationPlan.isActive,
         provider: schema.organizationPlan.provider,
         subscriptionId: schema.organizationPlan.subscriptionId,
-        customerId: sql`organization_plan.payload->>'customerId'`.as('customerId')
+        customerId:
+          sql`COALESCE(organization_plan.payload->>'customerId', organization_plan.payload->>'customer_id')`.as(
+            'customerId'
+          )
       }
     })
     .from(schema.organization)
@@ -518,8 +545,8 @@ export const checkEmailsExistInOrg = async (orgId: string, emails: string[]): Pr
  * @param memberId Member ID to delete
  * @returns Deleted member or null if not found
  */
-export const deleteOrganizationMember = async (orgId: string, memberId: number) => {
-  const [deleted] = await db
+export const deleteOrganizationMember = async (orgId: string, memberId: number, dbClient: DbOrTxClient = db) => {
+  const [deleted] = await dbClient
     .delete(schema.organizationmember)
     .where(and(eq(schema.organizationmember.organizationId, orgId), eq(schema.organizationmember.id, memberId)))
     .returning();
@@ -552,6 +579,7 @@ export const deleteOrganizationAudienceMember = async (orgId: string, memberId: 
 
       if (deleted.profileId) {
         await deleteGroupMembershipsForOrgProfiles(orgId, [deleted.profileId], tx);
+        await deleteCohortMembershipsForOrgProfiles(orgId, [deleted.profileId], tx);
       }
 
       return deleted;
@@ -590,12 +618,43 @@ export const deleteGroupMembershipsForOrgProfiles = async (
   }
 };
 
+/** Scoped through `cohort.organization_id`, so other orgs are left alone. */
+export const deleteCohortMembershipsForOrgProfiles = async (
+  orgId: string,
+  profileIds: string[],
+  dbClient: DbOrTxClient = db
+): Promise<number> => {
+  if (profileIds.length === 0) {
+    return 0;
+  }
+
+  try {
+    const orgCohortIds = dbClient
+      .select({ id: schema.cohort.id })
+      .from(schema.cohort)
+      .where(eq(schema.cohort.organizationId, orgId));
+
+    const removed = await dbClient
+      .delete(schema.cohortMember)
+      .where(
+        and(inArray(schema.cohortMember.profileId, profileIds), inArray(schema.cohortMember.cohortId, orgCohortIds))
+      )
+      .returning({ id: schema.cohortMember.id });
+
+    return removed.length;
+  } catch (error) {
+    console.error('deleteCohortMembershipsForOrgProfiles error:', error);
+    throw new Error('Failed to delete cohort memberships for organization profiles');
+  }
+};
+
 export const updateOrganizationAudienceMember = async (
   orgId: string,
   memberId: number,
-  data: Partial<Pick<TNewOrganizationmember, 'email' | 'verified'>>
+  data: Partial<Pick<TNewOrganizationmember, 'email' | 'verified'>>,
+  dbClient: DbOrTxClient = db
 ) => {
-  const [updated] = await db
+  const [updated] = await dbClient
     .update(schema.organizationmember)
     .set(data)
     .where(
@@ -726,7 +785,10 @@ export const getOrganizationTeam = async (orgId: string) => {
       profile: {
         id: schema.profile.id,
         fullname: schema.profile.fullname,
-        email: schema.profile.email
+        email: schema.profile.email,
+        username: schema.profile.username,
+        avatarUrl: schema.profile.avatarUrl,
+        locale: schema.profile.locale
       }
     })
     .from(schema.organizationmember)
@@ -745,7 +807,10 @@ export const getOrganizationTeam = async (orgId: string) => {
     verified: member.verified,
     roleId: member.roleId,
     profileId: member.profile?.id,
-    fullname: member.profile?.fullname || ''
+    fullname: member.profile?.fullname || '',
+    username: member.profile?.username ?? null,
+    avatarUrl: member.profile?.avatarUrl || '',
+    locale: member.profile?.locale ?? null
   }));
 };
 
@@ -862,27 +927,72 @@ export async function lockOrganizationForStudentCapacity(orgId: string, dbClient
     .limit(1);
 }
 
+function unarchivedStudentConditions(orgId: string) {
+  return and(
+    eq(schema.organizationmember.organizationId, orgId),
+    eq(schema.organizationmember.roleId, ROLE.STUDENT),
+    ne(schema.organizationmember.status, 'ARCHIVED')
+  );
+}
+
 /**
- * Student memberships that occupy a plan seat. `ARCHIVED` is excluded and
- * `DEACTIVATED` is not: archiving reclaims a seat, deactivating keeps one.
+ * Student memberships that occupy a plan seat. Archived members and members
+ * who never joined and whose latest invite was revoked or expired are excluded.
  */
 export async function countActiveStudents(orgId: string, dbClient: DbOrTxClient = db): Promise<number> {
   try {
     const [row] = await dbClient
       .select({ count: count(schema.organizationmember.id) })
       .from(schema.organizationmember)
-      .where(
-        and(
-          eq(schema.organizationmember.organizationId, orgId),
-          eq(schema.organizationmember.roleId, ROLE.STUDENT),
-          ne(schema.organizationmember.status, 'ARCHIVED')
-        )
-      );
+      .where(and(unarchivedStudentConditions(orgId), inviteHoldsSeatSql));
 
     return Number(row?.count ?? 0);
   } catch (error) {
     console.error('countActiveStudents error:', error);
     throw new Error('Failed to count active students');
+  }
+}
+
+/**
+ * Seat-holding student memberships whose person has not joined yet: added or invited, with no account linked and no
+ * revoked or expired latest invite. A subset of `countActiveStudents`.
+ */
+export async function countNotJoinedSeatHolders(orgId: string, dbClient: DbOrTxClient = db): Promise<number> {
+  try {
+    const [row] = await dbClient
+      .select({ count: count(schema.organizationmember.id) })
+      .from(schema.organizationmember)
+      .where(and(unarchivedStudentConditions(orgId), isNull(schema.organizationmember.profileId), inviteHoldsSeatSql));
+
+    return Number(row?.count ?? 0);
+  } catch (error) {
+    console.error('countNotJoinedSeatHolders error:', error);
+    throw new Error('Failed to count students who have not joined');
+  }
+}
+
+/**
+ * True for an unarchived student who never joined and whose latest invite was
+ * revoked or expired: they hold no seat until re-invited or linked to an account.
+ */
+export async function hasLapsedStudentInvite(
+  orgId: string,
+  memberId: number,
+  dbClient: DbOrTxClient = db
+): Promise<boolean> {
+  try {
+    const [row] = await dbClient
+      .select({ id: schema.organizationmember.id })
+      .from(schema.organizationmember)
+      .where(
+        and(unarchivedStudentConditions(orgId), eq(schema.organizationmember.id, memberId), not(inviteHoldsSeatSql))
+      )
+      .limit(1);
+
+    return Boolean(row);
+  } catch (error) {
+    console.error('hasLapsedStudentInvite error:', error);
+    throw new Error('Failed to check lapsed student invite');
   }
 }
 
@@ -1007,7 +1117,10 @@ export const getOrganizations = async (filters?: {
         isActive: schema.organizationPlan.isActive,
         provider: schema.organizationPlan.provider,
         subscriptionId: schema.organizationPlan.subscriptionId,
-        customerId: sql`organization_plan.payload->>'customerId'`.as('customerId')
+        customerId:
+          sql`COALESCE(organization_plan.payload->>'customerId', organization_plan.payload->>'customer_id')`.as(
+            'customerId'
+          )
       }
     })
     .from(schema.organization)
@@ -1131,7 +1244,10 @@ export const getFirstOrganizationWithPlans = async (): Promise<
         isActive: schema.organizationPlan.isActive,
         provider: schema.organizationPlan.provider,
         subscriptionId: schema.organizationPlan.subscriptionId,
-        customerId: sql`organization_plan.payload->>'customerId'`.as('customerId')
+        customerId:
+          sql`COALESCE(organization_plan.payload->>'customerId', organization_plan.payload->>'customer_id')`.as(
+            'customerId'
+          )
       }
     })
     .from(schema.organization)
@@ -1269,8 +1385,91 @@ export const updateOrganizationPlan = async (
   return plan ?? null;
 };
 
+function getEventModifiedAt(payload: TOrganizationPlan['payload']): string | null {
+  const modifiedAt = (payload as { modifiedAt?: unknown } | null)?.modifiedAt;
+
+  if (typeof modifiedAt !== 'string') {
+    return null;
+  }
+
+  const parsed = new Date(modifiedAt);
+
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
+}
+
+function isNotNewerThanEvent(payload: TOrganizationPlan['payload']) {
+  const eventModifiedAt = getEventModifiedAt(payload);
+
+  if (!eventModifiedAt) {
+    return sql`true`;
+  }
+
+  return sql`(${schema.organizationPlan.payload}->>'modifiedAt' is null or (${schema.organizationPlan.payload}->>'modifiedAt')::timestamptz <= ${eventModifiedAt}::timestamptz)`;
+}
+
 /**
- * Activates an organization plan by subscription ID.
+ * Records a failed payment on an organization plan by subscription ID.
+ * The first failure timestamp is claimed in one conditional update and kept for later events of the same failure.
+ * An event older than the stored subscription state is ignored and the plan is returned unchanged.
+ * @param subscriptionId Subscription ID
+ * @param payload Payload data to update
+ * @returns The plan, or null when the plan does not exist
+ */
+export const markOrganizationPlanPastDue = async (
+  subscriptionId: string,
+  payload: TOrganizationPlan['payload'],
+  dbClient: DbOrTxClient = db
+): Promise<TOrganizationPlan | null> => {
+  const notStale = isNotNewerThanEvent(payload);
+
+  const [firstFailure] = await dbClient
+    .update(schema.organizationPlan)
+    .set({
+      payload,
+      paymentFailedAt: sql`now()`,
+      updatedAt: sql`timezone('utc'::text, now())`
+    })
+    .where(
+      and(
+        eq(schema.organizationPlan.subscriptionId, subscriptionId),
+        isNull(schema.organizationPlan.paymentFailedAt),
+        notStale
+      )
+    )
+    .returning();
+
+  if (firstFailure) {
+    return firstFailure;
+  }
+
+  const [ongoingFailure] = await dbClient
+    .update(schema.organizationPlan)
+    .set({ payload, updatedAt: sql`timezone('utc'::text, now())` })
+    .where(
+      and(
+        eq(schema.organizationPlan.subscriptionId, subscriptionId),
+        isNotNull(schema.organizationPlan.paymentFailedAt),
+        notStale
+      )
+    )
+    .returning();
+
+  if (ongoingFailure) {
+    return ongoingFailure;
+  }
+
+  const [existing] = await dbClient
+    .select()
+    .from(schema.organizationPlan)
+    .where(eq(schema.organizationPlan.subscriptionId, subscriptionId))
+    .limit(1);
+
+  return existing ?? null;
+};
+
+/**
+ * Activates an organization plan by subscription ID and clears any recorded payment failure.
+ * An event older than the stored subscription state is ignored and the plan is returned unchanged.
  * @param subscriptionId Subscription ID
  * @param payload Payload data to update
  * @returns Activated organization plan record, or null when it does not exist
@@ -1285,13 +1484,24 @@ export const activateOrganizationPlan = async (
     .set({
       isActive: true,
       deactivatedAt: null,
+      paymentFailedAt: null,
       payload,
       updatedAt: sql`timezone('utc'::text, now())`
     })
-    .where(eq(schema.organizationPlan.subscriptionId, subscriptionId))
+    .where(and(eq(schema.organizationPlan.subscriptionId, subscriptionId), isNotNewerThanEvent(payload)))
     .returning();
 
-  return plan ?? null;
+  if (plan) {
+    return plan;
+  }
+
+  const [existing] = await dbClient
+    .select()
+    .from(schema.organizationPlan)
+    .where(eq(schema.organizationPlan.subscriptionId, subscriptionId))
+    .limit(1);
+
+  return existing ?? null;
 };
 
 /**
@@ -1310,6 +1520,7 @@ export const cancelOrganizationPlan = async (
     .set({
       isActive: false,
       deactivatedAt: sql`timezone('utc'::text, now())`,
+      paymentFailedAt: null,
       payload,
       updatedAt: sql`timezone('utc'::text, now())`
     })
@@ -1377,8 +1588,8 @@ export const updateOrganization = async (
  * @param orgId Organization ID
  * @returns Array of plan records
  */
-export const getOrganizationPlanStatus = async (orgId: string) => {
-  const result = await db
+export const getOrganizationPlanStatus = async (orgId: string, dbClient: DbOrTxClient = db) => {
+  const result = await dbClient
     .select({
       planName: schema.organizationPlan.planName,
       isActive: schema.organizationPlan.isActive
@@ -1422,11 +1633,11 @@ export const getActiveOrganizationPlan = async (orgId: string, dbClient: DbOrTxC
  * @param profileIds Array of profile IDs to look up
  * @returns Array of { profileId, email } for matching members
  */
-export async function getOrgMembersByProfileIds(orgId: string, profileIds: string[]) {
+export async function getOrgMembersByProfileIds(orgId: string, profileIds: string[], dbClient: DbOrTxClient = db) {
   try {
     if (profileIds.length === 0) return [];
 
-    return db
+    return dbClient
       .select({
         profileId: schema.organizationmember.profileId,
         email: schema.organizationmember.email,
@@ -1451,6 +1662,9 @@ export type TOrganizationMemberByEmail = {
   normalizedEmail: string;
   profileId: string | null;
   roleId: number;
+  status: OrganizationMemberStatus;
+  /** See `hasLapsedStudentInvite`. */
+  hasLapsedInvite: boolean;
 };
 
 /**
@@ -1469,9 +1683,11 @@ export async function getOrganizationMembersByNormalizedEmails(
       .select({
         roleId: schema.organizationmember.roleId,
         profileId: schema.organizationmember.profileId,
+        status: schema.organizationmember.status,
         matchEmail: sql<string>`lower(trim(coalesce(${schema.profile.email}, ${schema.organizationmember.email})))`.as(
           'matchEmail'
-        )
+        ),
+        inviteHoldsSeat: inviteHoldsSeatSql.as('inviteHoldsSeat')
       })
       .from(schema.organizationmember)
       .leftJoin(schema.profile, eq(schema.organizationmember.profileId, schema.profile.id))
@@ -1485,7 +1701,9 @@ export async function getOrganizationMembersByNormalizedEmails(
     return rows.map((row) => ({
       normalizedEmail: row.matchEmail,
       profileId: row.profileId,
-      roleId: row.roleId
+      roleId: row.roleId,
+      status: row.status,
+      hasLapsedInvite: row.roleId === ROLE.STUDENT && row.status !== 'ARCHIVED' && !row.inviteHoldsSeat
     }));
   } catch (error) {
     console.error('getOrganizationMembersByNormalizedEmails error:', error);

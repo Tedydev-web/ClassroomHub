@@ -6,7 +6,7 @@ import type {
   DeleteAccountWorkspaceRequest,
   GetAccountUsageRequest,
   ListAccountWorkspacesRequest,
-  ViewAsStudentTokenRequest
+  LoginLinkTokenRequest
 } from '../utils/types';
 import { BaseApiWithErrors, classroomhub } from '$lib/utils/services/api';
 import { ZCreateWorkspace, type TCreateWorkspace } from '@cio/utils/validation/account';
@@ -31,17 +31,20 @@ class AccountApi extends BaseApiWithErrors {
   }
 
   /**
-   * Mint a short-lived login-link token for the current user. Used by the
-   * "View as student" handoff to auto-authenticate the teacher on the org domain.
-   * Returns the token, or undefined on failure.
+   * Mints a short-lived login-link token that signs the current user in on another host.
+   * Returns undefined on failure.
    */
-  async createViewAsStudentToken(): Promise<string | undefined> {
-    const result = await this.execute<ViewAsStudentTokenRequest>({
-      requestFn: () => classroomhub.account['view-as-student-token'].$post(),
-      logContext: 'creating view-as-student token'
+  async createLoginLinkToken(): Promise<string | undefined> {
+    const result = await this.execute<LoginLinkTokenRequest>({
+      requestFn: () => classroomhub.account['login-link-token'].$post(),
+      logContext: 'creating login link token'
     });
 
     return result?.data.token;
+  }
+
+  async createViewAsStudentToken(): Promise<string | undefined> {
+    return this.createLoginLinkToken();
   }
 
   async loadUsage() {
@@ -70,8 +73,10 @@ class AccountApi extends BaseApiWithErrors {
         await this.listWorkspaces();
       },
       onError: (result) => {
-        if (typeof result === 'object' && 'code' in result) {
-          snackbar.error(`snackbar.account.${String(result.code).toLowerCase()}`);
+        if (result.code) {
+          snackbar.error(`snackbar.account.${result.code.toLowerCase()}`);
+        } else {
+          snackbar.error(result.message);
         }
       }
     });
@@ -86,8 +91,10 @@ class AccountApi extends BaseApiWithErrors {
         snackbar.success('snackbar.account.workspaceDeleted');
       },
       onError: (result) => {
-        if (typeof result === 'object' && 'code' in result) {
-          snackbar.error(`snackbar.account.${String(result.code).toLowerCase()}`);
+        if (result.code) {
+          snackbar.error(`snackbar.account.${result.code.toLowerCase()}`);
+        } else {
+          snackbar.error(result.message);
         }
       }
     });

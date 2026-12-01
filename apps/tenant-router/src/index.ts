@@ -50,6 +50,10 @@ interface Env {
   EMBED_HOST: string;
   /** Comma-separated hostnames that serve public static assets from the R2 assets bucket. */
   ASSET_HOST: string;
+  /** Hostname of the admin dashboard (e.g. app.classroomio.com); serves OAuth discovery documents from the API. */
+  ADMIN_HOST?: string;
+  /** Hostname that fronts the remote MCP endpoint (e.g. mcp.classroomio.com). */
+  MCP_HOST?: string;
   /** Public API origin injected into embed scripts. */
   API_URL: string;
   /** Marketing site Worker for the product apex and www host. */
@@ -98,6 +102,9 @@ const POSTHOG_INGEST_PREFIX = '/ingest';
 
 const PROXY_PREFIX = '/proxy';
 const AUTH_PREFIX = '/api/auth';
+const MCP_PREFIX = '/mcp';
+const WELL_KNOWN_PREFIX = '/.well-known/';
+const OAUTH_DISCOVERY_PREFIX = `${WELL_KNOWN_PREFIX}oauth-`;
 const HLS_PREFIX = '/hls/';
 const PROXY_HLS_PREFIX = '/proxy/hls/';
 const HLS_COOKIE_NAME = 'cio_hls';
@@ -393,6 +400,15 @@ async function handleHlsRequest(request: Request, env: Env): Promise<Response> {
   return new Response((object as R2ObjectBody).body, { status: 200, headers });
 }
 
+function isMcpHostPath(pathname: string): boolean {
+  return (
+    pathname === '/' ||
+    pathname === MCP_PREFIX ||
+    pathname.startsWith(`${MCP_PREFIX}/`) ||
+    pathname.startsWith(WELL_KNOWN_PREFIX)
+  );
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -442,7 +458,16 @@ export default {
 
     // Public embed scripts — served from the R2 `assets` bucket (no Render hop).
     if (hostSet(env.EMBED_HOST).has(originalHost)) {
+      if (url.pathname === '/') {
+        return Response.redirect(env.APEX_REDIRECT_TARGET, 301);
+      }
       return handleEmbedAssetRequest(request, env);
+    }
+
+    const isMcpHost = env.MCP_HOST ? hostSet(env.MCP_HOST).has(originalHost) : false;
+
+    if (isMcpHost && !isMcpHostPath(url.pathname)) {
+      return new Response('Not found', { status: 404 });
     }
 
     // HLS playback served directly from R2 — Render is never in the bytestream.
@@ -476,10 +501,17 @@ export default {
 
     const isProxiedApiCall = url.pathname === PROXY_PREFIX || url.pathname.startsWith(`${PROXY_PREFIX}/`);
     const isDirectAuthCall = url.pathname === AUTH_PREFIX || url.pathname.startsWith(`${AUTH_PREFIX}/`);
-    const isApiCall = isProxiedApiCall || isDirectAuthCall;
+    const isOAuthDiscoveryCall = env.ADMIN_HOST
+      ? hostSet(env.ADMIN_HOST).has(originalHost) && url.pathname.startsWith(OAUTH_DISCOVERY_PREFIX)
+      : false;
+    const isApiCall = isProxiedApiCall || isDirectAuthCall || isMcpHost || isOAuthDiscoveryCall;
 
     const upstreamHost = isApiCall ? env.API_UPSTREAM_HOST : env.DASHBOARD_UPSTREAM_HOST;
-    const upstreamPath = isProxiedApiCall ? url.pathname.slice(PROXY_PREFIX.length) || '/' : url.pathname;
+    const upstreamPath = isProxiedApiCall
+      ? url.pathname.slice(PROXY_PREFIX.length) || '/'
+      : isMcpHost && url.pathname === '/'
+        ? MCP_PREFIX
+        : url.pathname;
     const isOrgSiteOgImage = isProxiedApiCall && upstreamPath.startsWith('/org-site/og/');
 
     const upstreamUrl = new URL(request.url);

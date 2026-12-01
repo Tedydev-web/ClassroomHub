@@ -13,8 +13,9 @@ declare global {
     interface Locals {
       user: TUser | null;
       session: TSession | null;
-      profile: TProfile | null;
-      organizations: AccountOrganization[];
+      profile?: TProfile | null;
+      organizations?: AccountOrganization[];
+      orgRoles: Record<string, number>;
       fromSessions?: boolean;
       // getAccount: () =>
     }

@@ -36,14 +36,23 @@ import {
 import { addCohortMember, getCourseIdsByCohortIds, getExistingCohortMembers } from '@cio/db/queries/cohort';
 
 import { ROLE } from '@cio/utils/constants';
+import { STUDENT_HOME_ENTRY_PATH } from '@cio/utils/lms';
 import type { TNewOrganizationInviteAudit } from '@db/types';
 import crypto from 'node:crypto';
 import { db, type DbOrTxClient } from '@cio/db/drizzle';
 import { assertStudentCapacityOrThrow, notifyStudentMilestone } from './student-limit';
 import type { StudentMilestoneNotification } from './student-limit';
 import { getAppBaseUrl } from '@cio/core/config/dashboard-url';
-import { parseCourseIdsFromInviteMetadata, parseCohortIdsFromInviteMetadata } from '@api/utils/org';
-import { getProfileById, markUserAndProfileEmailVerified } from '@cio/db/queries/auth/profile';
+import {
+  parseCourseIdsFromInviteMetadata,
+  parseCohortIdsFromInviteMetadata,
+  parseFullnameFromInviteMetadata
+} from '@api/utils/org';
+import {
+  getProfileById,
+  markUserAndProfileEmailVerified,
+  setProfileFullnameIfUnset
+} from '@cio/db/queries/auth/profile';
 import { enqueueTransactionalEmail } from '@api/services/jobs';
 import { buildEmailBranding, buildEmailFromName, sanitizeEmailSubject } from '@cio/email';
 import { emitComplianceEnrollmentEvents, ensureComplianceEnrollmentRecordsForProfiles } from '../course/compliance';
@@ -61,6 +70,16 @@ interface TInviteRequestContext {
 interface TAuthUser {
   id: string;
   email?: string | null;
+}
+
+/** Applies the name an admin entered at import time to the accepting profile; a name the person chose is kept. */
+async function applyInvitedFullname(tx: DbOrTxClient, profileId: string, inviteMetadata: unknown): Promise<void> {
+  const invitedFullname = parseFullnameFromInviteMetadata(inviteMetadata);
+  if (!invitedFullname) {
+    return;
+  }
+
+  await setProfileFullnameIfUnset(profileId, invitedFullname, tx);
 }
 
 function hashToken(token: string): string {
@@ -246,7 +265,11 @@ async function recordOrganizationInviteAudit(
 
 export async function recordOrganizationInviteAudits(rows: TNewOrganizationInviteAudit[]) {
   await createOrganizationInviteAudits(rows);
+  await emitOrganizationInviteAuditWebhooks(rows);
+}
 
+/** Sends the webhooks for audit rows already written, e.g. inside a transaction that has since committed. */
+export async function emitOrganizationInviteAuditWebhooks(rows: TNewOrganizationInviteAudit[]) {
   for (const row of rows) {
     const webhookEventType = ORGANIZATION_INVITE_WEBHOOK_EVENTS[row.eventType];
 
@@ -607,6 +630,8 @@ export async function acceptOrganizationInvite(token: string, user: TAuthUser, c
       if (!acceptedInvite) {
         throw new AppError('Invite is no longer available', ErrorCodes.VALIDATION_ERROR, 409);
       }
+
+      await applyInvitedFullname(tx, user.id, row.invite.metadata);
     }
 
     await markUserAndProfileEmailVerified(user.id, tx);
@@ -669,7 +694,7 @@ export async function acceptOrganizationInvite(token: string, user: TAuthUser, c
     });
   }
 
-  const redirectTo = result.roleId === ROLE.STUDENT ? '/lms' : siteName ? `/org/${siteName}` : '/org';
+  const redirectTo = result.roleId === ROLE.STUDENT ? STUDENT_HOME_ENTRY_PATH : siteName ? `/org/${siteName}` : '/org';
 
   return {
     organizationId: result.organization.id,
@@ -832,7 +857,7 @@ export async function acceptLinkInvite(token: string, user: TAuthUser, context: 
   });
 
   const siteName = result.organization.siteName || '';
-  const redirectTo = result.roleId === ROLE.STUDENT ? '/lms' : siteName ? `/org/${siteName}` : '/org';
+  const redirectTo = result.roleId === ROLE.STUDENT ? STUDENT_HOME_ENTRY_PATH : siteName ? `/org/${siteName}` : '/org';
 
   return { organizationId: result.organization.id, roleId: result.roleId, redirectTo };
 }
@@ -917,6 +942,8 @@ export async function acceptOrganizationInviteById(
       if (!acceptedInvite) {
         throw new AppError('Invite is no longer available', ErrorCodes.VALIDATION_ERROR, 409);
       }
+
+      await applyInvitedFullname(tx, user.id, row.invite.metadata);
     }
 
     await markUserAndProfileEmailVerified(user.id, tx);
@@ -976,7 +1003,7 @@ export async function acceptOrganizationInviteById(
   }
 
   const siteName = result.organization.siteName || '';
-  const redirectTo = result.roleId === ROLE.STUDENT ? '/lms' : siteName ? `/org/${siteName}` : '/org';
+  const redirectTo = result.roleId === ROLE.STUDENT ? STUDENT_HOME_ENTRY_PATH : siteName ? `/org/${siteName}` : '/org';
 
   return {
     organizationId: result.organization.id,

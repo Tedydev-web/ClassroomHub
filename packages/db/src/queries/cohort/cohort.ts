@@ -10,7 +10,11 @@ import {
   type TCohortPeopleSortBy,
   type TCohortPeopleSortOrder
 } from '@cio/utils/validation/cohort';
+import { chunk } from '@cio/utils/functions/array';
 import { db, type DbOrTxClient } from '@db/drizzle';
+import { activeInCohortOrgSql } from './access';
+
+const COHORT_MEMBER_INSERT_CHUNK_SIZE = 500;
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -25,7 +29,67 @@ export type TCohortNewsfeedComment = typeof schema.cohortNewsfeedComment.$inferS
 export type TNewCohortNewsfeedComment = typeof schema.cohortNewsfeedComment.$inferInsert;
 export type TCohortListPage = { page: number; limit: number };
 
+export type TCohortListFilters = {
+  search?: string;
+  status?: TCohort['status'];
+  sortBy?: 'createdAt' | 'name' | 'courses' | 'students' | 'status';
+  sortOrder?: 'asc' | 'desc';
+};
+
 const toOffset = (page: TCohortListPage) => (page.page - 1) * page.limit;
+
+const cohortCourseCountSql = () => sql<number>`
+  COALESCE(
+    (SELECT COUNT(*)::int
+     FROM ${schema.cohortCourse}
+     WHERE ${eq(schema.cohortCourse.cohortId, schema.cohort.id)}),
+    0
+  )
+`;
+
+const cohortStudentCountSql = () => sql<number>`
+  COALESCE(
+    (SELECT COUNT(*)::int
+     FROM ${schema.cohortMember}
+     WHERE ${and(eq(schema.cohortMember.cohortId, schema.cohort.id), eq(schema.cohortMember.roleId, ROLE.STUDENT))}),
+    0
+  )
+`;
+
+function cohortListConditions(organizationId: string, cohortIds: string[] | undefined, filters: TCohortListFilters) {
+  const conditions: SQL[] = [eq(schema.cohort.organizationId, organizationId)];
+
+  if (cohortIds && cohortIds.length > 0) {
+    conditions.push(inArray(schema.cohort.id, cohortIds));
+  }
+
+  if (filters.status) {
+    conditions.push(eq(schema.cohort.status, filters.status));
+  }
+
+  if (filters.search) {
+    const term = `%${filters.search}%`;
+    conditions.push(or(ilike(schema.cohort.name, term), ilike(schema.cohort.description, term))!);
+  }
+
+  return and(...conditions)!;
+}
+
+function cohortListOrderBy({ sortBy = 'createdAt', sortOrder = 'desc' }: TCohortListFilters): SQL[] {
+  const ordered = (column: SQLWrapper) => (sortOrder === 'asc' ? asc(column) : desc(column));
+  const column =
+    sortBy === 'name'
+      ? sql`lower(${schema.cohort.name})`
+      : sortBy === 'courses'
+        ? cohortCourseCountSql()
+        : sortBy === 'students'
+          ? cohortStudentCountSql()
+          : sortBy === 'status'
+            ? sql`${schema.cohort.status}::text`
+            : schema.cohort.createdAt;
+
+  return [ordered(column), ordered(schema.cohort.id)];
+}
 
 // ─── Program CRUD ────────────────────────────────────────────────────────────
 
@@ -66,6 +130,22 @@ export async function createCohortWithCreatorMembership(
   }
 }
 
+export async function getCohortTitlesByIds(cohortIds: string[]): Promise<Map<string, string | null>> {
+  if (cohortIds.length === 0) return new Map();
+
+  try {
+    const rows = await db
+      .select({ id: schema.cohort.id, name: schema.cohort.name })
+      .from(schema.cohort)
+      .where(inArray(schema.cohort.id, cohortIds));
+
+    return new Map(rows.map((row) => [row.id, row.name]));
+  } catch (error) {
+    console.error('getCohortTitlesByIds error:', error);
+    throw new Error('Failed to load cohort names');
+  }
+}
+
 export async function getCohortById(cohortId: string): Promise<TCohort | null> {
   try {
     const [cohort] = await db.select().from(schema.cohort).where(eq(schema.cohort.id, cohortId)).limit(1);
@@ -94,40 +174,19 @@ export async function getCohortOrganizationId(cohortId: string): Promise<string 
 export async function getCohortsByOrg(
   organizationId: string,
   cohortIds?: string[],
-  page?: TCohortListPage
+  page?: TCohortListPage,
+  filters: TCohortListFilters = {}
 ): Promise<Array<TCohort & { courseCount: number; studentCount: number }>> {
   try {
-    const whereCondition =
-      cohortIds && cohortIds.length > 0
-        ? and(eq(schema.cohort.organizationId, organizationId), inArray(schema.cohort.id, cohortIds))
-        : eq(schema.cohort.organizationId, organizationId);
-
     const query = db
       .select({
         cohort: schema.cohort,
-        courseCount: sql<number>`
-          COALESCE(
-            (SELECT COUNT(*)::int
-             FROM ${schema.cohortCourse}
-             WHERE ${eq(schema.cohortCourse.cohortId, schema.cohort.id)}),
-            0
-          )
-        `.as('courseCount'),
-        studentCount: sql<number>`
-          COALESCE(
-            (SELECT COUNT(*)::int
-             FROM ${schema.cohortMember}
-             WHERE ${and(
-               eq(schema.cohortMember.cohortId, schema.cohort.id),
-               eq(schema.cohortMember.roleId, ROLE.STUDENT)
-             )}),
-            0
-          )
-        `.as('studentCount')
+        courseCount: cohortCourseCountSql().as('courseCount'),
+        studentCount: cohortStudentCountSql().as('studentCount')
       })
       .from(schema.cohort)
-      .where(whereCondition)
-      .orderBy(desc(schema.cohort.createdAt), desc(schema.cohort.id))
+      .where(cohortListConditions(organizationId, cohortIds, filters))
+      .orderBy(...cohortListOrderBy(filters))
       .$dynamic();
     const result = await (page ? query.limit(page.limit).offset(toOffset(page)) : query);
 
@@ -151,7 +210,8 @@ export async function getCohortsByOrg(
 export async function getCohortsByOrgForProfile(
   organizationId: string,
   profileId: string,
-  page?: TCohortListPage
+  page?: TCohortListPage,
+  filters: TCohortListFilters = {}
 ): Promise<Array<TCohort & { courseCount: number; studentCount: number }>> {
   try {
     const [adminRow] = await db
@@ -167,19 +227,25 @@ export async function getCohortsByOrgForProfile(
       .limit(1);
 
     if (adminRow) {
-      return getCohortsByOrg(organizationId, undefined, page);
+      return getCohortsByOrg(organizationId, undefined, page, filters);
     }
 
     const memberRows = await db
       .select({ cohortId: schema.cohortMember.cohortId })
       .from(schema.cohortMember)
       .innerJoin(schema.cohort, eq(schema.cohortMember.cohortId, schema.cohort.id))
-      .where(and(eq(schema.cohortMember.profileId, profileId), eq(schema.cohort.organizationId, organizationId)));
+      .where(
+        and(
+          eq(schema.cohortMember.profileId, profileId),
+          eq(schema.cohort.organizationId, organizationId),
+          activeInCohortOrgSql
+        )
+      );
 
     const cohortIds = memberRows.map((r) => r.cohortId);
     if (cohortIds.length === 0) return [];
 
-    return getCohortsByOrg(organizationId, cohortIds, page);
+    return getCohortsByOrg(organizationId, cohortIds, page, filters);
   } catch (error) {
     console.error('getCohortsByOrgForProfile error:', error);
     throw new Error(
@@ -188,7 +254,11 @@ export async function getCohortsByOrgForProfile(
   }
 }
 
-export async function countCohortsByOrgForProfile(organizationId: string, profileId: string): Promise<number> {
+export async function countCohortsByOrgForProfile(
+  organizationId: string,
+  profileId: string,
+  filters: TCohortListFilters = {}
+): Promise<number> {
   try {
     const [adminRow] = await db
       .select({ id: schema.organizationmember.id })
@@ -202,16 +272,17 @@ export async function countCohortsByOrgForProfile(organizationId: string, profil
       )
       .limit(1);
 
+    const conditions = cohortListConditions(organizationId, undefined, filters);
     const [countRow] = adminRow
       ? await db
           .select({ count: count(schema.cohort.id) })
           .from(schema.cohort)
-          .where(eq(schema.cohort.organizationId, organizationId))
+          .where(conditions)
       : await db
           .select({ count: count(schema.cohort.id) })
           .from(schema.cohort)
           .innerJoin(schema.cohortMember, eq(schema.cohortMember.cohortId, schema.cohort.id))
-          .where(and(eq(schema.cohort.organizationId, organizationId), eq(schema.cohortMember.profileId, profileId)));
+          .where(and(conditions, eq(schema.cohortMember.profileId, profileId), activeInCohortOrgSql));
 
     return Number(countRow?.count ?? 0);
   } catch (error) {
@@ -282,6 +353,7 @@ export async function searchLmsCohorts(
           eq(schema.cohortMember.profileId, profileId),
           eq(schema.cohort.organizationId, orgId),
           eq(schema.cohort.status, 'ACTIVE'),
+          activeInCohortOrgSql,
           or(ilike(schema.cohort.name, searchValue), ilike(schema.cohort.description, searchValue))
         )
       )
@@ -371,7 +443,33 @@ export async function getCohortMemberById(
   }
 }
 
+/** Access lookup: null for anyone archived in the cohort's organization, or a student without an ACTIVE membership there. */
 export async function getCohortMemberByProfileId(cohortId: string, profileId: string): Promise<TCohortMember | null> {
+  try {
+    const [row] = await db
+      .select({ member: schema.cohortMember })
+      .from(schema.cohortMember)
+      .innerJoin(schema.cohort, eq(schema.cohort.id, schema.cohortMember.cohortId))
+      .where(
+        and(
+          eq(schema.cohortMember.cohortId, cohortId),
+          eq(schema.cohortMember.profileId, profileId),
+          activeInCohortOrgSql
+        )
+      )
+      .limit(1);
+    return row?.member ?? null;
+  } catch (error) {
+    console.error('getCohortMemberByProfileId error:', error);
+    throw new Error(`Failed to get cohort member: ${error instanceof Error ? error.message : 'Unknown error'}`);
+  }
+}
+
+/** Any cohort row for this profile, archived or not. Use for duplicate checks, never for access. */
+export async function findCohortMemberRowByProfileId(
+  cohortId: string,
+  profileId: string
+): Promise<TCohortMember | null> {
   try {
     const [member] = await db
       .select()
@@ -380,7 +478,7 @@ export async function getCohortMemberByProfileId(cohortId: string, profileId: st
       .limit(1);
     return member || null;
   } catch (error) {
-    console.error('getCohortMemberByProfileId error:', error);
+    console.error('findCohortMemberRowByProfileId error:', error);
     throw new Error(`Failed to get cohort member: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }
 }
@@ -454,6 +552,33 @@ export async function addCohortMember(data: TNewCohortMember, dbClient: DbOrTxCl
   } catch (error) {
     console.error('addCohortMember error:', error);
     throw new Error(`Failed to add cohort member: ${error instanceof Error ? error.message : 'Unknown error'}`);
+  }
+}
+
+/**
+ * Multi-row form of `insertCohortMemberIfAbsent`, inserted in chunks. Returns only the rows this call created.
+ */
+export async function addCohortMembers(
+  values: TNewCohortMember[],
+  dbClient: DbOrTxClient = db
+): Promise<TCohortMember[]> {
+  const added: TCohortMember[] = [];
+
+  try {
+    for (const valuesChunk of chunk(values, COHORT_MEMBER_INSERT_CHUNK_SIZE)) {
+      const rows = await dbClient
+        .insert(schema.cohortMember)
+        .values(valuesChunk)
+        .onConflictDoNothing({ target: [schema.cohortMember.cohortId, schema.cohortMember.profileId] })
+        .returning();
+
+      added.push(...rows);
+    }
+
+    return added;
+  } catch (error) {
+    console.error('addCohortMembers error:', error);
+    throw new Error(`Failed to add cohort members: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }
 }
 
@@ -649,7 +774,7 @@ function buildCohortPeopleOrderBy(sortBy: TCohortPeopleSortBy, sortOrder: TCohor
   }
 
   if (sortBy === 'lastLogin') {
-    return [sql`${cohortLastLoginAtSql} IS NOT NULL`, ordered(cohortLastLoginAtSql), tiebreaker];
+    return [desc(sql`${cohortLastLoginAtSql} IS NOT NULL`), ordered(cohortLastLoginAtSql), tiebreaker];
   }
 
   if (sortBy === 'role') {
@@ -781,7 +906,7 @@ export async function getEnrolledCohortsByProfile(
       })
       .from(schema.cohortMember)
       .innerJoin(schema.cohort, eq(schema.cohortMember.cohortId, schema.cohort.id))
-      .where(eq(schema.cohortMember.profileId, profileId))
+      .where(and(eq(schema.cohortMember.profileId, profileId), activeInCohortOrgSql))
       .orderBy(desc(schema.cohort.createdAt));
 
     return result.map((row) => ({

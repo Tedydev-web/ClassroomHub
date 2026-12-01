@@ -41,7 +41,7 @@ ClassroomHub is an intelligent customer training platform that helps SaaS compan
 - **Learning Paths:** Guide learners through structured learning experiences.
 - **Embedded Learning:** Embed videos, slides, and documents directly into your courses to give learners a seamless learning experience.
 - **REST API & Webhooks:** Connect ClassroomHub to your existing systems, access learning data, and trigger workflows across your tools.
-- **Zapier Integration (Coming Soon):** Connect ClassroomHub with your favourite tools and automate workflows across your existing apps.
+- **Zapier Integration:** Connect ClassroomHub with your favourite tools and automate workflows across your existing apps.
 
   ### 3. Intelligence
 
@@ -77,7 +77,7 @@ To get a local copy up and running, please follow these simple steps.
 
 Here is what you need to be able to run ClassroomHub
 
-- **[Node.js](https://nodejs.org/)** (Version: `22.23.1`, pinned by `.nvmrc`) — _required_
+- **[Node.js](https://nodejs.org/)** (Version: 24.22.1, see `.nvmrc`) — _required_
 - **[pnpm](https://pnpm.io/installation)** (v10) — _required_; the package scripts call `pnpm` directly, so npm/yarn are not substitutes
 - **[Docker](https://docs.docker.com/engine/install/)** — _required_; runs Postgres + Redis (no local install of those needed)
 
@@ -88,7 +88,8 @@ This repo is a monorepo that consists of these primary apps:
 1. `website`: The landing page of ClassroomHub hosted [here](https://classroom.tedydev.io.vn)
 2. `api`: The api service that handles PDF, video processing, Emailing and Notifications.
 3. `dashboard`: The web application that runs the learning management system hosted [here](https://classroom-app.tedydev.io.vn).
-4. `docs`: Official documentation of ClassroomHub hosted [here](https://classroom.tedydev.io.vn/docs)
+4. `zapier`: The Zapier integration app that connects ClassroomHub to thousands of apps through triggers and actions.
+5. `docs`: Official documentation of ClassroomHub hosted [here](https://classroom.tedydev.io.vn/docs)
 
 The repository also contains shared packages under `packages/` (for example `packages/db`, `packages/utils`, and `packages/ui`).
 

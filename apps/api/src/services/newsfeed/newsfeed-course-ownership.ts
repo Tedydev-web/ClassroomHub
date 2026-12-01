@@ -3,7 +3,7 @@ import { getNewsfeedById, getNewsfeedCommentAuthorAndCourse } from '@cio/db/quer
 import { AppError, ErrorCodes } from '@api/utils/errors';
 
 export async function assertNewsfeedBelongsToCourse(courseId: string, feedId: string): Promise<void> {
-  const feed = await getNewsfeedById(feedId);
+  const feed = await getNewsfeedById(courseId, feedId);
 
   if (!feed || feed.courseId !== courseId) {
     throw new AppError('Newsfeed item not found', ErrorCodes.NOT_FOUND, 404);

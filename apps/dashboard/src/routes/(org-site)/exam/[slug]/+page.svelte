@@ -47,7 +47,8 @@
     answersMissingFromServer,
     clearExamDraft,
     readExamDraft,
-    saveExamDraft
+    saveExamDraft,
+    savedAnswersFromServer
   } from '$features/exam/exam-answer-draft';
   import { Confetti } from '$features/ui';
   import { celebrate } from '$features/ui/confetti/store';
@@ -230,8 +231,8 @@
       if (!('success' in body) || !body.success || !body.data) return;
 
       const owed = new Set(queue.pending().map((answer) => answer.questionId));
-      for (const saved of body.data.answers ?? []) {
-        if (!owed.has(saved.questionId)) responses[saved.questionId] = saved.answerData;
+      for (const saved of savedAnswersFromServer(body.data.answers)) {
+        if (!owed.has(saved.questionId)) responses[saved.questionId] = saved.answerData as AssessmentResponseEnvelope;
       }
     } catch (error) {
       console.warn('Answers saved from the other tab could not be loaded:', error);
@@ -657,11 +658,12 @@
       expiresAt = body.data.expiresAt ?? null;
       offset = clockOffsetMs(body.data.serverNow);
 
-      for (const saved of body.data.answers ?? []) {
-        responses[saved.questionId] = saved.answerData;
+      const serverAnswers = savedAnswersFromServer(body.data.answers);
+      for (const saved of serverAnswers) {
+        responses[saved.questionId] = saved.answerData as AssessmentResponseEnvelope;
       }
 
-      const keptOnDevice = answersMissingFromServer(body.data.answers ?? [], await readExamDraft(body.data.attemptId));
+      const keptOnDevice = answersMissingFromServer(serverAnswers, await readExamDraft(body.data.attemptId));
       for (const kept of keptOnDevice) {
         responses[kept.questionId] = kept.answerData as AssessmentResponseEnvelope;
         queue.enqueue(kept);

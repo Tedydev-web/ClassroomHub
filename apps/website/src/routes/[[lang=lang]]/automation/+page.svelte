@@ -143,6 +143,77 @@
 
   <McpServerSection />
 
+  <Section class="bg-gray-50" innerClass="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <SectionHeader
+        align="left"
+        size="h3"
+        eyebrow="Zapier"
+        eyebrowClass="text-blue-700"
+        titleClass=""
+        ledeClass="text-gray-500"
+        lede="Connect ClassroomHub to HubSpot, Slack, Google Drive, and thousands more without code. Triggers fire when enrollments, completions, certificates, and submissions happen. Actions enroll, update, or remove students."
+      >
+        {#snippet title()}No-code automations on the same API.{/snippet}
+      </SectionHeader>
+
+      <ul class="mt-8 space-y-3 text-[15px] text-gray-700">
+        <li class="flex items-start gap-2">
+          <span class="text-blue-700">→</span> HubSpot deal won → enroll the buyer in onboarding
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-blue-700">→</span> Certificate issued → upload the PDF to Drive
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-blue-700">→</span> Exercise submitted → notify the tutor in Slack
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-blue-700">→</span> Available on Early Adopter and Enterprise (ClassroomHub Cloud)
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-blue-700">→</span> Invite-only on Zapier until the public listing lands
+        </li>
+      </ul>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <CtaButton href="https://classroom.io.vn/help/integrations-and-automation/connect-classroomio-to-zapier"
+          >How to connect</CtaButton
+        >
+        <CtaButton
+          href="https://classroom.io.vn/help/integrations-and-automation/zapier-triggers-and-actions"
+          variant="secondary">See triggers and actions →</CtaButton
+        >
+      </div>
+    </div>
+
+    <div class="rounded-xl border border-gray-200 bg-white p-6 md:p-8">
+      <p class="text-label font-mono text-gray-500 uppercase">Zaps</p>
+      <ul class="mt-5 space-y-4 text-[15px] text-gray-700">
+        <li class="flex items-start gap-3">
+          <span
+            class="flex h-6 min-w-9 shrink-0 items-center justify-center rounded-xs bg-blue-50 px-1.5 font-mono text-[10px] font-medium text-blue-700"
+            >WHEN</span
+          >
+          HubSpot deal won → Enroll Student in Course
+        </li>
+        <li class="flex items-start gap-3">
+          <span
+            class="flex h-6 min-w-9 shrink-0 items-center justify-center rounded-xs bg-blue-50 px-1.5 font-mono text-[10px] font-medium text-blue-700"
+            >WHEN</span
+          >
+          New Certificate → Upload to HRIS / Drive
+        </li>
+        <li class="flex items-start gap-3">
+          <span
+            class="flex h-6 min-w-9 shrink-0 items-center justify-center rounded-xs bg-blue-50 px-1.5 font-mono text-[10px] font-medium text-blue-700"
+            >WHEN</span
+          >
+          New Exercise Submission → Notify tutor in Slack
+        </li>
+      </ul>
+    </div>
+  </Section>
+
   <Section innerClass="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
     <div>
       <SectionHeader
@@ -187,7 +258,7 @@
             class="flex h-6 min-w-9 shrink-0 items-center justify-center rounded-xs bg-blue-50 px-1.5 font-mono text-[10px] font-medium text-blue-700"
             >MCP</span
           >
-          {$t('dev.stack_mcp')} <span class="font-mono text-xs">@tedydev/classroom-mcp</span>
+          {$t('dev.stack_mcp')} <span class="font-mono text-xs">mcp.classroom.io.vn</span>
         </li>
       </ul>
     </div>

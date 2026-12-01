@@ -1,4 +1,6 @@
 import { BaseApiWithErrors, classroomhub } from '$lib/utils/services/api';
+import { courseApi } from './course.svelte';
+import { ContentType } from '@cio/utils/constants/content';
 import type {
   CreateExerciseFromTemplateRequest,
   CreateAssessmentItemRequest,
@@ -75,7 +77,7 @@ function notifyAssessmentItemError(result: unknown) {
  * API class for exercise operations
  */
 export class ExerciseApi extends BaseApiWithErrors {
-  exercise = $state<Exercise | null>(null);
+  exercise = $state.raw<Exercise | null>(null);
   assignments = $state<ExerciseAssignments | null>(null);
   assignmentsError = $state<string | null>(null);
 
@@ -96,10 +98,8 @@ export class ExerciseApi extends BaseApiWithErrors {
           this.errors = {};
         }
       },
-      onError: (result) => {
-        if (typeof result === 'string') {
-          snackbar.error('Failed to fetch exercise');
-        }
+      onError: () => {
+        snackbar.error('Failed to fetch exercise');
       }
     });
   }
@@ -298,16 +298,12 @@ export class ExerciseApi extends BaseApiWithErrors {
         }
       },
       onError: (result) => {
-        if (typeof result === 'string') {
-          snackbar.error('Failed to create exercise');
-          return;
-        }
-        if ('error' in result && 'field' in result && result.field) {
-          this.errors[result.field] = result.error;
-          snackbar.error(result.error);
-        } else if ('error' in result) {
-          this.errors.general = result.error;
-          snackbar.error(result.error);
+        if (result.field) {
+          this.errors[result.field] = result.message;
+          snackbar.error(result.message);
+        } else {
+          this.errors.general = result.message;
+          snackbar.error(result.message);
         }
       }
     });
@@ -338,20 +334,22 @@ export class ExerciseApi extends BaseApiWithErrors {
           this.exercise = response.data as unknown as Exercise;
           this.success = true;
           this.errors = {};
+
+          if (result.data.completionPolicy) {
+            courseApi.updateContentItem(exerciseId, ContentType.Exercise, {
+              completionPolicy: result.data.completionPolicy
+            });
+          }
         }
       },
       onError: (result) => {
         this.success = false;
-        if (typeof result === 'string') {
-          snackbar.error('Failed to update exercise');
-          return;
-        }
-        if ('error' in result && 'field' in result && result.field) {
-          this.errors[result.field] = result.error;
-          snackbar.error(result.error);
-        } else if ('error' in result) {
-          this.errors.general = result.error;
-          snackbar.error(result.error);
+        if (result.field) {
+          this.errors[result.field] = result.message;
+          snackbar.error(result.message);
+        } else {
+          this.errors.general = result.message;
+          snackbar.error(result.message);
         }
       }
     });
@@ -374,10 +372,8 @@ export class ExerciseApi extends BaseApiWithErrors {
           this.errors = {};
         }
       },
-      onError: (result) => {
-        if (typeof result === 'string') {
-          snackbar.error('Failed to delete exercise');
-        }
+      onError: () => {
+        snackbar.error('Failed to delete exercise');
       }
     });
   }
@@ -412,16 +408,12 @@ export class ExerciseApi extends BaseApiWithErrors {
         }
       },
       onError: (result) => {
-        if (typeof result === 'string') {
-          snackbar.error('Failed to submit exercise');
-          return;
-        }
-        if ('error' in result && 'field' in result && result.field) {
-          this.errors[result.field] = result.error;
-          snackbar.error(result.error);
-        } else if ('error' in result) {
-          this.errors.general = result.error;
-          snackbar.error(result.error);
+        if (result.field) {
+          this.errors[result.field] = result.message;
+          snackbar.error(result.message);
+        } else {
+          this.errors.general = result.message;
+          snackbar.error(result.message);
         }
       }
     });
@@ -581,16 +573,12 @@ export class ExerciseApi extends BaseApiWithErrors {
         }
       },
       onError: (result) => {
-        if (typeof result === 'string') {
-          snackbar.error('Failed to create exercise from template');
-          return;
-        }
-        if ('error' in result && 'field' in result && result.field) {
-          this.errors[result.field] = result.error;
-          snackbar.error(result.error);
-        } else if ('error' in result) {
-          this.errors.general = result.error;
-          snackbar.error(result.error);
+        if (result.field) {
+          this.errors[result.field] = result.message;
+          snackbar.error(result.message);
+        } else {
+          this.errors.general = result.message;
+          snackbar.error(result.message);
         }
       }
     });

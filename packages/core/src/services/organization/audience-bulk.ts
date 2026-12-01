@@ -6,6 +6,7 @@ import {
   type OrganizationMemberStatus,
   bulkDeleteOrganizationAudienceMembers,
   bulkUpdateOrganizationMemberStatus,
+  deleteCohortMembershipsForOrgProfiles,
   deleteGroupMembershipsForOrgProfiles,
   getBulkAudienceMembersByIds,
   recordOrganizationMemberAudit,
@@ -15,6 +16,7 @@ import { ROLE } from '@cio/utils/constants';
 import type { TAudienceBulkAction } from '@cio/utils/validation/organization';
 
 import { emitOrganizationMemberUpdatedWebhookEvent, emitOrganizationMemberWebhookEvent } from '../webhook/emit';
+import { StudentCapacityError, checkStudentCapacity } from './student-capacity';
 
 /**
  * The applier, shared by the API's synchronous path and the queue worker.
@@ -48,15 +50,11 @@ export type BulkApplyOutcome = {
 };
 
 const ACTION_TO_STATUS: Record<Exclude<TAudienceBulkAction, 'delete'>, OrganizationMemberStatus> = {
-  deactivate: 'DEACTIVATED',
-  reactivate: 'ACTIVE',
   archive: 'ARCHIVED',
   unarchive: 'ACTIVE'
 };
 
 const ACTION_TO_AUDIT_EVENT: Record<TAudienceBulkAction, OrganizationMemberAuditEvent> = {
-  deactivate: 'DEACTIVATED',
-  reactivate: 'REACTIVATED',
   archive: 'ARCHIVED',
   unarchive: 'UNARCHIVED',
   delete: 'REMOVED'
@@ -67,6 +65,18 @@ export type BulkApplyInput = {
   reason?: string;
   filterSnapshot?: Record<string, unknown>;
 };
+
+export type BulkApplyOptions = {
+  /** Runs in the apply transaction before any change, with the seats the action takes back. */
+  assertSeats?: (tx: DbOrTxClient, seats: number) => Promise<unknown>;
+};
+
+/** Only archived members are off the seat count, so any move out of ARCHIVED takes a seat again. */
+export function countSeatsTakenBack(members: Pick<BulkAudienceMemberRow, 'status'>[], action: TAudienceBulkAction) {
+  if (action === 'archive' || action === 'delete') return 0;
+
+  return members.filter((member) => member.status === 'ARCHIVED').length;
+}
 
 /** Resolved but unchanged — usually already in the target state. */
 function buildFailures(members: BulkAudienceMemberRow[], succeededIds: number[]) {
@@ -120,6 +130,7 @@ async function deleteMembers(
 
   if (profileIds.length > 0) {
     await deleteGroupMembershipsForOrgProfiles(orgId, profileIds, tx);
+    await deleteCohortMembershipsForOrgProfiles(orgId, profileIds, tx);
   }
 
   const deletedIds = await bulkDeleteOrganizationAudienceMembers(orgId, memberIds, tx);
@@ -157,7 +168,7 @@ async function changeStatus(
 
   await recordOrganizationMemberAudit(orgId, buildAuditEntries(changed, input, actorProfileId), tx);
 
-  if (action === 'deactivate' || action === 'archive') {
+  if (action === 'archive') {
     const emails = changed.filter((member) => member.email).map((member) => member.email!.toLowerCase());
 
     if (emails.length > 0) {
@@ -179,13 +190,19 @@ export async function applyAudienceBulkActionToMembers(
   orgId: string,
   memberIds: number[],
   input: BulkApplyInput,
-  actorProfileId: string
+  actorProfileId: string,
+  options: BulkApplyOptions = {}
 ): Promise<BulkApplyOutcome> {
   const { outcome, members } = await db.transaction(async (tx) => {
     const members = await getBulkAudienceMembersByIds(orgId, memberIds, tx);
 
     if (members.length === 0) {
       throw new AudienceBulkError('NO_MATCHING_MEMBERS', 'No matching learners to act on');
+    }
+
+    const seats = countSeatsTakenBack(members, input.action);
+    if (seats > 0 && options.assertSeats) {
+      await options.assertSeats(tx, seats);
     }
 
     if (input.action === 'delete') {
@@ -201,7 +218,12 @@ export async function applyAudienceBulkActionToMembers(
 
   await emitBulkOutcomeWebhookEvents(orgId, members, outcome, input.action, actorProfileId);
 
-  return outcome;
+  const loadedIds = new Set(members.map((member) => member.id));
+  const notFound = memberIds
+    .filter((memberId) => !loadedIds.has(memberId))
+    .map((memberId) => ({ memberId, reason: 'NOT_FOUND' }));
+
+  return { ...outcome, requested: memberIds.length, failed: [...outcome.failed, ...notFound] };
 }
 
 async function emitBulkOutcomeWebhookEvents(
@@ -253,6 +275,7 @@ export async function runQueuedAudienceBulkAction(payload: {
   let succeeded = 0;
   const failed: { memberId: number; reason: string }[] = [];
   const changedIds: number[] = [];
+  const assertSeats = (tx: DbOrTxClient, seats: number) => checkStudentCapacity(organizationId, seats, tx);
 
   for (let index = 0; index < memberIds.length; index += chunkSize) {
     const chunk = memberIds.slice(index, index + chunkSize);
@@ -262,7 +285,8 @@ export async function runQueuedAudienceBulkAction(payload: {
         organizationId,
         chunk,
         { action, reason, filterSnapshot },
-        actorProfileId
+        actorProfileId,
+        { assertSeats }
       );
 
       succeeded += outcome.succeeded;
@@ -270,7 +294,8 @@ export async function runQueuedAudienceBulkAction(payload: {
       changedIds.push(...outcome.changedIds);
     } catch (error) {
       console.error('runQueuedAudienceBulkAction chunk failed:', error);
-      const reasonCode = error instanceof AudienceBulkError ? error.code : 'CHUNK_FAILED';
+      const reasonCode =
+        error instanceof AudienceBulkError || error instanceof StudentCapacityError ? error.code : 'CHUNK_FAILED';
 
       for (const memberId of chunk) {
         failed.push({ memberId, reason: reasonCode });
