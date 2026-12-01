@@ -1,5 +1,7 @@
 import type { VideoGuide } from './types';
 
+export const VIDEO_GUIDES_ENABLED = false;
+
 export const VIDEO_GUIDES = {
   lessonBlocks: { videoId: '9hpGCqzypLk', titleKey: 'video_guide.lesson_blocks.title' },
   connectClaude: { videoId: 'E--DUOM-ftM', titleKey: 'video_guide.connect_claude.title' }

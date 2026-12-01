@@ -3,7 +3,7 @@
   import { getMaskedAutomationSecret } from '$features/automation/utils/automation-utils';
   import KeySecretDialog from '$features/automation/components/key-secret-dialog.svelte';
   import { VideoGuideCard } from '@cio/ui/custom/video-guide';
-  import { VIDEO_GUIDES } from '$features/video-guide/utils/video-guide-utils';
+  import { VIDEO_GUIDES, VIDEO_GUIDES_ENABLED } from '$features/video-guide/utils/video-guide-utils';
   import { summarizeOAuthScopes } from '$features/oauth/utils/oauth-scopes';
   import { isOrgAdmin } from '$lib/utils/store/org';
   import { t } from '$lib/utils/functions/translations';
@@ -127,18 +127,20 @@
     </Field.Set>
   {/if}
 
-  <div class="mt-6">
-    <VideoGuideCard
-      align="start"
-      videoId={VIDEO_GUIDES.connectClaude.videoId}
-      title={$t(VIDEO_GUIDES.connectClaude.titleKey)}
-      description={$t('video_guide.connect_claude.description')}
-      badgeLabel={$t('video_guide.new_badge')}
-      actionLabel={$t('video_guide.watch_video')}
-      closeLabel={$t('video_guide.close')}
-      testId="mcp-video-guide"
-    />
-  </div>
+  {#if VIDEO_GUIDES_ENABLED}
+    <div class="mt-6">
+      <VideoGuideCard
+        align="start"
+        videoId={VIDEO_GUIDES.connectClaude.videoId}
+        title={$t(VIDEO_GUIDES.connectClaude.titleKey)}
+        description={$t('video_guide.connect_claude.description')}
+        badgeLabel={$t('video_guide.new_badge')}
+        actionLabel={$t('video_guide.watch_video')}
+        closeLabel={$t('video_guide.close')}
+        testId="mcp-video-guide"
+      />
+    </div>
+  {/if}
 {/snippet}
 
 <Field.Group class="mx-auto w-full space-y-2">

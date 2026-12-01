@@ -30,7 +30,11 @@
   import CirclePlayIcon from '@lucide/svelte/icons/circle-play';
   import { CoachMark } from '@cio/ui/custom/coach-mark';
   import { VideoGuideDialog } from '@cio/ui/custom/video-guide';
-  import { LESSON_BLOCKS_COACH_MARK_KEY, VIDEO_GUIDES } from '$features/video-guide/utils/video-guide-utils';
+  import {
+    LESSON_BLOCKS_COACH_MARK_KEY,
+    VIDEO_GUIDES,
+    VIDEO_GUIDES_ENABLED
+  } from '$features/video-guide/utils/video-guide-utils';
   import { isHtmlValueEmpty } from '$lib/utils/functions/toHtml';
   import { lessonVideoBus } from '$features/course/components/lesson/video/lesson-video-bus.svelte';
   import { TRANSCRIPT_PANEL_ID } from '$features/course/components/lesson/video/transcript-panel-definition';
@@ -445,7 +449,7 @@
         <RoleBasedSecurity allowedRoles={[1, 2]}>
           <div class="relative order-first md:order-none">
             <LessonModeToggle {mode} disabled={lessonApi.isSaving} onToggle={toggleMode} />
-            {#if mode === MODES.view}
+            {#if VIDEO_GUIDES_ENABLED && mode === MODES.view}
               <CoachMark
                 title={$t('video_guide.lesson_blocks.coach_title')}
                 description={$t('video_guide.lesson_blocks.coach_description')}
