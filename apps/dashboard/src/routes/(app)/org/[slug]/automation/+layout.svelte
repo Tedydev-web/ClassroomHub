@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { env } from '$env/dynamic/public';
   import { page } from '$app/state';
   import { Badge } from '@cio/ui/base/badge';
   import * as UnderlineTabs from '@cio/ui/custom/underline-tabs';
@@ -14,7 +15,7 @@
     { value: 'api', href: '/automation/api', label: 'automation.tabs.api' },
     { value: 'zapier', href: '/automation/zapier', label: 'automation.tabs.zapier' },
     { value: 'webhooks', href: '/automation/webhooks', label: 'automation.tabs.webhooks' }
-  ] as const;
+  ].filter((tab) => tab.value !== 'zapier' || Boolean(env.PUBLIC_ZAPIER_APP_KEY));
 
   function getCurrentTab(pathname: string) {
     if (pathname.includes('/automation/mcp')) return 'mcp';

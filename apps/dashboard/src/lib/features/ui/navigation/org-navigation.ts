@@ -14,6 +14,7 @@ import {
   WidgetsIcon
 } from '@cio/ui/custom/moving-icons';
 
+import { env } from '$env/dynamic/public';
 import type { AccountOrg } from '$features/app/types';
 import { ORG_ANALYTICS_PAGE } from '@cio/utils/constants/analytics-pages';
 import BotIcon from '@lucide/svelte/icons/bot';
@@ -418,7 +419,8 @@ const GROUP_ORDER: Array<{ key: string | null; labelKey: string | null }> = [
 
 /** Reads an org's feature switches out of its settings blob. */
 export function getOrgFeatureFlags(currentOrg: AccountOrg | null | undefined): OrgFeatureFlags {
-  return (currentOrg?.settings?.features ?? {}) as OrgFeatureFlags;
+  const features = (currentOrg?.settings?.features ?? {}) as OrgFeatureFlags;
+  return env.PUBLIC_ZAPIER_APP_KEY ? features : { ...features, zapier: false };
 }
 
 /**
