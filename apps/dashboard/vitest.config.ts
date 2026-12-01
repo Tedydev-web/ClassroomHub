@@ -32,6 +32,10 @@ export default defineConfig({
         find: /^@cio\/ui\/custom\/org-landing-page\/(landing-page-link-icons|footer-social-platform|theme-style|types)$/,
         replacement: `${path.resolve(__dirname, '../../packages/ui/src/custom/org-landing-page')}/$1.ts`
       },
+      {
+        find: '@cio/ui/custom/ai-client-badge/ai-client',
+        replacement: path.resolve(__dirname, '../../packages/ui/src/custom/ai-client-badge/ai-client.ts')
+      },
       // Icon packages are Svelte source, which this node-environment runner
       // cannot compile. The logic suites only need them to resolve, never to
       // render, so both icon sources point at one inert stub rather than

@@ -107,7 +107,7 @@ describe('findDisabledOrgFeature', () => {
 
   it('maps both stats children to the stats switch', () => {
     expect(findDisabledOrgFeature(org({ stats: false }), '/org/testorg/analytics')).toBe('stats');
-    expect(findDisabledOrgFeature(org({ stats: false }), '/org/testorg/compliance')).toBe('stats');
+    expect(findDisabledOrgFeature(org({ stats: false }), '/org/testorg/analytics/compliance')).toBe('stats');
   });
 
   it('leaves the org home reachable no matter what is off', () => {

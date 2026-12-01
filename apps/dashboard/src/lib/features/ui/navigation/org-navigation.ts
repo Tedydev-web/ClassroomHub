@@ -126,6 +126,7 @@ export const baseNavConfig: NavItemConfig[] = [
   {
     group: null,
     titleKey: 'org_navigation.analytics',
+    featureKey: 'stats',
     path: '/analytics',
     icon: ChartColumnIcon,
     useHashUrl: true,
