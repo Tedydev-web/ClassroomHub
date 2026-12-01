@@ -193,10 +193,10 @@ export const UI_FEATURE_AREAS: UiFeatureArea[] = [
     area: 'Automation: API, MCP and webhooks',
     description: 'API keys, MCP keys and clients, webhooks, and other integrations.',
     articles: [
-      'integrations-and-automation/understand-classroomio-integrations',
+      'integrations-and-automation/understand-classroomhub-integrations',
       'integrations-and-automation/create-and-manage-api-keys',
       'integrations-and-automation/authenticate-an-api-request',
-      'integrations-and-automation/understand-classroomio-mcp',
+      'integrations-and-automation/understand-classroomhub-mcp',
       'integrations-and-automation/create-rotate-and-revoke-mcp-keys',
       'integrations-and-automation/connect-claude-code-codex-cursor-or-opencode',
       'integrations-and-automation/understand-mcp-limits-and-permissions',
@@ -214,7 +214,6 @@ export const UI_FEATURE_AREAS: UiFeatureArea[] = [
       'organization-and-team/roles-and-permissions',
       'account-team-security/create-another-organization',
       'account-team-security/switch-between-organizations',
-      'account-team-security/view-and-change-your-plan',
       'account-team-security/understand-student-and-organization-limits',
       'account-team-security/manage-your-notification-preferences',
       'organization-and-team/search-the-dashboard-and-settings',
@@ -227,15 +226,14 @@ export const UI_FEATURE_AREAS: UiFeatureArea[] = [
     area: 'Getting started',
     description: 'Sign up, the onboarding checklist, and your first academy and course.',
     articles: [
-      'get-started/what-is-classroomio',
+      'get-started/what-is-classroomhub',
       'get-started/signup',
       'get-started/onboarding',
       'get-started/use-the-setup-page',
       'get-started/see-whats-new-in-classroomio',
       'get-started/create-first-course',
       'get-started/customize-your-academy-profile',
-      'get-started/preview-your-academy-as-a-learner',
-      'get-started/compare-plans-and-feature-limits'
+      'get-started/preview-your-academy-as-a-learner'
     ]
   },
   {

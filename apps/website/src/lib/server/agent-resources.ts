@@ -2,7 +2,6 @@ import { PLANS } from '@cio/utils/plans';
 import { STATIC_SITE_PAGES, type SitePage } from '$lib/data/site-pages';
 import { UI_FEATURE_AREAS } from '$lib/data/ui-feature-map';
 import { faqs } from '$lib/utils/faqs';
-import type { ChangelogEntry } from '$lib/utils/types';
 import { SITE_ORIGIN } from './upstreams';
 
 type ResourceLink = { title: string; path: string; description: string };
@@ -99,134 +98,11 @@ const LLMS_SECTIONS: ResourceSection[] = [
     ]
   },
   {
-    heading: 'Developer docs and API',
-    intro: 'The REST API, MCP server, OAuth, webhooks and token auth. Every docs page is also available as Markdown.',
-    links: [
-      {
-        title: 'Developer docs index',
-        path: '/docs/llms.txt',
-        description: 'Every developer page with a one-line summary.'
-      },
-      {
-        title: 'Full developer docs content',
-        path: '/docs/llms-full.txt',
-        description: 'Complete developer documentation and REST API reference in one file.'
-      },
-      {
-        title: 'Developers overview',
-        path: '/docs/developers.md',
-        description: 'Where to start with the API and MCP.'
-      },
-      {
-        title: 'API guide',
-        path: '/docs/api.md',
-        description: 'Authentication, pagination, errors, rate limits and question types.'
-      },
-      {
-        title: 'Analytics API',
-        path: '/docs/api/analytics.md',
-        description: 'Read the Academy, Marketing and Compliance numbers, plus course, cohort and student analytics.'
-      },
-      {
-        title: 'API reference',
-        path: '/docs/api/reference.md',
-        description: 'Endpoint reference for the public API at `https://api.classroom.io.vn/public-api/v1`.'
-      },
-      {
-        title: 'OpenAPI description',
-        path: '/docs/openapi.json',
-        description: 'Machine-readable OpenAPI description of the public API.'
-      },
-      {
-        title: 'MCP overview',
-        path: '/docs/developers/mcp.md',
-        description: 'Connect an MCP client to manage courses, students and cohorts.'
-      },
-      {
-        title: 'Connect an MCP client',
-        path: '/docs/developers/mcp/setup.md',
-        description: 'Setup for Claude Code, Codex, Cursor, VS Code and more.'
-      },
-      {
-        title: 'MCP access and limits',
-        path: '/docs/developers/mcp/access-and-limits.md',
-        description: 'What a connected client can access and which changes need review.'
-      },
-      {
-        title: 'OAuth for integrations',
-        path: '/docs/developers/oauth.md',
-        description: 'Let a third-party platform act on a workspace with admin approval.'
-      },
-      {
-        title: 'Webhooks',
-        path: '/docs/developers/webhooks.md',
-        description: 'Signed, real-time events delivered to your backend.'
-      },
-      {
-        title: 'Token auth',
-        path: '/docs/developers/token-auth.md',
-        description: 'Sign users in from your own app with a short-lived JWT.'
-      },
-      { title: 'Docs sitemap', path: '/docs/sitemap.xml', description: 'Every docs page with its last-modified date.' },
-      {
-        title: 'API catalog',
-        path: '/docs/.well-known/api-catalog',
-        description: 'RFC 9727 linkset of the APIs documented here.'
-      }
-    ]
-  },
-  {
-    heading: 'Self-hosting and contributing',
-    links: [
-      {
-        title: 'Self-hosting overview',
-        path: '/docs/self-hosted.md',
-        description: 'Run ClassroomHub with Docker, DigitalOcean, Railway, Coolify or Dokploy.'
-      },
-      {
-        title: 'Self-hosting 101',
-        path: '/docs/self-hosted/101.md',
-        description: 'What you get and how the stack fits together.'
-      },
-      {
-        title: 'Docker install',
-        path: '/docs/self-hosted/docker.md',
-        description: 'One script to install, start, upgrade and back up.'
-      },
-      {
-        title: 'Configuration',
-        path: '/docs/self-hosted/configuration.md',
-        description: 'Secrets, email, storage, CSP, integrations and AI.'
-      },
-      {
-        title: 'Troubleshooting',
-        path: '/docs/self-hosted/troubleshooting.md',
-        description: 'Diagnose common self-hosted failures.'
-      },
-      {
-        title: 'Contributing',
-        path: '/docs/contributing.md',
-        description: 'Set up the repo locally and contribute code, design or translations.'
-      }
-    ]
-  },
-  {
     heading: 'Product and pricing',
     links: [
       { title: 'Pricing', path: '/pricing.md', description: 'Plans, prices and included limits as Markdown.' },
       { title: 'Answers', path: '/answers.md', description: 'Frequently asked questions as Markdown.' },
-      { title: 'Sitemap', path: '/sitemap.md', description: 'Every public page, grouped by site.' },
-      {
-        title: 'Changelog',
-        path: '/changelog.md',
-        description: 'Every release, newest first, with ISO dates. The first entry is the latest release.'
-      },
-      {
-        title: 'Changelog feed',
-        path: '/changelog.xml',
-        description: 'Atom feed of releases. Check it for anything newer than a cached copy of the changelog.'
-      },
-      { title: 'Blog', path: '/blog', description: 'Product news and guides.' }
+      { title: 'Sitemap', path: '/sitemap.md', description: 'Every public page, grouped by site.' }
     ]
   }
 ];
@@ -307,48 +183,19 @@ function renderFeatureAreas(helpIndex: HelpArticleIndex): string {
   return `## Everything in the product\n\nEvery area of the ClassroomHub dashboard and the guide that explains it. Each link is a Markdown page. The sections after the product areas list the remaining help articles, so every article is reachable from here.\n\n${[...blocks, ...remainingBlocks].join('\n\n')}`;
 }
 
-function renderLatestReleases(entries: ChangelogEntry[]): string {
-  if (entries.length === 0) {
-    return `## Latest releases\n\n- [Changelog](${absolute('/changelog.md')}): Every release, newest first.`;
-  }
-
-  const latest = entries.slice(0, 5).map((entry) => {
-    const summary = entry.summary ? `: ${entry.summary}` : '';
-
-    return `- [${entry.publishedAt.slice(0, 10)} · ${entry.title}](${entry.url || absolute('/changelog')})${summary}`;
-  });
-  const newest = entries[0];
-
-  return `## Latest releases
-
-The latest release is "${newest.title}", published ${newest.publishedAt.slice(0, 10)}. A new release ships most weeks, so check the feed for anything newer than a cached copy.
-
-${latest.join('\n')}
-- [Full changelog](${absolute('/changelog.md')}): Every release, newest first, with ISO dates.
-- [Changelog Atom feed](${absolute('/changelog.xml')}): Subscribe or poll for new releases.
-- [Public roadmap](https://feedback.classroomio.com/roadmap): What is planned next.`;
-}
-
 function renderWebsitePages(pages: SitePage[]): string {
-  const marketing = pages.filter((page) => !page.path.startsWith('/blog/') && !page.path.startsWith('/alternatives/'));
+  const marketing = pages.filter((page) => !page.path.startsWith('/alternatives/'));
   const alternatives = pages.filter((page) => page.path.startsWith('/alternatives/'));
-  const posts = pages.filter((page) => page.path.startsWith('/blog/'));
   const blocks = [`## Website pages\n\n${renderLinks(marketing)}`];
 
   if (alternatives.length > 0) {
     blocks.push(`### ClassroomHub alternatives and comparisons\n\n${renderLinks(alternatives)}`);
   }
 
-  if (posts.length > 0) {
-    const postLinks = posts.map((post) => ({ ...post, path: `${post.path}.md` }));
-    blocks.push(`### Blog posts\n\n${renderLinks(postLinks)}`);
-  }
-
   return blocks.join('\n\n');
 }
 
 export type LlmsTxtInput = {
-  entries: ChangelogEntry[];
   helpIndex: HelpArticleIndex;
   pages: SitePage[];
 };
@@ -370,13 +217,11 @@ Use this index to find machine-readable documentation and product resources. It 
 ## How agents should use ClassroomHub
 
 - To answer how-to questions, read the help center. Fetch its index below, then open the matching article as Markdown.
-- To find what is new, read the latest releases below. The changelog and its feed are the source of truth for what shipped and when.
 - For API calls, read the API guide and OpenAPI description before choosing an operation. Ask for approval before changing a user's data.
 - For MCP, use an OAuth-capable client and let the user authorize access to their organization.
-- Help pages live at \`${SITE_ORIGIN}/help\` and developer pages at \`${SITE_ORIGIN}/docs\`. Append \`.md\` to either to read a page as Markdown.`;
+- Help pages live at \`${SITE_ORIGIN}/help\`. Append \`.md\` to a help page URL to read it as Markdown.`;
 
   const sections = [
-    renderLatestReleases(input.entries),
     ...LLMS_SECTIONS.map(renderSection),
     renderFeatureAreas(input.helpIndex),
     renderWebsitePages(input.pages)
@@ -433,8 +278,6 @@ ${pageLinks}
 
 - [Help center sitemap](${absolute('/help/sitemap.xml')}): Every help page.
 - [Help center index](${absolute('/help/llms.txt')}): Every help article with a summary.
-- [Developer docs sitemap](${absolute('/docs/sitemap.xml')}): Every docs page.
-- [Developer docs index](${absolute('/docs/llms.txt')}): Every docs page with a summary.
 - [llms.txt](${absolute('/llms.txt')}): Curated index for agents.
 - [Sitemap index](${absolute('/sitemap.xml')}): Every sitemap above in one file.
 `;
@@ -462,58 +305,6 @@ export function buildSitemapXml(pages: SitePage[], lastModifiedByPath: Map<strin
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`;
 }
 
-function entryPublicUrl(entry: ChangelogEntry): string {
-  return entry.url || absolute('/changelog');
-}
-
-export function buildChangelogMarkdown(entries: ChangelogEntry[], generatedAt: Date): string {
-  const latest = entries[0];
-  const latestLine = latest
-    ? `The latest release is **${latest.title}**, published ${latest.publishedAt.slice(0, 10)}.`
-    : 'No releases are published yet.';
-  const blocks = entries.map((entry) => {
-    const tags = entry.tags.length > 0 ? `\n\nTags: ${entry.tags.join(', ')}` : '';
-    const summary = entry.summary ? `\n\n${entry.summary}` : '';
-
-    return `## ${entry.publishedAt.slice(0, 10)} · ${entry.title}${summary}${tags}\n\n[Read the full update](${entryPublicUrl(entry)})`;
-  });
-
-  return `# ClassroomHub changelog
-
-> Releases are listed newest first. ${latestLine} Generated ${generatedAt.toISOString()}. Canonical page: ${absolute('/changelog')}. Atom feed: ${absolute('/changelog.xml')}.
-
-${blocks.join('\n\n')}
-`;
-}
-
 function escapeXml(value: string): string {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-}
-
-export function buildChangelogFeed(entries: ChangelogEntry[], generatedAt: Date): string {
-  const updated = entries[0]?.publishedAt ?? generatedAt.toISOString();
-  const items = entries
-    .map(
-      (entry) => `  <entry>
-    <id>${escapeXml(`urn:classroomio:changelog:${encodeURIComponent(entry.id)}`)}</id>
-    <title>${escapeXml(entry.title)}</title>
-    <link href="${escapeXml(entryPublicUrl(entry))}"/>
-    <published>${entry.publishedAt}</published>
-    <updated>${entry.publishedAt}</updated>
-    <summary>${escapeXml(entry.summary ?? '')}</summary>
-  </entry>`
-    )
-    .join('\n');
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
-  <id>${absolute('/changelog')}</id>
-  <title>ClassroomHub changelog</title>
-  <author><name>ClassroomHub</name></author>
-  <link href="${absolute('/changelog')}"/>
-  <link rel="self" href="${absolute('/changelog.xml')}"/>
-  <updated>${updated}</updated>
-${items}
-</feed>
-`;
 }

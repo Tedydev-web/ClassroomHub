@@ -33,8 +33,6 @@ const EXACT_REDIRECTS: Record<string, string> = {
   '/privacy-policy': '/privacy',
   '/tools': '/',
   '/tools/stopwatch': '/',
-  '/mcp': '/docs/developers/mcp',
-  '/developers': '/docs/developers',
   '/get-started/create-first-course': '/help/get-started/create-first-course',
   '/get-started/signup': '/help/get-started/signup',
   '/quickstart/signup': '/help/get-started/signup',
@@ -43,9 +41,6 @@ const EXACT_REDIRECTS: Record<string, string> = {
 };
 
 const PREFIX_REDIRECTS: Array<[prefix: string, target: string]> = [
-  ['/developers/', '/docs/developers/'],
-  ['/self-hosted/', '/docs/self-hosted/'],
-  ['/contributor-guides/', '/docs/contributing/'],
   ['/public-api/', 'https://api.classroom.io.vn/public-api/']
 ];
 

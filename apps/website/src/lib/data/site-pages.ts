@@ -71,17 +71,6 @@ export const STATIC_SITE_PAGES: SitePage[] = [
     title: 'Public courses',
     description:
       'Publish public courses on your own branded page, with built-in quizzes, lesson callouts, and optional custom domains.'
-  },
-  { path: '/blog', title: 'Blog', description: 'Product news, launches, and guides from the ClassroomHub team.' },
-  {
-    path: '/changelog',
-    title: 'Changelog',
-    description: 'Every new feature, improvement, and fix shipped to ClassroomHub, published weekly, newest first.'
-  },
-  {
-    path: '/oss-friends',
-    title: 'Open source friends',
-    description: 'Open source projects the ClassroomHub team recommends and builds alongside.'
   }
 ];
 

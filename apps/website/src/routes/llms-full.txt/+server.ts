@@ -1,4 +1,4 @@
-import { DOCS_ORIGIN, HELP_ORIGIN, SITE_ORIGIN } from '$lib/server/upstreams';
+import { HELP_ORIGIN, SITE_ORIGIN } from '$lib/server/upstreams';
 
 export const prerender = false;
 
@@ -11,7 +11,7 @@ async function fetchText(origin: string, path: string): Promise<string> {
   return response.text();
 }
 
-function absolutizeRootLinks(content: string, basePath: '/help' | '/docs'): string {
+function absolutizeRootLinks(content: string, basePath: '/help'): string {
   return content.replace(/\]\((\/(?!\/)[^)\s]*)\)/g, (_match, target: string) => {
     const hasBase = target === basePath || target.startsWith(`${basePath}/`);
     const resolvedPath = hasBase ? target : `${basePath}${target}`;
@@ -22,14 +22,9 @@ function absolutizeRootLinks(content: string, basePath: '/help' | '/docs'): stri
 
 export async function GET() {
   try {
-    const [helpContent, docsContent] = await Promise.all([
-      fetchText(HELP_ORIGIN, '/help/llms-full.txt'),
-      fetchText(DOCS_ORIGIN, '/docs/llms-full.txt')
-    ]);
-
+    const helpContent = await fetchText(HELP_ORIGIN, '/help/llms-full.txt');
     const helpSection = absolutizeRootLinks(helpContent.trim(), '/help');
-    const docsSection = absolutizeRootLinks(docsContent.trim(), '/docs');
-    const body = `# ClassroomHub full documentation\n\n# Help center\n\n${helpSection}\n\n# Developer docs\n\n${docsSection}\n`;
+    const body = `# ClassroomHub full documentation\n\n# Help center\n\n${helpSection}\n`;
 
     return new Response(body, {
       headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=300, s-maxage=3600' }

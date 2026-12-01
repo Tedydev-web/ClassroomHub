@@ -13,6 +13,7 @@ export const MARKETING_PAGES: readonly string[] = [
   '/',
   '/automation',
   '/compliance-training',
+  '/customer-academy-roi-calculator',
   '/customer-education',
   '/customer-education/vs-help-docs',
   '/docs-vs-company-academy',
