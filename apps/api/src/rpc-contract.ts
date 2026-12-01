@@ -20,7 +20,9 @@ import { organizationRouter } from '@api/routes/organization';
 import { publicCourseRouter } from '@api/routes/org-site';
 import { reportRouter } from '@api/routes/report';
 import { ssoDiscoveryRouter } from '@api/routes/sso/discovery';
-import { examRouter } from '@api/routes/exam';
+import { examRouter, examSittingRouter } from '@api/routes/exam';
+import { analyticsRouter } from '@api/routes/analytics';
+import { oauthRouter } from '@api/routes/oauth';
 import { transcriptsRouter } from '@api/routes/transcripts';
 import { unsplashRouter } from '@api/routes/unsplash/unsplash';
 
@@ -45,6 +47,9 @@ const publicCourseRpc = new Hono().route('/org-site/course', publicCourseRouter)
 const reportRpc = new Hono().route('/report', reportRouter);
 const ssoRpc = new Hono().route('/sso', ssoDiscoveryRouter);
 const examRpc = new Hono().route('/exam', examRouter);
+const examSittingRpc = new Hono().route('/exam-sitting', examSittingRouter);
+const analyticsRpc = new Hono().route('/analytics', analyticsRouter);
+const oauthRpc = new Hono().route('/oauth', oauthRouter);
 const transcriptsRpc = new Hono().route('/transcripts', transcriptsRouter);
 const unsplashRpc = new Hono().route('/unsplash', unsplashRouter);
 
@@ -69,5 +74,8 @@ export type Client = ReturnType<typeof hc<typeof accountRpc>> &
   ReturnType<typeof hc<typeof reportRpc>> &
   ReturnType<typeof hc<typeof ssoRpc>> &
   ReturnType<typeof hc<typeof examRpc>> &
+  ReturnType<typeof hc<typeof examSittingRpc>> &
+  ReturnType<typeof hc<typeof analyticsRpc>> &
+  ReturnType<typeof hc<typeof oauthRpc>> &
   ReturnType<typeof hc<typeof transcriptsRpc>> &
   ReturnType<typeof hc<typeof unsplashRpc>>;
