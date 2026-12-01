@@ -2,7 +2,6 @@
   import { page } from '$app/state';
   import { CONTACT, PRODUCT_URLS } from '@cio/utils/constants';
   import { DEFAULT_LOCALE, pathInLocale, t, type Locale } from '$lib/i18n';
-  import { ALTERNATIVE_SLUGS, COMPETITOR_NAMES } from '$lib/features/alternatives/navigation';
 
   let locale = $derived((page.data.locale ?? DEFAULT_LOCALE) as Locale);
 
@@ -56,13 +55,6 @@
         { label: $t('footer.privacy'), href: localHref('/privacy') },
         { label: $t('footer.terms'), href: localHref('/tos') }
       ]
-    },
-    {
-      heading: locale === 'vi' ? 'So sánh nền tảng' : 'Compare platforms',
-      links: ALTERNATIVE_SLUGS.map((slug) => ({
-        label: `${COMPETITOR_NAMES[slug]} alternative`,
-        href: localHref(`/alternatives/${slug}`)
-      }))
     }
   ]);
 </script>

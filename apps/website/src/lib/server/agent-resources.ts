@@ -184,15 +184,7 @@ function renderFeatureAreas(helpIndex: HelpArticleIndex): string {
 }
 
 function renderWebsitePages(pages: SitePage[]): string {
-  const marketing = pages.filter((page) => !page.path.startsWith('/alternatives/'));
-  const alternatives = pages.filter((page) => page.path.startsWith('/alternatives/'));
-  const blocks = [`## Website pages\n\n${renderLinks(marketing)}`];
-
-  if (alternatives.length > 0) {
-    blocks.push(`### ClassroomHub alternatives and comparisons\n\n${renderLinks(alternatives)}`);
-  }
-
-  return blocks.join('\n\n');
+  return `## Website pages\n\n${renderLinks(pages)}`;
 }
 
 export type LlmsTxtInput = {
