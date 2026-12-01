@@ -1,12 +1,8 @@
 # @classroomhub/mcp
 
-<<<<<<< HEAD
-Thin stdio MCP server for ClassroomHub course authoring.
-=======
-> **Deprecated.** Running this package through `npx` with `CLASSROOMIO_API_KEY` is deprecated. Connect to the hosted server at `https://mcp.classroomio.com` instead: your client signs in with your ClassroomIO account and no key or Node.js install is needed. This package keeps working for now and is still the only way to use `upload_video`, which reads a file from your own computer. See [Connect an MCP client](https://classroomio.com/docs/developers/mcp/setup).
+> **Deprecated.** Running this package through `npx` with `CLASSROOMHUB_API_KEY` is deprecated. Connect to the hosted server at `https://mcp.classroom.io.vn` instead: your client signs in with your ClassroomHub account and no key or Node.js install is needed. This package keeps working for now and is still the only way to use `upload_video`, which reads a file from your own computer. See Connect an MCP client.
 
-Thin MCP server for ClassroomIO course authoring. It runs over stdio for local clients, and ClassroomIO's API also serves it over HTTP for remote clients.
->>>>>>> upstream/main
+Thin MCP server for ClassroomHub course authoring. It runs over stdio for local clients, and ClassroomHub's API also serves it over HTTP for remote clients.
 
 The package does not parse PDFs or generate course structures. The agent does that work. `@classroomhub/mcp` only exposes tools, validates tool input, and forwards requests to the ClassroomHub API.
 
@@ -39,11 +35,11 @@ ClassroomHub DB
 
 ### stdio (this package)
 
-`npx -y @classroomio/mcp` starts a local process for clients that can spawn one (Cursor, Claude Code, Codex, OpenCode). It authenticates with `CLASSROOMIO_API_KEY` and pins one organization for the life of the process. It is the only transport that registers `upload_video`, because that tool reads a file from the machine running the server.
+`npx -y @classroomhub/mcp` starts a local process for clients that can spawn one (Cursor, Claude Code, Codex, OpenCode). It authenticates with `CLASSROOMHUB_API_KEY` and pins one organization for the life of the process. It is the only transport that registers `upload_video`, because that tool reads a file from the machine running the server.
 
 ### Streamable HTTP (hosted by the API)
 
-Remote clients such as Claude and ChatGPT connect to `POST /mcp` on the ClassroomIO API (`https://mcp.classroomio.com` on ClassroomIO cloud, where the Cloudflare Worker maps `/` to `/mcp`). The endpoint is stateless and builds one server per request:
+Remote clients such as Claude and ChatGPT connect to `POST /mcp` on the ClassroomHub API (`https://mcp.classroom.io.vn` on ClassroomHub cloud, where the Cloudflare Worker maps `/` to `/mcp`). The endpoint is stateless and builds one server per request:
 
 - **Authentication.** A request carries `Authorization: Bearer <credential>`, either an OAuth access token issued for the MCP resource or a `cio_mcp_...` automation key. A missing or invalid credential gets `401` with a `WWW-Authenticate` header that points at `/.well-known/oauth-protected-resource`, which starts the OAuth flow in the client. A credential that was not issued for MCP gets `403`.
 - **Per-request identity.** Tool calls run in-process against the real `/public-api/v1` routes with the caller's own credential, so scopes, rate limits, plan limits and usage metering apply exactly as for a direct API call. There is no shared client.
@@ -51,21 +47,15 @@ Remote clients such as Claude and ChatGPT connect to `POST /mcp` on the Classroo
 - **Accept header.** A missing or partial `Accept` header is treated as `application/json, text/event-stream`. Rejected requests (status 400 or above) are logged on the server.
 - **Methods.** Only `POST` is accepted. `GET` and `DELETE` return `405` because the server never opens a stream or session.
 
-The API imports `createMcpServer` and `ClassroomIoApiClient` from `@classroomio/mcp/server`. Importing the package root starts the stdio server, so never do that from another process.
+The API imports `createMcpServer` and `ClassroomIoApiClient` from `@classroomhub/mcp/server`. Importing the package root starts the stdio server, so never do that from another process.
 
 ## Principles
 
 1. The agent owns reasoning.
 2. The MCP package owns transport and input validation.
-<<<<<<< HEAD
 3. ClassroomHub API remains the trust boundary for auth, validation, and persistence.
-4. Draft creation and publish are separate operations.
-5. Updating an existing course is done through a seeded draft, not blind writes to the live course.
-=======
-3. ClassroomIO API remains the trust boundary for auth, validation, and persistence.
 4. New courses start unpublished, and only `publish_course` makes a course visible to students.
 5. Agents write directly into the course; lesson version history lets the team review or undo changes to lesson content and blocks.
->>>>>>> upstream/main
 
 ## Tool Surface
 
@@ -308,11 +298,7 @@ What the tools cover compared with the dashboard:
 
 ## Auth Model
 
-<<<<<<< HEAD
-The package expects an org-scoped ClassroomHub automation key generated from `Automation -> MCP` in the ClassroomHub dashboard.
-=======
-The package expects an existing org-scoped ClassroomIO automation key. New MCP keys can no longer be created, so use the hosted server at `https://mcp.classroomio.com` unless you already have a key. The hosted server uses the permissions you approve when you sign in and your role in the workspace instead of key scopes.
->>>>>>> upstream/main
+The package expects an existing org-scoped ClassroomHub automation key. New MCP keys can no longer be created, so use the hosted server at `https://mcp.classroom.io.vn` unless you already have a key. The hosted server uses the permissions you approve when you sign in and your role in the workspace instead of key scopes.
 
 The MCP process sends the key as a bearer token on every request.
 
@@ -379,7 +365,7 @@ Domain tools act as the key creator, who must be an org admin, the same as the d
 
 - `get_domain` returns the subdomain (`siteName`), the site URL, the favicon and the connected custom domain with its last known `verified` state.
 - `update_domain` changes `siteName` and/or `favicon` (`null` falls back to the logo). A new subdomain breaks every link to the old one.
-- `connect_custom_domain` takes `hostname` and returns the DNS records to add. On ClassroomIO Cloud it needs a paid plan (403 `UPGRADE_REQUIRED`); self-hosted instances have no plan limit but return 409 `CUSTOM_DOMAIN_UNAVAILABLE` until Approximated is configured. To switch domains, remove the current one first.
+- `connect_custom_domain` takes `hostname` and returns the DNS records to add. On ClassroomHub Cloud it needs a paid plan (403 `UPGRADE_REQUIRED`); self-hosted instances have no plan limit but return 409 `CUSTOM_DOMAIN_UNAVAILABLE` until Approximated is configured. To switch domains, remove the current one first.
 - `refresh_custom_domain` checks DNS and SSL again; `remove_custom_domain` disconnects the domain on any plan. Both act only on the organization's own connected domain.
 
 Analytics read tools are read-only, cost no credits, and act as the key creator. They mirror the **Analytics** menu in the dashboard: each tool is named after the page it reads.
@@ -415,17 +401,11 @@ Cohort goal reminder tool (a write):
 
 ## Required Environment Variables
 
-<<<<<<< HEAD
+These settings, and the sections below that use them, apply only to this deprecated package.
+
 - `CLASSROOMHUB_API_URL`
 - `CLASSROOMHUB_API_KEY`
 - `CLASSROOMHUB_USER_AGENT` optional
-=======
-These settings, and the sections below that use them, apply only to this deprecated package.
-
-- `CLASSROOMIO_API_URL`
-- `CLASSROOMIO_API_KEY`
-- `CLASSROOMIO_USER_AGENT` optional
->>>>>>> upstream/main
 
 ## Run Locally
 
@@ -448,7 +428,7 @@ npx -y @classroomhub/mcp
 
 ## Client Setup
 
-These examples use the deprecated local package with a key. To connect without a key, follow [Connect an MCP client](https://classroomio.com/docs/developers/mcp/setup).
+These examples use the deprecated local package with a key. To connect without a key, follow Connect an MCP client.
 
 ### Claude Code
 
