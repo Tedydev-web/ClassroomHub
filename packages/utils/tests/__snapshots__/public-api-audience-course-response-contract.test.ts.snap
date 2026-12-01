@@ -161,7 +161,7 @@ exports[`public API audience and course response contract > ZPublicApiAudienceMe
           "type": "null",
         },
       ],
-      "description": "Language ClassroomIO is shown in for them; null until they create an account",
+      "description": "Language ClassroomHub is shown in for them; null until they create an account",
     },
     "memberStatus": {
       "description": "Lifecycle state of the membership",
