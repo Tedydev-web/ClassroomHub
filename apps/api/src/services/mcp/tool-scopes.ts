@@ -11,6 +11,7 @@ const ROUTES_OF_UNMAPPED_TOOLS: Record<string, readonly TToolRoute[]> = {
     ['PUT', '/public-api/v1/courses/:courseId/lessons/:lessonId']
   ],
   update_lesson: [['PUT', '/public-api/v1/courses/:courseId/lessons/:lessonId']],
+  set_course_private: [['PUT', '/public-api/v1/courses/:courseId']],
   tag_courses: [
     ['GET', '/public-api/v1/tags'],
     ['POST', '/public-api/v1/tags/groups'],
