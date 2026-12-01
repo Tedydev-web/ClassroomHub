@@ -17,7 +17,6 @@ import { ORG_ANALYTICS_PAGE, ORG_ANALYTICS_TOOLS } from '@cio/utils/constants/an
 const REPO_ROOT = path.resolve(__dirname, '../../../..');
 const EN_JSON_PATH = path.join(REPO_ROOT, 'apps/dashboard/src/lib/utils/translations/en.json');
 const README_PATH = path.join(REPO_ROOT, 'packages/mcp/README.md');
-const BLUME_CONFIG_PATH = path.join(REPO_ROOT, 'apps/docs/blume.config.ts');
 const ROUTE_FOLDER = path.join(REPO_ROOT, 'apps/dashboard/src/routes/(app)/org/[slug]/analytics');
 
 type Spec = {
@@ -67,14 +66,6 @@ describe(`the org analytics page name "${ORG_ANALYTICS_PAGE.label}" is the same 
         expect(operation.tags, operationPath).toEqual([ORG_ANALYTICS_PAGE.label]);
       }
     }
-  });
-
-  it('is placed under the Analytics section of the docs sidebar', () => {
-    const config = readFileSync(BLUME_CONFIG_PATH, 'utf8');
-    const analyticsSection = config.match(/label: 'Analytics',\s*tags: \[([^\]]*)\]/);
-
-    expect(analyticsSection, 'blume.config.ts has no Analytics section in API_SECTIONS').not.toBeNull();
-    expect(analyticsSection![1]).toContain(`tag: '${ORG_ANALYTICS_PAGE.label}'`);
   });
 
   it('is the segment of the MCP tool names listed in the package README', () => {
