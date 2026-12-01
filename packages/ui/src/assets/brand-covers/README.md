@@ -16,5 +16,5 @@ None of them carry translatable copy, so they work in every locale. `blueprint.w
 
 `packages/ui/src/custom/block/image-defaults.ts` exports `BRAND_COVER_IMAGES` and `DEFAULT_IMAGE_BLOCK_IMAGE`.
 
-- `oversized-mark.webp` (`DEFAULT_IMAGE_BLOCK_IMAGE`) is the default image for a new lesson image block, wired in through `apps/dashboard/src/lib/features/block/components/image/image-utils.ts`.
+- `oversized-mark.webp` (`DEFAULT_IMAGE_BLOCK_IMAGE`) carries the ClassroomIO logo. The dashboard no longer prefills new image blocks with it; a new image block opens the image picker.
 - The Storybook image block stories (`packages/storybook/src/blocks/image-block/image-block.stories.svelte`) render the default and all three covers.

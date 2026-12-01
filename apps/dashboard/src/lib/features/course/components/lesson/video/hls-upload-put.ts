@@ -233,9 +233,9 @@ export async function executeCancellableConversion(
   conversion: { execute(): Promise<void>; cancel(): Promise<void> },
   signal?: AbortSignal
 ): Promise<void> {
-  let cancellation = null as Promise<void> | null;
+  const pending: { cancellation: Promise<void> | null } = { cancellation: null };
   const cancelConversion = () => {
-    cancellation ??= conversion.cancel();
+    pending.cancellation ??= conversion.cancel();
   };
 
   if (signal?.aborted) {
@@ -248,6 +248,6 @@ export async function executeCancellableConversion(
     await conversion.execute();
   } finally {
     signal?.removeEventListener('abort', cancelConversion);
-    await cancellation?.catch(() => undefined);
+    await pending.cancellation?.catch(() => undefined);
   }
 }

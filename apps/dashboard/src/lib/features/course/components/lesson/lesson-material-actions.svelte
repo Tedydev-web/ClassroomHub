@@ -11,12 +11,10 @@
 
   interface Props {
     showTranscript?: boolean;
-    showSummarize?: boolean;
     showTopSeparator?: boolean;
     showBottomSeparator?: boolean;
     /** Match the note column (`max-w-2xl`) instead of the full video column. */
     alignWithNote?: boolean;
-    lessonId: string;
     onTranscript?: () => void;
   }
 

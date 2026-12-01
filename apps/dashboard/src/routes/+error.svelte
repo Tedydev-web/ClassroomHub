@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { Button } from '@cio/ui/base/button';
@@ -7,10 +7,9 @@
   import { PRODUCT_HOSTS } from '@cio/utils/constants';
   import { t } from '$lib/utils/functions/translations';
   import LanguagePicker from '$features/ui/language-picker.svelte';
-  import { MachineBrokenTrack, MachineRunnerBorder } from '@cio/ui/custom/animation';
+  import { MachineBrokenTrack, MachineRunnerBorder, type RunnerSnapshot } from '@cio/ui/custom/animation';
 
-  /** @type {import('@cio/ui/custom/animation').RunnerSnapshot} */
-  let runnerState = $state({ status: 'idle', passed: 0, isNewRecord: false });
+  let runnerState = $state<RunnerSnapshot>({ status: 'idle', passed: 0, isNewRecord: false });
 
   const isPlaying = $derived(runnerState.status !== 'idle');
   const isNotFound = $derived(page.status === 404);
