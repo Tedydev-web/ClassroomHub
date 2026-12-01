@@ -28,12 +28,12 @@
     | { onDismiss?: undefined; dismissLabel?: undefined }
   );
 
-  let { variant = 'default', title, description, class: className, onDismiss, dismissLabel }: Props = $props();
+  let { variant = 'default', title, description, class: className, ...dismiss }: Props = $props();
 
   const IconComponent = $derived(variantIcons[variant]);
 </script>
 
-<Root {variant} class={cn(className)} {onDismiss} {dismissLabel}>
+<Root {variant} class={cn(className)} {...dismiss}>
   <IconComponent />
   <Title>{title}</Title>
   <Description>{description}</Description>

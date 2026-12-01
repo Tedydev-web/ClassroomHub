@@ -103,7 +103,7 @@
   {title}
   thumbnailUrl={poster.url ?? undefined}
   fallbackThumbnailUrl={poster.fallbackUrl}
-  durationLabel={durationFormatted}
+  durationLabel={durationFormatted ?? undefined}
   {channelLine}
   {metaLine}
   {changeLabel}

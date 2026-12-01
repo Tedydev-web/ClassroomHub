@@ -28,6 +28,8 @@
     const response = await classroomhub.organization.assets[':assetId'].hls.cookie.$post({ param: { assetId } });
     const body = await response.json();
 
+    if (!body.success) throw new Error(`HLS cookie request failed with status ${response.status}`);
+
     return { expiresInSeconds: body.data.expiresInSeconds };
   }
 

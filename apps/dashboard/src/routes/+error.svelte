@@ -9,6 +9,7 @@
   import LanguagePicker from '$features/ui/language-picker.svelte';
   import { MachineBrokenTrack, MachineRunnerBorder } from '@cio/ui/custom/animation';
 
+  /** @type {import('@cio/ui/custom/animation').RunnerSnapshot} */
   let runnerState = $state({ status: 'idle', passed: 0, isNewRecord: false });
 
   const isPlaying = $derived(runnerState.status !== 'idle');

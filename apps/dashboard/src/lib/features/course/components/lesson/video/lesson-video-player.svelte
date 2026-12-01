@@ -52,6 +52,8 @@
       });
       const body = await response.json();
 
+      if (!body.success) throw new Error(`HLS cookie request failed with status ${response.status}`);
+
       return { expiresInSeconds: body.data.expiresInSeconds };
     } catch (error) {
       if (isAuthError(error)) return { authExpired: true };

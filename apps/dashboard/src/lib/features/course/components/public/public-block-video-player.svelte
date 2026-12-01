@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { MediaPlayer } from '@cio/ui/custom/media-player';
+  import { MediaPlayer, type HlsCookieGrant } from '@cio/ui/custom/media-player';
   import type { PublicLessonViewData } from '@cio/ui/custom/public-course';
   import { t } from '$lib/utils/functions/translations';
   import type { BlockViewModel } from '$features/block/utils/types';
@@ -10,7 +10,7 @@
     block: BlockViewModel<'video'>;
     fallbackTitle: string;
     resolveHlsUrl: (link: string) => string;
-    onBeforeHlsLoad: (assetId: string | undefined) => Promise<void>;
+    onBeforeHlsLoad: (assetId: string | undefined) => Promise<HlsCookieGrant | void>;
   }
 
   let { block, fallbackTitle, resolveHlsUrl, onBeforeHlsLoad }: Props = $props();

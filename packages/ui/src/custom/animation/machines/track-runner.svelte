@@ -56,7 +56,7 @@
   }: RunnerProps = $props();
 
   const game = $state(createRunnerState());
-  let status: RunnerStatus = $state('idle');
+  let status = $state<RunnerStatus>('idle');
   let extension = $state(0);
   let countdown = $state(COUNTDOWN_FROM);
   let best = $state(0);

@@ -29,9 +29,10 @@
 
   const selectedCourseId = $derived(value?.type === 'course' ? value.courseId : undefined);
   const courses = $derived(studentHomeApi.courses);
-  const selectedPage = $derived(
-    value?.type === 'page' ? (pageOptions.find((option) => option.key === value.key) ?? null) : null
-  );
+  const selectedPage = $derived.by(() => {
+    const current = value;
+    return current?.type === 'page' ? (pageOptions.find((option) => option.key === current.key) ?? null) : null;
+  });
   const selectedCourse = $derived(
     selectedCourseId ? (courses?.find((course) => course.id === selectedCourseId) ?? null) : null
   );

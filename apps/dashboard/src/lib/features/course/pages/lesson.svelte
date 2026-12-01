@@ -36,9 +36,7 @@
     VIDEO_GUIDES_ENABLED
   } from '$features/video-guide/utils/video-guide-utils';
   import { isHtmlValueEmpty } from '$lib/utils/functions/toHtml';
-  import { lessonVideoBus } from '$features/course/components/lesson/video/lesson-video-bus.svelte';
-  import { TRANSCRIPT_PANEL_ID } from '$features/course/components/lesson/video/transcript-panel-definition';
-  import { sidePanel } from '$features/side-panel';
+  import { LESSON_COMPLETION_POLICIES } from '@cio/utils/functions/course-progression';
   import { t } from '$lib/utils/functions/translations';
   import { ContentType } from '@cio/utils/constants/content';
   import { resolveLessonSlides } from '@cio/utils/functions';
@@ -231,10 +229,6 @@
       lessonBlockList.isReady &&
       !($isCourseLearnerView && (!isStudentLessonStateReady || contentLockReason))
   );
-  const hasTranscript = $derived.by(() => {
-    lessonVideoBus.transcriptSources;
-    return lessonVideoBus.hasTranscriptAvailable();
-  });
   let scormContent = $state<ScormContent | undefined>(undefined);
   $effect(() => {
     const targetCourseId = courseId;
@@ -299,7 +293,7 @@
     const isLessonUpdated = await lessonApi.update(courseApi.course?.id || '', lessonId, {
       title: lessonApi.lesson.title || undefined,
       isUnlocked: lessonApi.lesson.isUnlocked ?? undefined,
-      completionPolicy: lessonApi.lesson.completionPolicy ?? undefined,
+      completionPolicy: LESSON_COMPLETION_POLICIES.find((policy) => policy === lessonApi.lesson?.completionPolicy),
       videoWatchThreshold: lessonApi.lesson.videoWatchThreshold ?? undefined,
       commentsEnabled: lessonApi.lesson.commentsEnabled ?? true,
       readingDensity: lessonApi.lesson.readingDensity ?? undefined,
@@ -316,12 +310,6 @@
 
   function handleLessonTitleChange(value: string) {
     lessonApi.updateLessonState('title', value);
-  }
-
-  function openTranscriptPanel() {
-    if (!lessonVideoBus.prepareTranscriptPanelSelection()) return;
-
-    sidePanel.open(TRANSCRIPT_PANEL_ID);
   }
 
   function handleSave(prevMode: string) {

@@ -14,7 +14,6 @@
   import { AttentionHighlight, UploadWidget, UnsavedChanges } from '$features/ui';
   import { StudentHomeField } from '$features/settings/components';
   import * as Field from '@cio/ui/base/field';
-  import { PUBLIC_IS_SELFHOSTED } from '$env/static/public';
   import { toLmsAvailabilityContext } from '$features/ui/navigation/lms-navigation';
   import { studentHomeApi } from '$features/org/api/student-home.svelte';
   import {
@@ -54,7 +53,7 @@
   }
 
   function deleteAuthBackgroundImage() {
-    customization.auth.backgroundImage = '';
+    if (customization.auth) customization.auth.backgroundImage = '';
   }
 
   function captureCustomizationSnapshot() {
@@ -266,7 +265,11 @@
           </Button>
         </div>
         {#if $handleOpenWidget.open && widgetKey === 'auth-background'}
-          <UploadWidget bind:imageURL={customization.auth.backgroundImage} />
+          <UploadWidget
+            bind:imageURL={
+              () => customization.auth?.backgroundImage ?? '', (url) => (customization.auth = { backgroundImage: url })
+            }
+          />
         {/if}
       </Field.Field>
       <Field.Field>
@@ -274,7 +277,7 @@
           <img
             style="min-width:280px; min-height:200px"
             alt={$t('components.settings.customize_lms.auth_background.preview_alt')}
-            src={customization.auth.backgroundImage
+            src={customization.auth?.backgroundImage
               ? customization.auth.backgroundImage
               : '/images/classroomhub-course-img-template.jpg'}
             class="relative mt-2 h-[200px] w-[280px] rounded-md object-cover md:mt-0"

@@ -22,11 +22,9 @@
 
   let {
     showTranscript = false,
-    showSummarize = false,
     showTopSeparator = true,
     showBottomSeparator = true,
     alignWithNote = false,
-    lessonId,
     onTranscript = () => {}
   }: Props = $props();
 

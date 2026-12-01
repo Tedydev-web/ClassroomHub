@@ -233,7 +233,7 @@ export async function executeCancellableConversion(
   conversion: { execute(): Promise<void>; cancel(): Promise<void> },
   signal?: AbortSignal
 ): Promise<void> {
-  let cancellation: Promise<void> | null = null;
+  let cancellation = null as Promise<void> | null;
   const cancelConversion = () => {
     cancellation ??= conversion.cancel();
   };

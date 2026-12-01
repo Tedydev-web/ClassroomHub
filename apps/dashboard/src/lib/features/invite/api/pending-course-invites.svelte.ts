@@ -33,7 +33,7 @@ class PendingCourseInvitesApi extends BaseApiWithErrors {
     if (this.hasRequested && !becameVerified) return;
 
     this.hasRequested = true;
-    this.requestedWhileVerified = isEmailVerified;
+    this.requestedWhileVerified = isEmailVerified === true;
     await this.fetchPendingInvites();
   }
 

@@ -27,6 +27,7 @@
   import { browser } from '$app/environment';
   import { invalidateAll } from '$app/navigation';
   import type { OrgCourses, UserEnrolledCourses } from '$features/course/types';
+  import type { OrgPublicCourses } from '$features/org/utils/types';
   import type { Snippet } from 'svelte';
   import { Button } from '@cio/ui/base/button';
 
@@ -41,7 +42,7 @@
     isLoading?: boolean;
     showSortSelect?: boolean;
     filterControls?: Snippet;
-    onCardClick?: (course: (OrgCourses | UserEnrolledCourses)[number]) => void;
+    onCardClick?: (course: (OrgCourses | UserEnrolledCourses | OrgPublicCourses)[number]) => void;
     emptyAction?: Snippet;
     emptyMedia?: Snippet;
     hasMore?: boolean;
@@ -183,7 +184,6 @@
           type={courseData.type}
           description={courseData.description}
           isPublished={courseData.isPublished ?? false}
-          isPrivate={courseData.isPrivate ?? false}
           lessonCount={courseData.lessonCount}
           exerciseCount={'exerciseCount' in courseData ? (courseData.exerciseCount ?? 0) : 0}
           totalStudents={'totalStudents' in courseData ? courseData.totalStudents : 0}
