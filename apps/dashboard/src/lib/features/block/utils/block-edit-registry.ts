@@ -15,7 +15,6 @@ import { getChartExampleCopy } from '../components/chart/chart-labels';
 import { createExampleChart } from '../components/chart/chart-utils';
 import DocumentEdit from '../components/document/document-edit.svelte';
 import DocumentPicker from '../components/document/document-picker.svelte';
-import { createExampleDocument } from '../components/document/document-utils';
 import FlashcardsEdit from '../components/flashcards/flashcards-edit.svelte';
 import { getFlashcardsExampleCopy } from '../components/flashcards/flashcards-labels';
 import { createExampleFlashcards } from '../components/flashcards/flashcards-utils';
@@ -23,7 +22,6 @@ import HtmlEdit from '../components/html/html-edit.svelte';
 import HtmlPicker from '../components/html/html-picker.svelte';
 import ImageEdit from '../components/image/image-edit.svelte';
 import ImagePicker from '../components/image/image-picker.svelte';
-import { createExampleImage } from '../components/image/image-utils';
 import MultipleChoiceEdit from '../components/multiple-choice/multiple-choice-edit.svelte';
 import { getMultipleChoiceExampleCopy } from '../components/multiple-choice/multiple-choice-labels';
 import { createExampleMultipleChoice } from '../components/multiple-choice/multiple-choice-utils';
@@ -40,7 +38,6 @@ import { getTabsExampleCopy } from '../components/tabs/tabs-labels';
 import { createExampleTabs } from '../components/tabs/tabs-utils';
 import VideoEdit from '../components/video/video-edit.svelte';
 import VideoPicker from '../components/video/video-picker.svelte';
-import { createExampleVideo } from '../components/video/video-utils';
 import type { BlockEditorUi, BlockEditRegistry } from './types';
 
 export const BLOCK_EDITORS: BlockEditRegistry = {
@@ -53,7 +50,7 @@ export const BLOCK_EDITORS: BlockEditRegistry = {
     icon: VideoIcon,
     edit: VideoEdit,
     picker: VideoPicker,
-    createInitial: () => ({ data: createExampleVideo() })
+    createInitial: () => null
   },
   slides: {
     icon: PresentationIcon,
@@ -65,13 +62,13 @@ export const BLOCK_EDITORS: BlockEditRegistry = {
     icon: FileTextIcon,
     edit: DocumentEdit,
     picker: DocumentPicker,
-    createInitial: () => ({ data: createExampleDocument() })
+    createInitial: () => null
   },
   image: {
     icon: ImageIcon,
     edit: ImageEdit,
     picker: ImagePicker,
-    createInitial: () => ({ data: createExampleImage() })
+    createInitial: () => null
   },
   chart: {
     icon: ChartColumnIcon,
