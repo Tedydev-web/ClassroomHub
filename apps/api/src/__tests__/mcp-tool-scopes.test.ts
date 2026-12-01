@@ -17,7 +17,7 @@ vi.mock('@api/services/oauth/oauth', () => ({
   authenticateOAuthAccessTokenService: mocks.authenticateOAuth
 }));
 
-import { ClassroomIoApiClient, createMcpServer } from '@classroomio/mcp/server';
+import { ClassroomIoApiClient, createMcpServer } from '@tedydev/classroom-mcp/server';
 import { OAUTH_API_SCOPES } from '@cio/db/auth';
 import { getReadOnlyOAuthScopes } from '@cio/utils/constants/oauth-scopes';
 import { Hono } from '@api/utils/hono';

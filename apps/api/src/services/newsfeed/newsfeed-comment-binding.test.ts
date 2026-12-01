@@ -27,6 +27,7 @@ vi.mock('@cio/db/queries/notifications', () => ({ createNotification: vi.fn(), c
 import { ErrorCodes } from '@api/utils/errors';
 import { createNewsfeedCommentService, getNewsfeedCommentThreadService } from './newsfeed';
 
+const courseId = 'course-a';
 const feedId = 'feed-a';
 const foreignFeedId = 'feed-b';
 
@@ -54,7 +55,7 @@ describe('newsfeed comment feed binding', () => {
   it('rejects subtree fetches with a missing root before reading the thread', async () => {
     mocks.getNewsfeedCommentById.mockResolvedValue(null);
 
-    await expectCommentNotFound(getNewsfeedCommentThreadService(feedId, threadOptions(1)));
+    await expectCommentNotFound(getNewsfeedCommentThreadService(courseId, feedId, threadOptions(1)));
 
     expect(mocks.getNewsfeedCommentThread).not.toHaveBeenCalled();
   });
@@ -62,7 +63,7 @@ describe('newsfeed comment feed binding', () => {
   it('rejects subtree fetches with a foreign-feed root before reading the thread', async () => {
     mocks.getNewsfeedCommentById.mockResolvedValue(comment(1, foreignFeedId, null));
 
-    await expectCommentNotFound(getNewsfeedCommentThreadService(feedId, threadOptions(1)));
+    await expectCommentNotFound(getNewsfeedCommentThreadService(courseId, feedId, threadOptions(1)));
 
     expect(mocks.getNewsfeedCommentThread).not.toHaveBeenCalled();
   });
@@ -70,7 +71,7 @@ describe('newsfeed comment feed binding', () => {
   it('fetches the subtree for a root in the requested feed', async () => {
     mocks.getNewsfeedCommentById.mockResolvedValue(comment(1, feedId, null));
 
-    await expect(getNewsfeedCommentThreadService(feedId, threadOptions(1))).resolves.toEqual({ items: [] });
+    await expect(getNewsfeedCommentThreadService(courseId, feedId, threadOptions(1))).resolves.toEqual({ items: [] });
 
     expect(mocks.getNewsfeedCommentThread).toHaveBeenCalledWith(feedId, threadOptions(1));
   });
@@ -78,7 +79,7 @@ describe('newsfeed comment feed binding', () => {
   it('rejects replies with a foreign parent before insert', async () => {
     mocks.getNewsfeedCommentById.mockResolvedValue(comment(1, foreignFeedId, null));
 
-    await expectCommentNotFound(createNewsfeedCommentService(feedId, 'author-a', 'Reply', 1));
+    await expectCommentNotFound(createNewsfeedCommentService(courseId, feedId, 'author-a', 'Reply', 1));
 
     expect(mocks.createNewsfeedComment).not.toHaveBeenCalled();
   });
@@ -87,7 +88,7 @@ describe('newsfeed comment feed binding', () => {
     mocks.getNewsfeedCommentById.mockResolvedValue(comment(2, feedId, 1));
     mocks.getNewsfeedCommentDepth.mockResolvedValue(3);
 
-    await expect(createNewsfeedCommentService(feedId, 'author-a', 'Reply', 2)).resolves.toEqual({ id: 99 });
+    await expect(createNewsfeedCommentService(courseId, feedId, 'author-a', 'Reply', 2)).resolves.toEqual({ id: 99 });
 
     expect(mocks.createNewsfeedComment).toHaveBeenCalledWith({
       authorId: 'author-a',
@@ -102,7 +103,7 @@ describe('newsfeed comment feed binding', () => {
     mocks.getNewsfeedCommentById.mockResolvedValue(comment(2, feedId, 1));
     mocks.getNewsfeedCommentDepth.mockResolvedValue(50);
 
-    await expect(createNewsfeedCommentService(feedId, 'author-a', 'Reply', 2)).rejects.toMatchObject({
+    await expect(createNewsfeedCommentService(courseId, feedId, 'author-a', 'Reply', 2)).rejects.toMatchObject({
       code: ErrorCodes.VALIDATION_ERROR,
       statusCode: 400
     });

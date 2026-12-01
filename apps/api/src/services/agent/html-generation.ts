@@ -7,7 +7,7 @@ import { AppError, ErrorCodes } from '@api/utils/errors';
 const HTML_MODELS: Record<AIProvider, string> = {
   [AIProvider.OPENAI]: AGENT_MODELS['gpt-5.4-mini'].backendModelId,
   [AIProvider.ANTHROPIC]: AGENT_MODELS['claude-sonnet-3-5'].backendModelId,
-  [AIProvider.GOOGLE]: AGENT_MODELS['gemini-3.1-flash-lite'].backendModelId,
+  [AIProvider.GOOGLE]: AGENT_MODELS['gemini-2.5-flash-lite'].backendModelId,
   [AIProvider.MOONSHOT]: AGENT_MODELS['kimi-k2.6'].backendModelId
 };
 
