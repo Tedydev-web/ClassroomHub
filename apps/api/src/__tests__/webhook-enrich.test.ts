@@ -571,7 +571,7 @@ describe('webhook event enrichment', () => {
 
     expect(links.dashboard).toContain(`/courses/${ids.course}/submissions?id=${ids.submission}`);
     expect(links.student).toContain(`/courses/${ids.course}`);
-    expect(links.landing).toBe('https://acme.myclassroomio.com/course/intro-to-data-science');
+    expect(links.landing).toBe('https://acme.classroom.io.vn/course/intro-to-data-science');
   });
 
   it('omits the landing link when the course is not published', async () => {
@@ -614,7 +614,7 @@ describe('webhook event enrichment', () => {
     );
 
     expect(enriched.links).toMatchObject({
-      landing: `https://acme.myclassroomio.com/course/${encodeURIComponent('intro?level=1')}`
+      landing: `https://acme.classroom.io.vn/course/${encodeURIComponent('intro?level=1')}`
     });
   });
 

@@ -18,7 +18,9 @@ vi.mock('@cio/db/queries/course/course', () => ({
   getCourseById: mocks.getCourseById,
   getCourseProgress: mocks.getCourseProgress
 }));
-vi.mock('@cio/db/queries/course/content', () => ({ getCourseContentItems: mocks.getCourseContentItems }));
+vi.mock('@api/utils/redis/course-content-cache', () => ({
+  getCachedCourseContentItemsForStudentAccessCheck: mocks.getCourseContentItems
+}));
 vi.mock('@cio/db/queries/exercise', () => ({ resolveViewerExerciseAccess: mocks.resolveViewerExerciseAccess }));
 vi.mock('@cio/db/queries/group', () => ({ isCourseTeamMemberOrOrgAdmin: mocks.isCourseTeamMemberOrOrgAdmin }));
 vi.mock('@cio/db/queries/lesson', () => ({ getLessonById: mocks.getLessonById }));

@@ -44,8 +44,8 @@ function payloadFor(selectionMode: 'manual' | 'published', selectedCourseIds: st
       canUseCustomCss: true,
       canToggleBranding: true,
       isBrandingForced: false,
-      availableThemes: ['classroomio'],
-      selectedTheme: 'classroomio'
+      availableThemes: ['classroomhub'],
+      selectedTheme: 'classroomhub'
     } as never
   });
 }

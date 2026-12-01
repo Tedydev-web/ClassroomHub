@@ -48,11 +48,11 @@ afterEach(() => {
 });
 
 describe('MCP OAuth resource identifiers', () => {
-  it('accepts the cloud MCP URL with and without a trailing slash', async () => {
+  it('uses the API host /mcp path as the single cloud MCP identifier', async () => {
     const { MCP_RESOURCE, MCP_RESOURCE_IDENTIFIERS } = await loadWithEnv({});
 
-    expect(MCP_RESOURCE).toBe('https://mcp.classroomio.com');
-    expect(MCP_RESOURCE_IDENTIFIERS).toEqual(['https://mcp.classroomio.com', 'https://mcp.classroomio.com/']);
+    expect(MCP_RESOURCE).toBe('https://api.classroom.io.vn/mcp');
+    expect(MCP_RESOURCE_IDENTIFIERS).toEqual(['https://api.classroom.io.vn/mcp']);
   });
 
   it('keeps a single identifier for a self-hosted /mcp URL', async () => {
@@ -64,17 +64,14 @@ describe('MCP OAuth resource identifiers', () => {
     expect(MCP_RESOURCE_IDENTIFIERS).toEqual(['https://lms.example.com/mcp']);
   });
 
-  it.each(['https://mcp.classroomio.com', 'https://mcp.classroomio.com/'])(
-    'verifies an MCP token issued for %s',
-    async (audience) => {
-      const { OAUTH_ISSUER, verifyOAuthAccessToken } = await loadWithEnv({});
-      const token = signToken(OAUTH_ISSUER, audience);
+  it.each(['https://api.classroom.io.vn/mcp'])('verifies an MCP token issued for %s', async (audience) => {
+    const { OAUTH_ISSUER, verifyOAuthAccessToken } = await loadWithEnv({});
+    const token = signToken(OAUTH_ISSUER, audience);
 
-      await expect(verifyOAuthAccessToken(token, 'mcp')).resolves.toMatchObject({ kind: 'mcp' });
-      await expect(verifyOAuthAccessToken(token, 'any')).resolves.toMatchObject({ kind: 'mcp' });
-      await expect(verifyOAuthAccessToken(token, 'api')).rejects.toThrow();
-    }
-  );
+    await expect(verifyOAuthAccessToken(token, 'mcp')).resolves.toMatchObject({ kind: 'mcp' });
+    await expect(verifyOAuthAccessToken(token, 'any')).resolves.toMatchObject({ kind: 'mcp' });
+    await expect(verifyOAuthAccessToken(token, 'api')).rejects.toThrow();
+  });
 
   it('keeps public API tokens out of the MCP endpoint', async () => {
     const { OAUTH_ISSUER, PUBLIC_API_RESOURCE, verifyOAuthAccessToken } = await loadWithEnv({});

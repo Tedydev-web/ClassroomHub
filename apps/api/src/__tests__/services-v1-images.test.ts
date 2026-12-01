@@ -59,7 +59,7 @@ describe('createPublicApiImageUploadService', () => {
 
   it.each([
     ['content', 5 * MB],
-    ['cover', 0.5 * MB],
+    ['cover', 5 * MB],
     ['avatar', 2 * MB]
   ] as const)('accepts a %s image at exactly the dashboard limit and refuses one byte more', async (purpose, limit) => {
     await expect(

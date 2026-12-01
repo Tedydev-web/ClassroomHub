@@ -115,8 +115,8 @@ describe('connectOrgDomain', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('rejects classroomio hostnames', async () => {
-    await expect(connectOrgDomain(ORG_ID, 'evil.classroomio.com')).rejects.toMatchObject({ statusCode: 400 });
+  it('rejects platform hostnames', async () => {
+    await expect(connectOrgDomain(ORG_ID, 'evil.classroom.io.vn')).rejects.toMatchObject({ statusCode: 400 });
   });
 
   it('reports a missing provider config as CUSTOM_DOMAIN_UNAVAILABLE without naming env vars', async () => {
