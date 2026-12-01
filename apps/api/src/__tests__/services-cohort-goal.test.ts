@@ -408,7 +408,7 @@ describe('cohort goal reminders', () => {
 
     expect(vi.mocked(enqueueTransactionalEmail).mock.calls[0]?.[1]).toMatchObject({
       idempotencyKey: `cohort-goal-reminder:${ASSIGNMENT_ID}:1:2026-01-10`,
-      from: buildEmailFromName('Acme (via ClassroomIO.com)')
+      from: buildEmailFromName('Acme (via ClassroomHub)')
     });
   });
 });

@@ -29,7 +29,7 @@ export async function GET() {
 
     const helpSection = absolutizeRootLinks(helpContent.trim(), '/help');
     const docsSection = absolutizeRootLinks(docsContent.trim(), '/docs');
-    const body = `# ClassroomIO full documentation\n\n# Help center\n\n${helpSection}\n\n# Developer docs\n\n${docsSection}\n`;
+    const body = `# ClassroomHub full documentation\n\n# Help center\n\n${helpSection}\n\n# Developer docs\n\n${docsSection}\n`;
 
     return new Response(body, {
       headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=300, s-maxage=3600' }

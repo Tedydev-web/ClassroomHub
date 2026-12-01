@@ -94,7 +94,7 @@ const LLMS_SECTIONS: ResourceSection[] = [
       {
         title: 'Glossary',
         path: '/help/reference/glossary.md',
-        description: 'Definitions of ClassroomIO terms.'
+        description: 'Definitions of ClassroomHub terms.'
       }
     ]
   },
@@ -130,7 +130,7 @@ const LLMS_SECTIONS: ResourceSection[] = [
       {
         title: 'API reference',
         path: '/docs/api/reference.md',
-        description: 'Endpoint reference for the public API at `https://api.classroomio.com/public-api/v1`.'
+        description: 'Endpoint reference for the public API at `https://api.classroom.io.vn/public-api/v1`.'
       },
       {
         title: 'OpenAPI description',
@@ -181,7 +181,7 @@ const LLMS_SECTIONS: ResourceSection[] = [
       {
         title: 'Self-hosting overview',
         path: '/docs/self-hosted.md',
-        description: 'Run ClassroomIO with Docker, DigitalOcean, Railway, Coolify or Dokploy.'
+        description: 'Run ClassroomHub with Docker, DigitalOcean, Railway, Coolify or Dokploy.'
       },
       {
         title: 'Self-hosting 101',
@@ -304,7 +304,7 @@ function renderFeatureAreas(helpIndex: HelpArticleIndex): string {
     ([section, lines]) => `### More: ${humanizeSlug(section)}\n\n${lines.join('\n')}`
   );
 
-  return `## Everything in the product\n\nEvery area of the ClassroomIO dashboard and the guide that explains it. Each link is a Markdown page. The sections after the product areas list the remaining help articles, so every article is reachable from here.\n\n${[...blocks, ...remainingBlocks].join('\n\n')}`;
+  return `## Everything in the product\n\nEvery area of the ClassroomHub dashboard and the guide that explains it. Each link is a Markdown page. The sections after the product areas list the remaining help articles, so every article is reachable from here.\n\n${[...blocks, ...remainingBlocks].join('\n\n')}`;
 }
 
 function renderLatestReleases(entries: ChangelogEntry[]): string {
@@ -336,7 +336,7 @@ function renderWebsitePages(pages: SitePage[]): string {
   const blocks = [`## Website pages\n\n${renderLinks(marketing)}`];
 
   if (alternatives.length > 0) {
-    blocks.push(`### ClassroomIO alternatives and comparisons\n\n${renderLinks(alternatives)}`);
+    blocks.push(`### ClassroomHub alternatives and comparisons\n\n${renderLinks(alternatives)}`);
   }
 
   if (posts.length > 0) {
@@ -354,20 +354,20 @@ export type LlmsTxtInput = {
 };
 
 export function buildLlmsTxt(input: LlmsTxtInput): string {
-  const header = `# ClassroomIO
+  const header = `# ClassroomHub
 
-> ClassroomIO is an open-source learning platform for running customer, partner and employee academies: courses, cohorts, live classes, exercises, certificates, a public API and an MCP server. Use the Cloud product or self-host it.
+> ClassroomHub is an open-source learning platform for running customer, partner and employee academies: courses, cohorts, live classes, exercises, certificates, a public API and an MCP server. Use the Cloud product or self-host it.
 
 Use this index to find machine-readable documentation and product resources. It lists every area of the product and every public page. Follow the linked indexes when you need individual pages.
 
-## When to use ClassroomIO
+## When to use ClassroomHub
 
 - Build and sell online courses, cohorts and live classes under your own brand and domain.
 - Train customers, partners and employees with tracked progress, exercises and certificates.
 - Automate courses, learners and organization data through the REST API, webhooks, OAuth or the MCP server.
 - Self-host the full stack on your own infrastructure with Docker.
 
-## How agents should use ClassroomIO
+## How agents should use ClassroomHub
 
 - To answer how-to questions, read the help center. Fetch its index below, then open the matching article as Markdown.
 - To find what is new, read the latest releases below. The changelog and its feed are the source of truth for what shipped and when.
@@ -399,7 +399,7 @@ export function buildPricingMarkdown(): string {
     return `## ${plan.NAME}\n\n${plan.DESCRIPTION}\n\n**Price:** ${formatPlanPrice(plan)}\n\n${features}`;
   });
 
-  return `# ClassroomIO pricing
+  return `# ClassroomHub pricing
 
 > Basic is free. Upgrade for more students, higher AI limits, video upload and a custom domain. Canonical page: ${absolute('/pricing')}
 
@@ -412,9 +412,9 @@ See also: [Answers](${absolute('/answers.md')}), [llms.txt](${absolute('/llms.tx
 export function buildAnswersMarkdown(): string {
   const entries = faqs.map((faq) => `## ${faq.question}\n\n${faq.answer}`).join('\n\n');
 
-  return `# ClassroomIO answers
+  return `# ClassroomHub answers
 
-> Frequently asked questions about ClassroomIO. Task guides live in the [help center](${absolute('/help/index.md')}).
+> Frequently asked questions about ClassroomHub. Task guides live in the [help center](${absolute('/help/index.md')}).
 
 ${entries}
 `;
@@ -423,7 +423,7 @@ ${entries}
 export function buildSitemapMarkdown(pages: SitePage[]): string {
   const pageLinks = renderLinks(pages);
 
-  return `# ClassroomIO sitemap
+  return `# ClassroomHub sitemap
 
 ## Website
 
@@ -478,7 +478,7 @@ export function buildChangelogMarkdown(entries: ChangelogEntry[], generatedAt: D
     return `## ${entry.publishedAt.slice(0, 10)} · ${entry.title}${summary}${tags}\n\n[Read the full update](${entryPublicUrl(entry)})`;
   });
 
-  return `# ClassroomIO changelog
+  return `# ClassroomHub changelog
 
 > Releases are listed newest first. ${latestLine} Generated ${generatedAt.toISOString()}. Canonical page: ${absolute('/changelog')}. Atom feed: ${absolute('/changelog.xml')}.
 
@@ -508,8 +508,8 @@ export function buildChangelogFeed(entries: ChangelogEntry[], generatedAt: Date)
   return `<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>${absolute('/changelog')}</id>
-  <title>ClassroomIO changelog</title>
-  <author><name>ClassroomIO</name></author>
+  <title>ClassroomHub changelog</title>
+  <author><name>ClassroomHub</name></author>
   <link href="${absolute('/changelog')}"/>
   <link rel="self" href="${absolute('/changelog.xml')}"/>
   <updated>${updated}</updated>

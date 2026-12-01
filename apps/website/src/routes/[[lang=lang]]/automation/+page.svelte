@@ -152,7 +152,7 @@
         eyebrowClass="text-blue-700"
         titleClass=""
         ledeClass="text-gray-500"
-        lede="Connect ClassroomIO to HubSpot, Slack, Google Drive, and thousands more without code. Triggers fire when enrollments, completions, certificates, and submissions happen. Actions enroll, update, or remove students."
+        lede="Connect ClassroomHub to HubSpot, Slack, Google Drive, and thousands more without code. Triggers fire when enrollments, completions, certificates, and submissions happen. Actions enroll, update, or remove students."
       >
         {#snippet title()}No-code automations on the same API.{/snippet}
       </SectionHeader>
@@ -168,7 +168,7 @@
           <span class="text-blue-700">→</span> Exercise submitted → notify the tutor in Slack
         </li>
         <li class="flex items-start gap-2">
-          <span class="text-blue-700">→</span> Available on Early Adopter and Enterprise (ClassroomIO Cloud)
+          <span class="text-blue-700">→</span> Available on Early Adopter and Enterprise (ClassroomHub Cloud)
         </li>
         <li class="flex items-start gap-2">
           <span class="text-blue-700">→</span> Invite-only on Zapier until the public listing lands
@@ -176,11 +176,11 @@
       </ul>
 
       <div class="mt-9 flex flex-wrap items-center gap-3">
-        <CtaButton href="https://classroomio.com/help/integrations-and-automation/connect-classroomio-to-zapier"
+        <CtaButton href="https://classroom.io.vn/help/integrations-and-automation/connect-classroomio-to-zapier"
           >How to connect</CtaButton
         >
         <CtaButton
-          href="https://classroomio.com/help/integrations-and-automation/zapier-triggers-and-actions"
+          href="https://classroom.io.vn/help/integrations-and-automation/zapier-triggers-and-actions"
           variant="secondary">See triggers and actions →</CtaButton
         >
       </div>

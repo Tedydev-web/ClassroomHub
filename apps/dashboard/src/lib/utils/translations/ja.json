@@ -242,7 +242,7 @@
     },
     "powered_by": {
       "label": "提供元",
-      "brand": "ClassroomIO"
+      "brand": "ClassroomHub"
     },
     "exercise": {
       "submit": "私の答えを確認してください",
@@ -324,7 +324,7 @@
       "subtitle": "どちらが私たちを推薦してくれましたか？"
     },
     "use_cases": {
-      "label": "ClassroomIO を何に使いたいですか?",
+      "label": "ClassroomHub を何に使いたいですか?",
       "subtitle": "該当するものをすべて選択してください。私たちはそれを中心にあなたの組織を形作ります。",
       "customer_training": "私の製品について顧客をトレーニングする",
       "customer_certification": "顧客またはパートナーを認証する",
@@ -701,7 +701,7 @@
       "dynamic_content_description": "カーソル位置に値またはオプションのリンクを挿入します。送信時に値を追加できるように、中括弧は変更しないでください。",
       "dynamic_link": "ダイナミックリンクを挿入",
       "protected_content": "保護された電子メールのコンテンツ",
-      "protected_content_description": "必要なアクション ボタン、宛先、ブランド、フッターは ClassroomIO によって管理されており、削除することはできません。",
+      "protected_content_description": "必要なアクション ボタン、宛先、ブランド、フッターは ClassroomHub によって管理されており、削除することはできません。",
       "reset": "翻訳されたデフォルトにリセット",
       "templates": {
         "studentCourseInvite": "コースへの招待",
@@ -719,7 +719,7 @@
       }
     },
     "profile": {
-      "page_subtitle": "あなたの名前、メールアドレス、そして ClassroomIO のどこで作業している場合でもどのように表示されるか。",
+      "page_subtitle": "あなたの名前、メールアドレス、そして ClassroomHub のどこで作業している場合でもどのように表示されるか。",
       "profile_picture": {
         "heading": "プロフィール写真",
         "upload_image": "画像をアップロードする",
@@ -749,7 +749,7 @@
       "heading": "通知",
       "page_title": "通知",
       "page_subtitle": "受信する電子メール通知と、管理者として組織が送信する電子メールを選択します。",
-      "personal_page_subtitle": "ClassroomIO からどのメール通知を受け取るかを選択します。",
+      "personal_page_subtitle": "ClassroomHub からどのメール通知を受け取るかを選択します。",
       "personal": {
         "heading": "メール設定",
         "description": "これらは、この組織内であなたに送信される電子メールに適用されます。あなたの組織では、依然として特定の電子メールを全員に対して無効にしている可能性があります。",
@@ -1064,7 +1064,7 @@
       "gallery": {
         "heading": "人気のテーマ",
         "description": "簡単にカスタマイズできるコア機能で作られており、コーディングは必要ありません。",
-        "by_classroomio": "ClassroomIO 提供",
+        "by_classroomio": "ClassroomHub 提供",
         "add": "追加",
         "upgrade": "アップグレード",
         "apply_theme": "テーマの適用",
@@ -1350,7 +1350,7 @@
       "page_subtitle": "Telegram に接続すると、重要なことが起こったときに通知を受け取ることができます。",
       "heading": "Telegram",
       "sub_heading": "アカウントをテレグラムに接続すると、アプリケーション内の変更に関する通知を受け取ることができます。",
-      "step_authenticate": "ステップ 1: ClassroomIO ボット経由でアカウントを認証します。",
+      "step_authenticate": "ステップ 1: ClassroomHub ボット経由でアカウントを認証します。",
       "open_bot_button": "オープンボット",
       "step_chatId": "ステップ 2: ボットによって与えられたチャット ID を入力します。",
       "connect_button": "接続する",
@@ -1358,7 +1358,7 @@
       "disconnect": "切断する"
     },
     "billing": {
-      "page_subtitle": "プラン、請求ポータル、ClassroomIO の支払い方法。",
+      "page_subtitle": "プラン、請求ポータル、ClassroomHub の支払い方法。",
       "sub_title": "請求の詳細",
       "manage": "請求を管理する",
       "active": "有効な請求はありません",
@@ -1435,7 +1435,7 @@
     }
   },
   "media_manager": {
-    "page_title": "メディアマネージャー - ClassroomIO",
+    "page_title": "メディアマネージャー - ClassroomHub",
     "heading": "メディアマネージャー",
     "page_subtitle": "コースのファイル、ビデオ、リンクを 1 つのライブラリに保管します。",
     "empty": "アセットが見つかりません",
@@ -1620,7 +1620,7 @@
     }
   },
   "tags_admin": {
-    "page_title": "タグ - ClassroomIO",
+    "page_title": "タグ - ClassroomHub",
     "heading": "タグ",
     "page_subtitle": "ラベルを使用してコースを整理すると、フィルターやリストを簡単に閲覧できるようになります。",
     "create": "作成",
@@ -1673,7 +1673,7 @@
     }
   },
   "public_courses": {
-    "page_title": "コース - ClassroomIO",
+    "page_title": "コース - ClassroomHub",
     "heading": "コース",
     "subtitle": "公開されているすべてのコースを参照する",
     "clear_filters": "フィルターをクリアする",
@@ -1760,7 +1760,7 @@
         "eyebrow_today": "早期導入者料金 · 本日終了",
         "title": "意図的に低価格に設定されています。長くは続かない。",
         "title_closing": "意図的に低価格に設定されています。もうすぐ閉店します。",
-        "body": "ClassroomIO を手頃な価格に保っているのは、顧客のためではなく、顧客とともに構築しているためです。 {date} までに今日のレートを確定してください。その後、Early Adopter プランは終了し、新しい価格が適用されます。",
+        "body": "ClassroomHub を手頃な価格に保っているのは、顧客のためではなく、顧客とともに構築しているためです。 {date} までに今日のレートを確定してください。その後、Early Adopter プランは終了し、新しい価格が適用されます。",
         "link": "なぜそれを行うのかをお読みください"
       }
     }
@@ -1966,7 +1966,7 @@
       "border_radius": "境界半径",
       "font_family": "フォントファミリー",
       "font_scale": "フォントサイズスケール",
-      "show_powered_by": "Classroomio のブランディングを表示する",
+      "show_powered_by": "ClassroomHub のブランディングを表示する",
       "custom_css": "カスタムCSS",
       "custom_css_locked": "アップグレードしてカスタム CSS を有効にします。",
       "custom_css_hint": "最大 5,000 文字。",
@@ -2085,14 +2085,14 @@
     "goto": "に行く",
     "courses": "コース",
     "home": "ホーム",
-    "classroomio_home": "ClassroomIO ホーム",
+    "classroomio_home": "ClassroomHub ホーム",
     "dashboard": "ダッシュボード",
     "discussion": "ディスカッション",
     "people": "人々",
     "goto_lms": "LMSに移動",
     "goto_dashboard": "ダッシュボード",
     "join_academy": "アカデミーに参加する",
-    "goto_home": "ClassroomIO ホームに移動",
+    "goto_home": "ClassroomHub ホームに移動",
     "login": "ログイン",
     "signup": "サインアップ",
     "redirecting": "リダイレクト",
@@ -2435,7 +2435,7 @@
   "course": {
     "creator": {
       "heading": "どのようなコースを作りたいですか？",
-      "placeholder": "ClassroomIO にコースの作成を依頼してください...",
+      "placeholder": "ClassroomHub にコースの作成を依頼してください...",
       "drafting": {
         "heading": "コースのアイデアの下書き",
         "subtext": "プロンプトをコースのタイトルとワークスペースに変換します。",
@@ -4096,7 +4096,7 @@
           "audit_actor": "実行者",
           "audit_ip": "IP",
           "scan_qr": "QRをスキャン",
-          "classroomio_brand": "ClassroomIO.com",
+          "classroomio_brand": "ClassroomHub.com",
           "snackbar_invite_link_copied": "招待リンクをコピーしました",
           "snackbar_invite_link_regenerated": "新しい招待リンクが生成されました",
           "snackbar_failed_generate_link": "招待リンクの生成に失敗しました",
@@ -5074,8 +5074,8 @@
       "new_badge": "新しい"
     },
     "webhooks": {
-      "page_subtitle": "リアルタイムの ClassroomIO イベントを Slack、CRM、または独自のバックエンドに送信します。",
-      "description": "ClassroomIO は、選択したイベントが発生するたびに、署名付き HTTP POST を URL に送信します。失敗した配信は自動的に再試行されます。",
+      "page_subtitle": "リアルタイムの ClassroomHub イベントを Slack、CRM、または独自のバックエンドに送信します。",
+      "description": "ClassroomHub は、選択したイベントが発生するたびに、署名付き HTTP POST を URL に送信します。失敗した配信は自動的に再試行されます。",
       "permissions_description": "Webhook を作成、編集、削除できるのは組織管理者のみです。",
       "create": "新しい Webhook",
       "empty_title": "Webhook はまだありません",
@@ -5116,7 +5116,7 @@
       "form": {
         "create_title": "新しい Webhook",
         "edit_title": "Webhook の編集",
-        "description": "ClassroomIO がイベントを送信する場所と送信するイベントを選択します。",
+        "description": "ClassroomHub がイベントを送信する場所と送信するイベントを選択します。",
         "sections": {
           "endpoint": "エンドポイント",
           "events": "イベント"
@@ -5127,7 +5127,7 @@
         "payload_url_help": "10 秒以内に 2xx 応答を返すパブリック HTTPS URL である必要があります。",
         "secret": "署名の秘密",
         "secret_placeholder": "空白のままにして生成します",
-        "secret_help": "ClassroomIO から送信されたものであることを確認できるように、すべてのリクエストに署名するために使用されます。",
+        "secret_help": "ClassroomHub から送信されたものであることを確認できるように、すべてのリクエストに署名するために使用されます。",
         "secret_edit_placeholder": "現在のシークレットを保持するには空白のままにします",
         "secret_edit_help": "シークレットを置き換える新しい値を入力します。現在のものは決して表示されません。",
         "verify_ssl": "SSL証明書を検証する",
@@ -5243,7 +5243,7 @@
       }
     },
     "mcp": {
-      "page_subtitle": "サインインして AI ツールを ClassroomIO に接続します。いつでもアプリを削除してアクセスを遮断できます。",
+      "page_subtitle": "サインインして AI ツールを ClassroomHub に接続します。いつでもアプリを削除してアクセスを遮断できます。",
       "keys": {
         "title": "MCP キー",
         "description": "これらの古いキーは引き続き機能しますが、新しい MCP キーは作成できなくなります。ここでそれらを回転または取り消し、サインインして新しいクライアントに接続します。",
@@ -5253,14 +5253,14 @@
       "connections_tab": "接続"
     },
     "api": {
-      "subtitle": "API キーを管理して ClassroomIO パブリック API と統合します。",
+      "subtitle": "API キーを管理して ClassroomHub パブリック API と統合します。",
       "keys": {
         "title": "APIキー",
-        "description": "これらのキーは、ClassroomIO パブリック API を呼び出すときに現在の組織を認証します。",
+        "description": "これらのキーは、ClassroomHub パブリック API を呼び出すときに現在の組織を認証します。",
         "generate": "APIキーを生成する",
         "reveal_title": "新しい API キー",
         "empty_title": "API キーはまだありません",
-        "empty_description": "ClassroomIO パブリック API を使用するための最初の組織スコープの API キーを作成します。",
+        "empty_description": "ClassroomHub パブリック API を使用するための最初の組織スコープの API キーを作成します。",
         "modal": {
           "title": "APIキーの作成",
           "description": "この API キーを生成する前に、この API キーの名前を選択してください。",
@@ -5282,7 +5282,7 @@
       "create_zap": "ザップを作成する",
       "upgrade": {
         "title": "Zapier に接続するためにアップグレードする",
-        "description": "ClassroomIO を Zapier に接続するには、Early Adopter プランまたは Enterprise プランが必要です。",
+        "description": "ClassroomHub を Zapier に接続するには、Early Adopter プランまたは Enterprise プランが必要です。",
         "cta": "アップグレードプラン"
       },
       "error": {
@@ -5295,14 +5295,14 @@
         "description": "あなたのプランには Zapier が含まれなくなりました。 Zaps はアップグレードするまで失敗します。接続はそのまま残ります。"
       },
       "selfhosted": {
-        "title": "Zapier は ClassroomIO Cloud で利用可能です",
+        "title": "Zapier は ClassroomHub Cloud で利用可能です",
         "description": "セルフホスト型インストールでは、Zapier トリガーによる Webhook とアクション用の API キーを使用して Webhook を使用します。"
       },
       "remove": {
         "title": "Zapier を切断しますか?",
         "description": "この接続を使用する Zap はすぐに停止され、その {count} 個のアクティブなトリガーが削除されます。再度使用するには、Zapier から再接続します。",
         "confirm": "切断する",
-        "zapier_side": "ClassroomIO は Zapier アカウントから接続を削除できないため、そこでも削除してください。",
+        "zapier_side": "ClassroomHub は Zapier アカウントから接続を削除できないため、そこでも削除してください。",
         "open_zapier_connections": "Zapier 接続を開く"
       },
       "catalog": {
@@ -5320,12 +5320,12 @@
         }
       },
       "app_sheet": {
-        "title": "ClassroomIO + {app}",
+        "title": "ClassroomHub + {app}",
         "create_zap": "{app} ザップを作成する"
       },
       "directory": {
         "title": "アプリディレクトリ",
-        "subtitle": "Zapier を通じて ClassroomIO に接続できるアプリを参照します。",
+        "subtitle": "Zapier を通じて ClassroomHub に接続できるアプリを参照します。",
         "create_zap": "Zapier で Zap を作成する",
         "back": "ザップスに戻る",
         "search_placeholder": "アプリを検索…",
@@ -5340,12 +5340,12 @@
         },
         "empty": {
           "title": "検索に一致するアプリはありません",
-          "description": "別の名前を試すか、Zapier が ClassroomIO に接続するすべてのアプリを参照してください。",
+          "description": "別の名前を試すか、Zapier が ClassroomHub に接続するすべてのアプリを参照してください。",
           "search_zapier": "Zapier で検索"
         },
         "end": {
           "title": "以上が私たちが選んだすべてのアプリです",
-          "description": "Zapier は ClassroomIO をさらに数千ものネットワークに接続します。",
+          "description": "Zapier は ClassroomHub をさらに数千ものネットワークに接続します。",
           "cta": "Zapierで続行"
         }
       },
@@ -5600,23 +5600,23 @@
         }
       },
       "invite": {
-        "title": "ClassroomIO を Zapier に接続する",
-        "description": "Zapier では、Zap を構築する前に ClassroomIO の招待を一度受け入れる必要があります。",
-        "step_1_title": "Zapier で ClassroomIO の招待を受け入れる",
-        "step_1_description": "Zapier は一度承諾するよう求めます。その後、ClassroomIO が Zapier アカウントに表示されます。",
+        "title": "ClassroomHub を Zapier に接続する",
+        "description": "Zapier では、Zap を構築する前に ClassroomHub の招待を一度受け入れる必要があります。",
+        "step_1_title": "Zapier で ClassroomHub の招待を受け入れる",
+        "step_1_description": "Zapier は一度承諾するよう求めます。その後、ClassroomHub が Zapier アカウントに表示されます。",
         "step_1_button": "Zapier で招待状を開く",
         "step_2_title": "ザップに進む",
         "step_2_description": "Zap が新しいタブで開きます。電源をオンにするまでは何も実行されません。",
         "step_2_button": "Zapier に進む",
         "already_accepted": "すでに受け入れました",
-        "note": "現在のところ、ClassroomIO は Zapier 上で招待のみです。最初の Zap を構築する前に、招待を一度受け入れてください。",
+        "note": "現在のところ、ClassroomHub は Zapier 上で招待のみです。最初の Zap を構築する前に、招待を一度受け入れてください。",
         "step_done": "完了"
       },
       "recipes": {
-        "tabs_out": "ClassroomIO から",
-        "tabs_in": "ClassroomIO へ",
-        "sentence_out": "ClassroomIO で {trigger} のとき、{app} で {action}。",
-        "sentence_in": "{app} の {trigger}、ClassroomIO の {action} のとき。",
+        "tabs_out": "ClassroomHub から",
+        "tabs_in": "ClassroomHub へ",
+        "sentence_out": "ClassroomHub で {trigger} のとき、{app} で {action}。",
+        "sentence_in": "{app} の {trigger}、ClassroomHub の {action} のとき。",
         "hubspot_deal_stage_enroll": {
           "title": "取引が段階に達したら、新規顧客をオンボーディングに登録する"
         },
@@ -6335,7 +6335,7 @@
   },
   "invite": {
     "organization": {
-      "page_title": "ClassroomIO で {orgName} に参加してください",
+      "page_title": "ClassroomHub で {orgName} に参加してください",
       "invitation_student": "あなたは学生として {orgName} に招待されました。",
       "invitation_teacher": "あなたは教師として {orgName} に招待されました。",
       "invitation_admin": "あなたは管理者として {orgName} に招待されました。",
@@ -6363,7 +6363,7 @@
       "loading": "招待状を読み込んでいます..."
     },
     "link": {
-      "page_title": "ClassroomIO で {orgName} に参加してください",
+      "page_title": "ClassroomHub で {orgName} に参加してください",
       "invitation_student": "あなたは学生として {orgName} に参加するよう招待されました。",
       "invitation_teacher": "あなたは、教師として {orgName} に参加するよう招待されました。",
       "invitation_admin": "管理者として {orgName} に参加するよう招待されました。",
@@ -7014,7 +7014,7 @@
     "generate_failed": "招待リンクを作成できませんでした",
     "toggle_failed": "招待リンクを更新できませんでした",
     "join": {
-      "page_title": "ClassroomIO の {resourceName} に参加します",
+      "page_title": "ClassroomHub の {resourceName} に参加します",
       "invitation": "{orgName} の {resourceName} に参加するよう招待されました。",
       "course_button": "参加コース",
       "cohort_button": "コホートに参加する",
@@ -7111,14 +7111,14 @@
     "gallery": {
       "back": "全コース",
       "title": "テンプレートギャラリー",
-      "subtitle": "テンプレートの 1 つ、または ClassroomIO によって作成されたテンプレートからコースを開始します。",
+      "subtitle": "テンプレートの 1 つ、または ClassroomHub によって作成されたテンプレートからコースを開始します。",
       "search": "テンプレートを検索",
       "scope_all": "すべてのテンプレート",
       "scope_org": "私のテンプレート",
-      "scope_global": "ClassroomIO",
+      "scope_global": "ClassroomHub",
       "empty_org": "まだテンプレートを作成していません。 ⋯ メニューからコースをテンプレートとして保存します。",
       "no_match": "「{query}」に一致するテンプレートはありません。",
-      "empty_global": "ClassroomIO テンプレートはまだありません。"
+      "empty_global": "ClassroomHub テンプレートはまだありません。"
     },
     "preview": {
       "course_name": "コース名",
@@ -7296,8 +7296,8 @@
       "description": "レッスンはブロックから構築されるようになりました。 5 分でその仕組みをご覧ください。"
     },
     "connect_claude": {
-      "description": "ClassroomIO を Claude に接続する方法と、ClassroomIO に質問できる内容をご覧ください。 4分。",
-      "title": "ClassroomIO を Claude に接続する"
+      "description": "ClassroomHub を Claude に接続する方法と、ClassroomHub に質問できる内容をご覧ください。 4分。",
+      "title": "ClassroomHub を Claude に接続する"
     }
   },
   "whats_new": {
@@ -7939,8 +7939,8 @@
   },
   "oauth": {
     "consent": {
-      "page_title": "アプリを ClassroomIO に接続する",
-      "title": "{client} を ClassroomIO に接続します",
+      "page_title": "アプリを ClassroomHub に接続する",
+      "title": "{client} を ClassroomHub に接続します",
       "subtitle": "{client} がアクセスできるワークスペースを選択してください。",
       "workspace_label": "ワークスペース",
       "no_workspaces_title": "利用可能なワークスペースがありません",
@@ -8019,10 +8019,10 @@
     },
     "connect": {
       "title": "Claude または ChatGPT から接続する",
-      "description": "この URL を使用して ClassroomIO を AI アプリのカスタム コネクタとして追加し、サインインしてアクセスを承認します。",
+      "description": "この URL を使用して ClassroomHub を AI アプリのカスタム コネクタとして追加し、サインインしてアクセスを承認します。",
       "step_1": "AI アプリで、コネクタまたは統合設定を開き、カスタム コネクタを追加します。",
       "step_2": "上記の URL を貼り付けて、接続を開始します。",
-      "step_3": "ClassroomIO にサインインし、このワークスペースを選択して権限を承認します。"
+      "step_3": "ClassroomHub にサインインし、このワークスペースを選択して権限を承認します。"
     },
     "connected_apps": {
       "title": "接続されたアプリ",

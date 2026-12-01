@@ -94,7 +94,7 @@ export async function exchangeToken(
       const known = await isEmailKnownToOrg(orgId, emailLower, existingUser.id);
       if (!known) {
         throw new TokenExchangeError(
-          'This email is already registered to another ClassroomIO account. Invite them to your organization first.',
+          'This email is already registered to another ClassroomHub account. Invite them to your organization first.',
           'TOKEN_EXCHANGE_EMAIL_CONFLICT',
           409
         );

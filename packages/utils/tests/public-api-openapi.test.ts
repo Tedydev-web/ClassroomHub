@@ -19,8 +19,8 @@ describe('enrichPublicApiOpenApiSpec', () => {
       type: 'oauth2',
       flows: {
         authorizationCode: {
-          authorizationUrl: 'https://app.classroomio.com/api/auth/oauth2/authorize',
-          tokenUrl: 'https://app.classroomio.com/api/auth/oauth2/token'
+          authorizationUrl: 'https://hub.classroom.io.vn/api/auth/oauth2/authorize',
+          tokenUrl: 'https://hub.classroom.io.vn/api/auth/oauth2/token'
         }
       }
     });

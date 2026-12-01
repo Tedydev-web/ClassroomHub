@@ -148,7 +148,7 @@
       {$t('components.settings.customize_lms.student_home.description')}
       <a
         class="ui:text-primary underline"
-        href="https://classroomio.com/help/publish-and-brand/student-home"
+        href="https://classroom.io.vn/help/publish-and-brand/student-home"
         target="_blank"
         rel="noopener noreferrer"
         data-testid="customize-lms-student-home-learn-more"

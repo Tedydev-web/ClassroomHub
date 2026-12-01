@@ -5660,7 +5660,7 @@
       "create_zap": "Tạo một Zap",
       "upgrade": {
         "title": "Nâng cấp để kết nối Zapier",
-        "description": "Kết nối ClassroomIO với Zapier yêu cầu gói Early Adopter hoặc Enterprise.",
+        "description": "Kết nối ClassroomHub với Zapier yêu cầu gói Early Adopter hoặc Enterprise.",
         "cta": "Nâng cấp gói"
       },
       "error": {
@@ -5673,7 +5673,7 @@
         "description": "Gói của bạn không còn bao gồm Zapier. Các Zap sẽ thất bại cho đến khi bạn nâng cấp; các kết nối của bạn vẫn được giữ nguyên."
       },
       "selfhosted": {
-        "title": "Zapier có sẵn trên ClassroomIO Cloud",
+        "title": "Zapier có sẵn trên ClassroomHub Cloud",
         "description": "Trên bản cài đặt tự lưu trữ (self-hosted), hãy sử dụng Webhooks với trigger Webhooks by Zapier và khóa API cho các hành động."
       },
       "catalog": {
@@ -5691,7 +5691,7 @@
         }
       },
       "app_sheet": {
-        "title": "ClassroomIO + {app}",
+        "title": "ClassroomHub + {app}",
         "create_zap": "Tạo một {app} Zap"
       },
       "catalog_triggers": {
@@ -5837,7 +5837,7 @@
       },
       "directory": {
         "title": "Thư mục ứng dụng",
-        "subtitle": "Duyệt qua các ứng dụng bạn có thể kết nối với ClassroomIO thông qua Zapier.",
+        "subtitle": "Duyệt qua các ứng dụng bạn có thể kết nối với ClassroomHub thông qua Zapier.",
         "create_zap": "Tạo Zap trong Zapier",
         "back": "Quay lại Zaps",
         "search_placeholder": "Tìm kiếm ứng dụng…",
@@ -5852,12 +5852,12 @@
         },
         "empty": {
           "title": "Không có ứng dụng nào phù hợp với tìm kiếm của bạn",
-          "description": "Hãy thử một tên khác hoặc duyệt qua mọi ứng dụng mà Zapier kết nối với ClassroomIO.",
+          "description": "Hãy thử một tên khác hoặc duyệt qua mọi ứng dụng mà Zapier kết nối với ClassroomHub.",
           "search_zapier": "Tìm kiếm ở Zapier"
         },
         "end": {
           "title": "Đó là mọi ứng dụng chúng tôi đã chọn",
-          "description": "Zapier kết nối ClassroomIO với hàng nghìn người khác.",
+          "description": "Zapier kết nối ClassroomHub với hàng nghìn người khác.",
           "cta": "Tiếp tục ở Zapier"
         }
       },
@@ -5866,23 +5866,23 @@
         "title": "Zapier chưa được kết nối"
       },
       "invite": {
-        "title": "Kết nối ClassroomIO với Zapier",
-        "description": "Zapier cần bạn chấp nhận lời mời ClassroomIO một lần trước khi bạn có thể tạo Zaps.",
-        "step_1_title": "Chấp nhận lời mời ClassroomIO trên Zapier",
-        "step_1_description": "Zapier yêu cầu bạn chấp nhận một lần. Sau đó, ClassroomIO xuất hiện trong tài khoản Zapier của bạn.",
+        "title": "Kết nối ClassroomHub với Zapier",
+        "description": "Zapier cần bạn chấp nhận lời mời ClassroomHub một lần trước khi bạn có thể tạo Zaps.",
+        "step_1_title": "Chấp nhận lời mời ClassroomHub trên Zapier",
+        "step_1_description": "Zapier yêu cầu bạn chấp nhận một lần. Sau đó, ClassroomHub xuất hiện trong tài khoản Zapier của bạn.",
         "step_1_button": "Mở lời mời trên Zapier",
         "step_2_title": "Tiếp tục với Zap của bạn",
         "step_2_description": "Zap của bạn sẽ mở trong một tab mới. Không có gì chạy cho đến khi bạn bật nó lên.",
         "step_2_button": "Tiếp tục đến Zapier",
         "already_accepted": "Tôi đã chấp nhận rồi",
-        "note": "ClassroomIO hiện chỉ dành cho người được mời trên Zapier. Chấp nhận lời mời một lần trước khi xây dựng Zap đầu tiên của bạn.",
+        "note": "ClassroomHub hiện chỉ dành cho người được mời trên Zapier. Chấp nhận lời mời một lần trước khi xây dựng Zap đầu tiên của bạn.",
         "step_done": "Xong"
       },
       "recipes": {
-        "tabs_out": "Từ ClassroomIO",
-        "tabs_in": "Vào ClassroomIO",
-        "sentence_out": "Khi {trigger} trong ClassroomIO, {action} trong {app}.",
-        "sentence_in": "Khi {trigger} trong {app}, {action} trong ClassroomIO.",
+        "tabs_out": "Từ ClassroomHub",
+        "tabs_in": "Vào ClassroomHub",
+        "sentence_out": "Khi {trigger} trong ClassroomHub, {action} trong {app}.",
+        "sentence_in": "Khi {trigger} trong {app}, {action} trong ClassroomHub.",
         "hubspot_deal_stage_enroll": {
           "title": "Đăng ký khách hàng mới tham gia giới thiệu khi thỏa thuận đạt đến một giai đoạn"
         },
@@ -6282,7 +6282,7 @@
         "title": "Ngắt kết nối Zapier?",
         "description": "Các Zap sử dụng kết nối này sẽ dừng ngay lập tức và trình kích hoạt hoạt động {count} của nó sẽ bị xóa. Kết nối lại từ Zapier để sử dụng lại chúng.",
         "confirm": "Ngắt kết nối",
-        "zapier_side": "ClassroomIO không thể xóa kết nối khỏi tài khoản Zapier của bạn, vì vậy hãy xóa kết nối đó luôn.",
+        "zapier_side": "ClassroomHub không thể xóa kết nối khỏi tài khoản Zapier của bạn, vì vậy hãy xóa kết nối đó luôn.",
         "open_zapier_connections": "Mở kết nối Zapier"
       }
     },

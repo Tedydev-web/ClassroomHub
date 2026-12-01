@@ -34,7 +34,7 @@ export function registerDomainTools(server: McpServer, apiClient: ClassroomIoApi
 
   server.tool(
     'connect_custom_domain',
-    `Connect a custom domain (paid plan on ClassroomIO Cloud), or reconnect the one already connected; ${ORG_ADMIN_RULE}. Returns the DNS records the user must add; then call refresh_custom_domain until it is verified.`,
+    `Connect a custom domain (paid plan on ClassroomHub Cloud), or reconnect the one already connected; ${ORG_ADMIN_RULE}. Returns the DNS records the user must add; then call refresh_custom_domain until it is verified.`,
     ZPublicApiConnectCustomDomain.shape as unknown as ZodRawShapeCompat,
     UPDATE,
     async (args) => asText(await apiClient.connectCustomDomain(ZPublicApiConnectCustomDomain.parse(args)))

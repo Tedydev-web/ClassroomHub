@@ -21,7 +21,7 @@
     editable = false,
     frameTitle = '',
     changeLabel,
-    sampleBrand = 'ClassroomIO',
+    sampleBrand = 'ClassroomHub',
     sampleHeadline = ['Customer Onboarding', 'Playbook'],
     sampleUpdated = '',
     onChange

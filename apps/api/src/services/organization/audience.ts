@@ -372,7 +372,7 @@ async function enrollAudienceStudentProfilesInCohorts(
       const loginUrl = getDashboardBaseUrl(organization);
       const recipients = addedPairs.filter((pair) => profileEmailMap.get(pair.profileId));
       const branding = buildEmailBranding(organization);
-      const from = buildEmailFromName(`${organization.name} (via ClassroomIO.com)`);
+      const from = buildEmailFromName(`${organization.name} (via ClassroomHub)`);
       const outcomes = await enqueueTransactionalEmails(
         'studentCohortWelcome',
         recipients.map((pair) => ({

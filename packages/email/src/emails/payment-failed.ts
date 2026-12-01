@@ -6,7 +6,7 @@ import { escapeHtml } from '../utils/functions/email-helpers';
 
 export const paymentFailedEmail = defineEmail({
   id: 'paymentFailed',
-  subject: 'Action needed: your ClassroomIO payment failed',
+  subject: 'Action needed: your ClassroomHub payment failed',
   schema: z.object({
     orgName: z.string().min(1),
     blockDate: z.string().min(1),

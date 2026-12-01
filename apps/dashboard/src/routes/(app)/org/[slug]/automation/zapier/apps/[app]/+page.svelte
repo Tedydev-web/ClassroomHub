@@ -28,13 +28,13 @@
   const appTitle = $derived($t(`${T}.app_sheet.title`, { app: data.app.name }));
 </script>
 
-<svelte:head><title>{t.get(`${T}.app_sheet.title`, { app: data.app.name })} - ClassroomIO</title></svelte:head>
+<svelte:head><title>{t.get(`${T}.app_sheet.title`, { app: data.app.name })} - ClassroomHub</title></svelte:head>
 <Page.Header>
   <Page.HeaderContent>
     <BackButton href={`${$currentOrgPath}/automation/zapier/apps`} label={$t(`${T}.directory.title`)} class="p-0!" />
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
       <div class="flex shrink-0 items-center gap-1.5">
-        <ZapierMark src={CLASSROOMIO_LOGO_URL} name="ClassroomIO" />
+        <ZapierMark src={CLASSROOMIO_LOGO_URL} name="ClassroomHub" />
         <ZapierAppMark app={data.app} />
       </div>
       <div class="min-w-0">

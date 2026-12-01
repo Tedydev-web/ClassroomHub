@@ -574,7 +574,7 @@ export async function resolveCourseInviteContext(courseId: string): Promise<TCou
 
   return {
     organizationId: courseOrgData.orgId,
-    orgName: courseOrgData.orgName || 'ClassroomIO',
+    orgName: courseOrgData.orgName || 'ClassroomHub',
     courseName: courseOrgData.courseTitle || courseTitle || 'Course',
     courseSlug,
     org: {
@@ -850,7 +850,7 @@ export async function createEmailInviteAndSend(input: TCreateEmailInviteInput): 
         expiresAt: getExpiryLabel(invite.expiresAt),
         branding: input.branding
       },
-      from: buildEmailFromName(`${input.orgName} (via ClassroomIO.com)`),
+      from: buildEmailFromName(`${input.orgName} (via ClassroomHub)`),
       organizationId: input.organizationId,
       idempotencyKey: `course-invite-email:${invite.id}`
     });

@@ -15,7 +15,7 @@
   const canCreateZap = $derived($isOrgAdmin === true && !isSelfHosted && $hasPublicApiAccess);
 </script>
 
-<svelte:head><title>{t.get(`${T}.title`)} - ClassroomIO</title></svelte:head>
+<svelte:head><title>{t.get(`${T}.title`)} - ClassroomHub</title></svelte:head>
 <Page.Header>
   <Page.HeaderContent>
     <BackButton href={`${$currentOrgPath}/automation/zapier`} label={$t(`${T}.back`)} class="p-0!" />

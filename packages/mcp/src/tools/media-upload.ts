@@ -84,7 +84,7 @@ export function registerMediaUploadTools(server: McpServer, apiClient: Classroom
 
   server.tool(
     'upload_document',
-    'Upload a local document (pdf, docx, doc, csv, ipynb, xlsx, xls or py) to ClassroomIO and return its assetId. Add it to a lesson with add_lesson_block as { "type": "document", "document": { "assetId": "..." } }.',
+    'Upload a local document (pdf, docx, doc, csv, ipynb, xlsx, xls or py) to ClassroomHub and return its assetId. Add it to a lesson with add_lesson_block as { "type": "document", "document": { "assetId": "..." } }.',
     ZUploadDocumentToolInput.shape as unknown as ZodRawShapeCompat,
     async (args) => {
       const { filePath } = ZUploadDocumentToolInput.parse(args);

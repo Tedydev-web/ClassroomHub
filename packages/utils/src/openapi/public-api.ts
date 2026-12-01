@@ -576,11 +576,11 @@ export function enrichPublicApiOpenApiSpec<T extends OpenApiDocument>(spec: T): 
         [PUBLIC_API_OAUTH_SCHEME]: {
           type: 'oauth2',
           description:
-            'ClassroomIO OAuth 2.0 with authorization code flow. Use this scheme to connect third-party platforms like Zapier.',
+            'ClassroomHub OAuth 2.0 with authorization code flow. Use this scheme to connect third-party platforms like Zapier.',
           flows: {
             authorizationCode: {
-              authorizationUrl: 'https://app.classroomio.com/api/auth/oauth2/authorize',
-              tokenUrl: 'https://app.classroomio.com/api/auth/oauth2/token',
+              authorizationUrl: 'https://hub.classroom.io.vn/api/auth/oauth2/authorize',
+              tokenUrl: 'https://hub.classroom.io.vn/api/auth/oauth2/token',
               scopes: OAUTH_API_SCOPE_DESCRIPTIONS
             }
           }

@@ -5617,7 +5617,7 @@
       "create_zap": "Создать Zap",
       "upgrade": {
         "title": "Обновите план, чтобы подключить Zapier",
-        "description": "Для подключения ClassroomIO к Zapier требуется план Early Adopter или Enterprise.",
+        "description": "Для подключения ClassroomHub к Zapier требуется план Early Adopter или Enterprise.",
         "cta": "Обновить план"
       },
       "error": {
@@ -5630,7 +5630,7 @@
         "description": "Ваш план больше не включает Zapier. Запуски Zap будут завершаться с ошибкой до обновления плана; ваши подключения сохраняются."
       },
       "selfhosted": {
-        "title": "Zapier доступен в ClassroomIO Cloud",
+        "title": "Zapier доступен в ClassroomHub Cloud",
         "description": "При автономной установке (self-hosted) используйте вебхуки с триггером Webhooks by Zapier и ключи API для действий."
       },
       "catalog": {
@@ -5648,7 +5648,7 @@
         }
       },
       "app_sheet": {
-        "title": "ClassroomIO + {app}",
+        "title": "ClassroomHub + {app}",
         "create_zap": "Создать Zap для {app}"
       },
       "catalog_triggers": {
@@ -5794,7 +5794,7 @@
       },
       "directory": {
         "title": "Каталог приложений",
-        "subtitle": "Просмотрите приложения, которые можно подключить к ClassroomIO через Zapier.",
+        "subtitle": "Просмотрите приложения, которые можно подключить к ClassroomHub через Zapier.",
         "create_zap": "Создать Zap в Zapier",
         "back": "Вернуться к Zaps",
         "search_placeholder": "Поиск приложений…",
@@ -5809,12 +5809,12 @@
         },
         "empty": {
           "title": "Нет приложений, соответствующих вашему запросу",
-          "description": "Попробуйте другое имя или просмотрите все приложения, к которым Zapier подключает ClassroomIO.",
+          "description": "Попробуйте другое имя или просмотрите все приложения, к которым Zapier подключает ClassroomHub.",
           "search_zapier": "Искать в Zapier"
         },
         "end": {
           "title": "Это все приложения, которые мы выбрали",
-          "description": "Zapier соединяет ClassroomIO с тысячами других пользователей.",
+          "description": "Zapier соединяет ClassroomHub с тысячами других пользователей.",
           "cta": "Продолжить в Zapier"
         }
       },
@@ -5823,23 +5823,23 @@
         "title": "Zapier ещё не подключён"
       },
       "invite": {
-        "title": "Подключите ClassroomIO к Zapier",
-        "description": "Zapier требует, чтобы вы один раз приняли приглашение ClassroomIO, прежде чем вы сможете создавать Zaps.",
-        "step_1_title": "Примите приглашение ClassroomIO в Zapier",
-        "step_1_description": "Zapier попросит вас принять один раз. После этого ClassroomIO появится в вашей учетной записи Zapier.",
+        "title": "Подключите ClassroomHub к Zapier",
+        "description": "Zapier требует, чтобы вы один раз приняли приглашение ClassroomHub, прежде чем вы сможете создавать Zaps.",
+        "step_1_title": "Примите приглашение ClassroomHub в Zapier",
+        "step_1_description": "Zapier попросит вас принять один раз. После этого ClassroomHub появится в вашей учетной записи Zapier.",
         "step_1_button": "Откройте приглашение в Zapier",
         "step_2_title": "Продолжайте свой Zap",
         "step_2_description": "Ваш Zap откроется в новой вкладке. Ничего не работает, пока не включишь.",
         "step_2_button": "Продолжить в Zapier",
         "already_accepted": "я уже принял",
-        "note": "ClassroomIO на данный момент доступен только по приглашению в Zapier. Примите приглашение один раз, прежде чем создавать свой первый Zap.",
+        "note": "ClassroomHub на данный момент доступен только по приглашению в Zapier. Примите приглашение один раз, прежде чем создавать свой первый Zap.",
         "step_done": "Готово"
       },
       "recipes": {
-        "tabs_out": "Из ClassroomIO",
-        "tabs_in": "В ClassroomIO",
-        "sentence_out": "Когда {trigger} в ClassroomIO, {action} в {app}.",
-        "sentence_in": "Когда {trigger} в {app}, {action} в ClassroomIO.",
+        "tabs_out": "Из ClassroomHub",
+        "tabs_in": "В ClassroomHub",
+        "sentence_out": "Когда {trigger} в ClassroomHub, {action} в {app}.",
+        "sentence_in": "Когда {trigger} в {app}, {action} в ClassroomHub.",
         "hubspot_deal_stage_enroll": {
           "title": "Привлекайте новых клиентов к участию в программе, когда сделка достигает стадии"
         },
@@ -6239,7 +6239,7 @@
         "title": "Отключить Zapier?",
         "description": "Zap, использующие это подключение, сразу остановятся, а его активные триггеры ({count}) будут удалены. Чтобы снова использовать их, подключитесь заново из Zapier.",
         "confirm": "Отключить",
-        "zapier_side": "ClassroomIO не может удалить подключение из вашей учетной записи Zapier, поэтому удалите его и там.",
+        "zapier_side": "ClassroomHub не может удалить подключение из вашей учетной записи Zapier, поэтому удалите его и там.",
         "open_zapier_connections": "Открыть соединения Zapier"
       }
     },

@@ -5617,7 +5617,7 @@
       "create_zap": "Créer un Zap",
       "upgrade": {
         "title": "Mettez à niveau votre forfait pour connecter Zapier",
-        "description": "La connexion de ClassroomIO à Zapier nécessite le forfait Early Adopter ou Enterprise.",
+        "description": "La connexion de ClassroomHub à Zapier nécessite le forfait Early Adopter ou Enterprise.",
         "cta": "Mettre à niveau le forfait"
       },
       "error": {
@@ -5630,7 +5630,7 @@
         "description": "Votre forfait n'inclut plus Zapier. Les Zaps échoueront jusqu'à ce que vous mettiez à niveau ; vos connexions restent en place."
       },
       "selfhosted": {
-        "title": "Zapier est disponible sur ClassroomIO Cloud",
+        "title": "Zapier est disponible sur ClassroomHub Cloud",
         "description": "Sur une installation auto-hébergée, utilisez les Webhooks avec le déclencheur Webhooks by Zapier et des clés API pour les actions."
       },
       "catalog": {
@@ -5648,7 +5648,7 @@
         }
       },
       "app_sheet": {
-        "title": "ClassroomIO + {app}",
+        "title": "ClassroomHub + {app}",
         "create_zap": "Créer un Zap {app}"
       },
       "catalog_triggers": {
@@ -5794,7 +5794,7 @@
       },
       "directory": {
         "title": "Répertoire des applications",
-        "subtitle": "Parcourez les applications que vous pouvez connecter à ClassroomIO via Zapier.",
+        "subtitle": "Parcourez les applications que vous pouvez connecter à ClassroomHub via Zapier.",
         "create_zap": "Créer un Zap dans Zapier",
         "back": "Retour à Zaps",
         "search_placeholder": "Rechercher des applications…",
@@ -5809,12 +5809,12 @@
         },
         "empty": {
           "title": "Aucune application ne correspond à votre recherche",
-          "description": "Essayez un nom différent ou parcourez toutes les applications auxquelles Zapier connecte ClassroomIO.",
+          "description": "Essayez un nom différent ou parcourez toutes les applications auxquelles Zapier connecte ClassroomHub.",
           "search_zapier": "Rechercher dans Zapier"
         },
         "end": {
           "title": "C'est toutes les applications que nous avons sélectionnées",
-          "description": "Zapier connecte ClassroomIO à des milliers d'autres.",
+          "description": "Zapier connecte ClassroomHub à des milliers d'autres.",
           "cta": "Continuer dans Zapier"
         }
       },
@@ -5823,23 +5823,23 @@
         "title": "Zapier n'est pas encore connecté"
       },
       "invite": {
-        "title": "Connecter ClassroomIO à Zapier",
-        "description": "Zapier a besoin que vous acceptiez l'invitation ClassroomIO une fois avant de pouvoir créer des Zaps.",
-        "step_1_title": "Acceptez l'invitation ClassroomIO sur Zapier",
-        "step_1_description": "Zapier vous demande d'accepter une fois. Après cela, ClassroomIO apparaît dans votre compte Zapier.",
+        "title": "Connecter ClassroomHub à Zapier",
+        "description": "Zapier a besoin que vous acceptiez l'invitation ClassroomHub une fois avant de pouvoir créer des Zaps.",
+        "step_1_title": "Acceptez l'invitation ClassroomHub sur Zapier",
+        "step_1_description": "Zapier vous demande d'accepter une fois. Après cela, ClassroomHub apparaît dans votre compte Zapier.",
         "step_1_button": "Ouvrez l'invitation sur Zapier",
         "step_2_title": "Continuez vers votre Zap",
         "step_2_description": "Votre Zap s'ouvre dans un nouvel onglet. Rien ne fonctionne jusqu'à ce que vous l'allumiez.",
         "step_2_button": "Continuer vers Zapier",
         "already_accepted": "j'ai déjà accepté",
-        "note": "ClassroomIO est pour le moment sur invitation uniquement sur Zapier. Acceptez l'invitation une fois avant de créer votre premier Zap.",
+        "note": "ClassroomHub est pour le moment sur invitation uniquement sur Zapier. Acceptez l'invitation une fois avant de créer votre premier Zap.",
         "step_done": "Terminé"
       },
       "recipes": {
-        "tabs_out": "Depuis ClassroomIO",
-        "tabs_in": "En ClassroomIO",
-        "sentence_out": "Lorsque {trigger} dans ClassroomIO, {action} dans {app}.",
-        "sentence_in": "Lorsque {trigger} dans {app}, {action} dans ClassroomIO.",
+        "tabs_out": "Depuis ClassroomHub",
+        "tabs_in": "En ClassroomHub",
+        "sentence_out": "Lorsque {trigger} dans ClassroomHub, {action} dans {app}.",
+        "sentence_in": "Lorsque {trigger} dans {app}, {action} dans ClassroomHub.",
         "hubspot_deal_stage_enroll": {
           "title": "Inscrivez de nouveaux clients à l'intégration lorsqu'une transaction atteint un stade"
         },
@@ -6239,7 +6239,7 @@
         "title": "Déconnecter Zapier ?",
         "description": "Les Zaps qui utilisent cette connexion s'arrêtent immédiatement et ses {count} déclencheurs actifs sont supprimés. Reconnectez-vous de Zapier pour les utiliser à nouveau.",
         "confirm": "Déconnecter",
-        "zapier_side": "ClassroomIO ne peut pas supprimer la connexion de votre compte Zapier, alors supprimez-la également.",
+        "zapier_side": "ClassroomHub ne peut pas supprimer la connexion de votre compte Zapier, alors supprimez-la également.",
         "open_zapier_connections": "Ouvrir les connexions Zapier"
       }
     },

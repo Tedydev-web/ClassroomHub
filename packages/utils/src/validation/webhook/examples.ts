@@ -23,7 +23,7 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
     expiresAt: '2026-11-01T00:00:00.000Z',
     acceptedBy: null,
     links: {
-      dashboard: 'https://app.classroomio.com/org/acme/settings/teams',
+      dashboard: 'https://hub.classroom.io.vn/org/acme/settings/teams',
       student: null,
       landing: null
     }
@@ -49,7 +49,7 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       externalId: null
     },
     links: {
-      dashboard: 'https://app.classroomio.com/org/acme/settings/teams',
+      dashboard: 'https://hub.classroom.io.vn/org/acme/settings/teams',
       student: null,
       landing: null
     }
@@ -70,7 +70,7 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
     expiresAt: '2026-11-01T00:00:00.000Z',
     acceptedBy: null,
     links: {
-      dashboard: 'https://app.classroomio.com/org/acme/settings/teams',
+      dashboard: 'https://hub.classroom.io.vn/org/acme/settings/teams',
       student: null,
       landing: null
     }
@@ -104,9 +104,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
     usedCount: 0,
     allowedDomains: ['example.com'],
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'course.invite.accepted': {
@@ -138,9 +138,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
     usedCount: 1,
     allowedDomains: ['example.com'],
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'course.invite.revoked': {
@@ -172,9 +172,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
     usedCount: 1,
     allowedDomains: ['example.com'],
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'course.member.added': {
@@ -213,9 +213,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
     actorProfileId: null,
     actor: null,
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/people',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/people',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'course.member.removed': {
@@ -256,9 +256,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       externalId: null
     },
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/people',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/people',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'course.completed': {
@@ -296,9 +296,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
     },
     compliance: null,
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/people',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/people',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'course.certificate.issued': {
@@ -342,12 +342,12 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       expiresAt: null,
       cycleNumber: null,
       status: 'valid',
-      downloadUrl: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/certificates'
+      downloadUrl: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/certificates'
     },
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/people',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/people',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'course.submission.created': {
@@ -393,9 +393,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
     isLate: false,
     links: {
       dashboard:
-        'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/submissions?id=000000f1-0000-4000-8000-0000000000f1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+        'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/submissions?id=000000f1-0000-4000-8000-0000000000f1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     },
     reviewer: null
   },
@@ -445,9 +445,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
     isLate: false,
     links: {
       dashboard:
-        'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/submissions?id=000000f1-0000-4000-8000-0000000000f1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+        'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/submissions?id=000000f1-0000-4000-8000-0000000000f1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     },
     actorProfileId: '000000b2-0000-4000-8000-0000000000b2',
     actor: {
@@ -501,9 +501,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       percent: 83
     },
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'exercise.completion.updated': {
@@ -546,9 +546,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       percent: 83
     },
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'compliance.record.status_changed': {
@@ -581,9 +581,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
     },
     actor: null,
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/compliance',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/compliance',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'compliance.record.waived': {
@@ -618,9 +618,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       externalId: null
     },
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/compliance',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/compliance',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'organization.member.added': {
@@ -644,7 +644,7 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       externalId: null
     },
     links: {
-      dashboard: 'https://app.classroomio.com/org/acme/settings/teams',
+      dashboard: 'https://hub.classroom.io.vn/org/acme/settings/teams',
       student: null,
       landing: null
     }
@@ -670,7 +670,7 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       externalId: null
     },
     links: {
-      dashboard: 'https://app.classroomio.com/org/acme/settings/teams',
+      dashboard: 'https://hub.classroom.io.vn/org/acme/settings/teams',
       student: null,
       landing: null
     }
@@ -702,7 +702,7 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       externalId: null
     },
     links: {
-      dashboard: 'https://app.classroomio.com/org/acme/settings/teams',
+      dashboard: 'https://hub.classroom.io.vn/org/acme/settings/teams',
       student: null,
       landing: null
     }
@@ -727,9 +727,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       externalId: null
     },
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'course.unpublished': {
@@ -752,8 +752,8 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       externalId: null
     },
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
       landing: null
     }
   },
@@ -779,9 +779,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       externalId: null
     },
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1/people',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1/people',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'cohort.member.added': {
@@ -809,8 +809,8 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       externalId: null
     },
     links: {
-      dashboard: 'https://app.classroomio.com/cohorts/000000a5-0000-4000-8000-0000000000a5',
-      student: 'https://acme.myclassroomio.com/cohorts/000000a5-0000-4000-8000-0000000000a5',
+      dashboard: 'https://hub.classroom.io.vn/cohorts/000000a5-0000-4000-8000-0000000000a5',
+      student: 'https://acme.classroom.io.vn/cohorts/000000a5-0000-4000-8000-0000000000a5',
       landing: null
     }
   },
@@ -839,8 +839,8 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       externalId: null
     },
     links: {
-      dashboard: 'https://app.classroomio.com/cohorts/000000a5-0000-4000-8000-0000000000a5',
-      student: 'https://acme.myclassroomio.com/cohorts/000000a5-0000-4000-8000-0000000000a5',
+      dashboard: 'https://hub.classroom.io.vn/cohorts/000000a5-0000-4000-8000-0000000000a5',
+      student: 'https://acme.classroom.io.vn/cohorts/000000a5-0000-4000-8000-0000000000a5',
       landing: null
     }
   },
@@ -872,9 +872,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       externalId: null
     },
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'course.newsfeed.post.created': {
@@ -892,9 +892,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       tags: ['data']
     },
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'course.newsfeed.comment.created': {
@@ -913,9 +913,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       tags: ['data']
     },
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'community.question.created': {
@@ -934,9 +934,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       tags: ['data']
     },
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   },
   'community.answer.created': {
@@ -955,9 +955,9 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       tags: ['data']
     },
     links: {
-      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
-      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+      dashboard: 'https://hub.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.classroom.io.vn/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.classroom.io.vn/course/intro-to-data-science'
     }
   }
 };

@@ -43,7 +43,7 @@
 </script>
 
 <svelte:head>
-  <title>{$t('analytics.org_page_title')} - ClassroomIO</title>
+  <title>{$t('analytics.org_page_title')} - ClassroomHub</title>
 </svelte:head>
 
 <Page.Root class="w-full">

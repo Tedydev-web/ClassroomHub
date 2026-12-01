@@ -35,13 +35,13 @@ export async function sendProfileUpdatedEmail(
         name: previous.fullname || previous.username || previous.email.split('@')[0],
         changedFields,
         changedBy,
-        orgName: org?.name || 'ClassroomIO',
+        orgName: org?.name || 'ClassroomHub',
         changedAt: new Date().toISOString(),
         locale: isEmailLocale(previous.locale) ? previous.locale : 'en',
         loginUrl: isStudent && org ? getDashboardBaseUrl(org) : getAppBaseUrl(),
         branding: buildEmailBranding(org)
       },
-      from: org?.name ? buildEmailFromName(`${org.name} (via ClassroomIO.com)`) : undefined
+      from: org?.name ? buildEmailFromName(`${org.name} (via ClassroomHub)`) : undefined
     });
   } catch (error) {
     console.error('sendProfileUpdatedEmail error:', error);

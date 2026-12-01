@@ -46,7 +46,7 @@ const PREFIX_REDIRECTS: Array<[prefix: string, target: string]> = [
   ['/developers/', '/docs/developers/'],
   ['/self-hosted/', '/docs/self-hosted/'],
   ['/contributor-guides/', '/docs/contributing/'],
-  ['/public-api/', 'https://api.classroomio.com/public-api/']
+  ['/public-api/', 'https://api.classroom.io.vn/public-api/']
 ];
 
 /**

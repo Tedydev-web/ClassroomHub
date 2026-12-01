@@ -86,7 +86,7 @@
 </script>
 
 <svelte:head>
-  <title>{$t('analytics.title')} · {cohortApi.cohort?.name ?? ''} - ClassroomIO</title>
+  <title>{$t('analytics.title')} · {cohortApi.cohort?.name ?? ''} - ClassroomHub</title>
 </svelte:head>
 
 <Page.Root class="mx-auto w-full max-w-6xl px-4">

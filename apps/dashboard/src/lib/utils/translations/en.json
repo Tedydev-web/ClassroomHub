@@ -5792,7 +5792,7 @@
       "create_zap": "Create a Zap",
       "upgrade": {
         "title": "Upgrade to connect Zapier",
-        "description": "Connecting ClassroomIO to Zapier requires the Early Adopter or Enterprise plan.",
+        "description": "Connecting ClassroomHub to Zapier requires the Early Adopter or Enterprise plan.",
         "cta": "Upgrade plan"
       },
       "error": {
@@ -5805,14 +5805,14 @@
         "description": "Your plan no longer includes Zapier. Zaps fail until you upgrade; your connections stay in place."
       },
       "selfhosted": {
-        "title": "Zapier is available on ClassroomIO Cloud",
+        "title": "Zapier is available on ClassroomHub Cloud",
         "description": "On a self-hosted install, use Webhooks with Zapier's Webhooks by Zapier trigger, and API keys for actions."
       },
       "remove": {
         "title": "Disconnect Zapier?",
         "description": "Zaps that use this connection stop right away, and its {count} active triggers are removed. Reconnect from Zapier to use them again.",
         "confirm": "Disconnect",
-        "zapier_side": "ClassroomIO can't remove the connection from your Zapier account, so delete it there too.",
+        "zapier_side": "ClassroomHub can't remove the connection from your Zapier account, so delete it there too.",
         "open_zapier_connections": "Open Zapier connections"
       },
       "catalog": {
@@ -5830,12 +5830,12 @@
         }
       },
       "app_sheet": {
-        "title": "ClassroomIO + {app}",
+        "title": "ClassroomHub + {app}",
         "create_zap": "Create a {app} Zap"
       },
       "directory": {
         "title": "App Directory",
-        "subtitle": "Browse the apps you can connect to ClassroomIO through Zapier.",
+        "subtitle": "Browse the apps you can connect to ClassroomHub through Zapier.",
         "create_zap": "Create a Zap in Zapier",
         "back": "Back to Zaps",
         "search_placeholder": "Search apps…",
@@ -5850,12 +5850,12 @@
         },
         "empty": {
           "title": "No apps match your search",
-          "description": "Try a different name, or browse every app Zapier connects ClassroomIO to.",
+          "description": "Try a different name, or browse every app Zapier connects ClassroomHub to.",
           "search_zapier": "Search in Zapier"
         },
         "end": {
           "title": "That's every app we've picked",
-          "description": "Zapier connects ClassroomIO to thousands more.",
+          "description": "Zapier connects ClassroomHub to thousands more.",
           "cta": "Continue in Zapier"
         }
       },
@@ -6110,23 +6110,23 @@
         }
       },
       "invite": {
-        "title": "Connect ClassroomIO to Zapier",
-        "description": "Zapier needs you to accept the ClassroomIO invite once before you can build Zaps.",
-        "step_1_title": "Accept the ClassroomIO invite on Zapier",
-        "step_1_description": "Zapier asks you to accept once. After that, ClassroomIO appears in your Zapier account.",
+        "title": "Connect ClassroomHub to Zapier",
+        "description": "Zapier needs you to accept the ClassroomHub invite once before you can build Zaps.",
+        "step_1_title": "Accept the ClassroomHub invite on Zapier",
+        "step_1_description": "Zapier asks you to accept once. After that, ClassroomHub appears in your Zapier account.",
         "step_1_button": "Open the invite on Zapier",
         "step_2_title": "Continue to your Zap",
         "step_2_description": "Your Zap opens in a new tab. Nothing runs until you turn it on.",
         "step_2_button": "Continue to Zapier",
         "already_accepted": "I've already accepted",
-        "note": "ClassroomIO is invite-only on Zapier for now. Accept the invite once before building your first Zap.",
+        "note": "ClassroomHub is invite-only on Zapier for now. Accept the invite once before building your first Zap.",
         "step_done": "Done"
       },
       "recipes": {
-        "tabs_out": "From ClassroomIO",
-        "tabs_in": "Into ClassroomIO",
-        "sentence_out": "When {trigger} in ClassroomIO, {action} in {app}.",
-        "sentence_in": "When {trigger} in {app}, {action} in ClassroomIO.",
+        "tabs_out": "From ClassroomHub",
+        "tabs_in": "Into ClassroomHub",
+        "sentence_out": "When {trigger} in ClassroomHub, {action} in {app}.",
+        "sentence_in": "When {trigger} in {app}, {action} in ClassroomHub.",
         "hubspot_deal_stage_enroll": {
           "title": "Enroll new customers in onboarding when a deal reaches a stage"
         },
@@ -8580,8 +8580,8 @@
       "description": "Lessons are now built from blocks. See how it works in 5 minutes."
     },
     "connect_claude": {
-      "description": "See how to connect ClassroomIO to Claude and what you can ask it. 4 minutes.",
-      "title": "Connect ClassroomIO to Claude"
+      "description": "See how to connect ClassroomHub to Claude and what you can ask it. 4 minutes.",
+      "title": "Connect ClassroomHub to Claude"
     }
   },
   "whats_new": {
@@ -9226,8 +9226,8 @@
   },
   "oauth": {
     "consent": {
-      "page_title": "Connect an app to ClassroomIO",
-      "title": "Connect {client} to ClassroomIO",
+      "page_title": "Connect an app to ClassroomHub",
+      "title": "Connect {client} to ClassroomHub",
       "subtitle": "Pick the workspace {client} can access.",
       "workspace_label": "Workspace",
       "no_workspaces_title": "No workspace available",
@@ -9306,10 +9306,10 @@
     },
     "connect": {
       "title": "Connect from Claude or ChatGPT",
-      "description": "Add ClassroomIO as a custom connector in your AI app using this URL, then sign in and approve access.",
+      "description": "Add ClassroomHub as a custom connector in your AI app using this URL, then sign in and approve access.",
       "step_1": "In your AI app, open the connectors or integrations settings and add a custom connector.",
       "step_2": "Paste the URL above and start the connection.",
-      "step_3": "Sign in to ClassroomIO, choose this workspace and approve the permissions."
+      "step_3": "Sign in to ClassroomHub, choose this workspace and approve the permissions."
     },
     "connected_apps": {
       "title": "Connected apps",

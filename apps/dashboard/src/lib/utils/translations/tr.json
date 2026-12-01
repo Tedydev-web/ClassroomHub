@@ -2105,7 +2105,7 @@
     "goto_lms": "Git LMS",
     "goto_dashboard": "Gösterge Paneli",
     "join_academy": "Akademiye Katılın",
-    "goto_home": "ClassroomIO Ana Sayfasına Git",
+    "goto_home": "ClassroomHub Ana Sayfasına Git",
     "login": "LGiriş",
     "signup": "Kaydol",
     "redirecting": "Yönlendiriyor",
@@ -5374,7 +5374,7 @@
       "create_zap": "Bir Zap oluştur",
       "upgrade": {
         "title": "Zapier'i bağlamak için yükseltin",
-        "description": "ClassroomIO'yu Zapier'e bağlamak için Early Adopter veya Enterprise planı gerekir.",
+        "description": "ClassroomHub'yu Zapier'e bağlamak için Early Adopter veya Enterprise planı gerekir.",
         "cta": "Planı yükselt"
       },
       "error": {
@@ -5387,7 +5387,7 @@
         "description": "Planınız artık Zapier'ı içermiyor. Yükseltme yapana kadar Zap'ler başarısız olur; bağlantılarınız korunur."
       },
       "selfhosted": {
-        "title": "Zapier, ClassroomIO Cloud'da mevcuttur",
+        "title": "Zapier, ClassroomHub Cloud'da mevcuttur",
         "description": "Kendi kendine barındırılan bir kurulumda, eylemler için Webhooks by Zapier tetikleyicisi ve API anahtarlarıyla Webhook'ları kullanın."
       },
       "catalog": {
@@ -5405,7 +5405,7 @@
         }
       },
       "app_sheet": {
-        "title": "ClassroomIO + {app}",
+        "title": "ClassroomHub + {app}",
         "create_zap": "Bir {app} Zap'i oluştur"
       },
       "catalog_triggers": {
@@ -5551,7 +5551,7 @@
       },
       "directory": {
         "title": "Uygulama Dizini",
-        "subtitle": "Zapier aracılığıyla ClassroomIO'ya bağlanabileceğiniz uygulamalara göz atın.",
+        "subtitle": "Zapier aracılığıyla ClassroomHub'ya bağlanabileceğiniz uygulamalara göz atın.",
         "create_zap": "Zapier'de bir Zap oluşturun",
         "back": "Zaps'e geri dön",
         "search_placeholder": "Uygulamaları arayın…",
@@ -5566,12 +5566,12 @@
         },
         "empty": {
           "title": "Aramanızla eşleşen uygulama yok",
-          "description": "Farklı bir ad deneyin veya Zapier'in ClassroomIO'yu bağladığı her uygulamaya göz atın.",
+          "description": "Farklı bir ad deneyin veya Zapier'in ClassroomHub'yu bağladığı her uygulamaya göz atın.",
           "search_zapier": "Zapier'de ara"
         },
         "end": {
           "title": "Seçtiğimiz tüm uygulamalar bunlar",
-          "description": "Zapier, ClassroomIO'yu binlerce kişiye daha bağlıyor.",
+          "description": "Zapier, ClassroomHub'yu binlerce kişiye daha bağlıyor.",
           "cta": "Zapier'de devam et"
         }
       },
@@ -5580,23 +5580,23 @@
         "title": "Zapier henüz bağlı değil"
       },
       "invite": {
-        "title": "ClassroomIO'yu Zapier'e bağlayın",
-        "description": "Zapier, Zap'leri oluşturabilmeniz için ClassroomIO davetini bir kez kabul etmenizi istiyor.",
-        "step_1_title": "Zapier'de ClassroomIO davetini kabul edin",
-        "step_1_description": "Zapier sizden bir kez kabul etmenizi istiyor. Bundan sonra ClassroomIO, Zapier hesabınızda görünür.",
+        "title": "ClassroomHub'yu Zapier'e bağlayın",
+        "description": "Zapier, Zap'leri oluşturabilmeniz için ClassroomHub davetini bir kez kabul etmenizi istiyor.",
+        "step_1_title": "Zapier'de ClassroomHub davetini kabul edin",
+        "step_1_description": "Zapier sizden bir kez kabul etmenizi istiyor. Bundan sonra ClassroomHub, Zapier hesabınızda görünür.",
         "step_1_button": "Daveti Zapier'de aç",
         "step_2_title": "Zap'inize devam edin",
         "step_2_description": "Zap'iniz yeni bir sekmede açılır. Siz onu açana kadar hiçbir şey çalışmaz.",
         "step_2_button": "Zapier'e devam et",
         "already_accepted": "zaten kabul ettim",
-        "note": "ClassroomIO şimdilik Zapier'de yalnızca davetle kullanılabilir. İlk Zap'inizi oluşturmadan önce daveti bir kez kabul edin.",
+        "note": "ClassroomHub şimdilik Zapier'de yalnızca davetle kullanılabilir. İlk Zap'inizi oluşturmadan önce daveti bir kez kabul edin.",
         "step_done": "Bitti"
       },
       "recipes": {
-        "tabs_out": "ClassroomIO'dan",
-        "tabs_in": "ClassroomIO'ya",
-        "sentence_out": "ClassroomIO'da {trigger}, {app}'de {action} olduğunda.",
-        "sentence_in": "{app}'de {trigger}, ClassroomIO'da {action} olduğunda.",
+        "tabs_out": "ClassroomHub'dan",
+        "tabs_in": "ClassroomHub'ya",
+        "sentence_out": "ClassroomHub'da {trigger}, {app}'de {action} olduğunda.",
+        "sentence_in": "{app}'de {trigger}, ClassroomHub'da {action} olduğunda.",
         "hubspot_deal_stage_enroll": {
           "title": "Bir anlaşma belirli bir aşamaya ulaştığında yeni müşterileri katılıma kaydedin"
         },
@@ -5996,7 +5996,7 @@
         "title": "Zapier'in bağlantısı kesilsin mi?",
         "description": "Bu bağlantıyı kullanan Zap'ler hemen durdurulur ve {count} aktif tetikleyicisi kaldırılır. Bunları tekrar kullanmak için Zapier'den yeniden bağlanın.",
         "confirm": "Bağlantıyı kes",
-        "zapier_side": "ClassroomIO, Zapier hesabınızdaki bağlantıyı kaldıramaz; dolayısıyla onu oradan da silin.",
+        "zapier_side": "ClassroomHub, Zapier hesabınızdaki bağlantıyı kaldıramaz; dolayısıyla onu oradan da silin.",
         "open_zapier_connections": "Zapier bağlantılarını aç"
       }
     },

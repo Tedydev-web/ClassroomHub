@@ -5617,7 +5617,7 @@
       "create_zap": "Opret en Zap",
       "upgrade": {
         "title": "Opgrader for at forbinde Zapier",
-        "description": "Det kræver planen Early Adopter eller Enterprise at forbinde ClassroomIO med Zapier.",
+        "description": "Det kræver planen Early Adopter eller Enterprise at forbinde ClassroomHub med Zapier.",
         "cta": "Opgrader plan"
       },
       "error": {
@@ -5630,7 +5630,7 @@
         "description": "Dit abonnement inkluderer ikke længere Zapier. Zaps mislykkes, indtil du opgraderer; dine forbindelser forbliver uændrede."
       },
       "selfhosted": {
-        "title": "Zapier er tilgængelig på ClassroomIO Cloud",
+        "title": "Zapier er tilgængelig på ClassroomHub Cloud",
         "description": "På en selvhostet installation kan du bruge Webhooks med Zapier's Webhooks by Zapier-udløser og API-nøgler til handlinger."
       },
       "catalog": {
@@ -5648,7 +5648,7 @@
         }
       },
       "app_sheet": {
-        "title": "ClassroomIO + {app}",
+        "title": "ClassroomHub + {app}",
         "create_zap": "Opret en {app}-Zap"
       },
       "catalog_triggers": {
@@ -5794,7 +5794,7 @@
       },
       "directory": {
         "title": "App Directory",
-        "subtitle": "Gennemse de apps, du kan oprette forbindelse til ClassroomIO gennem Zapier.",
+        "subtitle": "Gennemse de apps, du kan oprette forbindelse til ClassroomHub gennem Zapier.",
         "create_zap": "Opret en Zap i Zapier",
         "back": "Tilbage til Zaps",
         "search_placeholder": "Søg i apps...",
@@ -5809,12 +5809,12 @@
         },
         "empty": {
           "title": "Ingen apps matcher din søgning",
-          "description": "Prøv et andet navn, eller gennemse hver app Zapier forbinder ClassroomIO med.",
+          "description": "Prøv et andet navn, eller gennemse hver app Zapier forbinder ClassroomHub med.",
           "search_zapier": "Søg i Zapier"
         },
         "end": {
           "title": "Det er hver eneste app, vi har valgt",
-          "description": "Zapier forbinder ClassroomIO med tusinder andre.",
+          "description": "Zapier forbinder ClassroomHub med tusinder andre.",
           "cta": "Fortsæt i Zapier"
         }
       },
@@ -5823,23 +5823,23 @@
         "title": "Zapier er ikke forbundet endnu"
       },
       "invite": {
-        "title": "Forbind ClassroomIO til Zapier",
-        "description": "Zapier har brug for, at du accepterer ClassroomIO-invitationen én gang, før du kan bygge Zaps.",
-        "step_1_title": "Accepter ClassroomIO-invitationen på Zapier",
-        "step_1_description": "Zapier beder dig om at acceptere én gang. Derefter vises ClassroomIO på din Zapier-konto.",
+        "title": "Forbind ClassroomHub til Zapier",
+        "description": "Zapier har brug for, at du accepterer ClassroomHub-invitationen én gang, før du kan bygge Zaps.",
+        "step_1_title": "Accepter ClassroomHub-invitationen på Zapier",
+        "step_1_description": "Zapier beder dig om at acceptere én gang. Derefter vises ClassroomHub på din Zapier-konto.",
         "step_1_button": "Åbn invitationen på Zapier",
         "step_2_title": "Fortsæt til din Zap",
         "step_2_description": "Din Zap åbner i en ny fane. Intet kører, før du tænder den.",
         "step_2_button": "Fortsæt til Zapier",
         "already_accepted": "Jeg har allerede accepteret",
-        "note": "ClassroomIO er kun for invitationer på Zapier indtil videre. Accepter invitationen én gang, før du bygger din første Zap.",
+        "note": "ClassroomHub er kun for invitationer på Zapier indtil videre. Accepter invitationen én gang, før du bygger din første Zap.",
         "step_done": "Færdig"
       },
       "recipes": {
-        "tabs_out": "Fra ClassroomIO",
-        "tabs_in": "Ind i ClassroomIO",
-        "sentence_out": "Når {trigger} i ClassroomIO, {action} i {app}.",
-        "sentence_in": "Når {trigger} i {app}, {action} i ClassroomIO.",
+        "tabs_out": "Fra ClassroomHub",
+        "tabs_in": "Ind i ClassroomHub",
+        "sentence_out": "Når {trigger} i ClassroomHub, {action} i {app}.",
+        "sentence_in": "Når {trigger} i {app}, {action} i ClassroomHub.",
         "hubspot_deal_stage_enroll": {
           "title": "Tilmeld nye kunder til onboarding, når en aftale når et stadie"
         },
@@ -6239,7 +6239,7 @@
         "title": "Afbryd forbindelsen til Zapier?",
         "description": "Zaps, der bruger denne forbindelse, stopper med det samme, og dens {count} aktive triggere fjernes. Forbind igen fra Zapier for at bruge dem igen.",
         "confirm": "Afbryd forbindelsen",
-        "zapier_side": "ClassroomIO kan ikke fjerne forbindelsen fra din Zapier-konto, så slet den også der.",
+        "zapier_side": "ClassroomHub kan ikke fjerne forbindelsen fra din Zapier-konto, så slet den også der.",
         "open_zapier_connections": "Åbn Zapier-forbindelser"
       }
     },

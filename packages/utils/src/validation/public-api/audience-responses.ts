@@ -16,7 +16,7 @@ export const ZPublicApiAudienceMemberResponse = z.object({
   locale: z
     .string()
     .nullable()
-    .describe('Language ClassroomIO is shown in for them; null until they create an account'),
+    .describe('Language ClassroomHub is shown in for them; null until they create an account'),
   createdAt: z.string().describe('Day the member joined this organization, as a date string (e.g. "Mon Oct 05 2026")'),
   status: z.enum(['active', 'pending', 'expired', 'revoked']).describe('Invite state'),
   memberStatus: memberStatus.describe('Lifecycle state of the membership'),

@@ -112,10 +112,10 @@
   >
     <Card.Root class="ui:notch-cutout w-full shadow-none">
       <Card.Header class="flex flex-col gap-4">
-        <a href={resolve(ROUTE.HOME, {})} class="inline-flex" aria-label="ClassroomIO">
+        <a href={resolve(ROUTE.HOME, {})} class="inline-flex" aria-label="ClassroomHub">
           <Avatar.Root>
-            <Avatar.Image src="/logo-192.png" alt="ClassroomIO" />
-            <Avatar.Fallback>ClassroomIO</Avatar.Fallback>
+            <Avatar.Image src="/logo-192.png" alt="ClassroomHub" />
+            <Avatar.Fallback>ClassroomHub</Avatar.Fallback>
           </Avatar.Root>
         </a>
 

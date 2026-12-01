@@ -49,7 +49,7 @@ export async function sendTeamRoleChangedEmail(notice: TeamRoleChangeNotice): Pr
         dashboardUrl: getAppBaseUrl(),
         branding: buildEmailBranding(org)
       },
-      from: buildEmailFromName(`${org.name} (via ClassroomIO.com)`)
+      from: buildEmailFromName(`${org.name} (via ClassroomHub)`)
     });
   } catch (error) {
     console.error('sendTeamRoleChangedEmail error:', error);

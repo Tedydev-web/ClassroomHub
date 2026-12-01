@@ -3,7 +3,7 @@ export type SitePage = { path: string; title: string; description: string };
 export const STATIC_SITE_PAGES: SitePage[] = [
   {
     path: '/',
-    title: 'ClassroomIO home',
+    title: 'ClassroomHub home',
     description:
       'One platform for customer academies, partner certification, and employee training. Build courses with AI, publish under your domain, and track completions.'
   },
@@ -15,8 +15,8 @@ export const STATIC_SITE_PAGES: SitePage[] = [
   },
   {
     path: '/teach',
-    title: 'Teach on ClassroomIO',
-    description: 'Make side income teaching what you love: launch your own course and academy on ClassroomIO.'
+    title: 'Teach on ClassroomHub',
+    description: 'Make side income teaching what you love: launch your own course and academy on ClassroomHub.'
   },
   {
     path: '/customer-education',
@@ -58,13 +58,13 @@ export const STATIC_SITE_PAGES: SitePage[] = [
     path: '/automation',
     title: 'API, webhooks and MCP server',
     description:
-      'Automate course authoring and learner provisioning with the ClassroomIO REST API, webhooks, and MCP server. Open source and self-hostable.'
+      'Automate course authoring and learner provisioning with the ClassroomHub REST API, webhooks, and MCP server. Open source and self-hostable.'
   },
   {
     path: '/mcp-recipes',
     title: 'MCP recipes',
     description:
-      'Ready-to-run prompts for the ClassroomIO MCP server: generate courses, refresh content, tag launches, and more from any MCP client.'
+      'Ready-to-run prompts for the ClassroomHub MCP server: generate courses, refresh content, tag launches, and more from any MCP client.'
   },
   {
     path: '/public-courses',
@@ -72,16 +72,16 @@ export const STATIC_SITE_PAGES: SitePage[] = [
     description:
       'Publish public courses on your own branded page, with built-in quizzes, lesson callouts, and optional custom domains.'
   },
-  { path: '/blog', title: 'Blog', description: 'Product news, launches, and guides from the ClassroomIO team.' },
+  { path: '/blog', title: 'Blog', description: 'Product news, launches, and guides from the ClassroomHub team.' },
   {
     path: '/changelog',
     title: 'Changelog',
-    description: 'Every new feature, improvement, and fix shipped to ClassroomIO, published weekly, newest first.'
+    description: 'Every new feature, improvement, and fix shipped to ClassroomHub, published weekly, newest first.'
   },
   {
     path: '/oss-friends',
     title: 'Open source friends',
-    description: 'Open source projects the ClassroomIO team recommends and builds alongside.'
+    description: 'Open source projects the ClassroomHub team recommends and builds alongside.'
   }
 ];
 

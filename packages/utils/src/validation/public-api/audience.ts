@@ -65,7 +65,7 @@ export const ZPublicApiMemberProfileFields = {
     .string()
     .min(3)
     .optional()
-    .describe(`Joined members only; must be unique across ClassroomIO (400 if taken). ${SHARED_PROFILE_NOTE}`),
+    .describe(`Joined members only; must be unique across ClassroomHub (400 if taken). ${SHARED_PROFILE_NOTE}`),
   avatarUrl: z
     .url({ protocol: /^https?$/ })
     .optional()
@@ -73,7 +73,7 @@ export const ZPublicApiMemberProfileFields = {
   locale: z
     .enum(['en', 'hi', 'fr', 'pt', 'de', 'vi', 'ru', 'es', 'pl', 'da', 'tr', 'it', 'ja'])
     .optional()
-    .describe(`Joined members only: the language ClassroomIO is shown in. ${SHARED_PROFILE_NOTE}`)
+    .describe(`Joined members only: the language ClassroomHub is shown in. ${SHARED_PROFILE_NOTE}`)
 };
 
 const ZPublicApiMemberProfile = z.object(ZPublicApiMemberProfileFields);

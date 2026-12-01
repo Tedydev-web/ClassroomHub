@@ -5617,7 +5617,7 @@
       "create_zap": "एक Zap बनाएं",
       "upgrade": {
         "title": "Zapier कनेक्ट करने के लिए अपग्रेड करें",
-        "description": "ClassroomIO को Zapier से कनेक्ट करने के लिए Early Adopter या Enterprise प्लान आवश्यक है।",
+        "description": "ClassroomHub को Zapier से कनेक्ट करने के लिए Early Adopter या Enterprise प्लान आवश्यक है।",
         "cta": "प्लान अपग्रेड करें"
       },
       "error": {
@@ -5630,7 +5630,7 @@
         "description": "आपके प्लान में अब Zapier शामिल नहीं है। आपके अपग्रेड करने तक Zap विफल रहेंगे; आपके कनेक्शन बने रहेंगे।"
       },
       "selfhosted": {
-        "title": "Zapier ClassroomIO Cloud पर उपलब्ध है",
+        "title": "Zapier ClassroomHub Cloud पर उपलब्ध है",
         "description": "सेल्फ-होस्टेड इंस्टॉलेशन पर, Webhooks by Zapier ट्रिगर के साथ वेबहुक और एक्शन के लिए API कुंजियों का उपयोग करें।"
       },
       "catalog": {
@@ -5648,7 +5648,7 @@
         }
       },
       "app_sheet": {
-        "title": "ClassroomIO + {app}",
+        "title": "ClassroomHub + {app}",
         "create_zap": "एक {app} Zap बनाएं"
       },
       "catalog_triggers": {
@@ -5794,7 +5794,7 @@
       },
       "directory": {
         "title": "ऐप निर्देशिका",
-        "subtitle": "उन ऐप्स को ब्राउज़ करें जिन्हें आप जैपियर के माध्यम से ClassroomIO से कनेक्ट कर सकते हैं।",
+        "subtitle": "उन ऐप्स को ब्राउज़ करें जिन्हें आप जैपियर के माध्यम से ClassroomHub से कनेक्ट कर सकते हैं।",
         "create_zap": "जैपियर में एक जैप बनाएं",
         "back": "जैप्स को लौटें",
         "search_placeholder": "ऐप्स खोजें…",
@@ -5809,12 +5809,12 @@
         },
         "empty": {
           "title": "कोई भी ऐप्स आपकी खोज से मेल नहीं खाता",
-          "description": "एक अलग नाम आज़माएं, या हर उस ऐप को ब्राउज़ करें जिससे Zapier ClassroomIO को जोड़ता है।",
+          "description": "एक अलग नाम आज़माएं, या हर उस ऐप को ब्राउज़ करें जिससे Zapier ClassroomHub को जोड़ता है।",
           "search_zapier": "जैपियर में खोजें"
         },
         "end": {
           "title": "वह हर ऐप है जिसे हमने चुना है",
-          "description": "जैपियर ClassroomIO को हजारों अन्य लोगों से जोड़ता है।",
+          "description": "जैपियर ClassroomHub को हजारों अन्य लोगों से जोड़ता है।",
           "cta": "जैपियर में जारी रखें"
         }
       },
@@ -5825,21 +5825,21 @@
       "invite": {
         "title": "क्लासरूमआईओ को जैपियर से कनेक्ट करें",
         "description": "जैपियर को चाहिए कि आप जैप्स बनाने से पहले एक बार क्लासरूमआईओ आमंत्रण को स्वीकार करें।",
-        "step_1_title": "जैपियर पर ClassroomIO आमंत्रण स्वीकार करें",
-        "step_1_description": "जैपियर आपसे एक बार स्वीकार करने के लिए कहता है। उसके बाद, ClassroomIO आपके जैपियर खाते में दिखाई देता है।",
+        "step_1_title": "जैपियर पर ClassroomHub आमंत्रण स्वीकार करें",
+        "step_1_description": "जैपियर आपसे एक बार स्वीकार करने के लिए कहता है। उसके बाद, ClassroomHub आपके जैपियर खाते में दिखाई देता है।",
         "step_1_button": "जैपियर पर आमंत्रण खोलें",
         "step_2_title": "अपने जैप को जारी रखें",
         "step_2_description": "आपका जैप एक नए टैब में खुलता है. जब तक आप इसे चालू नहीं करते तब तक कुछ भी नहीं चलता।",
         "step_2_button": "जैपियर के लिए जारी रखें",
         "already_accepted": "मैंने पहले ही स्वीकार कर लिया है",
-        "note": "ClassroomIO अभी Zapier पर केवल आमंत्रण से उपलब्ध है। अपना पहला Zap बनाने से पहले एक बार आमंत्रण स्वीकार करें।",
+        "note": "ClassroomHub अभी Zapier पर केवल आमंत्रण से उपलब्ध है। अपना पहला Zap बनाने से पहले एक बार आमंत्रण स्वीकार करें।",
         "step_done": "हो गया"
       },
       "recipes": {
         "tabs_out": "क्लासरूमआईओ से",
         "tabs_in": "क्लासरूमआईओ में",
-        "sentence_out": "जब ClassroomIO में {trigger}, {app} में {action}।",
-        "sentence_in": "जब {app} में {trigger}, ClassroomIO में {action}।",
+        "sentence_out": "जब ClassroomHub में {trigger}, {app} में {action}।",
+        "sentence_in": "जब {app} में {trigger}, ClassroomHub में {action}।",
         "hubspot_deal_stage_enroll": {
           "title": "जब कोई डील एक स्तर पर पहुंच जाए तो नए ग्राहकों को शामिल करें"
         },
@@ -6239,7 +6239,7 @@
         "title": "जैपियर को डिस्कनेक्ट करें?",
         "description": "इस कनेक्शन का उपयोग करने वाले जैप्स तुरंत बंद हो जाते हैं, और इसके {count} सक्रिय ट्रिगर हटा दिए जाते हैं। उन्हें दोबारा उपयोग करने के लिए जैपियर से पुनः कनेक्ट करें।",
         "confirm": "डिस्कनेक्ट करें",
-        "zapier_side": "ClassroomIO आपके Zapier खाते से कनेक्शन नहीं हटा सकता, इसलिए इसे वहां भी हटा दें।",
+        "zapier_side": "ClassroomHub आपके Zapier खाते से कनेक्शन नहीं हटा सकता, इसलिए इसे वहां भी हटा दें।",
         "open_zapier_connections": "Zapier कनेक्शन खोलें"
       }
     },

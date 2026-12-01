@@ -474,7 +474,7 @@ async function enqueueCohortGoalReminder(
     avatarUrl: context.organizationAvatarUrl,
     theme: context.organizationTheme
   });
-  const from = buildEmailFromName(`${context.organizationName} (via ClassroomIO.com)`);
+  const from = buildEmailFromName(`${context.organizationName} (via ClassroomHub)`);
 
   const result = await enqueueTransactionalEmail('cohortGoalReminder', {
     to: options.email,

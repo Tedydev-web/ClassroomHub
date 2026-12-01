@@ -29,11 +29,11 @@
 <div class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-4" data-testid="zapier-recipe-{recipe.id}">
   <div class="flex shrink-0 items-center gap-1.5">
     {#if isFromClassroomio}
-      <ZapierMark src={CLASSROOMIO_LOGO_URL} name="ClassroomIO" size="sm" />
+      <ZapierMark src={CLASSROOMIO_LOGO_URL} name="ClassroomHub" size="sm" />
       <ZapierAppMark {app} size="sm" />
     {:else}
       <ZapierAppMark {app} size="sm" />
-      <ZapierMark src={CLASSROOMIO_LOGO_URL} name="ClassroomIO" size="sm" />
+      <ZapierMark src={CLASSROOMIO_LOGO_URL} name="ClassroomHub" size="sm" />
     {/if}
   </div>
 
