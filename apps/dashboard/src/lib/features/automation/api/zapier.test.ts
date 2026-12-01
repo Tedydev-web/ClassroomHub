@@ -43,7 +43,7 @@ vi.mock('$lib/utils/services/api', () => {
     }
   }
 
-  const classroomio = {
+  const classroomhub = {
     organization: {
       automation: {
         zapier: {
@@ -63,7 +63,7 @@ vi.mock('$lib/utils/services/api', () => {
     }
   };
 
-  return { BaseApiWithErrors, classroomio };
+  return { BaseApiWithErrors, classroomhub };
 });
 
 vi.mock('$features/ui/snackbar/store', () => ({

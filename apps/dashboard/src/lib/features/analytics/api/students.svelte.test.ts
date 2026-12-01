@@ -25,7 +25,7 @@ vi.mock('$lib/utils/services/api', () => ({
       return result.success ? result : undefined;
     }
   },
-  classroomio: {
+  classroomhub: {
     analytics: {
       query: { $post: queryPost },
       export: { students: { $post: studentExportPost } }

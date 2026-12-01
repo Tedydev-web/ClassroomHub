@@ -11,7 +11,7 @@ vi.mock('$lib/utils/services/api', () => {
     error: string | null = null;
   }
 
-  return { BaseApiWithErrors, classroomio: {} };
+  return { BaseApiWithErrors, classroomhub: {} };
 });
 
 vi.mock('$lib/utils/services/auth/client', () => ({

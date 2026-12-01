@@ -1,6 +1,6 @@
 import { ZUpdateAnalyticsSettings } from '@cio/utils/validation/analytics';
 import { snackbar } from '$features/ui/snackbar/store';
-import { BaseApi, classroomio } from '$lib/utils/services/api';
+import { BaseApi, classroomhub } from '$lib/utils/services/api';
 
 import type { UpdateAnalyticsSettingsRequest } from '../utils/types';
 import { analyticsApi } from './analytics.svelte';
@@ -20,7 +20,7 @@ class AnalyticsSettingsApi extends BaseApi {
 
     this.isSaving = true;
     const response = await this.execute<UpdateAnalyticsSettingsRequest>({
-      requestFn: () => classroomio.analytics.settings.$put({ json: parsed.data }),
+      requestFn: () => classroomhub.analytics.settings.$put({ json: parsed.data }),
       logContext: 'saving analytics settings',
       onSuccess: (result) => {
         if (analyticsApi.dashboard) analyticsApi.dashboard.scope.studentTarget = result.data.studentTarget;

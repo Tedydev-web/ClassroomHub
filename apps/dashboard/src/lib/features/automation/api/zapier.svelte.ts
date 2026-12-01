@@ -4,7 +4,7 @@ import type {
   RevokeConnectedAppRequest,
   ZapierOverview
 } from '$features/automation/utils/types';
-import { BaseApiWithErrors, classroomio } from '$lib/utils/services/api';
+import { BaseApiWithErrors, classroomhub } from '$lib/utils/services/api';
 
 import { snackbar } from '$features/ui/snackbar/store';
 import { t } from '$lib/utils/functions/translations';
@@ -18,7 +18,7 @@ class ZapierApi extends BaseApiWithErrors {
     const requestSeq = ++this.loadRequestSeq;
 
     return this.execute<GetZapierOverviewRequest>({
-      requestFn: () => classroomio.organization.automation.zapier.$get(),
+      requestFn: () => classroomhub.organization.automation.zapier.$get(),
       logContext: 'loading Zapier connections',
       onSuccess: (response) => {
         if (requestSeq !== this.loadRequestSeq) return;
@@ -56,7 +56,7 @@ class ZapierApi extends BaseApiWithErrors {
 
     await this.execute<RedeliverZapierTriggersRequest>({
       requestFn: () =>
-        classroomio.organization.automation.zapier.triggers.redeliver.$post({
+        classroomhub.organization.automation.zapier.triggers.redeliver.$post({
           json: { triggerIds }
         }),
       logContext: 'redelivering Zapier trigger events',
@@ -85,7 +85,7 @@ class ZapierApi extends BaseApiWithErrors {
 
     await this.execute<RevokeConnectedAppRequest>({
       requestFn: () =>
-        classroomio.organization.automation['connected-apps'][':consentId'].$delete({ param: { consentId } }),
+        classroomhub.organization.automation['connected-apps'][':consentId'].$delete({ param: { consentId } }),
       logContext: 'removing Zapier connection',
       onSuccess: () => {
         removed = true;

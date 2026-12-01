@@ -1,5 +1,5 @@
 import type { THtmlPageCreate, THtmlPageGenerate } from '@cio/utils/validation/block';
-import { BaseApiWithErrors, classroomio } from '$lib/utils/services/api';
+import { BaseApiWithErrors, classroomhub } from '$lib/utils/services/api';
 import type { RequestConfig } from '$lib/utils/services/api/types';
 import { snackbar } from '$features/ui/snackbar/store';
 import type { BlockEditHost, CreateHtmlPageRequest, GenerateHtmlPageRequest, HtmlPage } from '../utils/types';
@@ -16,7 +16,7 @@ export class HtmlPageApi extends BaseApiWithErrors {
 
     await this.execute<CreateHtmlPageRequest>({
       requestFn: () =>
-        classroomio.course[':courseId'].lesson[':lessonId'].blocks['html-pages'].$post({
+        classroomhub.course[':courseId'].lesson[':lessonId'].blocks['html-pages'].$post({
           param: { courseId: host.courseId, lessonId: host.lessonId },
           json: input
         }),
@@ -41,7 +41,7 @@ export class HtmlPageApi extends BaseApiWithErrors {
 
     await this.execute<GenerateHtmlPageRequest>({
       requestFn: () =>
-        classroomio.course[':courseId'].lesson[':lessonId'].blocks['html-pages'].generate.$post(
+        classroomhub.course[':courseId'].lesson[':lessonId'].blocks['html-pages'].generate.$post(
           {
             param: { courseId: host.courseId, lessonId: host.lessonId },
             json: input

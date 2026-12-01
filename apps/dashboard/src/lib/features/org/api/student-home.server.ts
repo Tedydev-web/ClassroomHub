@@ -1,6 +1,6 @@
 import type { Cookies } from '@sveltejs/kit';
 
-import { classroomio, getApiHeaders } from '$lib/utils/services/api';
+import { classroomhub, getApiHeaders } from '$lib/utils/services/api';
 import { safeServerApi } from '$lib/utils/services/api/server';
 import { ROLE } from '@cio/utils/constants';
 import type { PublicOrg } from '$features/app/types';
@@ -32,7 +32,7 @@ export async function fetchStudentHomePath({
   }
 
   const result = await safeServerApi<ResolveStudentHomeSuccess>(() =>
-    classroomio.organization['student-home'].resolve.$get(
+    classroomhub.organization['student-home'].resolve.$get(
       { header: { 'cio-org-id': org.id } },
       getApiHeaders(cookies, org.id)
     )

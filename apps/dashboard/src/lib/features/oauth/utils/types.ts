@@ -1,9 +1,9 @@
-import { classroomio, type InferResponseType } from '$lib/utils/services/api';
+import { classroomhub, type InferResponseType } from '$lib/utils/services/api';
 
-export type ListOAuthOrganizationsRequest = typeof classroomio.oauth.organizations.$get;
-export type GetOAuthOrganizationSelectionRequest = (typeof classroomio.oauth)['organization-selection']['$get'];
-export type SelectOAuthOrganizationRequest = (typeof classroomio.oauth)['organization-selection']['$post'];
-export type GetOAuthClientTrustRequest = (typeof classroomio.oauth)['clients'][':clientId']['$get'];
+export type ListOAuthOrganizationsRequest = typeof classroomhub.oauth.organizations.$get;
+export type GetOAuthOrganizationSelectionRequest = (typeof classroomhub.oauth)['organization-selection']['$get'];
+export type SelectOAuthOrganizationRequest = (typeof classroomhub.oauth)['organization-selection']['$post'];
+export type GetOAuthClientTrustRequest = (typeof classroomhub.oauth)['clients'][':clientId']['$get'];
 
 export type ListOAuthOrganizationsSuccess = Extract<
   InferResponseType<ListOAuthOrganizationsRequest>,

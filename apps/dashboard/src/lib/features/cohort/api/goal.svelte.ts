@@ -144,7 +144,7 @@ class CohortGoalApi extends BaseApiWithErrors {
 
     const response = await this.execute<RemindOverdueGoalsRequest>({
       requestFn: () =>
-        classroomio.cohort[':cohortId']['goal-assignments']['remind-overdue'].$post({
+        classroomhub.cohort[':cohortId']['goal-assignments']['remind-overdue'].$post({
           param: { cohortId },
           json: { courseId, profileId: target.profileId }
         }),

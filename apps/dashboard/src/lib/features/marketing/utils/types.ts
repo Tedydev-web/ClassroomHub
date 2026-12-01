@@ -1,10 +1,10 @@
-import { classroomio, type InferResponseType } from '$lib/utils/services/api';
+import { classroomhub, type InferResponseType } from '$lib/utils/services/api';
 
-export type LandingStatsRequest = (typeof classroomio.marketing)['landing-stats']['$get'];
-export type CountryBreakdownRequest = (typeof classroomio.marketing)['country-breakdown']['$get'];
-export type CourseFunnelRequest = (typeof classroomio.marketing)['course-funnel']['$get'];
-export type PopularTypesRequest = (typeof classroomio.marketing)['popular-types']['$get'];
-export type TopCoursesRequest = (typeof classroomio.marketing)['top-courses']['$get'];
+export type LandingStatsRequest = (typeof classroomhub.marketing)['landing-stats']['$get'];
+export type CountryBreakdownRequest = (typeof classroomhub.marketing)['country-breakdown']['$get'];
+export type CourseFunnelRequest = (typeof classroomhub.marketing)['course-funnel']['$get'];
+export type PopularTypesRequest = (typeof classroomhub.marketing)['popular-types']['$get'];
+export type TopCoursesRequest = (typeof classroomhub.marketing)['top-courses']['$get'];
 
 export type LandingStatsSuccess = Extract<InferResponseType<LandingStatsRequest>, { success: true }>;
 export type CountryBreakdownSuccess = Extract<InferResponseType<CountryBreakdownRequest>, { success: true }>;

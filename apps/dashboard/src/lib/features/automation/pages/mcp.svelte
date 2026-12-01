@@ -1,6 +1,6 @@
 <script lang="ts">
   import { automationApi } from '$features/automation/api/automation.svelte';
-  import { getMaskedAutomationSecret, MCP_DOCS_URL } from '$features/automation/utils/automation-utils';
+  import { getMaskedAutomationSecret } from '$features/automation/utils/automation-utils';
   import KeySecretDialog from '$features/automation/components/key-secret-dialog.svelte';
   import { VideoGuideCard } from '@cio/ui/custom/video-guide';
   import { VIDEO_GUIDES } from '$features/video-guide/utils/video-guide-utils';

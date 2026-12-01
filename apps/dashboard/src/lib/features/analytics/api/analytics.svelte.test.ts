@@ -18,7 +18,7 @@ vi.mock('$lib/utils/services/api', () => ({
   BaseApi: class {
     execute = apiExecute;
   },
-  classroomio: {}
+  classroomhub: {}
 }));
 
 vi.mock('$lib/utils/store/org', () => ({

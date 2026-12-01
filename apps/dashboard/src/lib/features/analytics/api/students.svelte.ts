@@ -3,7 +3,7 @@ import { ANALYTICS_LIMITS } from '@cio/utils/constants/analytics';
 import type { ExportDocument } from '@cio/utils/export';
 import { snackbar } from '$features/ui/snackbar/store';
 import { t } from '$lib/utils/functions/translations';
-import { BaseApi, classroomio } from '$lib/utils/services/api';
+import { BaseApi, classroomhub } from '$lib/utils/services/api';
 
 import { buildStudentsExportDocument } from '../utils/analytics-export';
 import {
@@ -139,7 +139,7 @@ class AnalyticsStudentsApi extends BaseApi {
     if (!scope) return null;
 
     const response = await this.execute<AnalyticsQueryRequest>({
-      requestFn: () => classroomio.analytics.query.$post({ json: { scope, spec, refresh } }),
+      requestFn: () => classroomhub.analytics.query.$post({ json: { scope, spec, refresh } }),
       logContext: 'loading analytics students'
     });
 
@@ -363,7 +363,7 @@ class AnalyticsStudentsApi extends BaseApi {
     if (!scope) return null;
 
     const response = await this.execute<AnalyticsStudentExportRequest>({
-      requestFn: () => classroomio.analytics.export.students.$post({ json: { scope, ...request } }),
+      requestFn: () => classroomhub.analytics.export.students.$post({ json: { scope, ...request } }),
       logContext: 'exporting analytics students'
     });
 

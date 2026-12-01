@@ -174,11 +174,11 @@ export type GetLessonHistorySuccess = Extract<InferResponseType<GetLessonHistory
 export type LessonHistory = GetLessonHistorySuccess['data'];
 export type LessonHistoryRow = LessonHistory['items'][number];
 export type RestoreLessonHistoryRequest =
-  (typeof classroomio.course)[':courseId']['lesson'][':lessonId']['history']['restore']['$post'];
+  (typeof classroomhub.course)[':courseId']['lesson'][':lessonId']['history']['restore']['$post'];
 export type RestoreLessonToEntryRequest =
-  (typeof classroomio.course)[':courseId']['lesson'][':lessonId']['history']['restore-lesson']['$post'];
+  (typeof classroomhub.course)[':courseId']['lesson'][':lessonId']['history']['restore-lesson']['$post'];
 export type UndoLessonChangeSetRequest =
-  (typeof classroomio.course)[':courseId']['lesson'][':lessonId']['history']['undo']['$post'];
+  (typeof classroomhub.course)[':courseId']['lesson'][':lessonId']['history']['undo']['$post'];
 
 /**
  * A history row with its timestamps parsed, as the version history panel renders
@@ -582,11 +582,6 @@ export type ResetMemberCourseProgressResponse = InferResponseType<ResetMemberCou
 export type ResetMemberCourseProgressSuccess = Extract<ResetMemberCourseProgressResponse, { success: true }>;
 export type ResetMemberCourseProgressSummary = ResetMemberCourseProgressSuccess['data'];
 
-export type GetCourseAnalyticsRequest = (typeof classroomhub.course)[':courseId']['analytics']['$get'];
-export type GetCourseAnalyticsResponse = InferResponseType<GetCourseAnalyticsRequest>;
-export type GetCourseAnalyticsSuccess = Extract<GetCourseAnalyticsResponse, { success: true }>;
-export type CourseAnalytics = GetCourseAnalyticsSuccess['data'];
-
 export type GetCourseComplianceOverviewRequest = (typeof classroomhub.course)[':courseId']['compliance']['$get'];
 export type GetCourseComplianceOverviewResponse = InferResponseType<GetCourseComplianceOverviewRequest>;
 export type GetCourseComplianceOverviewSuccess = Extract<GetCourseComplianceOverviewResponse, { success: true }>;
@@ -824,7 +819,7 @@ export type DocumentUploadItem = {
   errorMessage: string | null;
 };
 
-type LessonBlocksRoute = (typeof classroomio.course)[':courseId']['lesson'][':lessonId']['blocks'];
+type LessonBlocksRoute = (typeof classroomhub.course)[':courseId']['lesson'][':lessonId']['blocks'];
 
 export type ListLessonBlocksRequest = LessonBlocksRoute['$get'];
 export type CreateLessonBlockRequest = LessonBlocksRoute['$post'];

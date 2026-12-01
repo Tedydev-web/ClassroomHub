@@ -1,7 +1,7 @@
 import { get } from 'svelte/store';
 
 import { profile } from '$lib/utils/store/user';
-import { BaseApiWithErrors, classroomio } from '$lib/utils/services/api';
+import { BaseApiWithErrors, classroomhub } from '$lib/utils/services/api';
 
 import { snackbar } from '$features/ui/snackbar/store';
 import type {
@@ -39,7 +39,7 @@ class PendingCourseInvitesApi extends BaseApiWithErrors {
 
   async fetchPendingInvites() {
     await this.execute<GetPendingCourseInvitesRequest>({
-      requestFn: () => classroomio.account['course-invites'].$get(),
+      requestFn: () => classroomhub.account['course-invites'].$get(),
       logContext: 'fetching pending course invites',
       onSuccess: (response) => {
         this.invites = response.data ?? [];
@@ -66,7 +66,7 @@ class PendingCourseInvitesApi extends BaseApiWithErrors {
     let redirectTo: string | null = null;
 
     await this.execute<AcceptCourseInviteRequest>({
-      requestFn: () => classroomio.invite.student[':inviteId']['accept-by-id'].$post({ param: { inviteId } }),
+      requestFn: () => classroomhub.invite.student[':inviteId']['accept-by-id'].$post({ param: { inviteId } }),
       logContext: 'accepting course invite',
       onSuccess: (response) => {
         this.invites = this.invites.filter((invite) => invite.id !== inviteId);

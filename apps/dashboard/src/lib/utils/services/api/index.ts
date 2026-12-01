@@ -290,9 +290,6 @@ export const classroomhub = hcWithType(getRequestBaseUrl(), {
   }
 });
 
-// Alias for upstream compatibility
-export const classroomio = classroomhub;
-
 // Utility functions for common use cases
 export const createApiClient = (config: ApiClientConfig) => new ApiClient(config);
 

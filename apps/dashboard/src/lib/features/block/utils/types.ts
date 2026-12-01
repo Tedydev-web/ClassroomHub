@@ -8,9 +8,9 @@ import type {
   TPlacementUpdate,
   TVideoBlockData
 } from '@cio/utils/validation/block';
-import { classroomio, type InferResponseType } from '$lib/utils/services/api';
+import { classroomhub, type InferResponseType } from '$lib/utils/services/api';
 
-type BlocksRoute = (typeof classroomio.course)[':courseId']['lesson'][':lessonId']['blocks'];
+type BlocksRoute = (typeof classroomhub.course)[':courseId']['lesson'][':lessonId']['blocks'];
 
 export type CreateHtmlPageRequest = BlocksRoute['html-pages']['$post'];
 export type GenerateHtmlPageRequest = BlocksRoute['html-pages']['generate']['$post'];

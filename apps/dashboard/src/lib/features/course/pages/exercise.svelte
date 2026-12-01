@@ -625,6 +625,26 @@
   });
 
   $effect(() => {
+    const highlight = page.url.searchParams.get('highlight');
+    if (!highlight || !highlight.startsWith('exercise-question-')) {
+      // param is gone — clear memory so a future highlight (even the same id) is treated as new
+      if (untrack(() => lastHandledHighlight) !== null) {
+        lastHandledHighlight = null;
+      }
+      return;
+    }
+
+    // already acted on this exact highlight — a re-run caused by unrelated page.url
+    // churn (e.g. tab switching) should not re-force the tab back to 'questions'
+    if (highlight === untrack(() => lastHandledHighlight)) return;
+
+    lastHandledHighlight = highlight;
+    selectedTab = 'questions';
+    preview = false;
+    reorderQuestions = false;
+  });
+
+  $effect(() => {
     if ($isOrgStudent) return;
 
     // Only an exercise with no questions of either kind needs a starting draft. An imported

@@ -4,11 +4,11 @@ import { PUBLIC_API_BASE_URL } from '@cio/utils/openapi/public-api';
 
 const PUBLIC_API_SETUP_SECRET_PLACEHOLDER = '<paste-your-api-key>';
 
-export const MCP_DOCS_URL = 'https://classroomio.com/docs/developers/mcp';
-export const PUBLIC_API_DOCS_URL = 'https://classroomio.com/docs/api';
-export const WEBHOOKS_DOCS_URL = 'https://classroomio.com/docs/developers/webhooks';
+export const MCP_DOCS_URL = `${PRODUCT_URLS.marketing}/docs/developers/mcp`;
+export const PUBLIC_API_DOCS_URL = `${PRODUCT_URLS.marketing}/docs/api`;
+export const WEBHOOKS_DOCS_URL = `${PRODUCT_URLS.marketing}/docs/developers/webhooks`;
 export const WEBHOOKS_VERIFY_SIGNATURE_DOCS_URL = `${WEBHOOKS_DOCS_URL}#verify-the-signature`;
-export const ZAPIER_HELP_URL = 'https://classroomio.com/help/integrations-and-automation/connect-classroomio-to-zapier';
+export const ZAPIER_HELP_URL = `${PRODUCT_URLS.help}/integrations-and-automation/connect-classroomio-to-zapier`;
 
 export function getPublicApiSetupSecret(secret: string | null) {
   return secret ?? PUBLIC_API_SETUP_SECRET_PLACEHOLDER;

@@ -279,6 +279,7 @@ export function mergeExerciseStates(
       description: description.value,
       isDescriptionDirty: description.usedLocal && localState.isDescriptionDirty,
       questions: ensureUniqueQuestionOrder(questions.entities),
+      canonicalQuestions: remoteState.canonicalQuestions,
       sections: sections.entities,
       sectionDisplayMode: sectionDisplayMode.value,
       totalSubmissions: remoteState.totalSubmissions,

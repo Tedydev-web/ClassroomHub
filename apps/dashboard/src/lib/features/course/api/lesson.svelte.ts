@@ -918,7 +918,7 @@ export class LessonApi extends BaseApiWithErrors {
   ) {
     return this.execute<RestoreLessonHistoryRequest>({
       requestFn: () =>
-        classroomio.course[':courseId'].lesson[':lessonId'].history.restore.$post({
+        classroomhub.course[':courseId'].lesson[':lessonId'].history.restore.$post({
           param: { courseId, lessonId },
           json: version
         }),
@@ -943,7 +943,7 @@ export class LessonApi extends BaseApiWithErrors {
   ) {
     return this.execute<RestoreLessonToEntryRequest>({
       requestFn: () =>
-        classroomio.course[':courseId'].lesson[':lessonId'].history['restore-lesson'].$post({
+        classroomhub.course[':courseId'].lesson[':lessonId'].history['restore-lesson'].$post({
           param: { courseId, lessonId },
           json: entry
         }),
@@ -964,7 +964,7 @@ export class LessonApi extends BaseApiWithErrors {
   async undoChangeSet(courseId: string, lessonId: string, changeSetId: string) {
     return this.execute<UndoLessonChangeSetRequest>({
       requestFn: () =>
-        classroomio.course[':courseId'].lesson[':lessonId'].history.undo.$post({
+        classroomhub.course[':courseId'].lesson[':lessonId'].history.undo.$post({
           param: { courseId, lessonId },
           json: { changeSetId }
         }),

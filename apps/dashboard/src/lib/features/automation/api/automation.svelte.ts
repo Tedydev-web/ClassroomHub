@@ -116,7 +116,7 @@ class AutomationApi extends BaseApiWithErrors {
   async revokeConnectedApp(consentId: string) {
     return this.execute<RevokeConnectedAppRequest>({
       requestFn: () =>
-        classroomio.organization.automation['connected-apps'][':consentId'].$delete({ param: { consentId } }),
+        classroomhub.organization.automation['connected-apps'][':consentId'].$delete({ param: { consentId } }),
       logContext: 'revoking connected app',
       onSuccess: (response) => {
         this.connectedApps = this.connectedApps.filter((app) => app.consentId !== response.data.consentId);

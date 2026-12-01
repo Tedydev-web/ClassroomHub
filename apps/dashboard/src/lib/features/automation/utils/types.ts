@@ -8,10 +8,10 @@ export type RevokeAutomationKeyRequest = (typeof classroomhub.organization)['aut
 export type RotateAutomationKeyRequest =
   (typeof classroomhub.organization)['automation']['keys'][':keyId']['rotate']['$post'];
 
-export type ListConnectedAppsRequest = (typeof classroomio.organization)['automation']['connected-apps']['$get'];
+export type ListConnectedAppsRequest = (typeof classroomhub.organization)['automation']['connected-apps']['$get'];
 export type RevokeConnectedAppRequest =
-  (typeof classroomio.organization)['automation']['connected-apps'][':consentId']['$delete'];
-export type GetOAuthConfigRequest = typeof classroomio.oauth.config.$get;
+  (typeof classroomhub.organization)['automation']['connected-apps'][':consentId']['$delete'];
+export type GetOAuthConfigRequest = typeof classroomhub.oauth.config.$get;
 
 export type ListAutomationKeysSuccess = Extract<InferResponseType<ListAutomationKeysRequest>, { success: true }>;
 export type GetAutomationUsageSuccess = Extract<InferResponseType<GetAutomationUsageRequest>, { success: true }>;
@@ -65,9 +65,9 @@ export type WebhookFormFields = {
   isActive: boolean;
 };
 
-export type GetZapierOverviewRequest = (typeof classroomio.organization)['automation']['zapier']['$get'];
+export type GetZapierOverviewRequest = (typeof classroomhub.organization)['automation']['zapier']['$get'];
 export type RedeliverZapierTriggersRequest =
-  (typeof classroomio.organization)['automation']['zapier']['triggers']['redeliver']['$post'];
+  (typeof classroomhub.organization)['automation']['zapier']['triggers']['redeliver']['$post'];
 export type GetZapierOverviewSuccess = Extract<InferResponseType<GetZapierOverviewRequest>, { success: true }>;
 export type ZapierOverview = GetZapierOverviewSuccess['data'];
 export type RedeliverZapierTriggersSuccess = Extract<

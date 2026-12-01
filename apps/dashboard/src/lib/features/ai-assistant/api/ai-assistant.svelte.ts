@@ -397,9 +397,9 @@ class AiAssistantApi extends BaseApiWithErrors {
 
     this.runRequestEpoch += 1;
 
-    await this.execute<(typeof classroomio.agent.runs)[':runId']['pause']['$post']>({
+    await this.execute<(typeof classroomhub.agent.runs)[':runId']['pause']['$post']>({
       requestFn: () =>
-        classroomio.agent.runs[':runId'].pause.$post({
+        classroomhub.agent.runs[':runId'].pause.$post({
           param: { runId }
         }),
       logContext: 'pausing agent run',

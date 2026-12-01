@@ -12,7 +12,6 @@
   import { capturePosthogEvent } from '$lib/utils/services/posthog';
   import { resolve } from '$app/paths';
   import { authClient } from '$lib/utils/services/auth/client';
-  import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { appInitApi } from '$features/app/init.svelte';
   import { getStudentCourseContinuePath } from '$features/course/utils/student-course-navigation';
   import { logout } from '$lib/utils/functions/logout';

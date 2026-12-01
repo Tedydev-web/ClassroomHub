@@ -19,8 +19,8 @@ export type AcceptableOrgInvite = {
   organization: { name: string; siteName: string };
 };
 
-export type GetPendingCourseInvitesRequest = (typeof classroomio.account)['course-invites']['$get'];
+export type GetPendingCourseInvitesRequest = (typeof classroomhub.account)['course-invites']['$get'];
 type GetPendingCourseInvitesResponse = Extract<InferResponseType<GetPendingCourseInvitesRequest>, { success: true }>;
 export type PendingCourseInviteItem = GetPendingCourseInvitesResponse['data'][number];
 
-export type AcceptCourseInviteRequest = (typeof classroomio.invite.student)[':inviteId']['accept-by-id']['$post'];
+export type AcceptCourseInviteRequest = (typeof classroomhub.invite.student)[':inviteId']['accept-by-id']['$post'];

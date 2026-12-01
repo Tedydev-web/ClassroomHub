@@ -26,6 +26,7 @@ export const LANGUAGE_NATIVE: Record<TLocale, string> = {
   fr: 'Français',
   hi: 'हिन्दी',
   it: 'Italiano',
+  ja: '日本語',
   pl: 'Polski',
   pt: 'Português',
   ru: 'Русский',

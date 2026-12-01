@@ -104,7 +104,7 @@ export class OrgPlanApiServer {
    */
   static async markOrgPlanPastDue(params: TMarkOrgPlanPastDue) {
     const result = await safeServerApi<MarkOrgPlanPastDueSuccess>(() =>
-      classroomio.organization.plan['past-due'].$post(
+      classroomhub.organization.plan['past-due'].$post(
         {
           json: params
         },

@@ -9,7 +9,7 @@ import type {
   OAuthSelectedOrganization,
   SelectOAuthOrganizationRequest
 } from '$features/oauth/utils/types';
-import { BaseApiWithErrors, classroomio } from '$lib/utils/services/api';
+import { BaseApiWithErrors, classroomhub } from '$lib/utils/services/api';
 import { authClient, nonNavigatingAuthClient } from '$lib/utils/services/auth/client';
 
 class OAuthApi extends BaseApiWithErrors {
@@ -20,7 +20,7 @@ class OAuthApi extends BaseApiWithErrors {
 
   async listOrganizations(resource?: string) {
     return this.execute<ListOAuthOrganizationsRequest>({
-      requestFn: () => classroomio.oauth.organizations.$get({ query: resource ? { resource } : {} }),
+      requestFn: () => classroomhub.oauth.organizations.$get({ query: resource ? { resource } : {} }),
       logContext: 'listing OAuth organizations',
       onSuccess: (response) => {
         this.organizations = response.data;
@@ -30,7 +30,7 @@ class OAuthApi extends BaseApiWithErrors {
 
   async loadClientTrust(clientId: string) {
     return this.execute<GetOAuthClientTrustRequest>({
-      requestFn: () => classroomio.oauth.clients[':clientId'].$get({ param: { clientId } }),
+      requestFn: () => classroomhub.oauth.clients[':clientId'].$get({ param: { clientId } }),
       logContext: 'loading OAuth client trust',
       onSuccess: (response) => {
         this.clientTrust = response.data;
@@ -40,7 +40,7 @@ class OAuthApi extends BaseApiWithErrors {
 
   async loadSelectedOrganization() {
     return this.execute<GetOAuthOrganizationSelectionRequest>({
-      requestFn: () => classroomio.oauth['organization-selection'].$get(),
+      requestFn: () => classroomhub.oauth['organization-selection'].$get(),
       logContext: 'reading OAuth organization selection',
       onSuccess: (response) => {
         this.selectedOrganization = response.data;
@@ -50,7 +50,7 @@ class OAuthApi extends BaseApiWithErrors {
 
   async selectOrganization(organizationId: string) {
     return this.execute<SelectOAuthOrganizationRequest>({
-      requestFn: () => classroomio.oauth['organization-selection'].$post({ json: { organizationId } }),
+      requestFn: () => classroomhub.oauth['organization-selection'].$post({ json: { organizationId } }),
       logContext: 'selecting OAuth organization',
       onSuccess: () => {
         this.selectedOrganization =

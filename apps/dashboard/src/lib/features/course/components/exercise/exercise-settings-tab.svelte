@@ -37,7 +37,7 @@
   let loadedAssignments = $state<ExerciseAssignments | null>(null);
   let savedSettings = $state<{
     allowMultipleAttempts: boolean;
-    completionPolicy: 'submitted' | 'passed';
+    completionPolicy: 'none' | 'submitted' | 'passed';
     passThreshold: number;
     sectionDisplayMode: 'one_question' | 'all_questions' | 'learner_choice';
     slug?: string;
