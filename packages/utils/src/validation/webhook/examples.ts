@@ -876,6 +876,89 @@ export const WEBHOOK_EVENT_DATA_EXAMPLES: { [TEvent in TWebhookEventType]: TWebh
       student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
       landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
     }
+  },
+  'course.newsfeed.post.created': {
+    courseId: '000000c1-0000-4000-8000-0000000000c1',
+    feedId: '000000d4-0000-4000-8000-0000000000d4',
+    authorId: '000000b2-0000-4000-8000-0000000000b2',
+    course: {
+      id: '000000c1-0000-4000-8000-0000000000c1',
+      title: 'Intro to Data Science',
+      slug: 'intro-to-data-science',
+      type: 'SELF_PACED',
+      isPublished: true,
+      cost: 0,
+      currency: 'USD',
+      tags: ['data']
+    },
+    links: {
+      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+    }
+  },
+  'course.newsfeed.comment.created': {
+    courseId: '000000c1-0000-4000-8000-0000000000c1',
+    feedId: '000000d4-0000-4000-8000-0000000000d4',
+    authorId: '000000b1-0000-4000-8000-0000000000b1',
+    commentId: 42,
+    course: {
+      id: '000000c1-0000-4000-8000-0000000000c1',
+      title: 'Intro to Data Science',
+      slug: 'intro-to-data-science',
+      type: 'SELF_PACED',
+      isPublished: true,
+      cost: 0,
+      currency: 'USD',
+      tags: ['data']
+    },
+    links: {
+      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+    }
+  },
+  'community.question.created': {
+    courseId: '000000c1-0000-4000-8000-0000000000c1',
+    questionId: 17,
+    slug: 'how-do-i-submit-the-final-project',
+    authorProfileId: '000000b1-0000-4000-8000-0000000000b1',
+    course: {
+      id: '000000c1-0000-4000-8000-0000000000c1',
+      title: 'Intro to Data Science',
+      slug: 'intro-to-data-science',
+      type: 'SELF_PACED',
+      isPublished: true,
+      cost: 0,
+      currency: 'USD',
+      tags: ['data']
+    },
+    links: {
+      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+    }
+  },
+  'community.answer.created': {
+    courseId: '000000c1-0000-4000-8000-0000000000c1',
+    questionId: 17,
+    answerId: '000000d5-0000-4000-8000-0000000000d5',
+    authorProfileId: '000000b2-0000-4000-8000-0000000000b2',
+    course: {
+      id: '000000c1-0000-4000-8000-0000000000c1',
+      title: 'Intro to Data Science',
+      slug: 'intro-to-data-science',
+      type: 'SELF_PACED',
+      isPublished: true,
+      cost: 0,
+      currency: 'USD',
+      tags: ['data']
+    },
+    links: {
+      dashboard: 'https://app.classroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
+      student: 'https://acme.myclassroomio.com/courses/000000c1-0000-4000-8000-0000000000c1',
+      landing: 'https://acme.myclassroomio.com/course/intro-to-data-science'
+    }
   }
 };
 
