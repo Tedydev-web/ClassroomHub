@@ -49,7 +49,7 @@ const worker = new Worker(
             // Rounds completed keep the job id unique per slice; reusing an id
             // would make BullMQ silently drop the re-dispatch.
             attempt: result.rounds,
-            executionKey: randomUUID(),
+            executionKey: job.id ?? randomUUID(),
             priority
           });
 
