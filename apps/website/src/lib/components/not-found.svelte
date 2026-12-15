@@ -1,20 +1,13 @@
-<script>
+<script lang="ts">
   import { PRODUCT_URLS } from '@cio/utils/constants';
   import { goto } from '$app/navigation';
   import { Empty } from '@cio/ui/custom/empty';
-  import { MachineBrokenTrack, MachineRunnerBorder } from '@cio/ui/custom/animation';
+  import { MachineBrokenTrack, MachineRunnerBorder, type RunnerSnapshot } from '@cio/ui/custom/animation';
   import CtaButton from './ui/cta-button.svelte';
 
-  /**
-   * @typedef {Object} Props
-   * @property {boolean} [isOrg]
-   * @property {string} [className]
-   */
+  let { isOrg = false, className = '' }: { isOrg?: boolean; className?: string } = $props();
 
-  /** @type {Props} */
-  let { isOrg = false, className = '' } = $props();
-
-  let runnerState = $state({ status: 'idle', passed: 0, isNewRecord: false });
+  let runnerState = $state<RunnerSnapshot>({ status: 'idle', passed: 0, isNewRecord: false });
 
   const isPlaying = $derived(runnerState.status !== 'idle');
 
