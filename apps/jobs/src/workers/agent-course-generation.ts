@@ -1,5 +1,6 @@
 import './../bootstrap';
 
+import { randomUUID } from 'node:crypto';
 import { Worker } from 'bullmq';
 
 import { recordDeadLetterJob } from '@cio/db/queries';
@@ -48,6 +49,7 @@ const worker = new Worker(
             // Rounds completed keep the job id unique per slice; reusing an id
             // would make BullMQ silently drop the re-dispatch.
             attempt: result.rounds,
+            executionKey: randomUUID(),
             priority
           });
 
