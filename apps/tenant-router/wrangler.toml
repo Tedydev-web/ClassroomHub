@@ -1,5 +1,4 @@
 name = "classroom-tenant-router"
-account_id = "da02bc7e271f6874328a990774afac5e"
 main = "src/index.ts"
 compatibility_date = "2026-05-01"
 

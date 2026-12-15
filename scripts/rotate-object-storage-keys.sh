@@ -19,7 +19,7 @@ set -euo pipefail
 
 TOKEN_ID="${1:?token id — 32 hex characters, shown when the token is created}"
 TOKEN_FILE="${2:?path to a file containing the token value and nothing else}"
-ACCOUNT_ID="${R2_ACCOUNT_ID:-da02bc7e271f6874328a990774afac5e}"
+ACCOUNT_ID="${R2_ACCOUNT_ID:?set R2_ACCOUNT_ID to the Cloudflare account id that owns the buckets}"
 ENV_DIR="${HOST_ENV_DIR:-/home/tedydev/.config/classroomhub}"
 PROJECT="${COMPOSE_PROJECT:-zj19oe40izga1bnpymfz5z55}"
 REPO="${GH_REPO:-Tedydev-web/ClassroomHub}"
