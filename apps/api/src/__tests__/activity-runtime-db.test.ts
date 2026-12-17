@@ -15,6 +15,7 @@ import { attachScormPackage } from '@cio/core/services/activity/providers';
 import { createCoursesFromPackages } from '@cio/core/services/activity/courses';
 import { commitScormAttempt, getScormRuntimeState } from '@api/services/activity/runtime-scorm';
 import { ZScormCommit, ZScormSettings } from '@cio/utils/validation/activity/scorm';
+import { TENANT_ROOT_DOMAIN } from '@cio/utils/constants';
 import { AppError } from '@api/utils/errors';
 
 const hasDatabase = Boolean(
@@ -318,7 +319,7 @@ describe.skipIf(!hasDatabase)('scorm launch and run-time', () => {
       expect(state.parentOrigin.startsWith('http')).toBe(true);
       const parentOrigins = state.parentOrigins ?? [];
       expect(parentOrigins.length).toBeGreaterThanOrEqual(2);
-      expect(parentOrigins).toContain(`https://rt-${sfx}.myclassroomio.com`);
+      expect(parentOrigins).toContain(`https://rt-${sfx}.${TENANT_ROOT_DOMAIN}`);
       expect(parentOrigins).toContain(state.parentOrigin);
       for (const origin of parentOrigins) expect(origin.startsWith('http')).toBe(true);
     } finally {

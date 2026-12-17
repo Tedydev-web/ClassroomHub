@@ -115,34 +115,47 @@ describe.skipIf(!hasDatabase)('getCourseContentItems / getCourseContentStructure
       .returning();
     lessonOnlyExerciseId = lessonOnly.id;
 
-    await db.insert(schema.question).values([
-      { exerciseId: passedExerciseId, questionTypeId: 1, title: 'Q1', points: 5, order: 0 },
-      { exerciseId: passedExerciseId, questionTypeId: 1, title: 'Q2', points: 5, order: 1 },
-      { exerciseId: failedPassedExerciseId, questionTypeId: 1, title: 'Q1', points: 5, order: 0 },
-      { exerciseId: failedPassedExerciseId, questionTypeId: 1, title: 'Q2', points: 5, order: 1 }
-    ]);
+    const [passedQ1, passedQ2, failedQ1, failedQ2] = await db
+      .insert(schema.question)
+      .values([
+        { exerciseId: passedExerciseId, questionTypeId: 1, title: 'Q1', points: 5, order: 0 },
+        { exerciseId: passedExerciseId, questionTypeId: 1, title: 'Q2', points: 5, order: 1 },
+        { exerciseId: failedPassedExerciseId, questionTypeId: 1, title: 'Q1', points: 5, order: 0 },
+        { exerciseId: failedPassedExerciseId, questionTypeId: 1, title: 'Q2', points: 5, order: 1 }
+      ])
+      .returning({ id: schema.question.id });
 
     await db
       .insert(schema.lessonCompletion)
       .values({ lessonId: completedLessonId, profileId: userId, isComplete: true });
-    await db.insert(schema.submission).values([
-      { exerciseId: submittedExerciseId, courseId, submittedBy: memberId, statusId: 1 },
-      {
-        exerciseId: passedExerciseId,
-        courseId,
-        submittedBy: memberId,
-        statusId: 3,
-        gradingState: 'completed',
-        total: 8
-      },
-      {
-        exerciseId: failedPassedExerciseId,
-        courseId,
-        submittedBy: memberId,
-        statusId: 3,
-        gradingState: 'completed',
-        total: 5
-      }
+    const [, passedSubmission, failedSubmission] = await db
+      .insert(schema.submission)
+      .values([
+        { exerciseId: submittedExerciseId, courseId, submittedBy: memberId, statusId: 1 },
+        {
+          exerciseId: passedExerciseId,
+          courseId,
+          submittedBy: memberId,
+          statusId: 3,
+          gradingState: 'completed',
+          total: 8
+        },
+        {
+          exerciseId: failedPassedExerciseId,
+          courseId,
+          submittedBy: memberId,
+          statusId: 3,
+          gradingState: 'completed',
+          total: 5
+        }
+      ])
+      .returning({ id: schema.submission.id });
+
+    await db.insert(schema.questionAnswer).values([
+      { submissionId: passedSubmission.id, questionId: passedQ1.id, groupMemberId: memberId, answerData: null },
+      { submissionId: passedSubmission.id, questionId: passedQ2.id, groupMemberId: memberId, answerData: null },
+      { submissionId: failedSubmission.id, questionId: failedQ1.id, groupMemberId: memberId, answerData: null },
+      { submissionId: failedSubmission.id, questionId: failedQ2.id, groupMemberId: memberId, answerData: null }
     ]);
   });
 

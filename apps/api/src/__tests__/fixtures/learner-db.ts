@@ -172,11 +172,14 @@ export async function submit(
   tx: DbOrTxClient,
   submission: { exerciseId: string; groupMemberId: string; createdAt: string; updatedAt?: string },
   grading: { state: string; total: number } = { state: 'queued', total: 0 }
-) {
-  await tx.execute(sql`
+): Promise<string> {
+  const rows = await tx.execute(sql`
     INSERT INTO submission (exercise_id, submitted_by, grading_state, total, created_at, updated_at)
     VALUES (${submission.exerciseId}, ${submission.groupMemberId}, ${grading.state}, ${grading.total},
-      ${submission.createdAt}, ${submission.updatedAt ?? submission.createdAt})`);
+      ${submission.createdAt}, ${submission.updatedAt ?? submission.createdAt})
+    RETURNING id`);
+
+  return String(rows[0]!.id);
 }
 
 export async function insertPath(

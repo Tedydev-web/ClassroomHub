@@ -132,9 +132,11 @@ async function seedScenario(tx: DbOrTxClient) {
     UPDATE lesson SET call_url = 'https://meet.test/figma', lesson_at = now() + interval '7 days'
     WHERE id = ${courses.figma.lessonIds[3]}`);
   const figmaExercise = await insertExercise(tx, courses.figma.courseId, { name: 'passed', passThreshold: 70 });
-  await tx.execute(sql`
-    INSERT INTO question (title, exercise_id, question_type_id, points) VALUES ('Q', ${figmaExercise}, 1, 10)`);
-  await submit(
+  const figmaQuestions = await tx.execute(sql`
+    INSERT INTO question (title, exercise_id, question_type_id, points) VALUES ('Q', ${figmaExercise}, 1, 10)
+    RETURNING id`);
+  const figmaQuestionId = Number(figmaQuestions[0]!.id);
+  const passingFigmaSubmissionId = await submit(
     tx,
     {
       exerciseId: figmaExercise,
@@ -144,7 +146,7 @@ async function seedScenario(tx: DbOrTxClient) {
     },
     { state: 'completed', total: 8 }
   );
-  await submit(
+  const retryFigmaSubmissionId = await submit(
     tx,
     {
       exerciseId: figmaExercise,
@@ -154,6 +156,11 @@ async function seedScenario(tx: DbOrTxClient) {
     },
     { state: 'completed', total: 5 }
   );
+  await tx.execute(sql`
+    INSERT INTO question_answer (submission_id, question_id, group_member_id, answer_data)
+    VALUES
+      (${passingFigmaSubmissionId}, ${figmaQuestionId}, ${members.figma}, NULL),
+      (${retryFigmaSubmissionId}, ${figmaQuestionId}, ${members.figma}, NULL)`);
 
   // Live: an exercise submitted on 5 Sep, and a lesson toggled off on 6 Sep. Its next session is a week out.
   const liveExercise = await insertExercise(tx, courses.live.courseId);

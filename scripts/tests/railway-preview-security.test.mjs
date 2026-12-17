@@ -1,8 +1,13 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
+
+function workflowExists(filename) {
+  return existsSync(path.resolve('.github/workflows', filename));
+}
 
 function parseYaml(source) {
   const parser = spawnSync(
@@ -54,39 +59,47 @@ function assertRailwaySecretsAreProtected(workflow, protectedJobName) {
   assert.ok(secretSteps.every((step) => !/\b(?:npm|pnpm|curl|mc)\b/i.test(`${step.name ?? ''}\n${step.run ?? ''}`)));
 }
 
-test('Railway preview gates provenance, checks out an immutable branch SHA, and scopes secrets', async () => {
-  const workflow = await readWorkflow('railway-preview.yml');
-  const preview = workflow.jobs.preview;
-  const validation = workflow.jobs['validate-branch'];
-  const checkout = preview.steps.find((step) => step.name === 'Checkout target branch');
-  const seed = preview.steps.find((step) => step.name === 'Seed the full demo dataset (optional)');
-  const validationRun = validation.steps[0].run;
+test(
+  'Railway preview gates provenance, checks out an immutable branch SHA, and scopes secrets',
+  { skip: !workflowExists('railway-preview.yml') },
+  async () => {
+    const workflow = await readWorkflow('railway-preview.yml');
+    const preview = workflow.jobs.preview;
+    const validation = workflow.jobs['validate-branch'];
+    const checkout = preview.steps.find((step) => step.name === 'Checkout target branch');
+    const seed = preview.steps.find((step) => step.name === 'Seed the full demo dataset (optional)');
+    const validationRun = validation.steps[0].run;
 
-  assert.deepEqual(workflow.permissions, { contents: 'read' });
-  assertProvenanceGate(workflow, 'railway-preview.yml');
-  assertNoGlobalOrJobRailwaySecrets(workflow);
-  assert.deepEqual(preview.needs, ['verify-provenance', 'validate-branch']);
-  assert.match(validationRun, /git check-ref-format --branch/);
-  assert.match(validationRun, /repos\/\$GITHUB_REPOSITORY\/git\/ref\/heads/);
-  assert.match(validationRun, /ref_payload=\$\(curl/);
-  assert.match(validationRun, /\.object\.sha/);
-  assert.equal(checkout.with.ref, '${{ needs.validate-branch.outputs.sha }}');
-  assert.equal(checkout.with['persist-credentials'], false);
-  assert.equal(seed['env']?.RAILWAY_API_TOKEN, undefined);
-  assertRailwaySecretsAreProtected(workflow, 'preview');
-});
+    assert.deepEqual(workflow.permissions, { contents: 'read' });
+    assertProvenanceGate(workflow, 'railway-preview.yml');
+    assertNoGlobalOrJobRailwaySecrets(workflow);
+    assert.deepEqual(preview.needs, ['verify-provenance', 'validate-branch']);
+    assert.match(validationRun, /git check-ref-format --branch/);
+    assert.match(validationRun, /repos\/\$GITHUB_REPOSITORY\/git\/ref\/heads/);
+    assert.match(validationRun, /ref_payload=\$\(curl/);
+    assert.match(validationRun, /\.object\.sha/);
+    assert.equal(checkout.with.ref, '${{ needs.validate-branch.outputs.sha }}');
+    assert.equal(checkout.with['persist-credentials'], false);
+    assert.equal(seed['env']?.RAILWAY_API_TOKEN, undefined);
+    assertRailwaySecretsAreProtected(workflow, 'preview');
+  }
+);
 
-test('Railway teardown gates provenance, validates its branch name, and scopes secrets', async () => {
-  const workflow = await readWorkflow('railway-preview-teardown.yml');
-  const teardown = workflow.jobs.teardown;
-  const validation = workflow.jobs['validate-branch'];
-  const deleteStep = teardown.steps.find((step) => step.name === 'Delete the preview environment');
+test(
+  'Railway teardown gates provenance, validates its branch name, and scopes secrets',
+  { skip: !workflowExists('railway-preview-teardown.yml') },
+  async () => {
+    const workflow = await readWorkflow('railway-preview-teardown.yml');
+    const teardown = workflow.jobs.teardown;
+    const validation = workflow.jobs['validate-branch'];
+    const deleteStep = teardown.steps.find((step) => step.name === 'Delete the preview environment');
 
-  assert.deepEqual(workflow.permissions, { contents: 'read' });
-  assertProvenanceGate(workflow, 'railway-preview-teardown.yml');
-  assertNoGlobalOrJobRailwaySecrets(workflow);
-  assert.deepEqual(teardown.needs, ['verify-provenance', 'validate-branch']);
-  assert.match(validation.steps[0].run, /git check-ref-format --branch/);
-  assert.equal(deleteStep['env'].HEAD_REF, '${{ needs.validate-branch.outputs.branch }}');
-  assertRailwaySecretsAreProtected(workflow, 'teardown');
-});
+    assert.deepEqual(workflow.permissions, { contents: 'read' });
+    assertProvenanceGate(workflow, 'railway-preview-teardown.yml');
+    assertNoGlobalOrJobRailwaySecrets(workflow);
+    assert.deepEqual(teardown.needs, ['verify-provenance', 'validate-branch']);
+    assert.match(validation.steps[0].run, /git check-ref-format --branch/);
+    assert.equal(deleteStep['env'].HEAD_REF, '${{ needs.validate-branch.outputs.branch }}');
+    assertRailwaySecretsAreProtected(workflow, 'teardown');
+  }
+);

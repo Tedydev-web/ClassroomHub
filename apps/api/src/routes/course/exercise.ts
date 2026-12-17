@@ -400,15 +400,13 @@ export const exerciseRouter = new Hono()
         const data = c.req.valid('json');
         const automationKey = c.get('automationKey');
 
-        if (data.courseId !== courseId) {
-          throw new AppError('Course ID does not match the route', ErrorCodes.VALIDATION_ERROR, 400);
-        }
-
         if (automationKey?.type === 'mcp') {
           await assertMcpAutomationUsageAllowed(automationKey, 'create_course_exercise');
         }
 
-        const exercise = await createExerciseForCourseService(courseId, data, getEventSource(c));
+        await assertPlacementBelongsToCourse(courseId, data);
+
+        const exercise = await createExerciseForCourseService(courseId, { ...data, courseId }, getEventSource(c));
 
         if (automationKey?.type === 'mcp') {
           await recordMcpAutomationUsage(automationKey, 'create_course_exercise', {
