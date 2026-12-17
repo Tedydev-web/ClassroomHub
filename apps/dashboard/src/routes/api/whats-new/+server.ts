@@ -2,7 +2,8 @@ import { json } from '@sveltejs/kit';
 import { dev } from '$app/environment';
 import type { RequestEvent } from './$types';
 
-const WEBSITE_URL = dev ? 'http://localhost:5174' : 'https://classroomio.com';
+import { PRODUCT_URLS } from '@cio/utils/constants';
+const WEBSITE_URL = dev ? 'http://localhost:5174' : PRODUCT_URLS.marketing;
 const MAX_ENTRIES = 5;
 
 /**

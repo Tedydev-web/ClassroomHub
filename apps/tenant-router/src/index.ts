@@ -39,6 +39,15 @@
  */
 
 import { embedResponseHeaders, injectApiUrl, needsApiUrlInjection, resolveEmbedObjectKey } from './embed-assets';
+import {
+  contentDomainOf,
+  forwardActivityToApiUpstream,
+  handleActivityContentRequest,
+  hostnameFromHost,
+  isActivityContentPath,
+  isActivityPlayerOrRuntimePath,
+  isContentHost
+} from './activity-content';
 
 interface Env {
   DASHBOARD_UPSTREAM_HOST: string;
@@ -87,12 +96,18 @@ interface Env {
    */
   CF_ACCESS_CLIENT_ID?: string;
   CF_ACCESS_CLIENT_SECRET?: string;
+  /** HMAC-SHA256 secret shared with the API to sign activity content tokens. */
+  ACTIVITY_SIGNING_SECRET: string;
+  /** Registrable content domain (e.g. cio-content.example.com). */
+  SCORM_CONTENT_DOMAIN?: string;
   /** R2 bucket binding for the videos bucket (HLS manifests + segments + audio). */
   VIDEOS_BUCKET: R2Bucket;
   /** R2 bucket binding for static assets (embed scripts under `embeds/`). */
   ASSETS_BUCKET: R2Bucket;
   /** R2 bucket binding for user-uploaded images (avatars, logos, course covers). */
   MEDIA_BUCKET: R2Bucket;
+  /** R2 bucket binding for the private scorm bucket (extracted package files). */
+  SCORM_BUCKET: R2Bucket;
 }
 
 // PostHog first-party proxy: requests to /ingest/* are forwarded to PostHog EU.
@@ -352,6 +367,18 @@ async function handlePublicAssetRequest(request: Request, env: Env): Promise<Res
 }
 
 async function handleHlsRequest(request: Request, env: Env): Promise<Response> {
+  if (request.method === 'OPTIONS' && /^\/(proxy\/)?hls\/[^/]+\/t\/[^/]+\//.test(new URL(request.url).pathname)) {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization, Range',
+        'Access-Control-Max-Age': '600'
+      }
+    });
+  }
+
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response('Method Not Allowed', { status: 405 });
   }
@@ -363,16 +390,25 @@ async function handleHlsRequest(request: Request, env: Env): Promise<Response> {
   if (slash === -1) return new Response('Not Found', { status: 404 });
 
   const assetId = tail.slice(0, slash);
-  const relativePath = tail.slice(slash + 1);
+  let relativePath = tail.slice(slash + 1);
+  let pathToken: string | null = null;
+  if (relativePath.startsWith('t/')) {
+    const tokenEnd = relativePath.indexOf('/', 2);
+    if (tokenEnd !== -1) {
+      pathToken = relativePath.slice(2, tokenEnd);
+      relativePath = relativePath.slice(tokenEnd + 1);
+    }
+  }
   if (!assetId || !relativePath) return new Response('Not Found', { status: 404 });
   if (relativePath.includes('..')) return new Response('Bad Request', { status: 400 });
 
-  const token = readCookie(request.headers.get('cookie'), `${HLS_COOKIE_NAME}_${assetId}`);
-  if (!token) return new Response('Unauthorized', { status: 401 });
+  const errorHeaders: Record<string, string> = pathToken ? { 'Access-Control-Allow-Origin': '*' } : {};
+  const token = pathToken ?? readCookie(request.headers.get('cookie'), `${HLS_COOKIE_NAME}_${assetId}`);
+  if (!token) return new Response('Unauthorized', { status: 401, headers: errorHeaders });
 
   const verified = await verifyHlsToken(token, env.HLS_SIGNING_SECRET);
-  if (!verified) return new Response('Unauthorized', { status: 401 });
-  if (verified.assetId !== assetId) return new Response('Forbidden', { status: 403 });
+  if (!verified) return new Response('Unauthorized', { status: 401, headers: errorHeaders });
+  if (verified.assetId !== assetId) return new Response('Forbidden', { status: 403, headers: errorHeaders });
 
   const objectKey = `${assetId}/${relativePath}`;
   const object =
@@ -382,11 +418,18 @@ async function handleHlsRequest(request: Request, env: Env): Promise<Response> {
 
   const headers = new Headers();
   headers.set('Content-Type', contentTypeFor(relativePath));
+  if (pathToken) headers.set('Access-Control-Allow-Origin', '*');
   // Only `master.m3u8` is mutable — it gets patched when a p1080 rendition is
   // added later, so it stays short-lived. Variant/media playlists and segments
   // are write-once per assetId/path and never change, so cache them immutably.
-  const isMutableManifest = relativePath === 'master.m3u8';
-  headers.set('Cache-Control', isMutableManifest ? 'private, max-age=10' : 'private, max-age=31536000, immutable');
+  const isMutableManifest = relativePath.endsWith('master.m3u8');
+  if (pathToken) {
+    const remainingSeconds = Math.max(0, verified.expSeconds - Math.floor(Date.now() / 1000));
+    const maxAge = Math.min(remainingSeconds, isMutableManifest ? 10 : 31536000);
+    headers.set('Cache-Control', `private, max-age=${maxAge}`);
+  } else {
+    headers.set('Cache-Control', isMutableManifest ? 'private, max-age=10' : 'private, max-age=31536000, immutable');
+  }
   if ('writeHttpMetadata' in object) {
     object.writeHttpMetadata(headers);
   }
@@ -410,7 +453,7 @@ function isMcpHostPath(pathname: string): boolean {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     // Lowercased because a Host header preserves whatever case the client sent,
     // and every comparison below is against a lowercase host list.
@@ -462,6 +505,25 @@ export default {
         return Response.redirect(env.APEX_REDIRECT_TARGET, 301);
       }
       return handleEmbedAssetRequest(request, env);
+    }
+
+    const contentDomain = contentDomainOf(env);
+    const contentHostname = hostnameFromHost(originalHost);
+
+    if (isActivityContentPath(url.pathname)) {
+      if (!isContentHost(contentHostname, contentDomain)) {
+        return new Response('Not Found', { status: 404 });
+      }
+
+      return handleActivityContentRequest(request, env, Date.now(), ctx);
+    }
+
+    if (isContentHost(contentHostname, contentDomain)) {
+      if (isActivityPlayerOrRuntimePath(url.pathname)) {
+        return forwardActivityToApiUpstream(request, env, originalHost);
+      }
+
+      return new Response('Not Found', { status: 404 });
     }
 
     const isMcpHost = env.MCP_HOST ? hostSet(env.MCP_HOST).has(originalHost) : false;

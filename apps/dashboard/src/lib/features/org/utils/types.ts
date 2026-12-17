@@ -87,6 +87,17 @@ export type OrgPublicCoursesData = OrgPublicCoursesSuccess['data'];
 export type OrgPublicCourses = OrgPublicCoursesData['courses'];
 export type ReorderOrgCoursesRequest = (typeof classroomhub.organization.courses)['reorder']['$post'];
 export type ReorderOrgCoursesBody = InferRequestType<ReorderOrgCoursesRequest>;
+export type ReorderOrgLearningPathsRequest = (typeof classroomhub.organization)['learning-paths']['reorder']['$post'];
+
+// Org Public Learning Paths types
+export type GetOrgPublicLearningPathsRequest = (typeof classroomhub.organization)['learning-paths']['public']['$get'];
+export type OrgPublicLearningPathsResponse = InferResponseType<GetOrgPublicLearningPathsRequest> | null;
+export type OrgPublicLearningPathsSuccess = Extract<
+  InferResponseType<GetOrgPublicLearningPathsRequest>,
+  { success: true }
+>;
+export type OrgPublicLearningPathsData = OrgPublicLearningPathsSuccess['data'];
+export type OrgPublicLearningPaths = OrgPublicLearningPathsData['learningPaths'];
 
 // dashboard analytics types
 export type GetDashStatsRequest = typeof classroomhub.dash.stats.$get;

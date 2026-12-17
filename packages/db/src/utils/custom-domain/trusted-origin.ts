@@ -7,6 +7,7 @@ import {
 
 /** Lowercase hostnames with verified custom domains ( warmed at API boot + updated on domain routes ). */
 const verifiedCustomDomainHostnames = new Set<string>();
+let verifiedRegistryRevision = 0;
 
 const UNVERIFIED_HOSTNAME_TTL_MS = 60_000;
 const UNVERIFIED_HOSTNAME_MAX_ENTRIES = 1_000;
@@ -57,17 +58,24 @@ export function trustCustomDomainHostname(hostname: string): void {
   const normalized = hostname.trim().toLowerCase();
 
   if (normalized) {
+    verifiedRegistryRevision++;
     verifiedCustomDomainHostnames.add(normalized);
     unverifiedHostnameExpiries.delete(normalized);
   }
 }
 
 export function untrustCustomDomainHostname(hostname: string): void {
+  verifiedRegistryRevision++;
   verifiedCustomDomainHostnames.delete(hostname.trim().toLowerCase());
 }
 
 export async function preloadVerifiedCustomDomainOrigins(): Promise<void> {
+  const revision = verifiedRegistryRevision;
   const hostnames = await getVerifiedCustomDomainHostnames();
+
+  if (revision !== verifiedRegistryRevision) {
+    throw new Error('Verified custom domain origins changed during preload');
+  }
 
   verifiedCustomDomainHostnames.clear();
 

@@ -20,11 +20,12 @@ vi.mock('@cio/utils/plans', async () => {
 });
 
 import { PLANS } from '@cio/utils/plans';
+import { PRODUCT_URLS } from '@cio/utils/constants';
 import { GET } from './+server';
 
 const request = (interval?: string) =>
   GET({
-    url: new URL(`https://app.classroomio.com/api/polar/lock-in${interval ? `?interval=${interval}` : ''}`)
+    url: new URL(`https://app.classroomhub.com/api/polar/lock-in${interval ? `?interval=${interval}` : ''}`)
   } as Parameters<typeof GET>[0]);
 
 describe('GET /api/polar/lock-in', () => {
@@ -42,7 +43,7 @@ describe('GET /api/polar/lock-in', () => {
     expect(response.headers.get('location')).toBe('https://polar.sh/checkout/abc');
     expect(mocks.checkoutsCreate).toHaveBeenCalledWith({
       products: [PLANS.EARLY_ADOPTER.CTA.PRODUCT_ID],
-      successUrl: 'https://classroomio.com/early-adopter/thanks',
+      successUrl: `${PRODUCT_URLS.marketing}/early-adopter/thanks`,
       metadata: { kind: 'early_adopter_claim' }
     });
   });
@@ -60,7 +61,7 @@ describe('GET /api/polar/lock-in', () => {
 
     const response = await request('month');
 
-    expect(response.headers.get('location')).toBe('https://classroomio.com/pricing');
+    expect(response.headers.get('location')).toBe(`${PRODUCT_URLS.marketing}/pricing`);
     expect(mocks.checkoutsCreate).not.toHaveBeenCalled();
   });
 
@@ -69,7 +70,7 @@ describe('GET /api/polar/lock-in', () => {
 
     const response = await request('month');
 
-    expect(response.headers.get('location')).toBe('https://classroomio.com/pricing?checkout=unavailable');
+    expect(response.headers.get('location')).toBe(`${PRODUCT_URLS.marketing}/pricing?checkout=unavailable`);
     expect(mocks.checkoutsCreate).not.toHaveBeenCalled();
   });
 
@@ -78,6 +79,6 @@ describe('GET /api/polar/lock-in', () => {
 
     const response = await request('month');
 
-    expect(response.headers.get('location')).toBe('https://classroomio.com/pricing?checkout=unavailable');
+    expect(response.headers.get('location')).toBe(`${PRODUCT_URLS.marketing}/pricing?checkout=unavailable`);
   });
 });

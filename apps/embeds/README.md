@@ -14,7 +14,7 @@ CSS for the widget is injected when the main chunk runs.
 pnpm --filter @cio/embeds dev
 ```
 
-Open the dev harness at `http://localhost:5180` (see root `index.html`).
+Open the dev harness at `http://localhost:8011` (`pnpm --filter @cio/embeds dev` runs Vite on port `8011`; `vite.config.ts` falls back to `5180` when run without `--port`).
 
 ### Build
 
@@ -44,11 +44,11 @@ Set these locally (e.g. `.env` in `apps/embeds`, loaded by the upload script) or
 - `CLOUDFLARE_SECRET_ACCESS_KEY`
 - `CLOUDFLARE_ACCOUNT_ID`
 
-**CDN cache purge (optional):** R2 is only storage; if `assets.cdn.clsrio.com` (or your public host) is **proxied through Cloudflare**, edge cache can still serve old bytes after upload. The upload script can call Cloudflare’s **Purge Cache** API for every file URL it just published.
+**CDN cache purge (optional):** R2 is only storage; if `assets.classroom.io.vn` (or your public host) is **proxied through Cloudflare**, edge cache can still serve old bytes after upload. The upload script can call Cloudflare’s **Purge Cache** API for every file URL it just published.
 
 - `CLOUDFLARE_API_TOKEN` — API token with **Zone → Cache Purge → Purge** on the zone that serves the asset hostname (not the R2 S3 access key).
 - `CLOUDFLARE_ZONE_ID` — that zone’s ID (dashboard → site → Overview → API).
-- `EMBED_CDN_BASE_URL` — public origin for URLs to purge, default `/assets/assets` (no trailing slash). Override if your embeds are served under another host.
+- `EMBED_CDN_BASE_URL` — public origin for URLs to purge, default `https://embed.classroom.io.vn` (no trailing slash). Override if your embeds are served under another host.
 - `EMBED_SKIP_CDN_PURGE=1` — skip purge (e.g. local testing).
 
 If `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ZONE_ID` is missing, upload still succeeds and purge is skipped.
@@ -139,12 +139,14 @@ The course widget uses three different URL concerns:
 - production script URL: `https://embed.classroom.io.vn/course-widget`
 - production hosted iframe: `https://embed.classroom.io.vn/course-widget?key=<public-key>`
 - configured on the API side with `PUBLIC_EMBED_BASE_URL`
+- HTML lesson block pages allow scripts from this host and from `https://*.classroom.io.vn`, so a widget pasted into a lesson can load
 
 2. **Payload API host**
 
 - this is where the widget fetches `GET /widgets/:publicKey/payload`
 - production: tenant-router injects `window.CIO.apiBaseUrl` from its `API_URL` env when serving embed assets
 - local dev: `@cio/embeds` Vite injects the same global from `API_URL` (defaults to `http://localhost:8001`)
+- for widgets inside HTML lesson blocks, it must be a `https://*.classroom.io.vn` host or match the API's `PUBLIC_SERVER_URL`: those pages may fetch only from those, the latter under its `/widgets/` path
 
 3. **Course destination host**
 
@@ -159,7 +161,7 @@ Local development should not depend on deployed CDN assets.
 
 ### Expected local hosts
 
-- embed script host: `PUBLIC_EMBED_BASE_URL` on the API (falls back to `http://localhost:5180` in dev)
+- embed script host: `PUBLIC_EMBED_BASE_URL` on the API (defaults to `http://localhost:5180` in API local dev helpers; `pnpm --filter @cio/embeds dev` serves at `http://localhost:8011`)
 - payload API host: `API_URL` when running embeds dev or tenant-router (not included in customer copy-paste code)
 
 Generated snippet:
@@ -171,11 +173,11 @@ Generated snippet:
 
 ### Dev server path shape
 
-The embeds Vite dev server rewrites these stable production-style paths:
+The embeds Vite dev server serves clean widget paths and rewrites the built bundle paths during development:
 
+- `/course-widget` (and `/course-widget?key=...` for the hosted iframe)
+- `/question-type-picker`
 - `/embeds/question-type-picker/question-type-picker.js`
 - `/embeds/course-widget/course-widget.js`
 
-to the underlying source entry files during development.
-
-That means dashboard-generated widget embed snippets can use the same path shape in local development and production without requiring the CDN to exist first.
+That means dashboard-generated widget embed snippets (`<origin>/course-widget`) work in both local development (`http://localhost:8011/course-widget`) and production (`https://embed.classroom.io.vn/course-widget`) without requiring the CDN to exist first.

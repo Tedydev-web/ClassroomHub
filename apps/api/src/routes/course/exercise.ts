@@ -61,6 +61,8 @@ import {
   courseMemberOrGraderMiddleware
 } from '@api/middlewares/course-grader';
 import { courseMemberMiddleware } from '@api/middlewares/course-member';
+import { exerciseInCourseMiddleware } from '@api/middlewares/exercise-in-course';
+import { assertPlacementBelongsToCourse } from '@api/services/course/content-scope';
 import { courseMemberOrAutomationKeyMiddleware } from '@api/middlewares/course-member-or-automation-key';
 import { courseTeamMemberOrAutomationKeyMiddleware } from '@api/middlewares/course-team-member-or-automation-key';
 import { assertMcpAutomationUsageAllowed, recordMcpAutomationUsage } from '@api/services/organization/automation-usage';
@@ -110,6 +112,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId/submissions',
     authMiddleware,
     courseMemberOrGraderMiddleware,
+    exerciseInCourseMiddleware,
     zValidator('param', ZExerciseGetParam),
     async (c) => {
       try {
@@ -137,6 +140,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId/assignment',
     authMiddleware,
     courseTeamMemberMiddleware,
+    exerciseInCourseMiddleware,
     zValidator('param', ZExerciseGetParam),
     async (c) => {
       try {
@@ -154,6 +158,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId/assignment',
     authMiddleware,
     courseTeamMemberMiddleware,
+    exerciseInCourseMiddleware,
     zValidator('param', ZExerciseGetParam),
     zValidator('json', ZExerciseAssignmentUpdate),
     async (c) => {
@@ -170,7 +175,7 @@ export const exerciseRouter = new Hono()
       }
     }
   )
-  .post('/:exerciseId/notify', authMiddleware, courseTeamMemberMiddleware, async (c) => {
+  .post('/:exerciseId/notify', authMiddleware, courseTeamMemberMiddleware, exerciseInCourseMiddleware, async (c) => {
     try {
       const courseId = c.req.param('courseId')!;
       const exerciseId = c.req.param('exerciseId')!;
@@ -181,21 +186,28 @@ export const exerciseRouter = new Hono()
       return handleError(c, error, 'Failed to notify students');
     }
   })
-  .get('/:exerciseId/notify/:jobId', authMiddleware, courseTeamMemberMiddleware, async (c) => {
-    try {
-      const jobId = c.req.param('jobId')!;
-      const pollCount = Number.parseInt(c.req.query('pollCount') ?? '0', 10) || 0;
+  .get(
+    '/:exerciseId/notify/:jobId',
+    authMiddleware,
+    courseTeamMemberMiddleware,
+    exerciseInCourseMiddleware,
+    async (c) => {
+      try {
+        const jobId = c.req.param('jobId')!;
+        const pollCount = Number.parseInt(c.req.query('pollCount') ?? '0', 10) || 0;
 
-      const envelope = await getNotifyCourseExerciseStatusService(jobId, pollCount);
-      return c.json({ success: true, data: envelope }, 200);
-    } catch (error) {
-      return handleError(c, error, 'Failed to fetch notification status');
+        const envelope = await getNotifyCourseExerciseStatusService(jobId, pollCount);
+        return c.json({ success: true, data: envelope }, 200);
+      } catch (error) {
+        return handleError(c, error, 'Failed to fetch notification status');
+      }
     }
-  })
+  )
   .post(
     '/:exerciseId/assessment-item',
     authMiddleware,
     courseTeamMemberMiddleware,
+    exerciseInCourseMiddleware,
     zValidator('param', ZExerciseGetParam),
     zValidator('json', ZAssessmentItemCreate),
     async (c) => {
@@ -221,6 +233,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId/question/:questionId/assessment-item',
     authMiddleware,
     courseTeamMemberMiddleware,
+    exerciseInCourseMiddleware,
     zValidator('param', ZAssessmentItemQuestionParam),
     zValidator('json', ZAssessmentItemPublish),
     async (c) => {
@@ -247,6 +260,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId/question/:questionId/assessment-item',
     authMiddleware,
     courseMemberMiddleware,
+    exerciseInCourseMiddleware,
     zValidator('param', ZAssessmentItemQuestionParam),
     async (c) => {
       try {
@@ -277,6 +291,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId',
     authOrAutomationKeyMiddleware,
     courseMemberGraderOrAutomationKeyMiddleware(['course:exercise:read']),
+    exerciseInCourseMiddleware,
     zValidator('param', ZExerciseGetParam),
     async (c) => {
       try {
@@ -322,6 +337,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId/question/:questionId/file-upload/init',
     authMiddleware,
     courseMemberMiddleware,
+    exerciseInCourseMiddleware,
     zValidator('param', ZExerciseFileUploadParam),
     zValidator('json', ZExerciseFileUploadInit),
     async (c) => {
@@ -349,6 +365,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId/question/:questionId/file-upload/complete',
     authMiddleware,
     courseMemberMiddleware,
+    exerciseInCourseMiddleware,
     zValidator('param', ZExerciseFileUploadParam),
     zValidator('json', ZExerciseFileUploadComplete),
     async (c) => {
@@ -379,8 +396,8 @@ export const exerciseRouter = new Hono()
     zValidator('json', ZExerciseCreate),
     async (c) => {
       try {
-        const data = c.req.valid('json');
         const courseId = c.req.param('courseId')!;
+        const data = c.req.valid('json');
         const automationKey = c.get('automationKey');
 
         if (data.courseId !== courseId) {
@@ -426,6 +443,8 @@ export const exerciseRouter = new Hono()
           await assertMcpAutomationUsageAllowed(automationKey, 'create_course_exercise_from_template');
         }
 
+        await assertPlacementBelongsToCourse(courseId, { lessonId, sectionId });
+
         // Fetch template from database
         const template = await fetchTemplateById(templateId);
         if (!template) {
@@ -463,6 +482,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId',
     authOrAutomationKeyMiddleware,
     courseTeamMemberOrAutomationKeyMiddleware(['course:exercise:write']),
+    exerciseInCourseMiddleware,
     zValidator('param', ZExerciseGetParam),
     zValidator('json', ZExerciseUpdate),
     async (c) => {
@@ -477,20 +497,7 @@ export const exerciseRouter = new Hono()
           await assertMcpAutomationUsageAllowed(automationKey, 'update_course_exercise');
         }
 
-        if (!automationKey && user && data.isUnlocked !== undefined) {
-          const isAuthorized = await isCourseTeamMemberOrOrgAdmin(courseId, user.id);
-
-          if (!isAuthorized) {
-            return c.json(
-              {
-                success: false,
-                error: 'Unauthorized',
-                code: ErrorCodes.UNAUTHORIZED
-              },
-              403
-            );
-          }
-        }
+        await assertPlacementBelongsToCourse(courseId, data);
 
         const viewerProfileId = automationKey ? undefined : user?.id;
         const exercise = await updateExerciseForCourseService(
@@ -515,6 +522,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId',
     authMiddleware,
     courseTeamMemberMiddleware,
+    exerciseInCourseMiddleware,
     zValidator('param', ZExerciseGetParam),
     async (c) => {
       try {
@@ -533,6 +541,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId/submission',
     authMiddleware,
     courseMemberMiddleware,
+    exerciseInCourseMiddleware,
     zValidator('param', ZExerciseGetParam),
     zValidator('json', ZExerciseSubmissionCreate),
     async (c) => {
@@ -573,6 +582,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId/question/:questionId/video-recording/upload/init',
     authMiddleware,
     courseMemberMiddleware,
+    exerciseInCourseMiddleware,
     zValidator('param', ZExerciseVideoRecordingParam),
     zValidator('json', ZExerciseVideoRecordingUploadInit),
     async (c) => {
@@ -601,6 +611,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId/question/:questionId/video-recording/upload/complete',
     authMiddleware,
     courseMemberMiddleware,
+    exerciseInCourseMiddleware,
     zValidator('param', ZExerciseVideoRecordingParam),
     zValidator('json', ZExerciseVideoRecordingUploadComplete),
     async (c) => {
@@ -629,6 +640,7 @@ export const exerciseRouter = new Hono()
     '/:exerciseId/submission/:submissionId/question/:questionId/video-recording/playback',
     authMiddleware,
     courseMemberOrGraderMiddleware,
+    exerciseInCourseMiddleware,
     zValidator('param', ZExerciseVideoRecordingPlaybackParam),
     async (c) => {
       try {

@@ -47,6 +47,8 @@ import { isCourseTeamMemberOrOrgAdmin } from '@cio/db/queries/group';
 import { getCourseSectionById, touchCourseUpdatedAt } from '@cio/db/queries/course';
 import { resolveItemSlug } from '../course/slug';
 import { claimItemOrder } from '../course/root-order';
+import { ContentType } from '@cio/utils/constants';
+import { assertCourseAcceptsContent } from '../course/content';
 import { guardNonAutoGradableQuestionsForCourseType } from '../course/public-course-guard';
 import { applyAssessmentItemMutationsForExercise, type AssessmentItemMutationResult } from './assessment-item';
 
@@ -568,6 +570,7 @@ async function createExerciseWithClient(
     questionTypeIds: questions.map((question) => question.questionTypeId),
     dbClient: txClient
   });
+  await assertCourseAcceptsContent(sanitizedData.courseId, ContentType.Exercise);
 
   const slug = await resolveItemSlug({
     courseId: sanitizedData.courseId,

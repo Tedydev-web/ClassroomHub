@@ -32,15 +32,6 @@
   interface Props {
     video: LessonVideo;
     onRemove?: () => void;
-    /** Receives the asset the thumbnail belongs to, which can differ from `video` once the video is replaced. */
-    onThumbnailSaved?: (thumbnailUrl: string, sourceAssetId: string) => void;
-    /**
-     * Receives the asset the metadata belongs to, which can differ from `video` once the video is replaced.
-     *
-     * `markDirty: false` for metadata read back from the server rather than produced by an action
-     * the author took. Opening this menu refreshes it, and counting that as an edit put the
-     * unsaved-changes dialog in front of a teacher who had only looked at a menu.
-     */
     onHlsMetadataUpdated?: (
       metadata: Record<string, unknown>,
       sourceAssetId: string,
@@ -51,14 +42,7 @@
     menuPlacement?: 'inline' | 'corner';
   }
 
-  let {
-    video,
-    onRemove,
-    onThumbnailSaved,
-    onHlsMetadataUpdated,
-    onTranscribingChange,
-    menuPlacement = 'inline'
-  }: Props = $props();
+  let { video, onRemove, onHlsMetadataUpdated, onTranscribingChange, menuPlacement = 'inline' }: Props = $props();
 
   let manageThumbsOpen = $state(false);
   let manageThumbsAsset = $state<OrganizationAsset | null>(null);
@@ -305,8 +289,6 @@
   async function saveEditedAsset(fields: TAssetUpdate) {
     if (!editAsset) return;
 
-    const previousThumbnailUrl = editAsset.thumbnailUrl;
-
     isSavingAsset = true;
     try {
       const updated = await mediaApi.updateAsset(editAsset.id, fields);
@@ -316,10 +298,6 @@
       editAsset = updated;
       editOpen = false;
       snackbar.success('snackbar.media_manager.update_success');
-
-      if (updated.thumbnailUrl && updated.thumbnailUrl !== previousThumbnailUrl) {
-        onThumbnailSaved?.(updated.thumbnailUrl, updated.id);
-      }
     } finally {
       isSavingAsset = false;
     }
@@ -327,9 +305,7 @@
 
   function handleThumbnailSaved(asset: OrganizationAsset) {
     manageThumbsAsset = asset;
-    if (asset.thumbnailUrl) {
-      onThumbnailSaved?.(asset.thumbnailUrl, asset.id);
-    }
+    libraryAssetCache.set(asset);
   }
 
   function handleGenerate1080Click() {

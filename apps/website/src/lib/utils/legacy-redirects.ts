@@ -33,6 +33,11 @@ const EXACT_REDIRECTS: Record<string, string> = {
   '/privacy-policy': '/privacy',
   '/tools': '/',
   '/tools/stopwatch': '/',
+  '/pricing;': '/pricing',
+  '/bootcamps': '/',
+  '/contact': '/',
+  '/mcp': '/ai-agents',
+  '/developers': '/automation',
   '/get-started/create-first-course': '/help/get-started/create-first-course',
   '/get-started/signup': '/help/get-started/signup',
   '/quickstart/signup': '/help/get-started/signup',
@@ -41,13 +46,12 @@ const EXACT_REDIRECTS: Record<string, string> = {
 };
 
 const PREFIX_REDIRECTS: Array<[prefix: string, target: string]> = [
-  ['/public-api/', 'https://api.classroom.io.vn/public-api/']
+  ['/public-api/', 'https://api.classroom.io.vn/public-api/'],
+  ['/developers/', '/automation'],
+  ['/self-hosted/', '/'],
+  ['/contributor-guides/', '/']
 ];
 
-/**
- * Resolves an old or misdirected apex path to its current location.
- * @returns the redirect target, or null when the path has no legacy mapping.
- */
 export function resolveLegacyRedirect(pathname: string): string | null {
   const exactTarget = EXACT_REDIRECTS[pathname];
   if (exactTarget) return exactTarget;
@@ -57,7 +61,7 @@ export function resolveLegacyRedirect(pathname: string): string | null {
   if (articleTarget) return articleTarget;
 
   for (const [prefix, target] of PREFIX_REDIRECTS) {
-    if (pathname.startsWith(prefix)) return target + pathname.slice(prefix.length);
+    if (pathname.startsWith(prefix)) return target + (target.endsWith('/') ? pathname.slice(prefix.length) : '');
   }
 
   return null;

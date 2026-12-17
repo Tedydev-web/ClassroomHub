@@ -14,8 +14,8 @@ export default defineConfig({
       { find: '$lib', replacement: path.resolve(__dirname, 'src/lib') },
       { find: '$features', replacement: path.resolve(__dirname, 'src/lib/features') },
       { find: '$mail', replacement: path.resolve(__dirname, 'src/mail') },
-      // Workspace packages normally resolve to their built dist. The UI package
-      // has no TypeScript build, so unit tests address the source barrel directly.
+      { find: '$app/state', replacement: path.resolve(__dirname, 'src/test/app-state.ts') },
+      { find: /^@cio\/ui$/, replacement: path.resolve(__dirname, '../../packages/ui/src') },
       { find: '@cio/ui/tools', replacement: path.resolve(__dirname, '../../packages/ui/src/tools/index.ts') },
       {
         find: /^@cio\/ui\/hooks\/(.*)$/,
@@ -36,18 +36,35 @@ export default defineConfig({
         find: '@cio/ui/custom/ai-client-badge/ai-client',
         replacement: path.resolve(__dirname, '../../packages/ui/src/custom/ai-client-badge/ai-client.ts')
       },
-      // Icon packages are Svelte source, which this node-environment runner
-      // cannot compile. The logic suites only need them to resolve, never to
-      // render, so both icon sources point at one inert stub rather than
-      // dragging a component compiler into a plain logic suite.
       {
         find: /^(@cio\/ui\/custom\/moving-icons|@lucide\/svelte\/icons\/.+)$/,
         replacement: path.resolve(__dirname, 'src/lib/test-support/moving-icons-stub.ts')
       },
-      // SvelteKit virtual module; only exists inside a SvelteKit build.
+      {
+        find: /^@cio\/ui\/(.*)$/,
+        replacement: `${path.resolve(__dirname, '../../packages/ui/src')}/$1`
+      },
+      {
+        find: /^@cio\/question-types$/,
+        replacement: path.resolve(__dirname, '../../packages/question-types/src/index.ts')
+      },
+      {
+        find: /^@cio\/question-types\/(.*)$/,
+        replacement: `${path.resolve(__dirname, '../../packages/question-types/src')}/$1`
+      },
       {
         find: '$env/dynamic/public',
         replacement: path.resolve(__dirname, 'src/lib/test-support/env-dynamic-public-stub.ts')
+      },
+      { find: /^@cio\/utils$/, replacement: path.resolve(__dirname, '../../packages/utils/src/index.ts') },
+      { find: /^@cio\/utils\/(.*)$/, replacement: `${path.resolve(__dirname, '../../packages/utils/src')}/$1` },
+      {
+        find: /^@cio\/certificates$/,
+        replacement: path.resolve(__dirname, '../../packages/certificates/src/index.ts')
+      },
+      {
+        find: /^@cio\/certificates\/(.*)$/,
+        replacement: `${path.resolve(__dirname, '../../packages/certificates/src')}/$1`
       }
     ]
   },

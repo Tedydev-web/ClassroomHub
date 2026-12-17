@@ -30,6 +30,14 @@ bucket_name = "assets"
 binding = "MEDIA_BUCKET"
 bucket_name = "media"
 
+[[r2_buckets]]
+binding = "SCORM_BUCKET"
+bucket_name = "scorm"
+
+# ACTIVITY_SIGNING_SECRET is set via `wrangler secret put ACTIVITY_SIGNING_SECRET` —
+# never commit it. The same value must be set as ACTIVITY_SIGNING_SECRET on the
+# API so content tokens minted by the API verify on the Worker.
+
 [observability]
 enabled = true
 
@@ -98,6 +106,10 @@ bucket_name = "assets"
 [[env.production.r2_buckets]]
 binding = "MEDIA_BUCKET"
 bucket_name = "media"
+
+[[env.production.r2_buckets]]
+binding = "SCORM_BUCKET"
+bucket_name = "scorm"
 
 [[env.production.services]]
 binding = "MARKETING"

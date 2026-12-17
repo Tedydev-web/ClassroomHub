@@ -7,6 +7,7 @@ import {
   GoalIcon,
   HomeIcon,
   LandingPageIcon,
+  PathIcon,
   PeopleIcon,
   SettingsIcon,
   SetupIcon,
@@ -173,6 +174,16 @@ export const baseNavConfig: NavItemConfig[] = [
   },
   {
     group: 'content',
+    titleKey: 'org_navigation.learning_paths',
+    featureKey: 'learning_paths',
+    path: '/paths',
+    icon: PathIcon,
+    countKey: 'learningPaths',
+    isNew: true,
+    matchPattern: '^/org/[^/]+/paths(/.*)?$'
+  },
+  {
+    group: 'content',
     titleKey: 'org_navigation.cohorts',
     featureKey: 'cohorts',
     countKey: 'cohorts',
@@ -231,6 +242,7 @@ export const baseNavConfig: NavItemConfig[] = [
     path: '/audience',
     icon: PeopleIcon,
     upgradeResource: 'students',
+    countKey: 'audience',
     matchPattern: '^/org/[^/]+/audience(/.*)?$' // Matches nested routes
   },
   {

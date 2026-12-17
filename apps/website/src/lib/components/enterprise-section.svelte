@@ -32,7 +32,7 @@
     {
       icon: '🔑',
       title: 'SSO / OIDC',
-      description: 'Single sign-on with your identity provider. SAML and OIDC supported.'
+      description: 'Single sign-on with your identity provider. OIDC supported (Okta, Google Workspace, and Auth0).'
     },
     {
       icon: '🛡️',

@@ -1,3 +1,4 @@
+import { PRODUCT_URLS } from '@cio/utils/constants';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$app/environment', () => ({ dev: false }));
@@ -17,7 +18,7 @@ describe('GET /api/whats-new', () => {
     const response = await request(fetchFn as unknown as typeof fetch);
 
     expect(await response.json()).toEqual({ entries: [{ id: 'a' }, { id: 'b' }] });
-    expect(fetchFn).toHaveBeenCalledWith('https://classroomio.com/api/changelog?limit=5');
+    expect(fetchFn).toHaveBeenCalledWith(`${PRODUCT_URLS.marketing}/api/changelog?limit=5`);
   });
 
   it('returns an empty list when the site responds with an error', async () => {

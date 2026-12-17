@@ -4,7 +4,8 @@ import { dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
 import type { RequestEvent } from './$types';
 
-const MARKETING_SITE_URL = dev ? 'http://localhost:5174' : 'https://classroomio.com';
+import { PRODUCT_URLS } from '@cio/utils/constants';
+const MARKETING_SITE_URL = dev ? 'http://localhost:5174' : PRODUCT_URLS.marketing;
 
 function redirectToPricing(reason?: 'unavailable') {
   const pricingUrl = new URL('/pricing', MARKETING_SITE_URL);

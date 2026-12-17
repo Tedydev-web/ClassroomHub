@@ -37,13 +37,16 @@ const saasDefaults = {
     'https://youtube.com',
     'https://google.com',
     'https://apis.google.com',
-    'https://accounts.google.com'
+    'https://accounts.google.com',
+    // Zapier Workflow Element on the Zaps page: its loader and lazy chunks.
+    'https://cdn.zapier.com'
   ],
   styleSrc: [
     'https://cdn.plyr.io',
     'https://unpkg.com/katex@0.12.0/dist/katex.min.css',
     `${ownHosts.assets}/eqneditor_1.css`,
-    'https://fonts.googleapis.com'
+    'https://fonts.googleapis.com',
+    'https://cdn.zapier.com'
   ],
   connectSrc: [
     ownHosts.tenants,
@@ -62,8 +65,9 @@ const saasDefaults = {
     'https://www.googleapis.com',
     'https://*.vimeo.com',
     'https://vimeo.com',
-    'https://*.vimeocdn.com'
-    // Sentry origins are appended only when this deployment configures a DSN.
+    'https://*.vimeocdn.com',
+    'https://zapier.com',
+    'https://api.zapier.com'
   ],
   frameSrc: [
     'https://www.youtube.com',
@@ -103,7 +107,9 @@ const saasDefaults = {
     'https://slideshare.net',
     'https://www.beautiful.ai',
     'https://beautiful.ai',
-    'https://widget.userjot.com'
+    'https://widget.userjot.com',
+    // Zapier Workflow Element: its sign-in, Zap manager and Zap editor iframes.
+    'https://zapier.com'
   ],
   fontSrc: ['https://fonts.gstatic.com', 'https://cdn.plyr.io'],
   mediaSrc: ['https:']

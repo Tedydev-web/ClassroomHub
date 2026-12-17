@@ -36,12 +36,15 @@ import {
 import type { LessonBlock } from '@cio/core/services/block/block-view';
 import { AppError, ErrorCodes } from '@api/utils/errors';
 import { assertAutomationActor, assertCourseTeamAccess, assertLessonInCourse } from '../shared';
+import { toHtmlBlockData } from './html-block-settings';
+import { withBlockPlaybackUrls } from './playback';
 import { resolveLessonVideos } from './videos';
 
 export function toPublicLessonBlock(block: LessonBlock) {
   const { key: _storageKey, ...data } = block.data as Record<string, unknown> & { key?: string };
+  const content = block.type === 'note' ? { contents: block.contents } : data;
 
-  return { ...block, data };
+  return { ...block, data: content };
 }
 
 function assertSingleAnchor(anchor: { beforePlacementId?: string; afterPlacementId?: string }) {
@@ -98,12 +101,20 @@ async function withHtmlPageCleanup<T>(orgId: string, assetId: string, write: () 
   }
 }
 
-async function storeHtmlBlockData(orgId: string, actorId: string, page: TPublicApiHtmlPage) {
-  const stored = await createHtmlPage({ organizationId: orgId, profileId: actorId, name: page.name, html: page.html });
-  const width = page.width === undefined ? {} : { width: page.width };
-  const height = page.height === undefined ? {} : { height: page.height };
+async function storeHtmlBlockData(
+  orgId: string,
+  actorId: string,
+  request: TPublicApiHtmlPage,
+  current?: Parameters<typeof toHtmlBlockData>[2]
+) {
+  const page = await createHtmlPage({
+    organizationId: orgId,
+    profileId: actorId,
+    name: request.name,
+    html: request.html
+  });
 
-  return { ...stored, ...width, ...height };
+  return toHtmlBlockData(page, request, current);
 }
 
 type TAuthoredBlockInputs = Partial<Record<TPublicApiAuthoredBlockType, Record<string, unknown>>>;
@@ -148,7 +159,9 @@ export async function listPublicApiLessonBlocksService(
   await assertCourseTeamAccess(orgId, actorId, params.courseId);
   await assertLessonInCourse(params.courseId, params.lessonId);
 
-  return (await getLessonBlocks(params.lessonId)).map(toPublicLessonBlock);
+  const blocks = await Promise.all((await getLessonBlocks(params.lessonId)).map(withBlockPlaybackUrls));
+
+  return blocks.map(toPublicLessonBlock);
 }
 
 export async function createPublicApiLessonBlockService(
@@ -292,9 +305,7 @@ async function resolveUpdatedBlockData(
 
   if (payload.html) {
     assertBlockType(target, 'html');
-    const data = await storeHtmlBlockData(orgId, actor, payload.html);
-
-    return { width: target.data.width, height: target.data.height, ...data };
+    return storeHtmlBlockData(orgId, actor, payload.html, target.data);
   }
 
   const authoredType = PUBLIC_API_AUTHORED_BLOCK_TYPES.find((type) => payload[type] !== undefined)!;

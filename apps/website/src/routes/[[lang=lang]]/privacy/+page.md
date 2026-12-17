@@ -113,6 +113,7 @@ We use third-party tools and subprocessors to operate our services and store or 
 - AI model, transcription, and content-processing providers
 - **PostHog** (product analytics on our marketing site and in our applications, and session replay in our applications; form inputs are masked)
 - **Umami** (privacy-focused website analytics on our marketing site)
+- **Zapier** (connects ClassroomHub to other apps for organizations that set up Zaps; when an organization admin opens the Zaps page in our dashboard, we share their name and email with Zapier so it can offer to create a Zapier account for them, which Zapier creates only if they accept its terms; the Zaps page also loads Zapier's embedded component, which connects to Zapier and is covered by Zapier's privacy policy)
 
 This list may change as we update our vendors; material changes will be reflected in this Policy when practical.
 
@@ -232,4 +233,4 @@ Or reach us through the contact channels published in the footer of this website
 
 We will answer a request about your Personal Data within 30 days, as required by Decree 13/2023/ND-CP.
 
-**Last updated:** September 8, 2026
+**Last updated:** December 9, 2026

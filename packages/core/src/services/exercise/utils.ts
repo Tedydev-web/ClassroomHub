@@ -382,7 +382,8 @@ function diffOption(
 
 /**
  * Computes diff between current exercise state and incoming update data
- * Returns only the changes that need to be applied
+ * Returns only the changes that need to be applied; question and option ids that are not part of the current
+ * exercise are never deleted or updated.
  */
 /**
  * `deletableQuestionIds` is every question id owned by the exercise being
@@ -455,6 +456,8 @@ export function computeExerciseDiff(
 
         optionDeletes.push(incomingOpt.id);
         processedIncomingOptionIds.add(incomingOpt.id);
+      } else if (incomingOpt.deletedAt) {
+        continue;
       } else if (incomingOpt.id) {
         processedIncomingOptionIds.add(incomingOpt.id);
 

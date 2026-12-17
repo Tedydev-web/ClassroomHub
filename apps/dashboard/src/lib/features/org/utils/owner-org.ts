@@ -20,7 +20,7 @@ export function switchToOwnerOrg(
   if (!ownerOrg) return;
 
   if (ownerOrg.siteName) {
-    localStorage.setItem('classroomio_org_sitename', ownerOrg.siteName);
+    localStorage.setItem('classroomhub_org_sitename', ownerOrg.siteName);
   }
 
   currentOrg.set(mergeAccountOrgFromServer(ownerOrg));

@@ -17,7 +17,12 @@ function listFiles(directory: string): string[] {
 
 const staticRoutePaths = listFiles(routesRoot)
   .filter((file) => file.endsWith(`${sep}+page.svelte`))
-  .map((file) => relative(routesRoot, file).split(sep).slice(0, -1))
+  .map((file) =>
+    relative(routesRoot, file)
+      .split(sep)
+      .slice(0, -1)
+      .filter((segment) => segment !== '[[lang=lang]]')
+  )
   .filter((segments) => !segments.some((segment) => segment.startsWith('[')))
   .map((segments) => `/${segments.filter((segment) => !segment.startsWith('(')).join('/')}`);
 

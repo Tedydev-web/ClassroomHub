@@ -8,6 +8,7 @@
   import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
   import { OPERATOR_EMAIL, PRODUCT_NAME } from '@cio/utils/constants';
 
+  const brandName = $derived($page.data.org?.name || PRODUCT_NAME);
   let type = $derived($page.url.searchParams.get('error') || 'unknown');
 
   let { message, title } = $derived.by(() => {
@@ -48,7 +49,7 @@
 </script>
 
 <svelte:head>
-  <title>Email Verification Error - {PRODUCT_NAME}</title>
+  <title>Email Verification Error - {brandName}</title>
   <meta name="description" content="There was an issue verifying your email address." />
 </svelte:head>
 

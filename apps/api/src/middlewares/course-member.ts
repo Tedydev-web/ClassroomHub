@@ -1,30 +1,34 @@
 import { Context, Next } from 'hono';
 
-import { ErrorCodes } from '@api/utils/errors';
+import { type ApiErrorResponse, ErrorCodes, handleError } from '@api/utils/errors';
 import { invalidIdResponse } from '@api/utils/id-validation';
 import { isValidUuid } from '@cio/utils/validation';
-import { canProfileOpenCourse } from '@api/services/course/access';
+import { assertEnrolledStudentCourseAccess, canProfileOpenCourse } from '@api/services/course/access';
 
 /**
- * Middleware to check if the authenticated user is a member of a course's group
+ * Middleware to check if the authenticated user is a member of a course's group, and that a student
+ * can see the course: not unpublished, and not reached only through unpublished learning paths
+ * (`assertEnrolledStudentCourseAccess`, 404 otherwise).
  * Requires authMiddleware to be applied first
  * Extracts courseId from request params, query, or body
  */
-export const courseMemberMiddleware = async (c: Context, next: Next) => {
+export const courseMemberMiddleware = async (c: Context, next: Next): Promise<void | ApiErrorResponse> => {
   try {
-    const user = c.get('user');
+    const user = c.get('user') as { id: string } | undefined;
+
     if (!user) {
       return c.json(
         {
           success: false,
           error: 'Unauthorized',
-          code: 'UNAUTHORIZED'
+          code: ErrorCodes.UNAUTHORIZED
         },
         401
       );
     }
 
     const courseId = c.req.param('courseId') || c.req.query('courseId');
+
     if (!courseId) {
       return c.json(
         {
@@ -42,6 +46,8 @@ export const courseMemberMiddleware = async (c: Context, next: Next) => {
 
     const isAllowed = await canProfileOpenCourse(courseId, user.id);
     if (isAllowed) {
+      await assertEnrolledStudentCourseAccess({ courseId, profileId: user.id });
+
       return next();
     }
 
@@ -54,14 +60,6 @@ export const courseMemberMiddleware = async (c: Context, next: Next) => {
       403
     );
   } catch (error) {
-    console.error('Error in courseMemberMiddleware:', error);
-    return c.json(
-      {
-        success: false,
-        error: 'Failed to verify course membership',
-        code: 'COURSE_MEMBER_CHECK_FAILED'
-      },
-      500
-    );
+    return handleError(c, error, 'Failed to verify course membership', 'COURSE_MEMBER_CHECK_FAILED');
   }
 };

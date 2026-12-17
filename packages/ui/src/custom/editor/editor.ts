@@ -18,7 +18,7 @@ import { SmartPaste, type SmartPasteOptions } from './extensions/smart-paste/sma
 import { SingleLine, SingleLineDocument } from './extensions/single-line/single-line';
 import { getEditorVariant, type EditorVariant } from './variants';
 
-import AutoJoiner from 'tiptap-extension-auto-joiner';
+import { AutoJoiner } from './extensions/auto-joiner';
 import 'katex/dist/katex.min.css';
 import { InlineMathReplacer } from './extensions/InlineMathReplacer';
 

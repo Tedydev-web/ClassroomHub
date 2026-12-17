@@ -1,6 +1,7 @@
 import { ContentType } from '@cio/utils/constants';
 import { getReleasedRecordingUrl } from '@cio/utils/functions/live-session';
 import { getCourseOutline } from '@cio/utils/functions/course-content';
+import type { ProgressionLockReason } from '@cio/utils/functions/course-progression';
 import type { CourseContentItemRow } from '@cio/db/queries/course';
 
 export const DEFAULT_CONTENT_GROUPING = true;
@@ -24,11 +25,21 @@ export type CourseContentItem = {
   documentsCount: number | null;
   questionCount: number | null;
   dueBy: string | null;
+  slug: string | null;
+  activityKind: string | null;
+  activityStatus: string | null;
+  modules?: ActivityModuleSummary[] | null;
   accessible?: boolean;
-  lockReason?: 'teacher_locked' | 'progression_blocked' | null;
+  lockReason?: ProgressionLockReason | null;
   completionPolicy?: string | null;
   videoWatchThreshold?: number | null;
   passThreshold?: number | null;
+};
+
+export type ActivityModuleSummary = {
+  identifier: string;
+  title: string;
+  position: number;
 };
 
 export type CourseContentSection = {
@@ -50,11 +61,8 @@ const CONTENT_TYPE_PRIORITY: Record<ContentType, number> = {
   [ContentType.Section]: -1,
   [ContentType.Lesson]: 0,
   [ContentType.Exercise]: 1,
-  // Exams are not course content and never reach this sort — they are delivered by their
-  // own link, from a container that belongs to no course. The entry exists because the map
-  // must cover the type, and it sorts last so that a future item that did arrive here would
-  // land after the content rather than in the middle of it.
-  [ContentType.Exam]: 2
+  [ContentType.Exam]: 2,
+  [ContentType.Activity]: 3
 };
 
 function sortContentItems(items: CourseContentItem[]): CourseContentItem[] {
@@ -98,7 +106,11 @@ function mapCourseContentItems(rows: CourseContentItemRow[]): CourseContentItem[
     videosCount: row.videosCount ?? null,
     documentsCount: row.documentsCount ?? null,
     questionCount: row.questionCount ?? null,
-    dueBy: row.dueBy ?? null
+    dueBy: row.dueBy ?? null,
+    slug: row.slug ?? null,
+    activityKind: row.activityKind ?? null,
+    activityStatus: row.activityStatus ?? null,
+    modules: null
   }));
 }
 

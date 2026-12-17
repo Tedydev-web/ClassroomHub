@@ -33,7 +33,7 @@ Everything in v1 stays as it is. Read the v1 PRD for the full detail. In short:
 * Settings in a right-side slider
 * Video, Note (with callout styles), Slides, Document and Image blocks and their Add / Change flows
 * "Ask AI" drafting a Note block (in v2 the assistant can also write the five new blocks; see AI assistant)
-* Autosave, the scroll-position dots, and the mobile layout
+* Autosave, the scroll-position dashes, and the mobile layout
 
 v2 only **adds** to these. No v1 behaviour is removed or reworded.
 
@@ -125,7 +125,7 @@ A row of named tabs. Each tab has a short note and can show one image or one vid
 * **Rename.** Click the active tab's name and type. The pill grows to fit.
 * **Add tab.** An "Add tab" button at the end of the row adds a tab named "New tab", opens it, and selects its name so the admin can type over it.
 * **Remove tab.** An X on the active tab removes it and its content. After removing, the first remaining tab opens.
-* **Tabs position.** A small control above the row sets the tab row to **left, centre or right**. The default is centre. The control itself stays centred; only the tab row moves.
+* **Tabs position.** A small control above the row sets the tab row to **left, centre or right**. The default for a new Tabs block is left. The control itself stays centred; only the tab row moves.
 * **Tab note.** Each tab starts with a short editable note (for example "A quick overview of what this section covers."). Placeholder: "Write a note for this tab…".
 * **Tab media.** Under the note, a tab with no media shows two buttons: **Add image** and **Add video**. Each opens the same picker as the Image and Video blocks. From a tab, the video picker says it fills that tab and accepts one video; pasting several links shows an error. The chosen image or video shows in the tab, with that block's own controls (Change image and image settings, or the video card's Change video), and a **Remove image** / **Remove video** button that brings the two buttons back. A tab holds one item: Change image or Change video replaces it.
 
@@ -190,7 +190,7 @@ A walkthrough in steps. The learner sees one step at a time, with a progress ste
 ### In Edit
 
 * **Step heading and body.** Click the heading or body text of the current step and type.
-* **Stepper.** A row of numbered circles joined by lines, one per step, each labelled with the step's heading. Clicking a step shows it. Steps before the current one show a tick. The label updates as the admin types the heading. An empty heading shows "Untitled step".
+* **Stepper.** A row of numbered circles joined by lines, one per step, each labelled with the step's heading. The open step's label shows in full and the others up to two lines; in a block narrower than 560px the labels are replaced by "Step N of M". Clicking a step shows it. Steps before the current one show a tick. The label updates as the admin types the heading. An empty heading shows "Untitled step".
 * **Image (optional).** The media button in the toolbar adds one image to the **current step**. The image shows beside the text. A small X on the image removes it.
 * **Delete this step.** A trash button in the toolbar deletes the current step.
 * **Add step.** An "Add step" button under the block adds a step ("New step", "Describe this step.") and shows it.
@@ -315,7 +315,7 @@ The AI assistant can create and edit all five new blocks, the same way it writes
 - [ ] The admin can rename a tab by clicking its name.
 - [ ] "Add tab" adds "New tab", opens it, and selects its name for typing.
 - [ ] Removing a tab removes its content and opens the first remaining tab; the last tab cannot be removed.
-- [ ] The admin can set the tab row to left, centre or right; centre is the default.
+- [ ] The admin can set the tab row to left, centre or right; left is the default for a new Tabs block.
 - [ ] Each tab has an editable note.
 - [ ] A tab without media shows "Add image" and "Add video", which open the Image and Video pickers. The video picker accepts a single video.
 - [ ] A tab holds one image or video; Change image / Change video replaces it, and "Remove image" / "Remove video" clears it.

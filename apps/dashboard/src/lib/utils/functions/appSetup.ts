@@ -15,24 +15,23 @@ function setupTracking(user?: PosthogBootstrapUser) {
   initUmami();
 }
 
-export function setupAnalytics(user?: PosthogBootstrapUser) {
+export function setupAnalytics(user?: PosthogBootstrapUser, isOrgSite = false) {
   if (isSelfOwnedDeployment) return;
 
-  initUserJot();
+  initUserJot(isOrgSite);
   setupTracking(user);
 }
 
-/** Checks if this is cloud deployment and initializes analytics */
-export function setupCloudAnalytics(user?: PosthogBootstrapUser) {
+export function setupCloudAnalytics(user?: PosthogBootstrapUser, isOrgSite = false) {
   if (PUBLIC_IS_SELFHOSTED !== 'true' && !isSelfOwnedDeployment) {
-    setupAnalytics(user);
+    setupAnalytics(user, isOrgSite);
   }
 }
 
-export function setupAnalyticsBasedOnLicense(user?: PosthogBootstrapUser) {
+export function setupAnalyticsBasedOnLicense(user?: PosthogBootstrapUser, isOrgSite = false) {
   if (isSelfOwnedDeployment) return;
 
-  initUserJot();
+  initUserJot(isOrgSite);
 
   if (licenseApi.hasAccess('no-tracking')) {
     return;

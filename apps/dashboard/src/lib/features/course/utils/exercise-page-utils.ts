@@ -20,6 +20,7 @@ import { UNTITLED_EXERCISE_SECTION_TITLE } from './exercise-section-utils';
 import { exerciseApi } from '$features/course/api';
 import { normalizeQuestionOrder } from '$features/course/components/exercise/order-utils';
 import { get, writable } from 'svelte/store';
+import { snapshotState } from '$lib/utils/functions/snapshot.svelte';
 import { hasQuestionnaireChanges, mergeExerciseStates } from './exercise-state-merge';
 
 export interface ExerciseRemoteUpdateNotice {
@@ -35,10 +36,6 @@ const serverExerciseStates = new Map<string, QuestionnaireState>();
 
 export const exerciseRemoteUpdateNotice = writable<ExerciseRemoteUpdateNotice | null>(null);
 
-function snapshotQuestionnaireState(state: QuestionnaireState) {
-  return structuredClone(state);
-}
-
 function getStableUntitledSectionId(exerciseId: string) {
   const leadingNibble = Number.parseInt(exerciseId[0] ?? '', 16);
   if (Number.isNaN(leadingNibble)) return exerciseId;
@@ -46,7 +43,8 @@ function getStableUntitledSectionId(exerciseId: string) {
   return `${((leadingNibble + 8) % 16).toString(16)}${exerciseId.slice(1)}`;
 }
 
-function toQuestionnaireState(exercise: Exercise): QuestionnaireState {
+function toQuestionnaireState(fetchedExercise: Exercise): QuestionnaireState {
+  const exercise = snapshotState(fetchedExercise);
   let questions: Question[] = [];
 
   const sections: ExerciseSectionState[] = Array.isArray(exercise.sections)
@@ -185,7 +183,7 @@ export function hydrateExercisePageData(exercise: Exercise, exerciseId: string) 
 
   clearQuestionnaireValidation();
   questionnaire.set(nextState);
-  serverExerciseStates.set(exerciseId, snapshotQuestionnaireState(nextState));
+  serverExerciseStates.set(exerciseId, snapshotState(nextState));
   exerciseRemoteUpdateNotice.set(null);
 
   questionnaireMetaData.update((metadata) => ({ ...metadata, exerciseId }));
@@ -202,7 +200,7 @@ export function reconcileExercisePageData(exercise: Exercise, exerciseId: string
   }
 
   const localMerge = mergeExerciseStates(baseState, localState, remoteState, 'local');
-  serverExerciseStates.set(exerciseId, snapshotQuestionnaireState(remoteState));
+  serverExerciseStates.set(exerciseId, snapshotState(remoteState));
 
   if (!localMerge.hadRemoteChanges) return;
 
@@ -216,10 +214,10 @@ export function reconcileExercisePageData(exercise: Exercise, exerciseId: string
   questionnaire.set(localMerge.state);
 
   exerciseRemoteUpdateNotice.set({
-    baseState: snapshotQuestionnaireState(baseState),
+    baseState: snapshotState(baseState),
     conflictCount: localMerge.conflictCount,
     exerciseId,
-    remoteState: snapshotQuestionnaireState(remoteState),
+    remoteState: snapshotState(remoteState),
     source: 'remote',
     type: localMerge.conflictCount > 0 ? 'conflict' : 'merged'
   });
@@ -257,7 +255,7 @@ export function hasUnsavedExerciseState(exerciseId: string, state: Questionnaire
 export function getExerciseServerState(exerciseId: string) {
   const state = serverExerciseStates.get(exerciseId);
 
-  return state ? snapshotQuestionnaireState(state) : null;
+  return state ? snapshotState(state) : null;
 }
 
 export async function refreshExercisePageData(courseId: string, exerciseId: string) {

@@ -22,6 +22,7 @@ export const ORG_FEATURE_KEYS = [
   'stats',
   'setup',
   'courses',
+  'learning_paths',
   'cohorts',
   'media',
   'scorm',
@@ -50,6 +51,7 @@ export const ORG_FEATURE_LABELS: Record<OrgFeatureKey, string> = {
   stats: 'Stats (Analytics & Compliance)',
   setup: 'Setup',
   courses: 'Courses',
+  learning_paths: 'Learning Paths',
   cohorts: 'Cohorts',
   media: 'Media',
   scorm: 'SCORM',
@@ -66,7 +68,7 @@ export const ORG_FEATURE_LABELS: Record<OrgFeatureKey, string> = {
 /** Groups the keys the way the sidebar groups them, for a readable admin table. */
 export const ORG_FEATURE_GROUPS: Array<{ label: string; keys: OrgFeatureKey[] }> = [
   { label: 'Home', keys: ['dashboard', 'stats', 'setup'] },
-  { label: 'Content', keys: ['courses', 'cohorts', 'media', 'scorm', 'tags', 'widgets'] },
+  { label: 'Content', keys: ['courses', 'learning_paths', 'cohorts', 'media', 'scorm', 'tags', 'widgets'] },
   { label: 'People', keys: ['community', 'audience'] },
   { label: 'Automation', keys: ['mcp', 'api', 'zapier', 'webhooks'] }
 ];

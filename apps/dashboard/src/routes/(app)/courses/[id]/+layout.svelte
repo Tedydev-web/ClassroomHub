@@ -1,23 +1,23 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { goto } from '$app/navigation';
+  import { onDestroy, onMount, untrack } from 'svelte';
+  import { browser } from '$app/environment';
+  import { afterNavigate, goto } from '$app/navigation';
   import * as Sidebar from '@cio/ui/base/sidebar';
-  import TriangleAlertIcon from '@lucide/svelte/icons/triangle-alert';
-  import { fly } from 'svelte/transition';
-  import { cubicOut } from 'svelte/easing';
-  import { MOTION_DURATION, motionDuration } from '$lib/utils/motion';
-  import { Empty } from '@cio/ui/custom/empty';
   import * as Block from '@cio/ui/custom/block';
+  import { Empty } from '@cio/ui/custom/empty';
   import { CourseSidebar } from '$features/course/components/sidebar';
   import { CourseHeader } from '$features/course/components';
   import type { Course } from '$features/course/types';
-  import * as Dialog from '@cio/ui/base/dialog';
   import { Button } from '@cio/ui/base/button';
-  import { Confetti } from '$features/ui';
+  import { Confetti, NotPermittedModal } from '$features/ui';
   import { courseApi } from '$features/course/api';
+  import { rateLimitedUntil } from '$lib/utils/services/api/rate-limit';
+  import { courseOriginStore } from '$features/course/store/course-origin.svelte';
   import { switchToOwnerOrg } from '$features/org/utils/owner-org';
   import ContentCreateModal from '$features/course/components/content/content-create-modal.svelte';
   import CourseCompletionModal from '$features/course/components/certificate/course-completion-modal.svelte';
+  import CopyCourseModal from '$features/course/components/copy-course-modal.svelte';
+  import StudentContentLockedNotice from '$features/course/components/student-content-locked-notice.svelte';
   import { aiAssistantPanelDefinition, ContentAskAiBar, AI_ASSISTANT_PANEL_ID } from '$features/ai-assistant';
   import {
     getContentAskAiBarWidthClass,
@@ -74,34 +74,25 @@
   let hasLoadedSidebarOpen = $state(false);
   let sidebarProviderElement = $state<HTMLDivElement | null>(null);
 
+  let appliedServerCourse: Course | undefined;
+
   $effect(() => {
     const profileId = $profile.id;
+    const serverCourse = data.course;
     if (!courseId || !profileId) return;
-    if (loadedCourseId === courseId) return;
 
-    if (data.course) {
-      courseApi.setCourse(data.course, profileId);
+    if (serverCourse?.id === courseId && serverCourse !== appliedServerCourse) {
+      appliedServerCourse = serverCourse;
+      untrack(() => courseApi.setCourse(serverCourse, profileId));
       return;
     }
 
-    // `ensureCourse` resolves to null when the fetch fails and leaves the store empty,
-    // which is indistinguishable from "still loading" — so the shell has to record the
-    // failure itself or it spins forever.
-    courseLoadFailed = false;
-    void courseApi.ensureCourse(courseId, profileId).then((course) => {
-      courseLoadFailed = !course;
+    if (loadedCourseId === courseId) return;
+
+    untrack(() => {
+      void courseApi.ensureCourse(courseId, profileId);
     });
   });
-
-  let courseLoadFailed = $state(false);
-
-  async function retryCourseLoad() {
-    if (!courseId || !$profile.id) return;
-
-    courseLoadFailed = false;
-    const course = await courseApi.refreshCourse(courseId, $profile.id);
-    courseLoadFailed = !course;
-  }
 
   $effect(() => {
     if (!courseId || loadedCourseId !== courseId) return;
@@ -111,6 +102,14 @@
 
   const isCourseReady = $derived(loadedCourseId === courseId && !!courseApi.group.id);
 
+  afterNavigate(({ from }) => {
+    courseOriginStore.record(courseId, from?.url ?? null);
+  });
+
+  onDestroy(() => {
+    if (browser) courseOriginStore.clear();
+  });
+
   const user: CourseMember | undefined = $derived(
     courseApi.group.people.find((person) => person.profileId === $profile.id)
   );
@@ -118,47 +117,62 @@
 
   const serverAuthorizedCourse = $derived(data.course?.id === courseId);
 
-  const isPermitted = $derived.by(() => {
-    if (!isCourseReady) return false;
+  const isForbidden = $derived.by(() => {
+    if (courseApi.isForbidden) return true;
+    if (!isCourseReady || !canCheck) return false;
 
-    if (!canCheck) return true;
+    if ($isOrgAdmin === null) return false;
 
-    if ($isOrgAdmin === null) return true;
+    if ($isOrgAdmin || user) return false;
 
-    if ($isOrgAdmin || user) return true;
-
-    return serverAuthorizedCourse;
+    return !serverAuthorizedCourse;
   });
+
+  // Fall back to the `/org/*` placeholder only while the org is still loading; the org layout
+  // swaps `*` for the current siteName once it resolves.
+  const forbiddenHref = $derived.by(() => {
+    if ($isCourseLearnerView) return '/lms/mylearning';
+
+    const siteName = $currentOrg.siteName;
+
+    return siteName ? `/org/${siteName}` : '/org/*';
+  });
+
+  function handleRetryCourse() {
+    void courseApi.refreshCourse(courseId, $profile.id);
+  }
+
+  function handleForbiddenGo() {
+    goto(forbiddenHref);
+  }
 
   const isExercisePage = $derived(!!data.exerciseId);
 
   const lessonId = $derived(page.params.lessonId as string | undefined);
   const exerciseId = $derived((page.params.exerciseId as string | undefined) ?? data.exerciseId);
-  const isLessonOrExercisePage = $derived(Boolean(lessonId || exerciseId));
-  const isLessonEditMode = $derived(page.url.searchParams.get('mode') === 'edit');
+  const activityId = $derived(page.params.activityId as string | undefined);
+  const isContentPage = $derived(Boolean(lessonId || exerciseId || activityId));
+  const isEditMode = $derived(page.url.searchParams.get('mode') === 'edit');
 
-  const contentAskAiWidthClass = $derived(getContentAskAiBarWidthClass({ lessonId, isLessonEditMode }));
+  const contentAskAiWidthClass = $derived(getContentAskAiBarWidthClass({ lessonId, activityId, isEditMode }));
 
   const isContentLockedForStudent = $derived(
     isCourseContentLockedForStudent(
       courseApi.course,
-      lessonId ?? exerciseId,
-      lessonId ? ContentType.Lesson : exerciseId ? ContentType.Exercise : null
+      lessonId ?? exerciseId ?? activityId,
+      lessonId ? ContentType.Lesson : exerciseId ? ContentType.Exercise : activityId ? ContentType.Activity : null
     )
   );
 
-  /**
-   * The bar is fixed to the bottom of the viewport, where a narrow screen already
-   * spends its height on the question itself and on the pager controls it would
-   * cover. The header's assistant button opens the same panel, so the shortcut is
-   * dropped there rather than stacked on top of the exam.
-   */
   const belowSplitLayout = new IsMobile(SPLIT_LAYOUT_BREAKPOINT);
-  const isEditingLesson = $derived(currentPath.includes('/lessons/') && isLessonEditMode);
+  const isEditingLesson = $derived(currentPath.includes('/lessons/') && isEditMode);
+  const isCoursePagePathLocked = $derived(
+    $isCourseLearnerView && !isContentPage && Boolean(courseApi.course?.pathLock)
+  );
 
   const showContentAskAiBar = $derived(
     isCourseReady &&
-      isLessonOrExercisePage &&
+      isContentPage &&
       IS_AI_ENABLED &&
       !belowSplitLayout.current &&
       !($isCourseLearnerView && isContentLockedForStudent) &&
@@ -171,7 +185,7 @@
     isCourseMobileBottomNavVisible({
       isCourseLearnerView: $isCourseLearnerView,
       isMobile: isMobileStore.current,
-      isLessonOrExercisePage,
+      isContentPage,
       courseProgress
     })
   );
@@ -251,30 +265,12 @@
   <title>{courseApi.course?.title || 'ClassroomHub Course'}</title>
 </svelte:head>
 
-{#if isCourseReady}
-  <Dialog.Root open={!isPermitted}>
-    <Dialog.Content class="ui:sm:max-w-sm">
-      <Dialog.Header>
-        <Dialog.Title>{$t('course.not_permitted.header')}</Dialog.Title>
-      </Dialog.Header>
-      <div>
-        <p class="text-md text-center dark:text-white">
-          {$t('course.not_permitted.body')}
-        </p>
-
-        <div class="mt-5 flex justify-center">
-          <Button
-            onclick={() => {
-              goto('/org/*');
-            }}
-          >
-            {$t('course.not_permitted.button')}
-          </Button>
-        </div>
-      </div>
-    </Dialog.Content>
-  </Dialog.Root>
-{/if}
+<NotPermittedModal
+  open={isForbidden}
+  entityType="course"
+  buttonText={$isCourseLearnerView ? $t('common.back_to_my_learning') : $t('course.not_permitted.button')}
+  onAction={handleForbiddenGo}
+/>
 
 <Sidebar.Provider
   bind:open={sidebarOpen}
@@ -295,24 +291,40 @@
     <CourseHeader />
     <ContentCreateModal />
     <CourseCompletionModal />
+    <CopyCourseModal />
 
-    {#if courseLoadFailed}
-      <!-- Deliberately the fast token rather than base: the teacher is already waiting on a
-           request that failed, and an error has no business sauntering in. -->
-      <div
-        class="mx-auto flex h-[calc(100vh-56px)] w-full items-center justify-center"
-        in:fly={{ y: 4, duration: motionDuration(MOTION_DURATION.fast), easing: cubicOut }}
-      >
+    {#if isForbidden}
+      <div class="mx-auto flex h-[calc(100vh-56px)] w-full items-center justify-center p-6">
+        <Empty title={$t('course.not_permitted.header')} description={$t('course.not_permitted.body')} variant="page">
+          <div class="mt-4 flex justify-center">
+            <Button onclick={handleForbiddenGo} variant="outline">
+              {$isCourseLearnerView ? $t('common.back_to_my_learning') : $t('course.not_permitted.button')}
+            </Button>
+          </div>
+        </Empty>
+      </div>
+    {:else if courseApi.isNotFound}
+      <div class="mx-auto flex h-[calc(100vh-56px)] w-full items-center justify-center p-6">
+        <Empty title={$t('course.not_found.header')} description={$t('course.not_found.body')} variant="page">
+          <div class="mt-4 flex justify-center">
+            <Button onclick={handleForbiddenGo} variant="outline">
+              {$isCourseLearnerView ? $t('common.back_to_my_learning') : $t('course.not_permitted.button')}
+            </Button>
+          </div>
+        </Empty>
+      </div>
+    {:else if courseApi.loadError && !isCourseReady}
+      <div class="mx-auto flex h-[calc(100vh-56px)] w-full items-center justify-center p-6">
         <Empty
-          title={$t('course.shell.load_failed_title')}
-          description={$t('course.shell.load_failed_description')}
-          icon={TriangleAlertIcon}
-          iconClass="h-8 w-8"
+          title={$t('course.load_failed.header')}
+          description={$rateLimitedUntil ? $t('course.load_failed.rate_limited_body') : $t('course.load_failed.body')}
           variant="page"
         >
-          {#snippet children()}
-            <Button onclick={retryCourseLoad}>{$t('course.shell.retry')}</Button>
-          {/snippet}
+          <div class="mt-4 flex justify-center">
+            <Button onclick={handleRetryCourse} variant="outline" disabled={!!$rateLimitedUntil}>
+              {$t('course.load_failed.retry')}
+            </Button>
+          </div>
         </Empty>
       </div>
     {:else if !isCourseReady}
@@ -322,6 +334,10 @@
           title={$t('common.loading_states.opening_course.title')}
           caption={$t('common.loading_states.opening_course.caption')}
         />
+      </div>
+    {:else if isCoursePagePathLocked}
+      <div class="mx-auto w-full max-w-3xl px-4 py-10">
+        <StudentContentLockedNotice reason="path_locked" />
       </div>
     {:else}
       {#if isExercisePage}

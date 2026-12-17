@@ -17,6 +17,7 @@ const mocks = vi.hoisted(() => ({
   createQuestions: vi.fn(),
   deleteAssetUsagesByTargetSlots: vi.fn(),
   getActiveAssetBySourceUrl: vi.fn(),
+  getActivitiesByCourseId: vi.fn(),
   getAssetsByIds: vi.fn(),
   getCourseById: vi.fn(),
   getCourseOrganizationId: vi.fn(),
@@ -97,6 +98,7 @@ describe('cloneCourse archived/internal question hardening', () => {
     mocks.getLessonLanguagesByLessonIds.mockResolvedValue([]);
     mocks.getExerciseSectionsByExerciseIds.mockResolvedValue([]);
     mocks.getOptionsByQuestionIds.mockResolvedValue([]);
+    mocks.getActivitiesByCourseId.mockResolvedValue([]);
     mocks.getAssetsByIds.mockResolvedValue([]);
     mocks.createGroup.mockResolvedValue([{ id: 'group-b', organizationId: 'org-a' }]);
     mocks.createCourse.mockResolvedValue([{ id: 'course-b' }]);

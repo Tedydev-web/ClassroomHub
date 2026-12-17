@@ -3,16 +3,14 @@ import { Hono } from '@api/utils/hono';
 import { authMiddleware } from '@api/middlewares/auth';
 import { orgMemberMiddleware } from '@api/middlewares/org-member';
 import { orgAdminMiddleware } from '@api/middlewares/org-admin';
-import { authOrApiKeyMiddleware } from '@api/middlewares/auth-or-api-key';
 import { b64EnvelopeRewrite } from '@api/middlewares/b64-envelope';
+import { agentCreditsPurchaseRouter } from '@api/routes/agent/credits-purchase';
 import { handleError, AppError } from '@api/utils/errors';
 import { MAX_AGENT_DOCUMENT_SIZE } from '@api/constants/upload';
 import { zValidator } from '@hono/zod-validator';
 import { streamText, stepCountIs, convertToModelMessages } from 'ai';
 import {
   ZAgentChatBody,
-  ZAgentCreditPurchase,
-  ZAgentCreditsBody,
   ZAgentGenerateCourseTitleBody,
   ZAgentGenerateTextBody,
   ZAgentStatusQuery,
@@ -22,7 +20,6 @@ import {
   ZTutorUsageUserParam
 } from '@cio/utils/validation/agent';
 import {
-  addCredits,
   enforceTokenBalance,
   getDetailedUsage,
   getPurchasedSummary,
@@ -42,7 +39,6 @@ import {
 import { assertStudentExerciseAccess, buildStudentAgentTools } from '@api/services/agent/student-tools';
 import { getStudentSubmissionReview } from '@api/services/submission/student-submission';
 import { parseAndStoreDocument } from '@cio/core/services/agent/document';
-import { recordCreditPurchase } from '@api/services/agent/credit-purchase';
 import { generateCourseMeta } from '@api/services/agent/title-generation';
 import { resolveUtilityProviderConfig } from '@api/services/agent/utility-provider';
 import { generateFieldText } from '@api/services/agent/text-generation';
@@ -86,12 +82,16 @@ import {
   getLatestImplementationPlan,
   loadDocumentsMeta,
   loadDocumentsText,
+  verifyActivityBelongsToCourse,
   verifyExerciseBelongsToCourse,
   verifyLessonBelongsToCourse
 } from '@cio/core/services/agent/chat-context';
+import { getActivityCourseBinding } from '@cio/db/queries/agent/chat-resource';
 import { buildAgentTools, filterToolsForChatMode } from '@cio/core/services/agent/chat-tools';
 import { buildModelContextMessages } from '@cio/core/services/agent/model-context';
 import { summarizeConversation } from '@cio/core/services/agent/summarize';
+import { assertEnrolledStudentContentAccess, assertProfileCanOpenCourse } from '@api/services/course/access';
+import { ContentType } from '@cio/utils/constants';
 import { agentHistoryRouter } from './history';
 import { agentRunsRouter } from './runs';
 
@@ -230,7 +230,7 @@ const agentCoreRouter = new Hono()
       return handleError(c, error, 'Failed to upload document');
     }
   })
-  .get('/usage/purchased', authMiddleware, orgMemberMiddleware, async (c) => {
+  .get('/usage/purchased', authMiddleware, orgAdminMiddleware, async (c) => {
     try {
       const orgId = c.req.header('cio-org-id')!;
       const data = await getPurchasedSummary(orgId);
@@ -240,7 +240,7 @@ const agentCoreRouter = new Hono()
       return handleError(c, error, 'Failed to fetch purchased summary');
     }
   })
-  .get('/usage/leaderboard', authMiddleware, orgMemberMiddleware, async (c) => {
+  .get('/usage/leaderboard', authMiddleware, orgAdminMiddleware, async (c) => {
     try {
       const orgId = c.req.header('cio-org-id')!;
       const data = await getTeamLeaderboard(orgId);
@@ -321,29 +321,6 @@ const agentCoreRouter = new Hono()
       }
     }
   )
-  .post('/credits', authMiddleware, orgAdminMiddleware, zValidator('json', ZAgentCreditsBody), async (c) => {
-    try {
-      const orgId = c.req.header('cio-org-id')!;
-      const { amount } = c.req.valid('json');
-
-      await addCredits(orgId, amount);
-      const balance = await getTokenBalance(orgId);
-
-      return c.json({ success: true, data: balance });
-    } catch (error) {
-      return handleError(c, error, 'Failed to purchase credits');
-    }
-  })
-  .post('/credits/purchase', authOrApiKeyMiddleware, zValidator('json', ZAgentCreditPurchase), async (c) => {
-    try {
-      const body = c.req.valid('json');
-      const purchase = await recordCreditPurchase(body);
-
-      return c.json({ success: true, data: purchase });
-    } catch (error) {
-      return handleError(c, error, 'Failed to record credit purchase');
-    }
-  })
   .post(
     '/generate-course-title',
     authMiddleware,
@@ -429,6 +406,9 @@ const agentCoreRouter = new Hono()
 
       const isTeamMember = await isCourseTeamMemberOrOrgAdmin(courseId, user.id);
       const role = isTeamMember ? AgentRole.TEACHER : AgentRole.STUDENT;
+      if (role === AgentRole.STUDENT) {
+        await assertProfileCanOpenCourse({ courseId, profileId: user.id });
+      }
 
       // Students always use the platform default; admins can pick. Forcing the
       // default avoids exposing premium models to learners and keeps per-message
@@ -526,6 +506,14 @@ const agentCoreRouter = new Hono()
       if (context?.lessonId) {
         try {
           await verifyLessonBelongsToCourse(context.lessonId, courseId);
+          if (role === AgentRole.STUDENT) {
+            await assertEnrolledStudentContentAccess({
+              courseId,
+              profileId: user.id,
+              contentId: context.lessonId,
+              type: ContentType.Lesson
+            });
+          }
           const lesson = await getLesson(context.lessonId);
           lessonTitle = lesson.title;
           const lessonContext =
@@ -542,17 +530,42 @@ const agentCoreRouter = new Hono()
       let accessibleExerciseId: string | undefined;
       if (context?.exerciseId) {
         try {
+          await verifyExerciseBelongsToCourse(context.exerciseId, courseId);
           if (role === AgentRole.STUDENT) {
             await assertStudentExerciseAccess(courseId, context.exerciseId, user.id);
-          } else {
-            await verifyExerciseBelongsToCourse(context.exerciseId, courseId);
+            await assertEnrolledStudentContentAccess({
+              courseId,
+              profileId: user.id,
+              contentId: context.exerciseId,
+              type: ContentType.Exercise
+            });
           }
-
           const exercise = await getExercise(context.exerciseId);
           accessibleExerciseId = exercise.id;
           exerciseTitle = exercise.title;
         } catch {
           // Exercise not found or doesn't belong — continue without exercise context
+        }
+      }
+
+      let activityTitle: string | undefined;
+      let activityInstructions: string | undefined;
+      if (context?.activityId) {
+        try {
+          await verifyActivityBelongsToCourse(context.activityId, courseId);
+          if (role === AgentRole.STUDENT) {
+            await assertEnrolledStudentContentAccess({
+              courseId,
+              profileId: user.id,
+              contentId: context.activityId,
+              type: ContentType.Activity
+            });
+          }
+          const activity = await getActivityCourseBinding(context.activityId);
+          activityTitle = activity?.title ?? undefined;
+          activityInstructions = activity?.instructions ?? undefined;
+        } catch {
+          // Activity not found, locked, or doesn't belong — continue without activity context
         }
       }
 
@@ -585,6 +598,9 @@ const agentCoreRouter = new Hono()
         lessonContent,
         exerciseId: accessibleExerciseId,
         exerciseTitle,
+        activityId: context?.activityId,
+        activityTitle,
+        activityInstructions,
         studentSubmission,
         documentId: context?.documentId,
         documentText,
@@ -818,5 +834,6 @@ const agentCoreRouter = new Hono()
 export const agentRouter = new Hono()
   .use('*', b64EnvelopeRewrite)
   .route('/', agentCoreRouter)
+  .route('/', agentCreditsPurchaseRouter)
   .route('/history', agentHistoryRouter)
   .route('/runs', agentRunsRouter);

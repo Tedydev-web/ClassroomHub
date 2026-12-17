@@ -64,6 +64,7 @@ describe('sidebar feature switches', () => {
       stats: false,
       setup: false,
       courses: false,
+      learning_paths: false,
       cohorts: false,
       media: false,
       scorm: false,

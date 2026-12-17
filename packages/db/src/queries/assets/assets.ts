@@ -591,9 +591,56 @@ export async function setAssetHlsStatus(
 }
 
 /**
+ * Puts a `converting` asset back to `pending`, but only while `attempt` is still
+ * the one that claimed it, so a dispatch that lost its claim cannot reset the
+ * attempt that replaced it.
+ */
+export async function releaseConvertingClaim(
+  assetId: string,
+  orgId: string,
+  attempt: number,
+  dbClient: DbOrTxClient = db
+): Promise<void> {
+  try {
+    await dbClient
+      .update(schema.asset)
+      .set({ hlsStatus: 'pending', updatedAt: new Date().toISOString() })
+      .where(
+        and(
+          eq(schema.asset.id, assetId),
+          eq(schema.asset.organizationId, orgId),
+          eq(schema.asset.hlsStatus, 'converting'),
+          eq(schema.asset.hlsAttempt, attempt)
+        )
+      );
+  } catch (error) {
+    console.error('releaseConvertingClaim error:', error);
+    throw new Error(`Failed to release HLS claim: ${error instanceof Error ? error.message : 'Unknown error'}`);
+  }
+}
+
+/**
+ * Holds a transaction-scoped lock on an organization's HLS encodes, so the
+ * media-hls worker's capacity count and asset claim can be serialized into
+ * one atomic decision instead of two separate round-trips. Keyed with a
+ * different salt than `lockAssetMediaJobs`'s asset-scoped lock so the two
+ * keyspaces can't collide. Released when `dbClient`'s transaction ends.
+ */
+export async function lockOrgHlsEncodes(orgId: string, dbClient: DbOrTxClient): Promise<void> {
+  try {
+    await dbClient.execute(sql`select pg_advisory_xact_lock(hashtextextended(${orgId}, 1))`);
+  } catch (error) {
+    console.error('lockOrgHlsEncodes error:', error);
+    throw new Error('Failed to lock organization HLS encodes');
+  }
+}
+
+/**
  * Claim an asset for conversion, so two dispatchers cannot encode the same one.
  * A claim older than 30 minutes is reclaimable: the encoder is a disposable
  * machine, so a lost claim means the machine died rather than that it is busy.
+ * Every claim bumps `hlsAttempt`, which scopes the encoder's callback token to
+ * this attempt alone.
  */
 export async function claimAssetForHlsEncode(
   assetId: string,
@@ -603,7 +650,11 @@ export async function claimAssetForHlsEncode(
   try {
     const [claimed] = await dbClient
       .update(schema.asset)
-      .set({ hlsStatus: 'converting', updatedAt: new Date().toISOString() })
+      .set({
+        hlsStatus: 'converting',
+        hlsAttempt: sql`${schema.asset.hlsAttempt} + 1`,
+        updatedAt: new Date().toISOString()
+      })
       .where(
         and(
           eq(schema.asset.id, assetId),
@@ -624,13 +675,43 @@ export async function claimAssetForHlsEncode(
 }
 
 /**
+ * Counts this organization's assets currently claimed for HLS encoding
+ * (`hls_status = 'converting'`), using the same 30-minute staleness window
+ * `claimAssetForHlsEncode` already uses so a crashed encoder machine can't
+ * wedge the organization's slot open forever. Used by the `media-hls`
+ * dispatcher to cap concurrent Fly machines per organization.
+ */
+export async function countConvertingHlsEncodesForOrg(orgId: string, dbClient: DbOrTxClient = db): Promise<number> {
+  try {
+    const [row] = await dbClient
+      .select({ value: count() })
+      .from(schema.asset)
+      .where(
+        and(
+          eq(schema.asset.organizationId, orgId),
+          eq(schema.asset.hlsStatus, 'converting'),
+          sql`${schema.asset.updatedAt} >= now() - interval '30 minutes'`
+        )
+      );
+
+    return row?.value ?? 0;
+  } catch (error) {
+    console.error('countConvertingHlsEncodesForOrg error:', error);
+    throw new Error(
+      `Failed to count converting HLS encodes for organization: ${error instanceof Error ? error.message : 'Unknown error'}`
+    );
+  }
+}
+
+/**
  * Refresh a converting asset's `updatedAt` so a long encode is not reclaimed by
  * the stale-claim window, without being able to move a finished or failed asset
- * back to `converting`. Returns false when the job no longer owns the asset.
+ * back to `converting`. Returns false when the job's attempt no longer owns the asset.
  */
 export async function touchConvertingAsset(
   assetId: string,
   orgId: string,
+  attempt: number,
   dbClient: DbOrTxClient = db
 ): Promise<boolean> {
   try {
@@ -641,7 +722,8 @@ export async function touchConvertingAsset(
         and(
           eq(schema.asset.id, assetId),
           eq(schema.asset.organizationId, orgId),
-          eq(schema.asset.hlsStatus, 'converting')
+          eq(schema.asset.hlsStatus, 'converting'),
+          eq(schema.asset.hlsAttempt, attempt)
         )
       )
       .returning();
@@ -655,9 +737,46 @@ export async function touchConvertingAsset(
 
 /**
  * Mark a conversion failed, conditional on the asset still being `converting`,
- * so a superseded job's failure cannot un-ready an asset another job finalized.
+ * so a superseded job's failure cannot un-ready an asset another job finalized, and on
+ * the attempt still being current, so an earlier attempt cannot fail a re-queued one.
  */
 export async function failConvertingAsset(
+  assetId: string,
+  orgId: string,
+  attempt: number,
+  dbClient: DbOrTxClient = db
+): Promise<boolean> {
+  try {
+    const [failed] = await dbClient
+      .update(schema.asset)
+      .set({ hlsStatus: 'failed', updatedAt: new Date().toISOString() })
+      .where(
+        and(
+          eq(schema.asset.id, assetId),
+          eq(schema.asset.organizationId, orgId),
+          eq(schema.asset.hlsStatus, 'converting'),
+          eq(schema.asset.hlsAttempt, attempt)
+        )
+      )
+      .returning();
+
+    return Boolean(failed);
+  } catch (error) {
+    console.error('failConvertingAsset error:', error);
+    throw new Error(`Failed to fail converting asset: ${error instanceof Error ? error.message : 'Unknown error'}`);
+  }
+}
+
+/**
+ * Marks an HLS encode failed unless another dispatch already owns the
+ * asset's current state — `ready` (a conversion already completed) or
+ * `converting` (a claim this dispatch never made, since it never bumped
+ * `hlsAttempt`, is in flight right now). A dispatch that exhausts its
+ * capacity-wait budget without ever claiming — e.g. an operator's replay of
+ * a stale dead-letter row that has since finalized or been reclaimed by a
+ * newer dispatch — must not be able to stomp on either.
+ */
+export async function failHlsEncodeUnlessReady(
   assetId: string,
   orgId: string,
   dbClient: DbOrTxClient = db
@@ -670,15 +789,16 @@ export async function failConvertingAsset(
         and(
           eq(schema.asset.id, assetId),
           eq(schema.asset.organizationId, orgId),
-          eq(schema.asset.hlsStatus, 'converting')
+          ne(schema.asset.hlsStatus, 'ready'),
+          ne(schema.asset.hlsStatus, 'converting')
         )
       )
       .returning();
 
     return Boolean(failed);
   } catch (error) {
-    console.error('failConvertingAsset error:', error);
-    throw new Error(`Failed to fail converting asset: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    console.error('failHlsEncodeUnlessReady error:', error);
+    throw new Error(`Failed to fail HLS encode: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }
 }
 
@@ -719,12 +839,14 @@ export interface FinalizeServerHlsInput {
 }
 
 /**
- * Record the finished ladder. Conditional on the asset still being `converting`,
- * so a superseded or reclaimed job cannot overwrite a newer result.
+ * Record the finished ladder. Conditional on the asset still being `converting`
+ * under the same attempt, so a superseded or reclaimed job cannot overwrite a
+ * newer result.
  */
 export async function finalizeServerHls(
   assetId: string,
   orgId: string,
+  attempt: number,
   input: FinalizeServerHlsInput,
   dbClient: DbOrTxClient = db
 ): Promise<TAsset | null> {
@@ -743,7 +865,8 @@ export async function finalizeServerHls(
         and(
           eq(schema.asset.id, assetId),
           eq(schema.asset.organizationId, orgId),
-          eq(schema.asset.hlsStatus, 'converting')
+          eq(schema.asset.hlsStatus, 'converting'),
+          eq(schema.asset.hlsAttempt, attempt)
         )
       )
       .returning();
@@ -1186,9 +1309,13 @@ export async function getAssetStorageSummaryByOrg(
       bytesByKind[row.kind || 'unknown'] = Number(row.bytes ?? 0);
     }
 
+    const scormVersionBytes = await getScormVersionBytesByOrg(orgId, options, db);
+    const scormAssetBytes = bytesByKind['scorm'] ?? 0;
+    bytesByKind['scorm'] = scormVersionBytes;
+
     return {
-      totalBytes: Number(totalRow?.totalBytes ?? 0),
-      internalBytes: Number(totalRow?.internalBytes ?? 0),
+      totalBytes: Number(totalRow?.totalBytes ?? 0) - scormAssetBytes + scormVersionBytes,
+      internalBytes: Number(totalRow?.internalBytes ?? 0) - scormAssetBytes + scormVersionBytes,
       externalAssetCount: Number(totalRow?.externalAssetCount ?? 0),
       bytesByKind
     };
@@ -1196,6 +1323,39 @@ export async function getAssetStorageSummaryByOrg(
     console.error('getAssetStorageSummaryByOrg error:', error);
     throw new Error(`Failed to get asset storage summary: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }
+}
+
+/**
+ * SCORM assets keep `byte_size` unused; their storage is the ZIP plus the
+ * extracted files recorded on each package version row.
+ */
+async function getScormVersionBytesByOrg(
+  orgId: string,
+  options: { includeArchived?: boolean; includeExternal?: boolean },
+  dbClient: DbOrTxClient
+): Promise<number> {
+  const conditions: SQL[] = [eq(schema.asset.organizationId, orgId), eq(schema.asset.kind, 'scorm')];
+
+  if (!options.includeArchived) {
+    conditions.push(ne(schema.asset.status, 'archived'));
+  }
+
+  if (!options.includeExternal) {
+    conditions.push(eq(schema.asset.isExternal, false));
+  }
+
+  const [row] = await dbClient
+    .select({
+      bytes:
+        sql<number>`coalesce(sum(coalesce(${schema.contentPackageVersion.zipBytes}, 0) + coalesce(${schema.contentPackageVersion.extractedBytes}, 0)), 0)::bigint`.as(
+          'bytes'
+        )
+    })
+    .from(schema.contentPackageVersion)
+    .innerJoin(schema.asset, eq(schema.asset.id, schema.contentPackageVersion.assetId))
+    .where(and(...conditions));
+
+  return Number(row?.bytes ?? 0);
 }
 
 export type AssetRow = InferSelectModel<typeof schema.asset>;

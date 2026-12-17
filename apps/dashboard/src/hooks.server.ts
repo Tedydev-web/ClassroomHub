@@ -12,8 +12,7 @@ import {
   resolveTenantHostRedirect
 } from '$lib/utils/functions/tenant-host-redirect';
 import { PRODUCT_HOSTS, TENANT_ROOT_DOMAIN } from '@cio/utils/constants';
-import { isCustomDomainHost } from '$lib/utils/functions/custom-domain';
-import { capPreloadLinkHeader } from '$lib/utils/functions/preload-link-header';
+import { createHeadPreloadOptions } from '$lib/utils/head-preloads';
 
 export const handleError: HandleServerError = ({ error, event, status, message }) => {
   const err = error as Error;
@@ -168,14 +167,7 @@ export const handle: Handle = async (args) => {
   if (contentType.includes('text/html')) {
     response.headers.set('Cache-Control', 'private, no-cache, must-revalidate');
 
-    // SvelteKit emits `Link: rel=preload` headers for every HTML page. On BYOD
-    // domains Approximated caches those per URL and replays them as `103 Early
-    // Hints`, which is what breaks a later redirect on the same URL.
-    if (isCustomDomainHost(event.url)) {
-      response.headers.delete('link');
-    } else {
-      capPreloadLinkHeader(response);
-    }
+    response.headers.delete('link');
   }
 
   return applyCspExtensions(response);
@@ -186,7 +178,10 @@ const handlePagesRoutes: Handle = async ({ event, resolve }) => {
   const hasCioCookie = getHasCioCookies(event.cookies);
 
   if (isPublicRoute(pathname)) {
-    return resolve(event);
+    return resolve(
+      event,
+      createHeadPreloadOptions(() => event.locals.orgTheme)
+    );
   }
 
   if (!event?.locals?.user && !hasCioCookie) {
@@ -200,11 +195,6 @@ const handlePagesRoutes: Handle = async ({ event, resolve }) => {
     return redirect(303, redirectPath);
   }
 
-  // Host-authoritative tenancy (dark-launched behind ENFORCE_TENANT_HOST): send
-  // an authenticated request to the host that matches its tenant, so a session
-  // never forms on the wrong one. The decision is a pure, exhaustively tested
-  // function; everything here is just gathering its inputs. Only runs past the
-  // public-route and auth gates above, so invites and login are already exempt.
   const organizations = event.locals?.organizations ?? [];
   const tenantRedirect = resolveTenantHostRedirect({
     enabled: process.env.ENFORCE_TENANT_HOST === 'true',
@@ -227,7 +217,10 @@ const handlePagesRoutes: Handle = async ({ event, resolve }) => {
     return redirect(303, tenantRedirect.location);
   }
 
-  return resolve(event);
+  return resolve(
+    event,
+    createHeadPreloadOptions(() => event.locals.orgTheme)
+  );
 };
 
 const handleAPIRoutes: Handle = async ({ event, resolve }) => {

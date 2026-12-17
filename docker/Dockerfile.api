@@ -27,12 +27,13 @@ COPY . .
 
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --frozen-lockfile --ignore-scripts --shamefully-hoist \
-    --store-dir /pnpm/store --filter @cio/api...
+    --store-dir /pnpm/store --filter @cio/api... --filter @cio/activity-player
 RUN find . -name 'tsconfig.tsbuildinfo' -delete
 RUN --mount=type=cache,target=/app/.turbo \
     --mount=type=secret,id=TURBO_TOKEN \
     export TURBO_TOKEN="$(cat /run/secrets/TURBO_TOKEN 2>/dev/null || true)" && \
     turbo run build --filter=@cio/api --concurrency=1
+RUN pnpm --filter @cio/activity-player build
 
 COPY docker/entrypoint-api.sh /app/entrypoint.sh
 RUN chmod +x /app/entrypoint.sh
