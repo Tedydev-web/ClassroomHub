@@ -475,7 +475,8 @@
       "added_to_lesson": "Vídeo añadido a la lección.",
       "document_added_to_lesson": "Documento añadido a la lección",
       "documents_added_to_lesson": "Documentos añadidos a la lección",
-      "transcript_unavailable": "Transcripción no disponible"
+      "transcript_unavailable": "Transcripción no disponible",
+      "thumbnail_regen_already_running": "Ya se están generando miniaturas para este video"
     },
     "tags": {
       "group_created": "Grupo de etiquetas creado",
@@ -3025,7 +3026,10 @@
                 "zoom_out": "Alejar",
                 "previous": "Imagen anterior",
                 "next": "Siguiente imagen"
-              }
+              },
+              "library_tab": "Biblioteca",
+              "library_empty": "Aún no hay imágenes en tu biblioteca.",
+              "library_search": "Buscar imágenes"
             },
             "html": {
               "dialog_title": "Añadir HTML",
@@ -3097,7 +3101,12 @@
                 }
               },
               "immediate_interaction": "Activar interacción inmediata",
-              "immediate_interaction_hint": "Los estudiantes pueden hacer clic, escribir y desplazarse por la página de inmediato, sin seleccionar Interactuar primero. Al desplazarse sobre la página, se desplaza la página en lugar de la lección."
+              "immediate_interaction_hint": "Los estudiantes pueden hacer clic, escribir y desplazarse por la página de inmediato, sin seleccionar Interactuar primero. Al desplazarse sobre la página, se desplaza la página en lugar de la lección.",
+              "library_tab": "Biblioteca",
+              "library_empty": "Aún no hay páginas HTML en tu biblioteca.",
+              "library_search": "Buscar páginas HTML",
+              "rename": "Renombrar página HTML",
+              "rename_error": "No se pudo renombrar la página HTML."
             },
             "settings": {
               "title": "Configuración de la lección",
@@ -4782,7 +4791,8 @@
       "image": "Imagen",
       "audio": "Audio",
       "other": "Otro",
-      "scorm": "Paquete SCORM"
+      "scorm": "Paquete SCORM",
+      "html": "HTML"
     },
     "filters": {
       "search_placeholder": "Buscar activos",
@@ -4798,7 +4808,8 @@
         "image": "Imagen",
         "audio": "Audio",
         "other": "Otro",
-        "scorm": "Paquete SCORM"
+        "scorm": "Paquete SCORM",
+        "html": "HTML"
       },
       "refresh": "Refrescar"
     },
@@ -4855,19 +4866,25 @@
     "page_subtitle": "Mantén archivos, videos y enlaces de tus cursos en una sola biblioteca.",
     "thumbnails": {
       "manage_title": "Administrar miniaturas",
-      "manage_description": "Obtenga una vista previa del vídeo, elija uno de los fotogramas generados automáticamente o cargue el suyo propio.",
+      "manage_description": "Previsualiza el video y luego sube tu propia miniatura o elige un fotograma del video.",
       "preview_unavailable": "Vista previa no disponible",
-      "generated": "Miniaturas generadas",
       "slot_start": "Inicio",
       "slot_middle": "Medio",
       "slot_end": "Fin",
       "none_generated_warning": "Aún no se han generado miniaturas. Intente regenerar o cargar una imagen personalizada.",
-      "upload_custom": "Subir miniatura personalizada",
-      "custom_selected_hint": "La carga personalizada se guardará cuando guarde su selección.",
       "custom_preview_alt": "Vista previa en miniatura personalizada",
       "regenerate": "regenerar",
       "save_selection": "Guardar miniatura",
-      "none_generated_upload_only": "Las miniaturas solo se generan para videos subidos. Sube una imagen personalizada en su lugar."
+      "none_generated_upload_only": "Las miniaturas solo se generan para videos subidos. Sube una imagen personalizada en su lugar.",
+      "generating_title": "Generando miniaturas",
+      "job_failed": "Error al generar las miniaturas. Inténtalo de nuevo.",
+      "thumbnail_heading": "Miniatura",
+      "upload_file": "Subir archivo",
+      "select_from_video": "Seleccionar del video",
+      "change": "Cambiar",
+      "remove": "Quitar",
+      "frame_title": "Selecciona un fotograma de tu video",
+      "frame_done": "Listo"
     },
     "delete": {
       "title": "Eliminar vídeo",

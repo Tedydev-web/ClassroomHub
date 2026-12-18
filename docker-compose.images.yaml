@@ -143,6 +143,7 @@ services:
       PUBLIC_IS_SELFHOSTED: ${PUBLIC_IS_SELFHOSTED:-true}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-docker-local-client-id}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-docker-local-client-secret}
+      ASSEMBLYAI_API_KEY: ${ASSEMBLYAI_API_KEY:-}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
@@ -261,11 +262,15 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_SENDER: ${SMTP_SENDER:-}
-      # Transcription + provider-backed agent runs.
+      # Provider-backed agent runs.
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       MOONSHOT_API_KEY: ${MOONSHOT_API_KEY:-}
+      # Uploaded-video transcription.
+      ASSEMBLYAI_API_KEY: ${ASSEMBLYAI_API_KEY:-}
+      ASSEMBLYAI_SPEECH_MODELS: ${ASSEMBLYAI_SPEECH_MODELS:-}
+      ASSEMBLYAI_BASE_URL: ${ASSEMBLYAI_BASE_URL:-}
       CIO_DEPLOYMENT_METHOD: ${CIO_DEPLOYMENT_METHOD:-}
       CIO_TELEMETRY_DISABLED: ${CIO_TELEMETRY_DISABLED:-}
       LICENSE_KEY: ${LICENSE_KEY:-}

@@ -475,7 +475,8 @@
       "added_to_lesson": "Video tilføjet til lektion",
       "document_added_to_lesson": "Dokument føjet til lektionen",
       "documents_added_to_lesson": "Dokumenter føjet til lektionen",
-      "transcript_unavailable": "Transskription utilgængelig"
+      "transcript_unavailable": "Transskription utilgængelig",
+      "thumbnail_regen_already_running": "Miniaturebilleder genereres allerede for denne video"
     },
     "tags": {
       "group_created": "Taggruppe oprettet",
@@ -3025,7 +3026,10 @@
                 "zoom_out": "Zoom ud",
                 "previous": "Forrige billede",
                 "next": "Næste billede"
-              }
+              },
+              "library_tab": "Bibliotek",
+              "library_empty": "Ingen billeder i dit bibliotek endnu.",
+              "library_search": "Søg efter billeder"
             },
             "html": {
               "dialog_title": "Tilføj HTML",
@@ -3097,7 +3101,12 @@
                 }
               },
               "immediate_interaction": "Aktivér øjeblikkelig interaktion",
-              "immediate_interaction_hint": "Eleverne kan klikke, skrive og rulle på siden med det samme uden først at vælge Interager. Når man ruller over siden, ruller siden i stedet for lektionen."
+              "immediate_interaction_hint": "Eleverne kan klikke, skrive og rulle på siden med det samme uden først at vælge Interager. Når man ruller over siden, ruller siden i stedet for lektionen.",
+              "library_tab": "Bibliotek",
+              "library_empty": "Ingen HTML-sider i dit bibliotek endnu.",
+              "library_search": "Søg efter HTML-sider",
+              "rename": "Omdøb HTML-side",
+              "rename_error": "HTML-siden kunne ikke omdøbes."
             },
             "settings": {
               "title": "Lektionsindstillinger",
@@ -4782,7 +4791,8 @@
       "image": "Billede",
       "audio": "Lyd",
       "other": "Andet",
-      "scorm": "SCORM-pakke"
+      "scorm": "SCORM-pakke",
+      "html": "HTML"
     },
     "filters": {
       "search_placeholder": "Søg efter aktiver",
@@ -4798,7 +4808,8 @@
         "image": "Billede",
         "audio": "Lyd",
         "other": "Andet",
-        "scorm": "SCORM-pakke"
+        "scorm": "SCORM-pakke",
+        "html": "HTML"
       },
       "refresh": "Opfriske"
     },
@@ -4855,19 +4866,25 @@
     "page_subtitle": "Hold filer, videoer og links til dine kurser samlet i ét bibliotek.",
     "thumbnails": {
       "manage_title": "Administrer thumbnails",
-      "manage_description": "Se forhåndsvisning af videoen, vælg en af de automatisk genererede frames, eller upload din egen.",
+      "manage_description": "Se videoen, og upload derefter dit eget miniaturebillede eller vælg et billede fra videoen.",
       "preview_unavailable": "Forhåndsvisning er ikke tilgængelig",
-      "generated": "Genererede thumbnails",
       "slot_start": "Start",
       "slot_middle": "Midten",
       "slot_end": "Slut",
       "none_generated_warning": "Der er endnu ikke genereret miniaturebilleder. Prøv at genskabe eller uploade et brugerdefineret billede.",
-      "upload_custom": "Upload tilpasset miniaturebillede",
-      "custom_selected_hint": "Tilpasset upload vil blive gemt, når du gemmer dit valg.",
       "custom_preview_alt": "Forhåndsvisning af tilpasset miniaturebillede",
       "regenerate": "Regenerer",
       "save_selection": "Gem thumbnail",
-      "none_generated_upload_only": "Miniaturer genereres kun for uploadede videoer. Upload i stedet et brugerdefineret billede."
+      "none_generated_upload_only": "Miniaturer genereres kun for uploadede videoer. Upload i stedet et brugerdefineret billede.",
+      "generating_title": "Genererer miniaturebilleder",
+      "job_failed": "Generering af miniaturebilleder mislykkedes. Prøv at generere igen.",
+      "thumbnail_heading": "Miniaturebillede",
+      "upload_file": "Upload fil",
+      "select_from_video": "Vælg fra video",
+      "change": "Skift",
+      "remove": "Fjern",
+      "frame_title": "Vælg et billede fra din video",
+      "frame_done": "Færdig"
     },
     "delete": {
       "title": "Slet video",

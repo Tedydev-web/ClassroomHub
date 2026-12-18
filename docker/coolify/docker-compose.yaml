@@ -113,6 +113,8 @@ services:
       - SMTP_USER=${SMTP_USER}
       - SMTP_PASSWORD=${SMTP_PASSWORD}
       - SMTP_SENDER=${SMTP_SENDER}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ASSEMBLYAI_API_KEY=${ASSEMBLYAI_API_KEY}
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://localhost:3081/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
@@ -172,6 +174,10 @@ services:
       - GOOGLE_API_KEY=${GOOGLE_API_KEY}
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
       - MOONSHOT_API_KEY=${MOONSHOT_API_KEY}
+      - ASSEMBLYAI_API_KEY=${ASSEMBLYAI_API_KEY}
+      - ASSEMBLYAI_SPEECH_MODELS=${ASSEMBLYAI_SPEECH_MODELS:-}
+      - ASSEMBLYAI_BASE_URL=${ASSEMBLYAI_BASE_URL:-}
+      - PUBLIC_IS_SELFHOSTED=true
       - CIO_DEPLOYMENT_METHOD=coolify
       - CIO_TELEMETRY_DISABLED=${CIO_TELEMETRY_DISABLED:-}
       - LICENSE_KEY=${LICENSE_KEY:-}

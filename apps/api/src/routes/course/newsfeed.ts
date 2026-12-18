@@ -33,6 +33,7 @@ import { handleError } from '@api/utils/errors';
 import { newsfeedCommentAuthorOnlyMiddleware } from '@api/middlewares/newsfeed-comment-author-only';
 import { newsfeedCommentAuthorOrTeamMiddleware } from '@api/middlewares/newsfeed-comment-author-or-team';
 import { newsfeedCourseBindingMiddleware } from '@api/middlewares/newsfeed-course-binding';
+import { invalidIdParamHook } from '@api/utils/id-validation';
 import { zValidator } from '@hono/zod-validator';
 
 export const newsfeedRouter = new Hono()
@@ -56,7 +57,7 @@ export const newsfeedRouter = new Hono()
     '/:feedId',
     authMiddleware,
     courseMemberMiddleware,
-    zValidator('param', ZNewsfeedGetParam),
+    zValidator('param', ZNewsfeedGetParam, invalidIdParamHook),
     newsfeedCourseBindingMiddleware,
     async (c) => {
       try {
@@ -96,7 +97,7 @@ export const newsfeedRouter = new Hono()
     '/:feedId',
     authMiddleware,
     courseTeamMemberMiddleware,
-    zValidator('param', ZNewsfeedGetParam),
+    zValidator('param', ZNewsfeedGetParam, invalidIdParamHook),
     newsfeedCourseBindingMiddleware,
     zValidator('json', ZNewsfeedUpdate),
     async (c) => {
@@ -117,7 +118,7 @@ export const newsfeedRouter = new Hono()
     '/:feedId/react',
     authMiddleware,
     courseMemberMiddleware,
-    zValidator('param', ZNewsfeedGetParam),
+    zValidator('param', ZNewsfeedGetParam, invalidIdParamHook),
     newsfeedCourseBindingMiddleware,
     zValidator('json', ZNewsfeedReactionUpdate),
     async (c) => {
@@ -141,7 +142,7 @@ export const newsfeedRouter = new Hono()
     '/:feedId',
     authMiddleware,
     courseTeamMemberMiddleware,
-    zValidator('param', ZNewsfeedGetParam),
+    zValidator('param', ZNewsfeedGetParam, invalidIdParamHook),
     newsfeedCourseBindingMiddleware,
     async (c) => {
       try {
@@ -160,7 +161,7 @@ export const newsfeedRouter = new Hono()
     '/:feedId/comments',
     authMiddleware,
     courseMemberMiddleware,
-    zValidator('param', ZNewsfeedGetParam),
+    zValidator('param', ZNewsfeedGetParam, invalidIdParamHook),
     newsfeedCourseBindingMiddleware,
     zValidator('query', ZNewsfeedCommentThreadQuery),
     async (c) => {
@@ -191,7 +192,7 @@ export const newsfeedRouter = new Hono()
     '/:feedId/comment',
     authMiddleware,
     courseMemberMiddleware,
-    zValidator('param', ZNewsfeedGetParam),
+    zValidator('param', ZNewsfeedGetParam, invalidIdParamHook),
     newsfeedCourseBindingMiddleware,
     zValidator('json', ZNewsfeedCommentCreate),
     async (c) => {
@@ -220,7 +221,7 @@ export const newsfeedRouter = new Hono()
     '/comment/:commentId',
     authMiddleware,
     courseMemberMiddleware,
-    zValidator('param', ZNewsfeedCommentGetParam),
+    zValidator('param', ZNewsfeedCommentGetParam, invalidIdParamHook),
     newsfeedCourseBindingMiddleware,
     newsfeedCommentAuthorOnlyMiddleware,
     zValidator('json', ZNewsfeedCommentUpdate),
@@ -244,7 +245,7 @@ export const newsfeedRouter = new Hono()
     '/comment/:commentId',
     authMiddleware,
     courseMemberMiddleware,
-    zValidator('param', ZNewsfeedCommentGetParam),
+    zValidator('param', ZNewsfeedCommentGetParam, invalidIdParamHook),
     newsfeedCourseBindingMiddleware,
     newsfeedCommentAuthorOrTeamMiddleware,
     async (c) => {

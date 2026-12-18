@@ -1,6 +1,8 @@
 import * as z from 'zod';
 import { assessmentResponseEnvelopeSchema } from '@cio/question-types';
 
+import { ZUuid } from '../shared/id';
+
 import {
   ENABLED_QUESTION_TYPE_REGISTRY,
   MAX_INTERACTION_MAX_SCORE,
@@ -253,7 +255,7 @@ export const ZExerciseCreate = z.object({
   lessonId: z.string().optional(),
   sectionId: z.string().optional(),
   order: z.number().int().min(1),
-  courseId: z.string().min(1),
+  courseId: ZUuid,
   dueBy: z.string().optional(),
   slug: ZSlug.optional(),
   questions: z.array(ZExerciseCreateQuestion).optional()
@@ -281,7 +283,7 @@ export const ZExerciseUpdate = z.object({
 export type TExerciseUpdate = z.infer<typeof ZExerciseUpdate>;
 
 export const ZExerciseGetParam = z.object({
-  exerciseId: z.string().uuid()
+  exerciseId: ZUuid
 });
 export type TExerciseGetParam = z.infer<typeof ZExerciseGetParam>;
 
@@ -310,7 +312,7 @@ export function getExerciseSubmissionPayloadCharacterCount(
 }
 
 export const ZExerciseSubmissionCreate = z.object({
-  exerciseId: z.string().min(1),
+  exerciseId: ZUuid,
   idempotencyKey: z.uuid().optional(),
   answers: z
     .array(

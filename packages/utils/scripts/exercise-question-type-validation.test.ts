@@ -34,7 +34,7 @@ test('exercise question points stay integers capped at the canonical interaction
 
   const createPayload = (points: number) => ({
     title: 'Exercise',
-    courseId: 'course-a',
+    courseId: '00000000-0000-4000-8000-000000000001',
     order: 1,
     questions: [{ question: 'Question', points }]
   });
