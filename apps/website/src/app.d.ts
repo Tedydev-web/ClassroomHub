@@ -10,6 +10,9 @@ declare global {
         ASSETS: {
           fetch: typeof fetch;
         };
+        HELP?: {
+          fetch: typeof fetch;
+        };
       };
       ctx: {
         waitUntil(promise: Promise<unknown>): void;

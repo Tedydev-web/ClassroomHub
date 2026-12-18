@@ -1,11 +1,12 @@
-import { HELP_ORIGIN, SITE_ORIGIN } from '$lib/server/upstreams';
+import type { RequestHandler } from './$types';
+import { fetchHelpAsset, SITE_ORIGIN, type HelpServiceBinding } from '$lib/server/upstreams';
 
 export const prerender = false;
 
 const UPSTREAM_TIMEOUT_MS = 15000;
 
-async function fetchText(origin: string, path: string): Promise<string> {
-  const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });
+async function fetchHelpText(path: string, helpBinding?: HelpServiceBinding): Promise<string> {
+  const response = await fetchHelpAsset(path, { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) }, helpBinding);
   if (!response.ok) throw new Error(`${path} returned ${response.status}`);
 
   return response.text();
@@ -20,9 +21,9 @@ function absolutizeRootLinks(content: string, basePath: '/help'): string {
   });
 }
 
-export async function GET() {
+export const GET: RequestHandler = async ({ platform }) => {
   try {
-    const helpContent = await fetchText(HELP_ORIGIN, '/help/llms-full.txt');
+    const helpContent = await fetchHelpText('/help/llms-full.txt', platform?.env?.HELP);
     const helpSection = absolutizeRootLinks(helpContent.trim(), '/help');
     const body = `# ClassroomHub full documentation\n\n# Help center\n\n${helpSection}\n`;
 
@@ -37,4 +38,4 @@ export async function GET() {
       headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' }
     });
   }
-}
+};

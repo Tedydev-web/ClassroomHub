@@ -48,14 +48,22 @@ test('nothing on the site or in the Help Center links to the retired documentati
   assert.deepEqual(offenders, [], `these still point at /docs: ${offenders.join(', ')}`);
 });
 
-test('the Help Center is proxied from this account, not the upstream project', () => {
-  // `digdippa` is the upstream project's workers.dev subdomain; this account's is
-  // `tedy-dev`. Proxying the wrong one served their Help Center — their title,
-  // their canonical link — under this product's domain, and hid every release CI
-  // published here.
+test('the Help Center is proxied from this account, not an older or upstream account', () => {
   const hooks = readFileSync(join(appRoot, 'src/hooks.server.ts'), 'utf8');
+  const upstreams = readFileSync(join(appRoot, 'src/lib/server/upstreams.ts'), 'utf8');
+  const wranglerConfig = readFileSync(join(appRoot, 'wrangler.jsonc'), 'utf8');
 
-  assert.doesNotMatch(hooks, /digdippa\\.workers\\.dev/, 'proxying an origin outside this account');
+  assert.doesNotMatch(hooks, /(digdippa|tedy-dev)\.workers\.dev/, 'proxying an origin outside this account');
+  assert.doesNotMatch(
+    upstreams,
+    /(digdippa|tedy-dev)\.workers\.dev/,
+    'pointing fallback HELP_ORIGIN at an old account'
+  );
+  assert.match(
+    wranglerConfig,
+    /"binding":\s*"HELP"[\s\S]*?"service":\s*"cio-help"/,
+    'wrangler.jsonc must bind HELP to the cio-help worker'
+  );
 });
 
 test('/docs is answered with 410, not left to the marketing 404', () => {
