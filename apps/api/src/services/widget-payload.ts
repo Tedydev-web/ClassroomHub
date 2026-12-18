@@ -4,13 +4,7 @@ import { getCourseTagsByCourseIdsForOrganization, getTagGroupsWithTags } from '@
 import { listWidgetCourses } from '@cio/db/queries/widget';
 import { PLAN } from '@cio/utils/plans';
 import { isCoursePaid } from '@cio/utils/validation/course';
-import {
-  EMBED_PUBLIC_BASE_URL,
-  getEmbedBaseUrl,
-  getEmbedPublicUrl,
-  PRODUCT_HOSTS,
-  TENANT_ROOT_DOMAIN
-} from '@cio/utils/constants';
+import { getEmbedPublicUrl, PRODUCT_HOSTS, TENANT_ROOT_DOMAIN } from '@cio/utils/constants';
 import {
   buildWidgetPayload as buildWidgetPayloadShared,
   normalizeWidgetConfig,
@@ -20,13 +14,11 @@ import {
 } from '@cio/utils/validation/widget';
 import type { TWidget } from '@db/types';
 import * as csstree from 'css-tree';
-import { env } from '@cio/core/config/env';
+import { resolveEmbedBaseUrl } from '@api/utils/widget-embed';
 import { isSelfOwnedDeployment } from '@cio/core/config/deployment';
 import { resolveCourseBannerImage } from '@cio/utils/functions';
 
 const BASE58_ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
-const DEFAULT_EMBED_CDN_BASE_URL = EMBED_PUBLIC_BASE_URL;
-const DEFAULT_LOCAL_EMBED_BASE_URL = 'http://localhost:5180';
 const DEFAULT_WIDGET_APP_BASE_URL = `https://${PRODUCT_HOSTS.marketing}`;
 
 const ALLOWED_CUSTOM_CSS_PROPERTIES = new Set([
@@ -160,13 +152,6 @@ export function getCourseBaseUrl(siteName: string, customDomain?: string | null)
   return siteName ? `https://${siteName}.${TENANT_ROOT_DOMAIN}` : DEFAULT_WIDGET_APP_BASE_URL;
 }
 
-function resolveEmbedBaseUrl(): string {
-  return getEmbedBaseUrl(
-    env.PUBLIC_EMBED_BASE_URL ||
-      (env.NODE_ENV === 'development' ? DEFAULT_LOCAL_EMBED_BASE_URL : DEFAULT_EMBED_CDN_BASE_URL)
-  );
-}
-
 export function getCourseWidgetScriptUrl(): string {
   return getEmbedPublicUrl('course-widget', undefined, resolveEmbedBaseUrl());
 }
@@ -203,6 +188,7 @@ export function formatCourseForWidget(
     price: isPaidCourse && course.cost ? `${course.currency} ${course.cost}` : 'Free',
     lessonCount: course.lessonCount,
     exerciseCount: course.exerciseCount ?? 0,
+    activityCount: course.activityCount ?? 0,
     courseType: course.type,
     createdAt: course.createdAt ?? new Date().toISOString(),
     tags

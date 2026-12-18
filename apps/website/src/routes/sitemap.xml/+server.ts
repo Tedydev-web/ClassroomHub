@@ -1,16 +1,11 @@
 import { PRODUCT_ROOT_DOMAIN } from '@cio/utils/constants';
 
-import { MARKETING_PAGES } from '$lib/seo/marketing-pages';
+import { INDUSTRY_SLUGS } from '$lib/data/industries';
 import { DEFAULT_LOCALE, LOCALES, pathInLocale } from '$lib/i18n/locale';
+import { MARKETING_PAGES } from '$lib/seo/marketing-pages';
 
 export const prerender = true;
 
-/**
- * Prerendering runs against the placeholder origin `http://sveltekit-prerender`,
- * so anything read from `event.url` bakes that string into the built file. A
- * sitemap of unreachable URLs is worse than no sitemap, so the origin is the
- * same constant the canonical tags use.
- */
 const SITE_ORIGIN = `https://${PRODUCT_ROOT_DOMAIN}`;
 
 function absolute(pathname: string): string {
@@ -21,15 +16,6 @@ function escapeXml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/**
- * One `<url>` per page per locale, each listing every locale as an alternate.
- *
- * Google reads the alternates as a set and expects every member to point back at
- * the whole set, so the Vietnamese and English entries carry identical
- * `<xhtml:link>` blocks — including a self-reference. Listing only the other
- * language is the common mistake, and it makes the group unusable rather than
- * partially useful.
- */
 function urlEntry(pathname: string): string {
   const alternates = [...LOCALES, 'x-default']
     .map((locale) => {
@@ -42,7 +28,8 @@ function urlEntry(pathname: string): string {
 }
 
 export function GET() {
-  const entries = MARKETING_PAGES.flatMap((page) => LOCALES.map((locale) => urlEntry(pathInLocale(page, locale))));
+  const allPaths = [...MARKETING_PAGES, ...INDUSTRY_SLUGS.map((slug) => `/industries/${slug}`)];
+  const entries = allPaths.flatMap((page) => LOCALES.map((locale) => urlEntry(pathInLocale(page, locale))));
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

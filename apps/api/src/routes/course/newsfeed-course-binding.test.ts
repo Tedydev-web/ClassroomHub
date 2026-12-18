@@ -32,11 +32,15 @@ vi.mock('@api/middlewares/newsfeed-comment-author-only', () => ({
 vi.mock('@api/middlewares/newsfeed-comment-author-or-team', () => ({
   newsfeedCommentAuthorOrTeamMiddleware: (_c: unknown, next: () => Promise<unknown>) => next()
 }));
+vi.mock('@api/services/course/access', () => ({
+  assertEnrolledStudentCourseAccess: vi.fn().mockResolvedValue(undefined)
+}));
 vi.mock('@api/services/newsfeed/newsfeed-course-ownership', () => ({
   assertNewsfeedBelongsToCourse: mocks.assertNewsfeedBelongsToCourse,
   assertNewsfeedCommentBelongsToCourse: mocks.assertNewsfeedCommentBelongsToCourse
 }));
 vi.mock('@api/services/newsfeed', () => ({
+  assertStudentSeesNewsfeedCommentCourse: vi.fn().mockResolvedValue(undefined),
   createNewsfeedCommentService: mocks.createNewsfeedCommentService,
   createNewsfeedService: vi.fn(),
   deleteNewsfeedCommentService: mocks.deleteNewsfeedCommentService,

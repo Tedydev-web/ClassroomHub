@@ -4,6 +4,7 @@ export const ROUTE = {
   LMS_HOME: '/home',
   ONBOARDING: '/onboarding',
   COURSES: '/courses',
+  LEARNING_PATHS: '/learning-paths',
   PAGES: '/pages',
   COURSE: '/course',
   LOGIN: '/login',
@@ -20,6 +21,7 @@ export const ROUTE = {
   AUTH_FAILED: '/auth-failed',
   EXAM: '/exam',
   VERIFY_EMAIL_ERROR: '/verify-email-error',
+  VERIFY_CERTIFICATE: '/verify',
   OAUTH: '/oauth'
 };
 
@@ -36,11 +38,13 @@ export const PUBLIC_ROUTES = [
   `^${ROUTE.COURSE}/[^/]+(/enroll)?/?$`,
   `^${ROUTE.COURSE}/[^/]+/lesson/.*`,
   `^${ROUTE.COURSES}/?$`,
-  // A public exam is sat from the link alone. Anything that sends a sitter to
-  // /login here defeats the entire feature, so this must stay public.
   `^${ROUTE.EXAM}/[^/]+/?$`,
+  `^${ROUTE.LEARNING_PATHS}/?$`,
+  `^${ROUTE.LEARNING_PATHS}/[^/]+/?$`,
+  `^${ROUTE.LEARNING_PATHS}/[^/]+/enroll/?$`,
   '/404',
   `^${ROUTE.VERIFY_EMAIL_ERROR}$`,
+  `^${ROUTE.VERIFY_CERTIFICATE}/?$`,
   ROUTE.AUTH_FAILED,
   '^/csp-report$'
 ];

@@ -5,39 +5,41 @@
   import { Badge } from '@cio/ui/base/badge';
   import { CtaButton, MachineCard, Section, SectionHeader } from '$lib/components/ui';
   import { MachineEventWire } from '@cio/ui/custom/animation/machines';
+  import { ZAPIER_LISTING_URL, ZAPIER_TEMPLATE_IDS, getZapierTemplateUrl } from '@cio/utils/constants/zapier';
   import Code2 from '@lucide/svelte/icons/code-2';
 
   const apiCurl = [
     '<span class="text-slate-500"># Enroll a learner in a course</span>',
-    `<span class="text-pink-400">curl</span> <span class="text-emerald-300">"${PRODUCT_URLS.api}/v1/enrollments"</span> \\`,
+    `<span class="text-pink-400">curl</span> <span class="text-emerald-300">"${PRODUCT_URLS.api}/public-api/v1/courses/{courseId}/enrollments"</span> \\`,
     '  <span class="text-sky-300">-H</span> <span class="text-emerald-300">"Authorization: Bearer $CIO_API_KEY"</span> \\',
     '  <span class="text-sky-300">-H</span> <span class="text-emerald-300">"Content-Type: application/json"</span> \\',
-    '  <span class="text-sky-300">-d</span> <span class="text-emerald-300">\'{ "courseId": "crs_…", "userId": "usr_…" }\'</span>'
+    '  <span class="text-sky-300">-d</span> <span class="text-emerald-300">\'{ "email": "learner@acme.com" }\'</span>'
   ];
 
   const webhookSample = [
     '<span class="text-slate-500">// POST https://yourapp.com/webhooks/cio</span>',
     '<span class="text-slate-500">{</span>',
-    '  <span class="text-sky-300">"event"</span><span class="text-slate-500">:</span> <span class="text-emerald-300">"certificate.issued"</span><span class="text-slate-500">,</span>',
-    '  <span class="text-sky-300">"orgId"</span><span class="text-slate-500">:</span> <span class="text-emerald-300">"org_acme"</span><span class="text-slate-500">,</span>',
+    '  <span class="text-sky-300">"id"</span><span class="text-slate-500">:</span> <span class="text-emerald-300">"evt_01J…"</span><span class="text-slate-500">,</span>',
+    '  <span class="text-sky-300">"type"</span><span class="text-slate-500">:</span> <span class="text-emerald-300">"course.certificate.issued"</span><span class="text-slate-500">,</span>',
+    '  <span class="text-sky-300">"organization"</span><span class="text-slate-500">: {</span> <span class="text-sky-300">"id"</span><span class="text-slate-500">:</span> <span class="text-emerald-300">"org_acme"</span> <span class="text-slate-500">},</span>',
     '  <span class="text-sky-300">"data"</span><span class="text-slate-500">: {</span>',
-    '    <span class="text-sky-300">"learnerId"</span><span class="text-slate-500">:</span> <span class="text-emerald-300">"usr_…"</span><span class="text-slate-500">,</span>',
     '    <span class="text-sky-300">"courseId"</span><span class="text-slate-500">:</span> <span class="text-emerald-300">"crs_…"</span><span class="text-slate-500">,</span>',
-    '    <span class="text-sky-300">"certificateUrl"</span><span class="text-slate-500">:</span> <span class="text-emerald-300">"https://learn.acme.com/v/CIO-…"</span>',
+    '    <span class="text-sky-300">"profileId"</span><span class="text-slate-500">:</span> <span class="text-emerald-300">"usr_…"</span><span class="text-slate-500">,</span>',
+    '    <span class="text-sky-300">"certificate"</span><span class="text-slate-500">: {</span> <span class="text-sky-300">"verifyCode"</span><span class="text-slate-500">:</span> <span class="text-emerald-300">"7X9A-2B4Q"</span> <span class="text-slate-500">}</span>',
     '  <span class="text-slate-500">},</span>',
-    '  <span class="text-sky-300">"createdAt"</span><span class="text-slate-500">:</span> <span class="text-emerald-300">"2026-05-15T12:04:18Z"</span>',
+    '  <span class="text-sky-300">"createdAt"</span><span class="text-slate-500">:</span> <span class="text-emerald-300">"2026-10-13T12:15:30Z"</span>',
     '<span class="text-slate-500">}</span>'
   ];
 
   const events = [
-    'user.created',
-    'enrollment.created',
-    'enrollment.completed',
-    'lesson.completed',
-    'exercise.submitted',
-    'exercise.graded',
-    'certificate.issued',
-    'cohort.completed',
+    'organization.member.added',
+    'course.member.added',
+    'course.completed',
+    'lesson.completion.updated',
+    'course.submission.created',
+    'course.submission.status_changed',
+    'course.certificate.issued',
+    'compliance.record.status_changed',
     'course.published',
     'course.unpublished'
   ];
@@ -116,7 +118,7 @@
       fileName="webhook-payload.json"
       lang="JSON"
       codeLines={webhookSample}
-      statusBar="signed with HMAC-SHA256 · retries up to 24h"
+      statusBar="signed with HMAC-SHA256 · 6 attempts with backoff"
     />
     <div>
       <SectionHeader
@@ -170,15 +172,10 @@
         <li class="flex items-start gap-2">
           <span class="text-blue-700">→</span> Available on Early Adopter and Enterprise (ClassroomHub Cloud)
         </li>
-        <li class="flex items-start gap-2">
-          <span class="text-blue-700">→</span> Invite-only on Zapier until the public listing lands
-        </li>
       </ul>
 
       <div class="mt-9 flex flex-wrap items-center gap-3">
-        <CtaButton href="https://classroom.io.vn/help/integrations-and-automation/connect-classroomio-to-zapier"
-          >How to connect</CtaButton
-        >
+        <CtaButton href={ZAPIER_LISTING_URL} target="_blank" rel="noopener noreferrer">Connect on Zapier</CtaButton>
         <CtaButton
           href="https://classroom.io.vn/help/integrations-and-automation/zapier-triggers-and-actions"
           variant="secondary">See triggers and actions →</CtaButton
@@ -194,21 +191,36 @@
             class="flex h-6 min-w-9 shrink-0 items-center justify-center rounded-xs bg-blue-50 px-1.5 font-mono text-[10px] font-medium text-blue-700"
             >WHEN</span
           >
-          HubSpot deal won → Enroll Student in Course
+          <a
+            class="text-blue-700 hover:underline"
+            href={getZapierTemplateUrl(ZAPIER_TEMPLATE_IDS.hubspot_deal_stage_enroll)}
+            target="_blank"
+            rel="noopener noreferrer">HubSpot deal won → Enroll Student in Course</a
+          >
         </li>
         <li class="flex items-start gap-3">
           <span
             class="flex h-6 min-w-9 shrink-0 items-center justify-center rounded-xs bg-blue-50 px-1.5 font-mono text-[10px] font-medium text-blue-700"
             >WHEN</span
           >
-          New Certificate → Upload to HRIS / Drive
+          <a
+            class="text-blue-700 hover:underline"
+            href={getZapierTemplateUrl(ZAPIER_TEMPLATE_IDS.drive_certificate_upload)}
+            target="_blank"
+            rel="noopener noreferrer">New Certificate → Upload to Google Drive</a
+          >
         </li>
         <li class="flex items-start gap-3">
           <span
             class="flex h-6 min-w-9 shrink-0 items-center justify-center rounded-xs bg-blue-50 px-1.5 font-mono text-[10px] font-medium text-blue-700"
             >WHEN</span
           >
-          New Exercise Submission → Notify tutor in Slack
+          <a
+            class="text-blue-700 hover:underline"
+            href={getZapierTemplateUrl(ZAPIER_TEMPLATE_IDS.slack_submission_dm)}
+            target="_blank"
+            rel="noopener noreferrer">New Exercise Submission → Notify tutor in Slack</a
+          >
         </li>
       </ul>
     </div>

@@ -127,12 +127,8 @@ class ApiClient {
       headers.set('Accept', 'application/json');
     }
 
-    // Add organization ID header if available. Prefer the hydrated store; fall
-    // back to the org-scoped cookie so early client calls (e.g. notifications in
-    // the header, mounted before the layout hydrates the store) still carry org
-    // context instead of failing with ORG_ID_REQUIRED.
     const orgId = get(currentOrg)?.id || getClientOrgIdFromCookie();
-    if (orgId) {
+    if (orgId && !headers.has('cio-org-id')) {
       headers.set('cio-org-id', orgId);
     }
 
@@ -308,6 +304,8 @@ export {
   safeRequestRaw,
   type Result
 } from './utils';
+
+export { ApiError } from './types';
 
 export type { InferResponseType, InferRequestType } from '@cio/api/rpc-types';
 

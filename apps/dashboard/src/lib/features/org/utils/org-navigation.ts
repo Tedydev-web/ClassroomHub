@@ -13,7 +13,7 @@ import {
 } from '$lib/utils/store/org';
 import { STUDENT_HOME_ENTRY_PATH } from '@cio/utils/lms';
 
-const LAST_ORG_SITENAME_KEY = 'classroomio_org_sitename';
+const LAST_ORG_SITENAME_KEY = 'classroomhub_org_sitename';
 
 let handoffGeneration = 0;
 

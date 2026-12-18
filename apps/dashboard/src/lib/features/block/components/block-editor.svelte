@@ -16,7 +16,7 @@
   import { setBlockEditHost } from '../utils/block-host';
   import { getCatalogBlockChoices, getDockBlockChoices } from '../utils/block-choices';
   import { blockTypeLabelKey } from '../utils/block-labels';
-  import { getBlockContent } from '../utils/block-list-utils';
+  import { getBlockContent, getBlockHeadline, toBlockViewModel } from '../utils/block-list-utils';
   import { getBlockEditor } from '../utils/block-edit-registry';
   import type { BlockEditHost, BlockOf, BlockRecord } from '../utils/types';
   import { onMount, tick } from 'svelte';
@@ -198,6 +198,7 @@
   scrollRailLabel={t.get('course.navItem.lessons.materials.blocks.scroll_rail')}
   goToBlockLabel={(index) => t.get('course.navItem.lessons.materials.blocks.go_to_block', { index })}
   itemTitle={(block) => t.get(blockTypeLabelKey(block.type))}
+  itemDescription={(block) => getBlockHeadline(toBlockViewModel(block, locale))}
   dragHintLabel={t.get('course.navItem.lessons.materials.blocks.drag_hint')}
   dismissHintLabel={t.get('course.navItem.lessons.materials.blocks.dismiss_hint')}
   storageKey={DRAG_HINT_KEY}
@@ -228,6 +229,7 @@
         {locale}
         content={getBlockContent(block, locale)}
         onDataChange={(data: Record<string, unknown>) => api.setData(block.id, data)}
+        onDataCommit={(data: Record<string, unknown>) => api.commitData(block.id, data)}
         onContentChange={(content: string) => api.setContent(block.id, locale, content)}
         onRequestSource={editor.picker ? () => requestSource(block) : undefined}
         onRequestImage={requestImage}

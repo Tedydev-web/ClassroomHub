@@ -31,6 +31,7 @@ vi.mock('@cio/db/queries/course/people', () => ({
 }));
 
 vi.mock('@cio/db/queries/group/group', () => ({
+  getGroupMemberIdByCourseAndProfile: vi.fn(),
   getUserCourseRole: vi.fn()
 }));
 
@@ -73,6 +74,7 @@ import {
   getStudentSubmissionsForExercise
 } from '@cio/db/queries/course/certification-exercise';
 import { getProfileByGroupMemberId } from '@cio/db/queries/course/people';
+import { getGroupMemberIdByCourseAndProfile } from '@cio/db/queries/group/group';
 import { evaluateCourseCertification } from '@api/services/course/completion';
 import {
   ensureComplianceEnrollmentRecordsForProfiles,
@@ -101,6 +103,7 @@ describe('syncComplianceProgressFromSubmission', () => {
     vi.mocked(getProfileByGroupMemberId).mockResolvedValue({
       id: PROFILE_ID
     } as unknown as Awaited<ReturnType<typeof getProfileByGroupMemberId>>);
+    vi.mocked(getGroupMemberIdByCourseAndProfile).mockResolvedValue(GROUP_MEMBER_ID);
 
     vi.mocked(getLatestComplianceRecordsByProfiles).mockResolvedValue([
       {

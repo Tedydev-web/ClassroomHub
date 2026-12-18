@@ -146,9 +146,6 @@ export async function getBaseMetaTags(url: URL, headers: Headers, orgSiteInfo: O
   const usesDynamicOrgOg =
     orgSiteInfo.isOrgSite && Boolean(orgSiteInfo.org?.siteName) && !publicEnv.PUBLIC_OG_IMAGE_URL?.trim();
 
-  // One entry, and its type read off the address. The pair that used to sit here declared
-  // the same PNG as both JPEG and WebP — not two formats a scraper could choose between,
-  // just one file described wrongly twice.
   const openGraphImages = usesDynamicOrgOg
     ? buildOrgOpenGraphImages(ogImageUrl, siteName)
     : [

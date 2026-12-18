@@ -6,5 +6,4 @@ export { default as Comments } from './comments.svelte';
 export { default as AddVideoModal } from './video/add-video-modal.svelte';
 export { default as AddDocumentModal } from './document/add-document-modal.svelte';
 export { default as LessonSettingsTab } from './lesson-settings-tab.svelte';
-export { default as ScormPlayer } from './scorm-player.svelte';
 export { default as LessonMaterialActions } from './lesson-material-actions.svelte';

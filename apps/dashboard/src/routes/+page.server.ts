@@ -5,6 +5,10 @@ import { resolveStudentHomeRedirect } from '$features/org/api/student-home.serve
 
 type GetPublicCoursesRequest = typeof classroomhub.organization.courses.public.$get;
 type GetPublicCoursesSuccess = Extract<InferResponseType<GetPublicCoursesRequest>, { success: true }>;
+type GetPublicLearningPathsRequest = (typeof classroomhub.organization)['learning-paths']['public']['$get'];
+type GetPublicLearningPathsSuccess = Extract<InferResponseType<GetPublicLearningPathsRequest>, { success: true }>;
+type GetLandingHeroVideoRequest = (typeof classroomhub.organization)['landing-page']['hero-video']['public']['$get'];
+type GetLandingHeroVideoSuccess = Extract<InferResponseType<GetLandingHeroVideoRequest>, { success: true }>;
 
 export const load = async ({ parent, cookies }) => {
   const { isOrgSite, orgSiteName, org, locals } = await parent();
@@ -20,7 +24,10 @@ export const load = async ({ parent, cookies }) => {
       org: null,
       orgSiteName: '',
       courses: [],
-      hasMoreCourses: false
+      hasMoreCourses: false,
+      learningPaths: [],
+      hasMoreLearningPaths: false,
+      heroVideo: null
     };
   }
 
@@ -31,23 +38,46 @@ export const load = async ({ parent, cookies }) => {
       org,
       orgSiteName,
       courses: [],
-      hasMoreCourses: false
+      hasMoreCourses: false,
+      learningPaths: [],
+      hasMoreLearningPaths: false,
+      heroVideo: null
     };
   }
 
-  const coursesResult = await safeServerApi<GetPublicCoursesSuccess>(() =>
-    classroomhub.organization.courses.public.$get({
-      query: { siteName }
-    })
-  );
+  const [coursesResult, learningPathsResult, heroVideoResult] = await Promise.all([
+    safeServerApi<GetPublicCoursesSuccess>(() =>
+      classroomhub.organization.courses.public.$get({
+        query: { siteName }
+      })
+    ),
+    safeServerApi<GetPublicLearningPathsSuccess>(() =>
+      classroomhub.organization['learning-paths'].public.$get({
+        query: { siteName }
+      })
+    ),
+    safeServerApi<GetLandingHeroVideoSuccess>(() =>
+      classroomhub.organization['landing-page']['hero-video'].public.$get({
+        query: { siteName }
+      })
+    )
+  ]);
 
   const courseData = coursesResult.ok ? coursesResult.body.data : { courses: [], hasMoreCourses: false };
+  const learningPathData = learningPathsResult.ok
+    ? learningPathsResult.body.data
+    : { learningPaths: [], hasMoreLearningPaths: false };
+
+  const heroVideo = heroVideoResult.ok ? heroVideoResult.body.data.heroVideo : null;
 
   return {
     isOrgSite: true as const,
     org,
     orgSiteName,
     courses: courseData.courses,
-    hasMoreCourses: courseData.hasMoreCourses
+    hasMoreCourses: courseData.hasMoreCourses,
+    learningPaths: learningPathData.learningPaths,
+    hasMoreLearningPaths: learningPathData.hasMoreLearningPaths,
+    heroVideo
   };
 };

@@ -28,6 +28,7 @@ const envSchema = z.object({
   OBJECT_STORAGE_BUCKET_VIDEOS: z.string().optional(),
   OBJECT_STORAGE_BUCKET_DOCUMENTS: z.string().optional(),
   OBJECT_STORAGE_BUCKET_MEDIA: z.string().optional(),
+  OBJECT_STORAGE_BUCKET_SCORM: z.string().optional(),
   /** Public URL base for media bucket (images, thumbnails). Required for image uploads. */
   OBJECT_STORAGE_MEDIA_PUBLIC_BASE_URL: z.string().optional(),
   /** Optional: endpoint for presigned URLs when different from internal (e.g. browser-reachable) */
@@ -38,6 +39,7 @@ const envSchema = z.object({
   REDIS_URL: z.string().optional(),
   PUBLIC_EMBED_BASE_URL: z.string().optional(),
   PUBLIC_SERVER_URL: z.string().optional(),
+  HLS_PLAYBACK_ORIGIN: z.string().optional(),
   SMTP_HOST: z.string().optional(),
   SMTP_PASSWORD: z.string().optional(),
   SMTP_PORT: z.string().optional(),
@@ -121,28 +123,21 @@ const envSchema = z.object({
   UPLOAD_MAX_LANDING_IMAGE_MB: z.string().optional(),
   /** Max media thumbnail upload size in megabytes (default 5). */
   UPLOAD_MAX_THUMBNAIL_MB: z.string().optional(),
-  /** Default-off gate for document-to-exam import writes. */
   EXAM_IMPORT_ENABLED: z.string().optional(),
-  /**
-   * Default-off gate for timed exams and their public sitting routes.
-   *
-   * A merge to main deploys, so the routes exist the moment they are merged while the
-   * rate limits and retention rules land later. This flag is what actually holds the
-   * feature back until all of it is in place; a note in a plan holds back nothing.
-   */
   EXAM_ENABLED: z.string().optional(),
-  /** Default-off gate for the text-based PDF exam import reader. */
   EXAM_IMPORT_PDF_ENABLED: z.string().optional(),
-  /** Default-off gate for least-privilege AI assistance during exam import. */
   EXAM_IMPORT_AI_ENABLED: z.string().optional(),
-  /** Default-off rollback switch for scanned PDF vision transcription. */
   EXAM_IMPORT_VISION_ENABLED: z.string().optional(),
-  /** Optional allowlisted model pin validated for exam-import structured output. */
   EXAM_IMPORT_AI_MODEL: z.string().optional(),
-  /** Optional allowlisted vision model pin validated for scanned exam transcription. */
   EXAM_IMPORT_VISION_MODEL: z.string().optional(),
-  /** Org that owns ClassroomHub launch templates. Empty hides them. */
+  UPLOAD_MAX_SCORM_MB: z.string().optional(),
   PLATFORM_TEMPLATES_ORG_ID: z.union([z.string().uuid(), z.literal('')]).default(DEFAULT_PLATFORM_TEMPLATES_ORG_ID),
+  /** Self-hosted content origin, e.g. https://content.yourdomain.com. Local dev defaults to the stub port. */
+  SCORM_CONTENT_ORIGIN: z.string().optional(),
+  /** Cloud content wildcard domain, e.g. cio-content.example.com. */
+  SCORM_CONTENT_DOMAIN: z.string().optional(),
+  /** HMAC secret signing activity launch and content tokens. */
+  ACTIVITY_SIGNING_SECRET: z.string().optional(),
   /** Supadata API key for YouTube caption fetching. Leave unset to disable YouTube transcripts. */
   SUPADATA_API_KEY: z.string().optional(),
   /** YouTube caption provider identifier (default 'supadata'). */

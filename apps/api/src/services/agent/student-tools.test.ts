@@ -19,12 +19,15 @@ vi.mock('@cio/core/utils/tinybird', () => ({
   AgentEvent: { TOOL_CALLED: 'tool_called', TOOL_COMPLETED: 'tool_completed' },
   trackAgentEvent: vi.fn()
 }));
+vi.mock('@api/services/course/access', () => ({ assertEnrolledStudentContentAccess: vi.fn() }));
 vi.mock('@cio/core/services/agent/chat-context', () => ({
   verifyExerciseBelongsToCourse: vi.fn(),
   verifyLessonBelongsToCourse: vi.fn()
 }));
 
 import { ErrorCodes } from '@api/utils/errors';
+import { assertEnrolledStudentContentAccess } from '@api/services/course/access';
+import { getLesson } from '@cio/core/services/lesson/lesson';
 import { getExercise } from '@cio/core/services/exercise/exercise';
 import { getGroupMemberIdByCourseAndProfile } from '@cio/db/queries/group';
 import { getSubmissionsByCourseIdWithDetails } from '@cio/db/queries/submission';
@@ -368,5 +371,36 @@ describe('read_my_submissions', () => {
       code: ErrorCodes.EXERCISE_NOT_ASSIGNED
     });
     expect(getSubmissionsByCourseIdWithDetails).not.toHaveBeenCalled();
+  });
+});
+
+describe('content reads respect student access', () => {
+  const tools = buildStudentAgentTools('org-1', 'profile-1', 'course-1', {} as never);
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.resolveViewerExerciseAccess.mockResolvedValue({ groupMemberId: 'member-1', roleId: 3, hasAccess: true });
+    vi.mocked(assertEnrolledStudentContentAccess).mockRejectedValue(new Error('locked'));
+  });
+
+  it('read_lesson does not return a lesson the student cannot open', async () => {
+    const execute = tools.read_lesson.execute;
+    if (!execute) throw new Error('read_lesson has no execute function');
+
+    await expect(execute({ lessonId: 'lesson-1' }, {} as never)).rejects.toThrow('locked');
+
+    expect(getLesson).not.toHaveBeenCalled();
+    expect(assertEnrolledStudentContentAccess).toHaveBeenCalledWith(
+      expect.objectContaining({ courseId: 'course-1', profileId: 'profile-1', contentId: 'lesson-1' })
+    );
+  });
+
+  it('read_exercise does not return an exercise the student cannot open', async () => {
+    const execute = tools.read_exercise.execute;
+    if (!execute) throw new Error('read_exercise has no execute function');
+
+    await expect(execute({ exerciseId: 'exercise-1' }, {} as never)).rejects.toThrow('locked');
+
+    expect(getExercise).not.toHaveBeenCalled();
   });
 });

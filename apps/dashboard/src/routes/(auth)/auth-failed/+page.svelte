@@ -1,11 +1,12 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { AuthUI } from '$features/ui';
+  import { AuthUI, BrandLogo } from '$features/ui';
   import { Button } from '@cio/ui/base/button';
   import * as Card from '@cio/ui/base/card';
   import { currentOrg } from '$lib/utils/store/org';
-  import * as Avatar from '@cio/ui/base/avatar';
+  import { PRODUCT_NAME } from '@cio/utils/constants';
 
+  const org = $derived($currentOrg.id ? $currentOrg : (page.data.org ?? $currentOrg));
   const errorCode = $derived(new URLSearchParams(page.url.search).get('error'));
 
   function goHome() {
@@ -14,18 +15,12 @@
 </script>
 
 <svelte:head>
-  <title>Reset Password - ClassroomHub</title>
+  <title>Reset Password - {org.name || PRODUCT_NAME}</title>
 </svelte:head>
 
 <AuthUI isLogin={false} showOnlyContent={true}>
   <div class="flex flex-col items-center gap-4">
-    <Avatar.Root>
-      <Avatar.Image
-        src={$currentOrg.avatarUrl ? $currentOrg.avatarUrl : '/logo-192.png'}
-        alt={$currentOrg.name ? $currentOrg.name : 'ClassroomHub'}
-      />
-      <Avatar.Fallback>{$currentOrg.name ? $currentOrg.name : 'ClassroomHub'}</Avatar.Fallback>
-    </Avatar.Root>
+    <BrandLogo src={org.avatarUrl} alt={org.name ? org.name : PRODUCT_NAME} />
 
     <p class="text-xl font-semibold">Something went wrong</p>
 

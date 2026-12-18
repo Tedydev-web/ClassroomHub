@@ -1,4 +1,7 @@
 import 'dotenv/config';
+import './instrument';
+
+import { isTranscriptionConfigured } from '@cio/utils/functions';
 
 import { writeFile } from 'node:fs/promises';
 
@@ -37,7 +40,7 @@ if (!env.REDIS_URL) {
 log.info('worker-bootstrap', {
   nodeEnv: env.NODE_ENV,
   pid: process.pid,
-  hasOpenAi: Boolean(env.OPENAI_API_KEY)
+  hasTranscription: isTranscriptionConfigured(env)
 });
 
 process.on('uncaughtException', (error) => {

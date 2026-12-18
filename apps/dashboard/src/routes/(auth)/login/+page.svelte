@@ -36,11 +36,9 @@
     isOAuthAuthorizationQuery(page.url.searchParams) ? buildOAuthAuthorizeUrl(page.url.search) : null
   );
 
-  // Hide the Google button when the platform has no Google OAuth configured, or
-  // when this org turned it off. Either way the button would otherwise dead-end.
-  const hideGoogleAuth = $derived(
-    !isGoogleAuthConfigured || !!($globalStore.isOrgSite && $currentOrg.disableGoogleAuth)
-  );
+  const org = $derived($currentOrg.id ? $currentOrg : (page.data.org ?? $currentOrg));
+  const isOrgSite = $derived(!!page.data.isOrgSite);
+  const hideGoogleAuth = $derived(!isGoogleAuthConfigured || !!(isOrgSite && org.disableGoogleAuth));
 
   const ssoState = $derived(discoveryState ?? $authSsoStore.ssoState);
   const orgSupportsSso = $derived($authSsoStore.orgSupportsSso);
@@ -84,7 +82,7 @@
       return;
     }
 
-    if ($globalStore.isOrgSite && $currentOrg.disableEmailPassword) {
+    if (isOrgSite && org.disableEmailPassword) {
       submitError = t.get('settings.auth.login.email_password_disabled');
       return;
     }
@@ -140,7 +138,7 @@
 </script>
 
 <svelte:head>
-  <title>Welcome back to {$currentOrg.name || 'ClassroomHub'}</title>
+  <title>Welcome back to {org.name || 'ClassroomHub'}</title>
 </svelte:head>
 
 {#snippet getPasswordAuthAlternative()}
@@ -194,7 +192,7 @@
     </Field.Field>
 
     <!-- Password Section (when not force SSO and email/password not disabled) -->
-    {#if !ssoState.required && !($globalStore.isOrgSite && $currentOrg.disableEmailPassword)}
+    {#if !ssoState.required && !(isOrgSite && org.disableEmailPassword)}
       <Field.Field>
         <div class="flex items-center justify-between">
           <Field.Label for="password">{$t('login.password')}</Field.Label>
@@ -225,7 +223,7 @@
       <Button type="submit" disabled={loading} {loading} class="w-full" testId="auth-login-submit">
         {$t('login.login')}
       </Button>
-    {:else if $globalStore.isOrgSite && $currentOrg.disableEmailPassword && !ssoState.available}
+    {:else if isOrgSite && org.disableEmailPassword && !ssoState.available}
       <div class="rounded-lg border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-900/20">
         <p class="text-sm text-amber-800 dark:text-amber-200">
           {$t('settings.auth.login.email_password_disabled_message')}

@@ -1,5 +1,7 @@
+import { PUBLIC_API_OPENAPI_URL } from '@cio/utils/openapi/public-api';
+import { ZAPIER_LISTING_URL } from '@cio/utils/constants/zapier';
 import { PLANS } from '@cio/utils/plans';
-import { STATIC_SITE_PAGES, type SitePage } from '$lib/data/site-pages';
+import { type SitePage } from '$lib/data/site-pages';
 import { UI_FEATURE_AREAS } from '$lib/data/ui-feature-map';
 import { faqs } from '$lib/utils/faqs';
 import { SITE_ORIGIN } from './upstreams';
@@ -61,6 +63,17 @@ const LLMS_SECTIONS: ResourceSection[] = [
         description: 'Add questions, sections and completion rules.'
       },
       {
+        title: 'Understand learning paths',
+        path: '/help/learning-paths/understand-learning-paths.md',
+        description:
+          'Sequence several courses into one program, and choose between a course, a learning path and a cohort.'
+      },
+      {
+        title: 'Create your first learning path',
+        path: '/help/learning-paths/create-your-first-learning-path.md',
+        description: 'Create a learning path and finish its Setup checklist.'
+      },
+      {
         title: 'Invite students',
         path: '/help/manage-students/invite-students.md',
         description: 'Invite learners by email or reusable link.'
@@ -98,6 +111,38 @@ const LLMS_SECTIONS: ResourceSection[] = [
     ]
   },
   {
+    heading: 'Automation, API and MCP',
+    intro: `The REST API, MCP server, OAuth, webhooks and Zapier (14 instant triggers and 11 actions at ${ZAPIER_LISTING_URL}).`,
+    links: [
+      {
+        title: 'Automation overview',
+        path: '/automation',
+        description: 'ClassroomHub REST API, signed webhooks, Zapier workflows and MCP setup.'
+      },
+      {
+        title: 'AI agents & MCP',
+        path: '/ai-agents',
+        description: 'Connect Claude, Cursor or Codex over MCP to create and maintain training content.'
+      },
+      {
+        title: 'MCP recipes',
+        path: '/mcp-recipes',
+        description: 'Ready-to-run prompts for authoring courses, updating lessons and managing cohorts via MCP.'
+      },
+      {
+        title: 'Public API OpenAPI spec',
+        path: PUBLIC_API_OPENAPI_URL,
+        description:
+          'Machine-readable OpenAPI description of the product REST API at `https://api.classroom.io.vn/public-api/v1`, including courses, cohorts, learning paths and analytics.'
+      },
+      {
+        title: 'Integrations',
+        path: '/integrations',
+        description: 'CRM sync via webhooks and Zapier, MCP clients, and Enterprise SSO.'
+      }
+    ]
+  },
+  {
     heading: 'Product and pricing',
     links: [
       { title: 'Pricing', path: '/pricing.md', description: 'Plans, prices and included limits as Markdown.' },
@@ -108,6 +153,8 @@ const LLMS_SECTIONS: ResourceSection[] = [
 ];
 
 function absolute(path: string): string {
+  if (path.startsWith('https://')) return path;
+
   return `${SITE_ORIGIN}${path}`;
 }
 
@@ -124,9 +171,8 @@ function renderSection(section: ResourceSection): string {
 export type HelpArticleSummary = { title: string; description: string };
 export type HelpArticleIndex = Map<string, HelpArticleSummary>;
 
-const HELP_LINK_PATTERN = /^- \[([^\]]+)\]\(https:\/\/classroomio\.com\/help\/([^)\s]+)\)(?:: (.*))?$/;
+const HELP_LINK_PATTERN = /^- \[([^\]]+)\]\(https:\/\/classroom\.io\.vn\/help\/([^)\s]+)\)(?:: (.*))?$/;
 
-/** Parses the help center's own llms.txt into a map from article path to its title and description. */
 export function parseHelpArticleIndex(llmsText: string): HelpArticleIndex {
   const index: HelpArticleIndex = new Map();
 
@@ -195,21 +241,20 @@ export type LlmsTxtInput = {
 export function buildLlmsTxt(input: LlmsTxtInput): string {
   const header = `# ClassroomHub
 
-> ClassroomHub is an open-source learning platform for running customer, partner and employee academies: courses, cohorts, live classes, exercises, certificates, a public API and an MCP server. Use the Cloud product or self-host it.
+> ClassroomHub is a learning platform for running customer, partner and employee academies: courses, cohorts, live classes, exercises, certificates, a public API and an MCP server.
 
 Use this index to find machine-readable documentation and product resources. It lists every area of the product and every public page. Follow the linked indexes when you need individual pages.
 
 ## When to use ClassroomHub
 
-- Build and sell online courses, cohorts and live classes under your own brand and domain.
-- Train customers, partners and employees with tracked progress, exercises and certificates.
-- Automate courses, learners and organization data through the REST API, webhooks, OAuth or the MCP server.
-- Self-host the full stack on your own infrastructure with Docker.
+- Build and deliver online courses, cohorts and live classes under your own brand and domain.
+- Train customers, partners and employees with tracked progress, exercises and verifiable certificates.
+- Automate courses, learners and organization data through the REST API, webhooks, Zapier (${ZAPIER_LISTING_URL}) or the MCP server.
 
 ## How agents should use ClassroomHub
 
 - To answer how-to questions, read the help center. Fetch its index below, then open the matching article as Markdown.
-- For API calls, read the API guide and OpenAPI description before choosing an operation. Ask for approval before changing a user's data.
+- For API calls, read the public API OpenAPI spec before choosing an operation. Ask for approval before changing a user's data.
 - For MCP, use an OAuth-capable client and let the user authorize access to their organization.
 - Help pages live at \`${SITE_ORIGIN}/help\`. Append \`.md\` to a help page URL to read it as Markdown.`;
 

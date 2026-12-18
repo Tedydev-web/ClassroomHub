@@ -27,12 +27,21 @@
     note: ''
   }));
 
+  const LONG_NAME_TABS: TabsBlockTab[] = [
+    'Visualize Timelines',
+    'Track Progress',
+    'Identify Deviations',
+    'Optimize Resources',
+    'Plan Enhancements',
+    'Link Customer Requests to the roadmap so nothing slips through'
+  ].map((name, index) => ({ id: `long-${index + 1}`, name, note: '' }));
+
   const { Story } = defineMeta({
     title: 'Blocks/TabsBlock',
     component: Block.Tabs,
     args: {
       tabs: TABS,
-      align: 'center',
+      align: 'left',
       editable: false,
       maxTabs: 10,
       labels: LABELS
@@ -58,7 +67,7 @@
 
 <script lang="ts">
   let editTabs = $state([...TABS]);
-  let editAlign = $state<TabsBlockAlignment>('center');
+  let editAlign = $state<TabsBlockAlignment>('left');
   let nextTabNumber = 1;
 
   function updateTab(tabId: string, changes: Partial<TabsBlockTab>) {
@@ -97,6 +106,22 @@
   {#snippet template(args)}
     <div class="mx-auto w-full max-w-3xl">
       <Block.Tabs {...args} align="right" content={sampleContent} />
+    </div>
+  {/snippet}
+</Story>
+
+<Story name="LearnerManyTabs">
+  {#snippet template(args)}
+    <div class="mx-auto w-full max-w-3xl">
+      <Block.Tabs {...args} tabs={MANY_TABS} content={sampleContent} />
+    </div>
+  {/snippet}
+</Story>
+
+<Story name="LearnerLongTabNames">
+  {#snippet template(args)}
+    <div class="mx-auto w-full max-w-3xl">
+      <Block.Tabs {...args} tabs={LONG_NAME_TABS} content={sampleContent} />
     </div>
   {/snippet}
 </Story>

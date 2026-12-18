@@ -3,6 +3,7 @@
   import { Button } from '@cio/ui/base/button';
   import * as Item from '@cio/ui/base/item';
   import { locale, t } from '$lib/utils/functions/translations';
+  import { PRODUCT_URLS } from '@cio/utils/constants';
 
   interface Props {
     class?: string;
@@ -23,7 +24,7 @@
 
     return () => clearInterval(timer);
   });
-  const postUrl = `https://classroomio.com${EARLY_ADOPTER_OFFER.postPath}`;
+  const postUrl = `${PRODUCT_URLS.marketing}${EARLY_ADOPTER_OFFER.postPath}`;
 
   const endDate = $derived(
     new Date(`${EARLY_ADOPTER_OFFER.endsAt}T00:00:00Z`).toLocaleDateString($locale || 'en', {

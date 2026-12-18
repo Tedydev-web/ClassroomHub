@@ -8,7 +8,7 @@
   import { Empty } from '@cio/ui/custom/empty';
   import { SimpleLogoNav } from '@cio/ui/custom/simple-logo-nav';
   import { buildOrgLandingPageProps, normalizeLandingPageSettings } from '$features/org/utils/landing-page';
-  import { basePath } from '$lib/utils/store/app';
+  import { toLandingHeroVideo } from '$features/ui/hero-video/utils';
   import { t } from '$lib/utils/functions/translations';
   import LanguagePicker from '$features/ui/language-picker.svelte';
   import { user, profile } from '$lib/utils/store/user';
@@ -50,14 +50,15 @@
   const landingPageProps = $derived.by(() => {
     if (!data.isOrgSite || !data.org) return null;
 
-    return buildOrgLandingPageProps(
-      data.org,
-      normalizeLandingPageSettings(data.org.landingpage),
-      data.courses,
-      data.hasMoreCourses,
+    return buildOrgLandingPageProps(data.org, normalizeLandingPageSettings(data.org.landingpage), {
+      courses: data.courses,
+      learningPaths: data.learningPaths,
+      hasMoreCourses: data.hasMoreCourses,
+      hasMoreLearningPaths: data.hasMoreLearningPaths,
       authAction,
-      { learnerAccount }
-    );
+      learnerAccount,
+      heroVideo: toLandingHeroVideo(data.heroVideo)
+    });
   });
 
   onMount(() => {

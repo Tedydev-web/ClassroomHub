@@ -136,16 +136,18 @@
           >
             <p class="text-gray-500">&lt;!-- in your help center --&gt;</p>
             <p class="mt-1.5">
-              <span class="text-pink-400">&lt;script</span>
-              <span class="text-sky-300"> src</span>=<span class="text-emerald-300">"cdn.cio/widget.js"</span><span
-                class="text-pink-400">&gt;&lt;/script&gt;</span
+              <span class="text-pink-400">&lt;div</span>
+              <span class="text-sky-300"> data-cio-widget</span>=<span class="text-emerald-300">"course-widget"</span>
+              <span class="text-sky-300">data-widget-key</span>=<span class="text-emerald-300">"wgt_…"</span><span
+                class="text-pink-400">&gt;&lt;/div&gt;</span
               >
             </p>
             <p class="mt-1.5">
-              <span class="text-pink-400">&lt;div</span>
-              <span class="text-sky-300"> data-cio-widget</span>=<span class="text-emerald-300">"onboarding"</span><span
-                class="text-pink-400">&gt;&lt;/div&gt;</span
-              >
+              <span class="text-pink-400">&lt;script</span>
+              <span class="text-sky-300"> async type</span>=<span class="text-emerald-300">"module"</span>
+              <span class="text-sky-300"> src</span>=<span class="text-emerald-300"
+                >"https://embed.classroom.io.vn/course-widget"</span
+              ><span class="text-pink-400">&gt;&lt;/script&gt;</span>
             </p>
           </div>
         </div>
@@ -188,7 +190,7 @@
             >
               <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
               <span class="font-mono">SSO</span>
-              <span class="ml-auto text-gray-400">SAML · OIDC</span>
+              <span class="ml-auto text-gray-400">OIDC SSO</span>
             </div>
           </div>
         </div>

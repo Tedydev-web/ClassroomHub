@@ -5,7 +5,6 @@ import {
   createCourse as createCourseQuery,
   deleteCourse as deleteCourseQuery,
   getCourseById,
-  getCourseContentItems,
   getCourseProgress as getCourseProgressQuery,
   getCourseWithRelations,
   getOrgIdByCourseId,
@@ -17,8 +16,10 @@ import {
   getCourseOrgAdminAccess,
   getCourseProgramAccess,
   getGroupMemberIdByCourseAndProfile,
+  getGroupMemberIdByGroupAndProfile,
   insertGroupMembersOnConflictDoNothing
 } from '@cio/db/queries/group';
+import { grantCourseAccess, isCourseGrantedOnlyByUnpublishedPaths } from '@cio/db/queries/learning-path';
 import {
   getLastLogin,
   getLastSeenForUserIds,
@@ -27,10 +28,14 @@ import {
   getUserExercisesStats
 } from '@cio/db/queries/student-progress';
 import { getStudentCourseProgressImpactCounts } from '@cio/db/queries/course/reset-progress';
+import { getActivitiesByCourseId } from '@cio/db/queries/activity';
+import { getScormActivityStatsForProfile } from '@cio/db/queries/scorm/report';
+import { listScormUnitSummariesForActivities } from '@cio/db/queries/activity/package-unit';
 import { getCourseGroupId } from '@cio/db/queries/course/people';
 
 import { ContentType, ROLE, resolveLiveSessionReminderOffsets } from '@cio/utils/constants';
 import type { TCreatedVia } from '@cio/utils/constants/created-via';
+import { isTypeAllowedForFormat } from '@cio/utils/constants/course-format';
 import { isPublishedComplianceMissingDeadline, resolveCourseCertificateDeadline } from '@cio/utils/functions';
 import type { TCourse } from '@cio/db/types';
 import type { DbOrTxClient } from '@cio/db/drizzle';
@@ -45,6 +50,7 @@ import { sealLatestLessonRevisionsForCourse } from '@cio/db/queries/block';
 import * as schema from '@cio/db/schema';
 import { and, eq } from 'drizzle-orm';
 import { skipRemovedOffsetReminderDeliveries } from '@cio/db/queries/course/live-session-reminder';
+import { updateExercise } from '@cio/db/queries/exercise/exercise';
 import { getProfileById } from '@cio/db/queries/auth';
 import {
   countActiveStudents,
@@ -54,13 +60,18 @@ import {
 } from '@cio/db/queries/organization';
 import { getStudentLimit, isPaymentBlocked } from '@cio/utils/plans';
 import { hasFullProductEntitlements } from '../../config/deployment';
+import { createActivities } from '@cio/db/queries/activity';
+import { ACTIVITY_PROVIDERS } from '../activity/providers';
+import { resolveItemSlug } from './slug';
 import { env } from '../../config/env';
 import { invalidateAnalyticsCourseStructure } from '../../utils/redis/analytics-cache';
 import { invalidateOrgStats } from '../../utils/redis/org-stats-cache';
 import { captureCourseEvent, captureServerEvent, type TEventSource } from '../posthog';
 import { annotateCourseContentWithProgression } from './progression';
+import { getCoursePathLockForStudent } from '../learning-path/course-lock';
+import { scheduleCoursePathsProgressSync } from '../learning-path/progress-sync-jobs';
 import { buildCourseContent, calcPercentageWithRounding, DEFAULT_CONTENT_GROUPING, type CourseContent } from './utils';
-import { getPublicConversionOffenders } from './public-course-guard';
+import { assertNoActivitiesForPublicConversion, getPublicConversionOffenders } from './public-course-guard';
 
 function resolvePublishChange(before: boolean | null, after: boolean | null): 'published' | 'unpublished' | null {
   if (Boolean(before) === Boolean(after)) return null;
@@ -79,6 +90,10 @@ export interface UpdateCourseResult {
    * structure after it commits; this call skips the invalidation while it does not own the transaction.
    */
   groupingChanged: boolean;
+}
+
+export interface TUpdateCourseOptions {
+  deferPathSync?: boolean;
 }
 
 /**
@@ -148,6 +163,20 @@ export async function ensureProgramCourseAccess(courseId: string, profileId: str
       ],
       tx
     );
+
+    const groupMemberId = await getGroupMemberIdByGroupAndProfile(access.courseGroupId, profileId, tx);
+
+    if (groupMemberId) {
+      await grantCourseAccess(
+        {
+          groupmemberId: groupMemberId,
+          courseId,
+          profileId,
+          source: 'PROGRAM'
+        },
+        tx
+      );
+    }
   });
 
   if (access.roleId === ROLE.STUDENT) {
@@ -155,6 +184,22 @@ export async function ensureProgramCourseAccess(courseId: string, profileId: str
   }
 
   return true;
+}
+
+/**
+ * Whether the course stays closed to the profile because they hold it only through unpublished learning paths.
+ * False for an active admin of the course's org and for a member of an active program that includes the course.
+ */
+export async function isCourseClosedByUnpublishedPaths(courseId: string, profileId: string): Promise<boolean> {
+  const isGrantedOnlyByUnpublishedPaths = await isCourseGrantedOnlyByUnpublishedPaths(courseId, profileId);
+  if (!isGrantedOnlyByUnpublishedPaths) return false;
+
+  const orgAdminAccess = await getCourseOrgAdminAccess(courseId, profileId);
+  if (orgAdminAccess) return false;
+
+  const programAccess = await getCourseProgramAccess(courseId, profileId);
+
+  return !programAccess?.organizationId;
 }
 
 /**
@@ -209,6 +254,29 @@ function sanitizeCourseMetadata(metadata: TCourse['metadata'] | undefined) {
   };
 }
 
+/**
+ * Replaces the stored certificate with the incoming one, keeping the stored QR code placement when the incoming design
+ * leaves it out.
+ */
+function mergeCourseCertificate(
+  existing: TCourse['certificate'] | undefined,
+  incoming: TCourse['certificate'] | undefined
+): TCourse['certificate'] | undefined {
+  if (!incoming) return incoming;
+
+  const existingDesign = existing?.design;
+  const incomingDesign = incoming.design;
+  if (!incomingDesign) return incoming;
+
+  const design = {
+    ...incomingDesign,
+    verifyPosition: incomingDesign.verifyPosition ?? existingDesign?.verifyPosition,
+    verifyPlacements: incomingDesign.verifyPlacements ?? existingDesign?.verifyPlacements
+  };
+
+  return { ...incoming, design };
+}
+
 function sanitizeCourseCertificate(certificate: TCourse['certificate'] | undefined) {
   if (!certificate) return certificate;
 
@@ -216,6 +284,30 @@ function sanitizeCourseCertificate(certificate: TCourse['certificate'] | undefin
     ...certificate,
     emailMessage: sanitizeOptionalHtml(certificate.emailMessage)
   };
+}
+
+/**
+ * Fills launchable module summaries onto activity content items. Courses
+ * without activities skip the lookup entirely.
+ */
+async function attachActivityModules(content: CourseContent): Promise<void> {
+  const items = content.grouped ? content.sections.flatMap((section) => section.items) : content.items;
+  const activityIds = items.filter((item) => item.type === ContentType.Activity).map((item) => item.id);
+  if (activityIds.length === 0) return;
+
+  const summaries = await listScormUnitSummariesForActivities(activityIds);
+  const byActivity = new Map<string, { identifier: string; title: string; position: number }[]>();
+  for (const summary of summaries) {
+    const list = byActivity.get(summary.activityId) ?? [];
+    list.push({ identifier: summary.identifier, title: summary.title, position: summary.position });
+    byActivity.set(summary.activityId, list);
+  }
+
+  for (const item of items) {
+    if (item.type === ContentType.Activity) {
+      item.modules = byActivity.get(item.id) ?? [];
+    }
+  }
 }
 
 /**
@@ -246,6 +338,15 @@ export async function getCourse(courseId?: string, slug?: string, profileId?: st
       throw new AppError('Course not found', ErrorCodes.COURSE_NOT_FOUND, 404);
     }
 
+    const isHiddenByUnpublishedPaths =
+      profileId && roleId === ROLE.STUDENT ? await isCourseClosedByUnpublishedPaths(course.id, profileId) : false;
+    if (isHiddenByUnpublishedPaths) {
+      throw new AppError('Course not found', ErrorCodes.COURSE_NOT_FOUND, 404);
+    }
+
+    const pathLock =
+      profileId && roleId === ROLE.STUDENT ? await getCoursePathLockForStudent(course.id, profileId) : null;
+
     const content = profileId
       ? await annotateCourseContentWithProgression({
           courseId: course.id,
@@ -253,9 +354,12 @@ export async function getCourse(courseId?: string, slug?: string, profileId?: st
           roleId,
           progressionMode,
           contentRows: course.contentItems,
-          isContentGroupingEnabled
+          isContentGroupingEnabled,
+          isPathLocked: pathLock !== null
         })
       : buildCourseContent(course.contentItems, isContentGroupingEnabled);
+
+    await attachActivityModules(content);
 
     const { contentItems, org: courseOrg, ...rest } = course;
 
@@ -264,6 +368,7 @@ export async function getCourse(courseId?: string, slug?: string, profileId?: st
     const base = {
       ...rest,
       content,
+      pathLock,
       studentLimitReached,
       metadata: {
         ...course.metadata,
@@ -308,9 +413,13 @@ export async function createCourse(
   profileId: string,
   data: TCourseCreate & { bannerImage?: string },
   source: TCreatedVia = 'dashboard'
-): Promise<{ course: TCourse; groupId: string; memberId: string }> {
+): Promise<{ course: TCourse; groupId: string; memberId: string; activityId: string | null }> {
   try {
     const description = sanitizeHtml(data.description);
+
+    if (!isTypeAllowedForFormat(data.format, data.type)) {
+      throw new AppError('Single-activity courses must be Self-paced', ErrorCodes.VALIDATION_ERROR, 400);
+    }
 
     const result = await db.transaction(async (tx) => {
       const [newGroup] = await createGroup(
@@ -331,6 +440,7 @@ export async function createCourse(
           title: data.title,
           description,
           type: data.type,
+          format: data.format ?? 'standard',
           groupId: newGroup.id,
           createdVia: source,
           ...(data.bannerImage ? { bannerImage: data.bannerImage, logo: data.bannerImage } : {}),
@@ -367,10 +477,36 @@ export async function createCourse(
         tx
       );
 
+      let activityId: string | null = null;
+      if (newCourse.format === 'single_activity') {
+        const slug = await resolveItemSlug({ courseId: newCourse.id, title: data.title });
+        const [activity] = await createActivities(
+          [
+            {
+              courseId: newCourse.id,
+              sectionId: null,
+              kind: 'scorm',
+              title: data.title,
+              slug,
+              order: 1,
+              createdByProfileId: profileId
+            }
+          ],
+          tx
+        );
+        if (!activity) {
+          throw new AppError('Failed to create course', ErrorCodes.INTERNAL_ERROR, 500);
+        }
+
+        await ACTIVITY_PROVIDERS.scorm.createDetails(activity.id, {}, tx);
+        activityId = activity.id;
+      }
+
       return {
         course: newCourse,
         groupId: newGroup.id,
-        memberId: newMember.id
+        memberId: newMember.id,
+        activityId
       };
     });
 
@@ -406,12 +542,17 @@ export async function createCourse(
  * Updates a course
  * @param courseId Course ID
  * @param data Course update data
+ * @param dbClient An outer transaction to write in. A caller that passes one and changes
+ * `isPublished` schedules `scheduleCoursePathsProgressSync` itself once it commits; without one,
+ * a publish change schedules it here.
+ * @param options.deferPathSync Skip that schedule: the caller schedules it once after a batch of updates.
  * @returns Updated course
  */
 export async function updateCourse(
   courseId: string,
   data: Partial<TCourse>,
-  dbClient: DbOrTxClient = db
+  dbClient: DbOrTxClient = db,
+  { deferPathSync = false }: TUpdateCourseOptions = {}
 ): Promise<UpdateCourseResult> {
   try {
     const [existingCourse] = await getCourseById(courseId, dbClient);
@@ -430,12 +571,14 @@ export async function updateCourse(
     const { logo: legacyLogo, ...dataWithoutLegacyLogo } = data;
     const nextBannerImage = data.bannerImage ?? legacyLogo;
 
+    const mergedCertificate = mergeCourseCertificate(existingCourse?.certificate, data.certificate);
+
     const sanitizedData: Partial<TCourse> = {
       ...dataWithoutLegacyLogo,
       description: sanitizeOptionalHtml(data.description),
       overview: sanitizeOptionalHtml(data.overview),
       metadata: sanitizeCourseMetadata(mergedMetadata),
-      certificate: sanitizeCourseCertificate(data.certificate),
+      certificate: sanitizeCourseCertificate(mergedCertificate),
       slug: data.slug,
       ...(nextBannerImage !== undefined ? { bannerImage: nextBannerImage, logo: nextBannerImage } : {})
     };
@@ -443,6 +586,16 @@ export async function updateCourse(
     const [currentCourse] = await getCourseById(courseId, dbClient);
     if (!currentCourse) {
       throw new AppError('Course not found', ErrorCodes.COURSE_NOT_FOUND, 404);
+    }
+
+    if (data.format !== undefined && data.format !== 'standard') {
+      throw new AppError('A course cannot be converted to a single-activity course', ErrorCodes.VALIDATION_ERROR, 400);
+    }
+
+    if (currentCourse.format === 'single_activity' && data.type !== undefined) {
+      if (!data.type || !isTypeAllowedForFormat(currentCourse.format, data.type)) {
+        throw new AppError('Single-activity courses must be Self-paced', ErrorCodes.VALIDATION_ERROR, 400);
+      }
     }
 
     if (data.cost !== undefined || data.metadata !== undefined) {
@@ -467,6 +620,10 @@ export async function updateCourse(
       if (offenders.length > 0) {
         conversionOffenders = offenders;
         delete sanitizedData.type;
+      }
+
+      if (data.type === 'PUBLIC' && currentCourse.type !== 'PUBLIC') {
+        await assertNoActivitiesForPublicConversion(courseId, dbClient);
       }
     }
 
@@ -545,6 +702,10 @@ export async function updateCourse(
     }
 
     const publishChange = resolvePublishChange(currentCourse.isPublished, updated.isPublished);
+
+    if (publishChange && dbClient === db && !deferPathSync) {
+      scheduleCoursePathsProgressSync(courseId);
+    }
 
     return {
       course: updated,
@@ -641,13 +802,19 @@ export async function getUserCourseAnalytics(
   options: { includeProgressImpact?: boolean } = {}
 ) {
   try {
+    const memberId = await getGroupMemberIdByCourseAndProfile(courseId, userId);
+    if (!memberId) {
+      throw new AppError('Learner not found in this course', ErrorCodes.NOT_FOUND, 404);
+    }
+
     // Get user profile
     const profile = await getProfileById(userId);
     if (!profile) {
       throw new AppError('User profile not found', ErrorCodes.PROFILE_NOT_FOUND, 404);
     }
 
-    const lastSeen = await getLastLogin(userId);
+    const organizationId = await getOrgIdByCourseId(courseId);
+    const lastSeen = organizationId ? await getLastLogin(organizationId, userId) : null;
 
     // Fetch user exercises stats, lessons with completion, and course progress.
     // failOnError makes this single-student detail page distinguish a failed
@@ -662,6 +829,26 @@ export async function getUserCourseAnalytics(
     if (!userExercisesStats || !lessons || !courseProgress) {
       throw new AppError('Failed to fetch course analytics data', ErrorCodes.INTERNAL_ERROR, 500);
     }
+
+    const courseActivities = await getActivitiesByCourseId(courseId);
+    const activityStats = await getScormActivityStatsForProfile(
+      courseActivities.map((activity) => activity.id),
+      userId
+    );
+    const userActivitiesStats = courseActivities.map((activity) => {
+      const stat = activityStats.find((entry) => entry.activityId === activity.id);
+
+      return {
+        id: activity.id,
+        title: activity.title,
+        kind: activity.kind,
+        isComplete: stat?.completed ?? false,
+        attempts: stat?.attempts ?? 0,
+        scorePercent: stat?.scorePercent ?? null,
+        bestScorePercent: stat?.bestScorePercent ?? null,
+        lastLaunchedAt: stat?.lastLaunchedAt ?? null
+      };
+    });
 
     // Calculate metrics. Only graded submissions produce a grade — exercises
     // the student has not submitted, or submitted but not yet graded, are
@@ -679,12 +866,14 @@ export async function getUserCourseAnalytics(
     const progressExerciseStats = userExercisesStats.filter((exercise) => exercise.completionPolicy !== 'none');
     const completedExercises = progressExerciseStats.filter((exercise) => exercise.isCompleted).length;
     const totalExercises = courseProgress.exercises_count || 0;
+    const activitiesCompleted = courseProgress.activities_completed || 0;
+    const activitiesCount = courseProgress.activities_count || 0;
 
     const lessonsCompleted = courseProgress.lessons_completed || 0;
     const lessonsCount = courseProgress.lessons_count || 0;
     const progressPercentage = calcPercentageWithRounding(
-      lessonsCompleted + completedExercises,
-      lessonsCount + totalExercises
+      lessonsCompleted + completedExercises + activitiesCompleted,
+      lessonsCount + totalExercises + activitiesCount
     );
 
     let progressImpact = null;
@@ -719,10 +908,13 @@ export async function getUserCourseAnalytics(
       },
       averageGrade,
       userExercisesStats,
+      userActivitiesStats,
       totalExercises,
       completedExercises,
       lessonsCompleted,
       lessonsCount,
+      activitiesCompleted,
+      activitiesCount,
       progressPercentage,
       progressImpact
     };

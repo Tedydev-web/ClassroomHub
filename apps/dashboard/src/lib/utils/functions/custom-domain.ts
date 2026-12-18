@@ -15,7 +15,7 @@ export function isCustomDomainHost(url: URL): boolean {
     return true;
   }
 
-  const appHosts = [env.PRIVATE_APP_HOST || '', 'classroomhub.com', 'myclassroomio.com'].filter(Boolean);
+  const appHosts = [env.PRIVATE_APP_HOST || '', 'classroomhub.com', 'classroom.io.vn'].filter(Boolean);
 
   return !appHosts.some((host) => url.host.endsWith(host));
 }

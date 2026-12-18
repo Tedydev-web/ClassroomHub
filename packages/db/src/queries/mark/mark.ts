@@ -1,6 +1,6 @@
 import * as schema from '@db/schema';
 
-import { and, db, eq, or, sql } from '@db/drizzle';
+import { and, db, eq, isNotNull, or, sql } from '@db/drizzle';
 import { submissionHistoricalMaxPointsSql } from '@db/queries/course/certification-exercise';
 
 /**
@@ -34,6 +34,9 @@ export interface Mark {
  * Gets marks for a course
  * Converts the get_marks() PostgreSQL function to a Drizzle query
  * @param courseId Course ID
+ * @param submittedBy Optional group member ID. When set, only that learner's
+ * submissions are joined so other students' scores never leave the database.
+ * Work left by removed learners (null `submitted_by`) is never joined.
  * @returns Array of mark records
  */
 export async function getMarksByCourseId(courseId: string, submittedBy?: string): Promise<Mark[]> {
@@ -43,7 +46,7 @@ export async function getMarksByCourseId(courseId: string, submittedBy?: string)
     // omitted the join is by exercise alone, which is the gradebook's whole-class view.
     const submissionJoin = submittedBy
       ? and(eq(schema.exercise.id, schema.submission.exerciseId), eq(schema.submission.submittedBy, submittedBy))
-      : eq(schema.exercise.id, schema.submission.exerciseId);
+      : and(eq(schema.exercise.id, schema.submission.exerciseId), isNotNull(schema.submission.submittedBy));
 
     // Submission rows keep the denominator they were attempted against; only
     // submission-less rows show the live active maximum. Decimals are preserved

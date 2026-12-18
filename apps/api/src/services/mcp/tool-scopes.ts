@@ -11,6 +11,7 @@ const ROUTES_OF_UNMAPPED_TOOLS: Record<string, readonly TToolRoute[]> = {
     ['PUT', '/public-api/v1/courses/:courseId/lessons/:lessonId']
   ],
   update_lesson: [['PUT', '/public-api/v1/courses/:courseId/lessons/:lessonId']],
+  update_learning_path_landing_page: [['PATCH', '/public-api/v1/learning-paths/:pathId']],
   tag_courses: [
     ['GET', '/public-api/v1/tags'],
     ['POST', '/public-api/v1/tags/groups'],
@@ -19,8 +20,7 @@ const ROUTES_OF_UNMAPPED_TOOLS: Record<string, readonly TToolRoute[]> = {
   ]
 };
 
-/** Tools that call a dashboard route, listed with the scope that route checks. */
-const SCOPES_OF_DASHBOARD_ROUTE_TOOLS: Record<string, readonly TOrganizationApiKeyScope[]> = {
+const EXPLICIT_TOOL_SCOPES: Record<string, readonly TOrganizationApiKeyScope[]> = {
   update_course_landing_page: ['course:write'],
   set_course_private: ['course:write', 'course:tag:write']
 };
@@ -45,7 +45,7 @@ function buildMcpToolScopes(): ReadonlyMap<string, ReadonlySet<TOrganizationApiK
     for (const route of routes) addRouteScope(scopesByTool, tool, route);
   }
 
-  for (const [tool, scopes] of Object.entries(SCOPES_OF_DASHBOARD_ROUTE_TOOLS)) {
+  for (const [tool, scopes] of Object.entries(EXPLICIT_TOOL_SCOPES)) {
     scopesByTool.set(tool, new Set(scopes));
   }
 

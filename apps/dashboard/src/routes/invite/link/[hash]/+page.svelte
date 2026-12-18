@@ -12,7 +12,6 @@
   import { page } from '$app/state';
   import { t } from '$lib/utils/functions/translations';
   import { ROLE } from '@cio/utils/constants';
-  import { STUDENT_HOME_ENTRY_PATH } from '@cio/utils/lms';
 
   let { data } = $props();
 
@@ -21,7 +20,6 @@
   const isDisabled = $derived(data.invite?.invite?.isRevoked === true);
   const canJoin = $derived(!isDisabled);
 
-  const orgSlug = $derived(data.currentOrg?.siteName ?? data.invite.organization.siteName ?? '');
   const orgName = $derived(data.invite?.organization?.name ?? '');
   const inviteRoleId = $derived(data.invite?.invite?.roleId ?? 0);
 
@@ -67,14 +65,6 @@
     } finally {
       loading = false;
     }
-  }
-
-  function handleNavigateAfterJoined() {
-    if (inviteRoleId === ROLE.STUDENT) {
-      return goto(resolve(STUDENT_HOME_ENTRY_PATH, {}));
-    }
-
-    return goto(resolve(orgSlug ? `/org/${orgSlug}` : '/org', {}));
   }
 
   onMount(async () => {

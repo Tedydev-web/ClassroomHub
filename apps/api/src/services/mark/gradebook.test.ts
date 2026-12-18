@@ -40,7 +40,10 @@ function makeExerciseContentItem(id: string, title: string): CourseContentItem {
     videosCount: null,
     documentsCount: null,
     questionCount: null,
-    dueBy: null
+    dueBy: null,
+    slug: null,
+    activityKind: null,
+    activityStatus: null
   };
 }
 

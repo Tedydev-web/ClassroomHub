@@ -13,6 +13,7 @@
   import { Progress } from '../../base/progress';
   import { cn } from '../../tools';
   import { IconButton } from '../icon-button';
+  import { ImageLightbox, ZoomableImage, type ImageLightboxLabels } from '../image-lightbox';
   import InlineText from './block-inline-text.svelte';
   import type { ProcessBlockLabels, ProcessBlockStep } from './types';
 
@@ -24,6 +25,8 @@
     bodyMaxLength?: number;
     labels: ProcessBlockLabels;
     testId?: string;
+    enlargeLabel?: string;
+    lightboxLabels?: ImageLightboxLabels;
     onHeadingInput?: (stepId: string, heading: string) => void;
     onBodyInput?: (stepId: string, body: string) => void;
     onAddStep?: () => void;
@@ -40,6 +43,14 @@
     bodyMaxLength,
     labels,
     testId,
+    enlargeLabel = 'Click to enlarge',
+    lightboxLabels = {
+      close: 'Close',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      previous: 'Previous image',
+      next: 'Next image'
+    },
     onHeadingInput,
     onBodyInput,
     onAddStep,
@@ -49,6 +60,7 @@
   }: Props = $props();
 
   let requestedIndex = $state(0);
+  let lightboxOpen = $state(false);
   let headingRef = $state<HTMLElement | null>();
 
   const currentIndex = $derived(Math.min(requestedIndex, Math.max(steps.length - 1, 0)));
@@ -91,6 +103,31 @@
     requestedIndex = Math.max(removedIndex - 1, 0);
   }
 
+  const STEP_MIN_WIDTH = 56;
+
+  /** Returns the grid placement styles that put a step label under its node. */
+  function labelPosition(index: number, count: number) {
+    const spacing = 100 / Math.max(count - 1, 1);
+    const edgeWidth = count === 2 ? 'calc(50% - 4px)' : `calc(${spacing * 0.6}% - 4px)`;
+    const middleWidth = `calc(${spacing * 0.8}% - 8px)`;
+    if (index === 0) {
+      return { justifySelf: 'start', marginLeft: '0', transform: 'none', textAlign: 'left', maxWidth: edgeWidth };
+    }
+    if (index === count - 1) {
+      return { justifySelf: 'end', marginLeft: '0', transform: 'none', textAlign: 'right', maxWidth: edgeWidth };
+    }
+
+    const marginLeft = `calc(16px + ${index} * (100% - 32px) / ${count - 1})`;
+
+    return {
+      justifySelf: 'start',
+      marginLeft,
+      transform: 'translateX(-50%)',
+      textAlign: 'center',
+      maxWidth: middleWidth
+    };
+  }
+
   function nodeClass(index: number): string {
     if (index < currentIndex) return 'ui:border-primary ui:bg-primary ui:text-primary-foreground';
     if (index === currentIndex) {
@@ -100,13 +137,15 @@
     return 'ui:border-border ui:bg-card ui:text-muted-foreground ui:group-hover/step:border-primary/60';
   }
 
+  const stepImageClass = 'ui:mx-auto ui:block ui:h-auto ui:max-h-[28rem] ui:w-auto ui:max-w-full ui:rounded-xl';
+
   const editableTextClass =
     'ui:-mx-2 ui:-my-[3px] ui:px-2 ui:py-[3px] ui:hover:bg-accent ui:focus-visible:bg-accent ui:focus-visible:ring-0';
 </script>
 
 <div class="ui:@container ui:flex ui:flex-col ui:gap-6" data-testid={testId}>
-  <div class="ui:flex ui:min-h-[30px] ui:items-center ui:justify-between ui:gap-2.5">
-    {#if editable && currentStep}
+  {#if editable && currentStep}
+    <div class="ui:flex ui:min-h-[30px] ui:items-center ui:justify-between ui:gap-2.5">
       <div class="ui:bg-muted ui:flex ui:items-center ui:gap-0.5 ui:rounded-full ui:p-[3px] ui:ml-auto">
         <DropdownMenu.Root>
           <DropdownMenu.Trigger
@@ -137,57 +176,79 @@
           <Trash2Icon size={13} />
         </button>
       </div>
-    {/if}
-  </div>
+    </div>
+  {/if}
 
-  <ol class="ui:-m-1.5 ui:flex ui:list-none ui:items-start ui:overflow-x-auto ui:p-1.5" aria-label={labels.stepper}>
-    {#each steps as step, index (step.id)}
-      {@const isLastStep = index === steps.length - 1}
-      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-      <li
-        class={cn(
-          'ui:group/step ui:flex ui:min-w-11 ui:cursor-pointer ui:flex-col ui:gap-[9px]',
-          isLastStep ? 'ui:max-w-[40%] ui:flex-[0_1_auto] ui:@max-[560px]:max-w-none' : 'ui:flex-[1_1_0]'
-        )}
-        onclick={() => showStep(index)}
-      >
-        <div class="ui:flex ui:items-center">
-          <button
-            type="button"
+  <div class="ui:-m-1.5 ui:overflow-x-auto ui:p-1.5">
+    <div class="ui:flex ui:flex-col ui:gap-[9px]" style:min-width={`${steps.length * STEP_MIN_WIDTH}px`}>
+      <ol class="ui:flex ui:list-none ui:items-center" aria-label={labels.stepper}>
+        {#each steps as step, index (step.id)}
+          {@const isLastStep = index === steps.length - 1}
+          <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+          <li
             class={cn(
-              'ui:grid ui:size-8 ui:shrink-0 ui:place-items-center ui:rounded-full ui:border-2 ui:p-0 ui:text-[13px] ui:font-bold ui:transition-[background-color,border-color,color,box-shadow]',
-              nodeClass(index)
+              'ui:group/step ui:flex ui:cursor-pointer ui:items-center',
+              isLastStep ? 'ui:flex-none' : 'ui:flex-1'
             )}
-            aria-label={labels.goToStep(index + 1)}
-            aria-current={index === currentIndex ? 'step' : undefined}
-            data-testid={testId ? `${testId}-node-${index + 1}` : undefined}
+            onclick={() => showStep(index)}
           >
-            {#if index < currentIndex}
-              <CheckIcon size={15} strokeWidth={3} class="custom" />
-            {:else}
-              {index + 1}
-            {/if}
-          </button>
-          {#if !isLastStep}
-            <span
+            <button
+              type="button"
               class={cn(
-                'ui:mx-2.5 ui:h-[3px] ui:min-w-2 ui:flex-1 ui:rounded-[3px] ui:transition-colors',
-                index < currentIndex ? 'ui:bg-primary' : 'ui:bg-border'
+                'ui:grid ui:size-8 ui:shrink-0 ui:place-items-center ui:rounded-full ui:border-2 ui:p-0 ui:text-[13px] ui:font-bold ui:transition-[background-color,border-color,color,box-shadow]',
+                nodeClass(index)
               )}
-            ></span>
-          {/if}
-        </div>
-        <span
-          class={cn(
-            'ui:truncate ui:pr-3 ui:text-[12.5px] ui:leading-[1.3] ui:transition-colors ui:@max-[560px]:hidden',
-            index === currentIndex ? 'ui:text-foreground ui:font-[650]' : 'ui:text-muted-foreground ui:font-medium'
-          )}
-        >
-          {step.heading || labels.untitledStep}
-        </span>
-      </li>
-    {/each}
-  </ol>
+              aria-label={`${labels.goToStep(index + 1)}: ${step.heading || labels.untitledStep}`}
+              aria-current={index === currentIndex ? 'step' : undefined}
+              data-testid={testId ? `${testId}-node-${index + 1}` : undefined}
+            >
+              {#if index < currentIndex}
+                <CheckIcon size={15} strokeWidth={3} class="custom" />
+              {:else}
+                {index + 1}
+              {/if}
+            </button>
+            {#if !isLastStep}
+              <span
+                class={cn(
+                  'ui:mx-2.5 ui:h-[3px] ui:min-w-2 ui:flex-1 ui:rounded-[3px] ui:transition-colors',
+                  index < currentIndex ? 'ui:bg-primary' : 'ui:bg-border'
+                )}
+              ></span>
+            {/if}
+          </li>
+        {/each}
+      </ol>
+      <div class="ui:grid ui:grid-cols-[minmax(0,1fr)] ui:@max-[560px]:hidden" aria-hidden="true">
+        {#each steps as step, index (step.id)}
+          {@const position = labelPosition(index, steps.length)}
+          <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+          <span
+            class={cn(
+              'ui:col-start-1 ui:row-start-1 ui:cursor-pointer ui:text-[12.5px] ui:leading-[1.3] ui:wrap-anywhere ui:text-balance ui:transition-colors',
+              index === currentIndex
+                ? 'ui:text-foreground ui:font-[650]'
+                : 'ui:text-muted-foreground ui:line-clamp-2 ui:font-medium'
+            )}
+            style:justify-self={position.justifySelf}
+            style:margin-left={position.marginLeft}
+            style:transform={position.transform}
+            style:text-align={position.textAlign}
+            style:max-width={position.maxWidth}
+            title={step.heading || labels.untitledStep}
+            onclick={() => showStep(index)}
+          >
+            {step.heading || labels.untitledStep}
+          </span>
+        {/each}
+      </div>
+      <p
+        class="ui:text-muted-foreground ui:hidden ui:text-[12.5px] ui:leading-[1.3] ui:font-medium ui:@max-[560px]:block"
+      >
+        {labels.stepCount(currentIndex + 1, steps.length)}
+      </p>
+    </div>
+  </div>
 
   {#if currentStep}
     <div
@@ -200,12 +261,8 @@
     >
       {#if currentStep.imageUrl}
         <div class="ui:group/media ui:relative">
-          <img
-            src={currentStep.imageUrl}
-            alt=""
-            class="ui:block ui:aspect-[4/3] ui:w-full ui:rounded-xl ui:object-cover"
-          />
           {#if editable}
+            <img src={currentStep.imageUrl} alt="" class={stepImageClass} />
             <IconButton
               size="icon-sm"
               tooltipClass="ui:absolute ui:top-2.5 ui:right-2.5 ui:opacity-0 ui:transition ui:group-hover/media:opacity-100 ui:focus-within:opacity-100"
@@ -216,6 +273,15 @@
             >
               <XIcon />
             </IconButton>
+          {:else}
+            <ZoomableImage
+              src={currentStep.imageUrl}
+              alt={currentStep.heading}
+              {enlargeLabel}
+              class="ui:mx-auto ui:w-fit ui:max-w-full ui:rounded-xl ui:border-0 ui:bg-transparent"
+              imageClass={stepImageClass}
+              onclick={() => (lightboxOpen = true)}
+            />
           {/if}
         </div>
       {/if}
@@ -289,3 +355,11 @@
     </button>
   {/if}
 </div>
+
+{#if !editable && currentStep?.imageUrl}
+  <ImageLightbox
+    images={[{ src: currentStep.imageUrl, alt: currentStep.heading }]}
+    labels={lightboxLabels}
+    bind:open={lightboxOpen}
+  />
+{/if}

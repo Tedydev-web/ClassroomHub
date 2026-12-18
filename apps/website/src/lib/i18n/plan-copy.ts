@@ -18,6 +18,7 @@ export const FEATURE_KEYS: Record<string, string> = {
   'Advanced Course Builder (no video upload)': 'builder_no_video',
   '500K AI credits / month': 'ai_500k',
   'MCP access': 'mcp_access',
+  'Zapier integration': 'zapier_integration',
   [`${PRODUCT_NAME} branding`]: 'platform_branding',
   'Everything in Basic': 'everything_basic',
   'Unlimited Collaborators': 'unlimited_collaborators',

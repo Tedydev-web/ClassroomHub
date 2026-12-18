@@ -2,7 +2,7 @@
   <img alt="ClassroomHub is a no-code tool that allows you build and scale your online bootcamp with ease." src="apps/website/static/classroomhub-opengraph-image.jpg" />
   <h1 align="center">ClassroomHub</h1>
   <p align="center">
-  The Customer Training Platform Built for Business Growth.
+  The AI-native customer education platform.
     <br />
     <a href="https://classroom.tedydev.io.vn">Website</a>  |  <a href="https://github.com/Tedydev-web/classroomhub/issues">Support</a>
   </p>
@@ -13,7 +13,7 @@
 <img alt="ClassroomHub Courses page" src="/assets/assets/www/home/ai-course-builder.jpeg" />
 
 
-ClassroomHub is an intelligent customer training platform that helps SaaS companies use education to grow their business. Create high-quality learning experiences faster, deliver them across your customer journey, and use AI to scale customer education.
+ClassroomHub is an AI-native customer education platform that helps SaaS companies use education to grow their business. Create high-quality learning experiences faster, deliver them across your customer journey, and use AI to scale customer education.
 
 ## Who It's For
 
@@ -112,7 +112,7 @@ auth secrets, and private server keys are intentionally never stored in document
 
 ## Development
 
-### Local Setup
+The full local setup guide lives in the **[Developers Guide](https://classroomio.com/docs/contributing/devs)** (source: [`apps/docs/content/docs/contributing/devs.mdx`](apps/docs/content/docs/contributing/devs.mdx)). It covers environment files, Postgres + Redis, object storage, the production build, the AI assistant and troubleshooting. Prefer a ready-made cloud workspace? See [Gitpod Setup](https://classroomio.com/docs/contributing/gitpod).
 
 > **Before you start:** make sure **pnpm** and **Docker** are installed (see
 > [Prerequisites](#prerequisites)). New to the project? Read

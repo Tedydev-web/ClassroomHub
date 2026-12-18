@@ -2,6 +2,7 @@ import type { MetaTagsProps } from 'svelte-meta-tags';
 
 import { resolvePublicRequestUrl } from '$lib/utils/functions/metaTags.server';
 import { classroomhub, type InferResponseType } from '$lib/utils/services/api';
+import { buildCoverOpenGraphImages } from '$lib/utils/functions/og-image';
 import { getApiKeyHeaders, safeServerApi } from '$lib/utils/services/api/server';
 import { error } from '@sveltejs/kit';
 
@@ -39,18 +40,7 @@ export const load = async ({ params = { slug: '', itemSlug: '' }, url, parent, r
       url: courseUrl,
       title: tree.course.title,
       description,
-      images: ogImage
-        ? [
-            {
-              url: ogImage,
-              alt: tree.course.title,
-              width: 1200,
-              height: 630,
-              secureUrl: ogImage,
-              type: 'image/jpeg'
-            }
-          ]
-        : []
+      images: buildCoverOpenGraphImages(ogImage, tree.course.title)
     },
     twitter: {
       handle: '@Tedydev_web',

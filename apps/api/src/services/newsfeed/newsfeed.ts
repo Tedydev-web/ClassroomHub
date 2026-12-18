@@ -12,6 +12,7 @@ import {
   getNewsfeedByCourseId,
   getNewsfeedByCourseIdPaginated,
   getNewsfeedById,
+  getNewsfeedCommentAuthorAndCourse,
   getNewsfeedCommentById,
   getNewsfeedCommentDepth,
   getNewsfeedCommentThread,
@@ -26,6 +27,7 @@ import { enqueueTransactionalEmail } from '@api/services/jobs';
 import { createNotification, createNotifications } from '@cio/db/queries/notifications';
 import { emitCourseWebhookEvent } from '@cio/core/services/webhook/emit';
 import type { TWebhookEventInput } from '@cio/utils/validation/webhook';
+import { assertEnrolledStudentCourseAccess } from '@api/services/course/access';
 
 /**
  * Bounds pathological chains. Far beyond any real conversation — nesting is not
@@ -360,6 +362,16 @@ async function getNewsfeedCommentForFeed(commentId: number, feedId: string) {
   }
 
   return comment;
+}
+
+/**
+ * Throws 404 to a STUDENT-role member of the comment's course while that course does not open to them.
+ */
+export async function assertStudentSeesNewsfeedCommentCourse(commentId: number, profileId: string): Promise<void> {
+  const commentInfo = await getNewsfeedCommentAuthorAndCourse(commentId);
+  if (!commentInfo?.courseId) return;
+
+  await assertEnrolledStudentCourseAccess({ courseId: commentInfo.courseId, profileId });
 }
 
 /**

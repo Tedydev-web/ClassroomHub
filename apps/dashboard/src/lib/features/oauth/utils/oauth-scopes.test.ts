@@ -45,6 +45,13 @@ describe('summarizeOAuthScopes', () => {
     ]);
   });
 
+  it('reports learning path access as its own area', () => {
+    expect(summarizeOAuthScopes(['learning_path:read'])).toEqual([{ group: 'learning_paths', access: 'read' }]);
+    expect(summarizeOAuthScopes(['learning_path:read', 'learning_path:write'])).toEqual([
+      { group: 'learning_paths', access: 'write' }
+    ]);
+  });
+
   it('ignores scopes that are not an area, such as offline_access', () => {
     expect(summarizeOAuthScopes(['offline_access', 'openid'])).toEqual([]);
   });
@@ -80,7 +87,7 @@ describe('oauth query helpers', () => {
   });
 
   it('reads the signed query from a consent page url', () => {
-    const origin = 'https://app.classroomio.com';
+    const origin = 'https://app.classroomhub.com';
 
     expect(getOAuthConsentPageQuery('/oauth/consent?client_id=abc&sig=xyz', origin)).toBe('client_id=abc&sig=xyz');
     expect(getOAuthConsentPageQuery(`${origin}/oauth/consent?client_id=abc&sig=xyz`, origin)).toBe(
@@ -89,7 +96,7 @@ describe('oauth query helpers', () => {
   });
 
   it('treats a callback url as a final redirect, not a consent page', () => {
-    const origin = 'https://app.classroomio.com';
+    const origin = 'https://app.classroomhub.com';
 
     expect(getOAuthConsentPageQuery('https://zapier.com/oauth/return/?code=abc&state=xyz', origin)).toBeNull();
     expect(getOAuthConsentPageQuery('/oauth/consent?error=access_denied', origin)).toBeNull();

@@ -12,6 +12,7 @@ import {
   type AssessmentItemDefinition
 } from '@cio/question-types';
 import type { NonAutoGradableQuestionOffender } from '@cio/utils/validation/course';
+import { getActivitiesByCourseId } from '@cio/db/queries/activity';
 
 /**
  * Throws `QUESTION_TYPE_NOT_ALLOWED_IN_PUBLIC_COURSE` when a non-auto-gradable question
@@ -87,5 +88,32 @@ export async function getPublicConversionOffenders(params: {
     ErrorCodes.PUBLIC_COURSE_CONVERSION_BLOCKED,
     400,
     'type'
+  );
+}
+
+/**
+ * Throws when an activity would be created in a `PUBLIC` course.
+ */
+export async function assertCourseAllowsActivities(courseId: string): Promise<void> {
+  const courseType = await getCourseTypeById(courseId);
+
+  if (courseType === 'PUBLIC') {
+    throw new AppError('Activities cannot be added to Public courses', ErrorCodes.VALIDATION_ERROR, 400);
+  }
+}
+
+/**
+ * Throws when converting a course with activities to `PUBLIC`, naming them.
+ */
+export async function assertNoActivitiesForPublicConversion(courseId: string, dbClient?: DbOrTxClient): Promise<void> {
+  const activities = await getActivitiesByCourseId(courseId, dbClient ?? undefined);
+  if (activities.length === 0) return;
+
+  const names = activities.map((activity) => activity.title).join(', ');
+
+  throw new AppError(
+    `Cannot convert to Public while this course has SCORM items (${names}). Remove them first.`,
+    ErrorCodes.VALIDATION_ERROR,
+    400
   );
 }

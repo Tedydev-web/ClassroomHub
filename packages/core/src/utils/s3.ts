@@ -1,3 +1,5 @@
+import { Readable } from 'node:stream';
+
 import {
   DeleteObjectCommand,
   DeleteObjectCommandInput,
@@ -410,4 +412,48 @@ export async function getVideoObjectMetadata(
   fileKey: string
 ): Promise<{ contentLength: number; contentType: string | null }> {
   return getObjectMetadata(getStorageConfig().bucketVideos, fileKey);
+}
+
+export const SCORM_UPLOAD_CONTENT_TYPE = 'application/zip';
+
+export async function generateScormUploadPresignedUrl(fileKey: string, contentLength?: number): Promise<string> {
+  const config = getStorageConfig();
+  return generateUploadPresignedUrl(fileKey, config.bucketScorm, SCORM_UPLOAD_CONTENT_TYPE, contentLength);
+}
+
+export async function headS3ObjectSize(bucket: string, key: string): Promise<number | null> {
+  return (await headS3Object(bucket, key))?.size ?? null;
+}
+
+/**
+ * Returns the stored size and content type of an object, or null when it does not exist.
+ */
+export async function headS3Object(
+  bucket: string,
+  key: string
+): Promise<{ size: number; contentType: string | null } | null> {
+  try {
+    const output = await getS3Client().send(new HeadObjectCommand({ Bucket: bucket, Key: key }));
+    if (typeof output.ContentLength !== 'number') return null;
+
+    return { size: output.ContentLength, contentType: output.ContentType ?? null };
+  } catch (error) {
+    const status = (error as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode;
+    const name = (error as { name?: string }).name;
+    if (status === 404 || name === 'NotFound' || name === 'NoSuchKey') return null;
+
+    throw error;
+  }
+}
+
+export async function getS3ObjectStream(bucket: string, key: string, range?: string): Promise<ReadableStream> {
+  const output = await getS3Client().send(
+    new GetObjectCommand({ Bucket: bucket, Key: key, ...(range ? { Range: range } : {}) })
+  );
+  if (!output.Body) throw new Error(`S3 object ${bucket}/${key} returned no body`);
+  if (output.Body instanceof Readable) {
+    return Readable.toWeb(output.Body) as ReadableStream;
+  }
+
+  return output.Body as ReadableStream;
 }

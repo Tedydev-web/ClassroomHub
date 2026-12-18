@@ -55,6 +55,7 @@ export default {
       'Custom Branding',
       'Custom Domain',
       'API with limits',
+      'Zapier integration',
       'Includes all upcoming features'
     ],
     CTA: {

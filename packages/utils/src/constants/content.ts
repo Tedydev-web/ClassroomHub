@@ -2,5 +2,6 @@ export enum ContentType {
   Section = 'SECTION',
   Lesson = 'LESSON',
   Exercise = 'EXERCISE',
-  Exam = 'EXAM'
+  Exam = 'EXAM',
+  Activity = 'ACTIVITY'
 }

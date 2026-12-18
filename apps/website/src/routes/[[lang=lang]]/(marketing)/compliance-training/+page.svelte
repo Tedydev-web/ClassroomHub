@@ -104,7 +104,6 @@
     $t('compliance_training.questionTypes.10'),
     $t('compliance_training.questionTypes.11'),
     $t('compliance_training.questionTypes.12'),
-    'Links',
     $t('compliance_training.questionTypes.14')
   ];
 
@@ -254,7 +253,7 @@
       ledeClass="text-gray-500"
       lede={$t('compliance_training.don_t_settle_for_multiple_choice')}
     >
-      {#snippet title()}15 question types. Twelve auto-graded.{/snippet}
+      {#snippet title()}14 question types. Eight auto-graded.{/snippet}
     </SectionHeader>
     <div class="mt-8 flex flex-wrap justify-center gap-2">
       <span class="text-label rounded-full bg-blue-50 px-3 py-1 font-mono text-blue-700 uppercase"

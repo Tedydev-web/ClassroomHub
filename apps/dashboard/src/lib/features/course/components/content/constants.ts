@@ -39,6 +39,15 @@ export const EXERCISE_STEPPER_DEFAULT_STATE: StepperState = {
   primaryActionLabel: ''
 };
 
+/** Default state for the SCORM package create stepper (label set at runtime from i18n) */
+export const ACTIVITY_STEPPER_DEFAULT_STATE: StepperState = {
+  currentStep: 0,
+  totalSteps: 1,
+  canProceed: false,
+  isSubmitting: false,
+  primaryActionLabel: ''
+};
+
 /** Content type options shown in the add-content modal (title/description are translation keys) */
 export const CONTENT_OPTIONS = [
   {
@@ -60,12 +69,16 @@ export const CONTENT_OPTIONS = [
     descriptionKey: 'course.navItem.lessons.add_content_options.exercise_description'
   },
   {
-    // Not a ContentType: an exam is a detached container, not course content. The card
-    // routes to the dedicated create flow instead of the in-modal steppers.
     id: 'exam',
     type: EXAM_OPTION_TYPE,
     titleKey: 'course.navItem.lessons.add_content_options.exam_title',
     descriptionKey: 'course.navItem.lessons.add_content_options.exam_description'
+  },
+  {
+    id: 'scorm',
+    type: ContentType.Activity,
+    titleKey: 'course.navItem.lessons.add_content_options.activity_scorm_title',
+    descriptionKey: 'course.navItem.lessons.add_content_options.activity_scorm_description'
   }
 ] as const;
 
@@ -83,12 +96,14 @@ export type ExerciseCreateType = (typeof EXERCISE_CREATE_TYPE)[keyof typeof EXER
 export const SUCCESS_SENTENCE_KEYS: Record<CreatableContentType, string> = {
   [ContentType.Section]: 'course.navItem.lessons.add_content_created_section',
   [ContentType.Lesson]: 'course.navItem.lessons.add_content_created_lesson',
-  [ContentType.Exercise]: 'course.navItem.lessons.add_content_created_exercise'
+  [ContentType.Exercise]: 'course.navItem.lessons.add_content_created_exercise',
+  [ContentType.Activity]: 'course.navItem.lessons.add_content_created_activity'
 };
 
 /** "Create another" button label translation keys keyed by ContentType */
 export const REPEAT_LABEL_KEYS: Record<CreatableContentType, string> = {
   [ContentType.Section]: 'course.navItem.lessons.add_content_create_another_section',
   [ContentType.Lesson]: 'course.navItem.lessons.add_content_create_another_lesson',
-  [ContentType.Exercise]: 'course.navItem.lessons.add_content_create_another_exercise'
+  [ContentType.Exercise]: 'course.navItem.lessons.add_content_create_another_exercise',
+  [ContentType.Activity]: 'course.navItem.lessons.add_content_create_another_activity'
 };

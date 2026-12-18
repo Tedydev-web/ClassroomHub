@@ -21,7 +21,9 @@
   import { snackbar } from '$features/ui/snackbar/store';
   import { RefreshPageData, UnsavedChanges } from '$features/ui';
   import LessonVersionHistory from '$features/course/components/lesson/lesson-version-history.svelte';
-  import { courseApi, lessonApi, scormApi } from '$features/course/api';
+  import { courseApi, lessonApi } from '$features/course/api';
+  import { learnerPathStore } from '$features/learning-path/api/learning-path.svelte';
+  import { CourseInPathNext } from '$features/learning-path/components';
   import { lessonBlockList } from '$features/course/store/lesson-blocks.svelte';
   import { createLessonBlockOwner } from '$features/course/utils/lesson-block-owner';
   import LessonBlocks from '$features/course/components/lesson/lesson-blocks.svelte';
@@ -46,18 +48,12 @@
   import { Spinner } from '@cio/ui/base/spinner';
   import { RoleBasedSecurity } from '$features/ui';
 
-  import {
-    ContentNavigationActions,
-    LessonPageEditHeader,
-    Comments,
-    ScormPlayer
-  } from '$features/course/components/lesson';
+  import { ContentNavigationActions, LessonPageEditHeader, Comments } from '$features/course/components/lesson';
 
   import { getOrderedNavigableContent } from '$features/course/utils/content';
   import StudentContentLockedNotice from '$features/course/components/student-content-locked-notice.svelte';
   import { getProgressionBlockingItemTitle } from '$features/course/utils/content-lock-utils';
   import LiveSessionCard from '$features/course/components/lesson/live-session-card.svelte';
-  import type { ScormContent } from '$features/course/utils/types';
   import { liveSessionClock } from '$features/course/utils/live-session-phase';
   import { getLiveSessionPhase, type LiveSessionPhase } from '@cio/utils/functions/live-session';
 
@@ -73,7 +69,7 @@
     isCourseMobileBottomNavVisible({
       isCourseLearnerView: $isCourseLearnerView,
       isMobile: isMobileStore.current,
-      isLessonOrExercisePage: true,
+      isContentPage: true,
       courseProgress: getCourseProgress(courseApi.course)
     })
   );
@@ -170,6 +166,13 @@
     void lessonApi.get(courseId, lessonId);
   });
 
+  $effect(() => {
+    if (!$profile.id || !$currentOrg.id) return;
+
+    const courseId = courseApi.course?.id;
+    if (courseId) learnerPathStore.loadPathContext(courseId, $page.params.publicId as string | undefined);
+  });
+
   function setModeQueryParam(value: (typeof MODES)[keyof typeof MODES]) {
     const params = new SvelteURLSearchParams($page.url.searchParams);
     params.set('mode', value);
@@ -229,18 +232,6 @@
       lessonBlockList.isReady &&
       !($isCourseLearnerView && (!isStudentLessonStateReady || contentLockReason))
   );
-  let scormContent = $state<ScormContent | undefined>(undefined);
-  $effect(() => {
-    const targetCourseId = courseId;
-    const targetLessonId = lessonId;
-    scormContent = undefined;
-
-    void scormApi.getContent(targetCourseId, targetLessonId).then((response) => {
-      if (courseId === targetCourseId && lessonId === targetLessonId) {
-        scormContent = response?.data ?? null;
-      }
-    });
-  });
   let timeoutId: NodeJS.Timeout | undefined;
 
   // Saves run one at a time: clearing the debounce only cancels a save that has
@@ -496,9 +487,6 @@
         />
       {:else if lessonApi.lesson && lessonBlockList.isReady}
         <div class={['pt-5', showBlockViewComments ? 'pb-12' : 'min-h-screen pb-20']} in:fade={{ delay: 300 }} out:fade>
-          {#if scormContent}
-            <ScormPlayer content={scormContent} {courseId} {lessonId} />
-          {/if}
           <LessonBlocks {mode} {courseId} {lessonId} learnerView={$isCourseLearnerView} onEdit={toggleMode} />
 
           <!-- {#if mode === MODES.view}
@@ -515,6 +503,14 @@
         <div class="flex justify-center py-16">
           <Spinner />
         </div>
+      {/if}
+
+      {#if $isCourseLearnerView && learnerPathStore.pathContext && mode === MODES.view}
+        <CourseInPathNext
+          pathHref={learnerPathStore.pathContext.pathHref}
+          next={learnerPathStore.pathContext.next}
+          isPathComplete={learnerPathStore.pathContext.isPathComplete}
+        />
       {/if}
     </div>
 

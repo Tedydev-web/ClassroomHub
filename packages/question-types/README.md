@@ -87,20 +87,25 @@ packages/question-types/src/
 
 Registry source: `src/question-type-registry.ts`
 
-| key            |  id | label             | autoGradable | supportsPartialCredit | manualGradingRequired |
-| -------------- | --: | ----------------- | -----------: | --------------------: | --------------------: |
-| `RADIO`        |   1 | Single answer     |          yes |                    no |                    no |
-| `CHECKBOX`     |   2 | Multiple answers  |          yes |                   yes |                    no |
-| `TEXTAREA`     |   3 | Paragraph         |           no |                    no |                   yes |
-| `TRUE_FALSE`   |   4 | True/False        |          yes |                    no |                    no |
-| `SHORT_ANSWER` |   5 | Short answer      |           no |                    no |                   yes |
-| `NUMERIC`      |   6 | Numeric answer    |          yes |                   yes |                    no |
-| `FILL_BLANK`   |   7 | Fill in the blank |          yes |                   yes |                    no |
-| `FILE_UPLOAD`  |   8 | File upload       |           no |                    no |                   yes |
-| `MATCHING`     |   9 | Matching          |          yes |                   yes |                    no |
-| `ORDERING`     |  10 | Ordering          |          yes |                   yes |                    no |
-| `HOTSPOT`      |  11 | Hotspot           |          yes |                   yes |                    no |
-| `LINK`         |  12 | Links             |           no |                    no |                   yes |
+| key               |  id | label             | autoGradable | supportsPartialCredit | manualGradingRequired | status   |
+| ----------------- | --: | ----------------- | -----------: | --------------------: | --------------------: | -------- |
+| `RADIO`           |   1 | Single answer     |          yes |                    no |                    no | enabled  |
+| `CHECKBOX`        |   2 | Multiple answers  |          yes |                   yes |                    no | enabled  |
+| `TEXTAREA`        |   3 | Paragraph         |           no |                    no |                   yes | enabled  |
+| `TRUE_FALSE`      |   4 | True/False        |          yes |                    no |                    no | enabled  |
+| `SHORT_ANSWER`    |   5 | Short answer      |           no |                    no |                   yes | enabled  |
+| `NUMERIC`         |   6 | Numeric answer    |          yes |                   yes |                    no | enabled  |
+| `FILL_BLANK`      |   7 | Fill in the blank |          yes |                   yes |                    no | enabled  |
+| `FILE_UPLOAD`     |   8 | File upload       |           no |                    no |                   yes | enabled  |
+| `ORDERING`        |   9 | Ordering          |          yes |                   yes |                    no | enabled  |
+| `LINK`            |  10 | Links             |           no |                    no |                   yes | enabled  |
+| `WORD_BANK`       |  11 | Word bank         |          yes |                   yes |                    no | enabled  |
+| `STAR`            |  12 | Star rating       |          yes |                    no |                    no | enabled  |
+| `VIDEO_RECORDING` |  13 | Video recording   |           no |                    no |                   yes | enabled  |
+| `MATCHING`        |  14 | Matching          |          yes |                   yes |                    no | disabled |
+| `HOTSPOT`         |  15 | Hotspot           |          yes |                   yes |                    no | disabled |
+| `ASSESSMENT_ITEM` |  16 | Composite item    |           no |                   yes |                   yes | internal |
+| `THUMBS`          |  17 | Thumbs up/down    |           no |                    no |                    no | enabled  |
 
 ## Public API overview
 

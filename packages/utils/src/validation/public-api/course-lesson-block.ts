@@ -1,20 +1,28 @@
 import * as z from 'zod';
 
 import {
+  BLOCK_TYPES,
   HTML_BLOCK_MAX_HEIGHT,
   HTML_BLOCK_MAX_WIDTH,
   HTML_BLOCK_MIN_HEIGHT,
   HTML_BLOCK_MIN_WIDTH,
   HTML_BLOCK_NAME_MAX_LENGTH,
   ZBlockLocale,
-  ZBlockType,
   ZChartBlockData,
+  ZDocumentBlockData,
   ZFlashcardsBlockData,
+  ZHtmlBlockData,
   ZImageBlockData,
   ZMultipleChoiceAgentInput,
+  ZMultipleChoiceBlockData,
   ZProcessAgentInput,
+  ZProcessBlockData,
   ZSlidesBlockData,
-  ZTabsAgentInput
+  ZTab,
+  ZTabsAgentInput,
+  ZTabsBlockData,
+  ZVideoBlockData,
+  type TBlockType
 } from '../block';
 import { ZPublicApiCourseLessonParam } from './course-lesson';
 import { ZPublicApiLessonVideo } from './lesson';
@@ -70,34 +78,51 @@ const ZPublicApiDocumentBlockSource = z.object({
   assetId: z.string().uuid().describe('A document reserved with POST /assets/documents, after its file was uploaded.')
 });
 
-const ZPublicApiHtmlPage = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(1)
-    .max(HTML_BLOCK_NAME_MAX_LENGTH)
-    .describe('File name shown above the page, such as quiz.html.'),
-  html: z
-    .string()
-    .min(1)
-    .describe(
-      'A complete self-contained HTML document of up to 2 MB. Inline scripts and styles only; it runs sandboxed with no network.'
-    ),
-  width: z
-    .number()
-    .int()
-    .min(HTML_BLOCK_MIN_WIDTH)
-    .max(HTML_BLOCK_MAX_WIDTH)
-    .optional()
-    .describe('Width as a percent of the lesson column; full width when unset.'),
-  height: z
-    .number()
-    .int()
-    .min(HTML_BLOCK_MIN_HEIGHT)
-    .max(HTML_BLOCK_MAX_HEIGHT)
-    .optional()
-    .describe('Height in pixels; a default height when unset.')
-});
+const ZPublicApiHtmlPage = z
+  .object({
+    name: z
+      .string()
+      .trim()
+      .min(1)
+      .max(HTML_BLOCK_NAME_MAX_LENGTH)
+      .optional()
+      .describe('File name shown above the page, such as quiz.html. With assetId it renames the library page.'),
+    html: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        'A complete self-contained HTML document of up to 2 MB. It runs sandboxed: scripts only inline or from ClassroomHub, styles only inline or from Google Fonts.'
+      ),
+    assetId: z
+      .string()
+      .uuid()
+      .optional()
+      .describe('An HTML page already in the media library, to reuse instead of sending html.'),
+    width: z
+      .number()
+      .int()
+      .min(HTML_BLOCK_MIN_WIDTH)
+      .max(HTML_BLOCK_MAX_WIDTH)
+      .optional()
+      .describe('Width as a percent of the lesson column; full width when unset.'),
+    height: z
+      .number()
+      .int()
+      .min(HTML_BLOCK_MIN_HEIGHT)
+      .max(HTML_BLOCK_MAX_HEIGHT)
+      .optional()
+      .describe('Height in pixels; a default height when unset.'),
+    immediateInteraction: z
+      .boolean()
+      .optional()
+      .describe(
+        'When true, students can use the page right away without selecting Interact first. Defaults to off; an update without it keeps the current value.'
+      )
+  })
+  .refine((page) => (page.assetId ? page.html === undefined : page.html !== undefined && page.name !== undefined), {
+    message: 'Send html with a name, or the assetId of a library page, not both'
+  });
 export type TPublicApiHtmlPage = z.infer<typeof ZPublicApiHtmlPage>;
 
 const authoredBlockSource = {
@@ -171,7 +196,9 @@ export const ZPublicApiUpdateLessonBlock = z
     slides: ZSlidesBlockData.optional().describe('New slide embed, for a slides block.'),
     image: ZPublicApiImageBlockData.optional().describe('New image, for an image block.'),
     document: ZPublicApiDocumentBlockSource.optional().describe('New document, for a document block.'),
-    html: ZPublicApiHtmlPage.optional().describe('New page, for an HTML block; replaces the page and its size.'),
+    html: ZPublicApiHtmlPage.optional().describe(
+      'New page, for an HTML block; replaces the page and keeps its width, height and immediateInteraction unless set.'
+    ),
     chart: authoredBlockSource.chart.optional().describe('New content, for a chart block.'),
     flashcards: authoredBlockSource.flashcards.optional().describe('New cards, for a flashcards block.'),
     tabs: authoredBlockSource.tabs.optional().describe('New tabs, for a tabs block.'),
@@ -207,21 +234,66 @@ export const ZPublicApiDuplicateLessonBlock = z.object({
 });
 export type TPublicApiDuplicateLessonBlock = z.infer<typeof ZPublicApiDuplicateLessonBlock>;
 
+const blockPlaybackFields = {
+  playbackUrl: z
+    .string()
+    .optional()
+    .describe(
+      'Signed HLS manifest for an uploaded video that finished encoding. Only read endpoints return it, and it stops working after 4 hours.'
+    ),
+  playbackUrlExpiresAt: z.string().optional().describe('When `playbackUrl` stops working.')
+};
+
+const ZTabMediaResponse = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('image'), data: ZImageBlockData }),
+  z.object({ kind: z.literal('video'), data: ZVideoBlockData.safeExtend(blockPlaybackFields) })
+]);
+
+const ZTabsResponseData = ZTabsBlockData.safeExtend({
+  tabs: z.array(ZTab.extend({ media: ZTabMediaResponse.optional() }))
+});
+
+export const lessonBlockResponseData = {
+  note: z
+    .object({ contents: z.record(z.string(), z.string().nullable()).describe("The note's HTML by locale") })
+    .strict(),
+  video: ZVideoBlockData.omit({ key: true }).safeExtend(blockPlaybackFields),
+  slides: ZSlidesBlockData,
+  document: ZDocumentBlockData.omit({ key: true }),
+  image: ZImageBlockData,
+  chart: ZChartBlockData,
+  flashcards: ZFlashcardsBlockData,
+  tabs: ZTabsResponseData,
+  multiple_choice: ZMultipleChoiceBlockData,
+  process: ZProcessBlockData,
+  html: ZHtmlBlockData.safeExtend({
+    url: z.string().optional().describe('Signed URL of the page source.')
+  })
+} satisfies Record<TBlockType, z.ZodType>;
+
+const [firstBlockDataSchema, ...otherBlockDataSchemas] = BLOCK_TYPES.map((type) => lessonBlockResponseData[type]);
+
 export const ZPublicApiLessonBlockResponse = z.object({
   id: z.string().uuid().describe('Block id; shared by every lesson that reuses the block'),
   placementId: z.string().uuid().describe('This lesson’s use of the block'),
   lessonId: z.string().uuid(),
-  type: ZBlockType,
+  type: z.enum(BLOCK_TYPES).describe('The block type; it decides the fields in `data`.'),
   position: z.string().describe('Sort key; blocks are returned in order'),
   required: z.boolean(),
   watchThreshold: z.number().nullable(),
   version: z.number(),
-  data: z.record(z.string(), z.unknown()).describe('Type-specific content. For notes, content is in `contents`.'),
-  contents: z.record(z.string(), z.string().nullable()).describe('Note HTML by locale'),
+  schemaVersion: z.number().describe('Version of the stored data shape, for changes to a block type over time'),
+  data: z
+    .union([firstBlockDataSchema, ...otherBlockDataSchemas])
+    .describe('The content of its type: the fields of the matching LessonBlock…Data schema. Empty for a note.'),
+  contents: z
+    .record(z.string(), z.string().nullable())
+    .describe("Deprecated: a note's HTML by locale. Read it from `data.contents` instead."),
   usageCount: z.number().describe('How many lessons use this block'),
   createdAt: z.string(),
   updatedAt: z.string()
 });
+export type TPublicApiLessonBlockResponse = z.infer<typeof ZPublicApiLessonBlockResponse>;
 
 export const ZPublicApiHtmlPageResponse = z.object({
   name: z.string().describe('File name shown above the page'),

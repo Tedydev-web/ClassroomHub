@@ -2,7 +2,7 @@
   <img alt="A flexible, user-friendly platform for creating, managing, and delivering trainings for companies and training organisations" src="/assets/brand/og/classroomhub-opengraph.jpg" />
   <h1 align="center">ClassroomHub</h1>
   <p align="center">
-    The Open Source Teaching Platform for Bootcamps
+    The AI-native customer education platform.
     <br />
     <a href="https://classroom.io.vn">Website</a>  |  <a href="https://dub.sh/ciodiscord">Join Discord community</a>
   </p>
