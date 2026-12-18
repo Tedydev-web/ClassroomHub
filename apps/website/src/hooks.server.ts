@@ -1,13 +1,11 @@
 import { localeFromPath } from '$lib/i18n';
 import type { Handle, RequestEvent } from '@sveltejs/kit';
 import { buildPricingMarkdown } from '$lib/server/agent-resources';
-import { HELP_ORIGIN } from '$lib/server/upstreams';
+import { fetchHelpAsset } from '$lib/server/upstreams';
 import { prefersMarkdown } from '$lib/utils/accept-header';
 import { resolveLegacyRedirect } from '$lib/utils/legacy-redirects';
 
-function proxy(origin: string, pathname: string, event: RequestEvent) {
-  const upstream = new URL(pathname + event.url.search, origin);
-
+function proxyHelp(pathname: string, event: RequestEvent) {
   const headers = new Headers(event.request.headers);
   headers.delete('host');
   headers.set('x-forwarded-host', event.url.host);
@@ -15,12 +13,16 @@ function proxy(origin: string, pathname: string, event: RequestEvent) {
 
   const hasBody = event.request.method !== 'GET' && event.request.method !== 'HEAD';
 
-  return fetch(upstream, {
-    method: event.request.method,
-    headers,
-    body: hasBody ? event.request.body : undefined,
-    redirect: 'manual'
-  });
+  return fetchHelpAsset(
+    pathname + event.url.search,
+    {
+      method: event.request.method,
+      headers,
+      body: hasBody ? event.request.body : undefined,
+      redirect: 'manual'
+    },
+    event.platform?.env?.HELP
+  );
 }
 
 const DISCOVERY_LINK = '</llms.txt>; rel="describedby"; type="text/plain"';
@@ -36,7 +38,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   }
 
   if (pathname === '/help' || pathname.startsWith('/help/')) {
-    return proxy(HELP_ORIGIN, pathname, event);
+    return proxyHelp(pathname, event);
   }
 
   if (pathname === '/pricing' && prefersMarkdown(event.request.headers.get('accept'))) {

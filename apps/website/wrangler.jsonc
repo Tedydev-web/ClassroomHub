@@ -8,6 +8,10 @@
     {
       "binding": "DOCS",
       "service": "cio-docs"
+    },
+    {
+      "binding": "HELP",
+      "service": "cio-help"
     }
   ],
   "assets": {
